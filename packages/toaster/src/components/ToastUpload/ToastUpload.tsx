@@ -1,7 +1,7 @@
-import { Scroll } from '@ds/scroll';
+import { List } from '@ds/list';
 import { extractSupportProps, useValueControl } from '@ds/utils';
 import cn from 'classnames';
-import { MouseEvent } from 'react';
+import { MouseEvent, useMemo } from 'react';
 
 import { TEST_IDS } from '../../constants';
 import { ToastUploadFileLine } from '../../helperComponents/ToastUploadFileLine';
@@ -45,6 +45,16 @@ export function ToastUpload({
     setIsCollapsed(!isCollapsed);
   };
 
+  const listItems = useMemo(
+    () =>
+      files.map(item => ({
+        id: item.id ?? `${item.title}__${item.formattedSize}`,
+        content: <ToastUploadFileLine item={item} />,
+        inactive: true,
+      })),
+    [files],
+  );
+
   return (
     <div
       className={cn(styles.container, className)}
@@ -71,22 +81,15 @@ export function ToastUpload({
         // Варианты: (a) scoped-remap `--sn-theme-color-*` на `invert*` только для
         // `.os-scrollbar`-сиблингов; (b) `.sn-dark` на обёртку + reset темы на
         // viewport через `useThemeContext()`. Требует ThemeProvider в дереве.
-        <div className={styles.listWrapper}>
-          <Scroll
-            className={styles.list}
+        <div className={styles.listWrapper} data-test-id={TEST_IDS.uploadList}>
+          <List
+            items={listItems}
             size='s'
-            data-test-id={TEST_IDS.uploadList}
-            barHideStrategy='never'
-            overflow={{ x: 'hidden' }}
-          >
-            {files.map(item => (
-              // Стабильный key: при наличии `item.id` используем его, иначе
-              // комбинация `title`+`formattedSize` (UploadItem требует оба).
-              // index сюда не подмешиваем — иначе при reorder ключ съезжает и
-              // подписки на статус (subscribeToState) обнуляются.
-              <ToastUploadFileLine key={item.id ?? `${item.title}__${item.formattedSize}`} item={item} />
-            ))}
-          </Scroll>
+            className={styles.list}
+            scrollContainerClassName={styles.listScroll}
+            scroll
+            virtualized
+          />
         </div>
       )}
     </div>

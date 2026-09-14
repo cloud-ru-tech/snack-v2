@@ -2697,6 +2697,9 @@ importers:
       '@ds/link':
         specifier: workspace:^
         version: link:../link
+      '@ds/list':
+        specifier: workspace:^
+        version: link:../list
       '@ds/loader':
         specifier: workspace:^
         version: link:../loader

@@ -1,6 +1,6 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 @use '@ds/figma-variables/build/scss/components/toaster.module' as toaster;
-@use '@ds/figma-variables/build/scss/components/scroll.module' as scroll;
+@use '@ds/figma-variables/build/scss/components/list.module' as list;
 // Figma toastUpload/container/list: max-height фиксирован 240px (нет токена
 // в @ds/figma-variables на 2026-05; design-source — frame 7871:513510).
 // Локальная переменная, чтобы значение не «расползалось» по модулю.
@@ -24,12 +24,22 @@ $list-max-height: 240px;
 }
 
 .listWrapper {
-  margin-right: calc(0px - #{scroll.$sn-scroll-anatomy-container-size-s-square});
+  margin-right: calc(0px - #{list.$sn-list-anatomy-size-s-listItem-paddingHorizontal});
+  margin-left: calc(0px - #{list.$sn-list-anatomy-size-s-listItem-paddingHorizontal});
 }
 
 .list {
+  --sn-list-anatomy-size-s-listItem-paddingVertical: 0px;
+
   display: flex;
   flex-direction: column;
   max-height: $list-max-height;
-  padding-right: scroll.$sn-scroll-anatomy-container-size-s-square;
+}
+
+.listScroll {
+  &:global(.osThemeSnack) {
+    height: auto;
+    min-height: 0;
+    max-height: $list-max-height;
+  }
 }

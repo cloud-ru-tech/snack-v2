@@ -46,6 +46,7 @@
   "dependencies": {
     "@ds/icons": "workspace:^",
     "@ds/link": "workspace:^",
+    "@ds/list": "workspace:^",
     "@ds/loader": "workspace:^",
     "@ds/locale": "workspace:^",
     "@ds/materials": "workspace:^",
