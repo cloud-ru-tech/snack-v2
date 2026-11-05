@@ -49,7 +49,7 @@ export function HeaderLayout({
             <>
               <Divider orientation='vertical' />
               {menu}
-              {isMobile && <Divider orientation='vertical' />}
+              {isMobile && !search && <Divider orientation='vertical' />}
             </>
           )}
 
@@ -64,13 +64,14 @@ export function HeaderLayout({
             <>
               <Divider orientation='vertical' />
               {search}
+              {isMobile && <Divider orientation='vertical' />}
             </>
           )}
 
           {!isMobile && breadcrumbs && (
             <>
               <Divider orientation='vertical' />
-              <div className={styles.breadcrums}>{breadcrumbs}</div>
+              <div className={styles.breadcrumbs}>{breadcrumbs}</div>
             </>
           )}
         </div>
@@ -81,7 +82,7 @@ export function HeaderLayout({
 
       {isMobile && breadcrumbs && (
         <>
-          <div className={styles.breadcrums}>{breadcrumbs}</div>
+          <div className={styles.breadcrumbs}>{breadcrumbs}</div>
           <Divider orientation='horizontal' />
         </>
       )}

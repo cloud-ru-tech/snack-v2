@@ -62,23 +62,24 @@
   height: base.$sn-primitive-dimension-32;
 }
 
+// На mobile слот тянется на ширину контейнера — фиксированные px вылезают за экран.
 .plugBreadcrumbsMobile {
-  width: 300px;
+  width: 100%;
+  max-width: 100%;
   height: base.$sn-primitive-dimension-32;
 }
 
 .plugLogo,
 .plugMenu {
+  flex-shrink: 0;
   height: base.$sn-primitive-dimension-32;
 }
 
-.plugToolbar {
-  width: 160px;
-  height: base.$sn-primitive-dimension-32;
-}
-
+// Ширина по тексту лейбла: фиксированные 160/90px на mobile вытесняют соседний слот search.
+.plugToolbar,
 .plugSearch {
-  width: 90px;
+  flex-shrink: 0;
+  width: fit-content;
   height: base.$sn-primitive-dimension-32;
 }
 

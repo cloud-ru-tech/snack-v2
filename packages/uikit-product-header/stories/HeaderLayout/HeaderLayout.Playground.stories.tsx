@@ -66,7 +66,7 @@ function HeaderLayoutPlaygroundContent({
     <DemoPage>
       <DemoPanel width='fluid'>
         <DemoTitle>Playground</DemoTitle>
-        <DemoHint>Слоты шапки: меню, логотип, селект, хлебные крошки и тулбар.</DemoHint>
+        <DemoHint>Слоты шапки: меню, логотип, селект, поиск, хлебные крошки и тулбар.</DemoHint>
         <DemoActions block>
           <HeaderLayout
             {...args}

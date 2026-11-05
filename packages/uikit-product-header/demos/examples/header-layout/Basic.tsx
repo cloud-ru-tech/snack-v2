@@ -10,6 +10,7 @@ export function Basic() {
       menu={<Slot label='Menu' />}
       logo={<Slot label='Logo' />}
       select={<Slot label='Select' />}
+      search={<Slot label='Search' />}
       breadcrumbs={<Slot label='Breadcrumbs' />}
       toolbar={<Slot label='Toolbar' />}
       data-test-id='header-layout-basic'

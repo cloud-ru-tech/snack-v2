@@ -4,7 +4,7 @@ import { Meta, StoryObj } from '@storybook/react';
 
 import { LayoutScope, StoryTable } from '#storybook/components';
 
-import { Breadcrumbs, Logo, Menu, ProjectSelect, Toolbar } from '../PlugElement';
+import { Breadcrumbs, BreadcrumbsMobile, Logo, Menu, ProjectSelect, Search, Toolbar } from '../PlugElement';
 import { TEST_IDS } from '../testIds';
 import styles from './styles.module.scss';
 
@@ -19,8 +19,8 @@ export default meta;
 type Story = StoryObj<typeof HeaderLayout>;
 
 const layouts = [
-  { layoutType: LAYOUT_TYPE.Desktop, label: 'desktop' },
-  { layoutType: LAYOUT_TYPE.Mobile, label: 'mobile' },
+  { layoutType: LAYOUT_TYPE.Desktop, label: 'desktop', isMobile: false },
+  { layoutType: LAYOUT_TYPE.Mobile, label: 'mobile', isMobile: true },
 ] as const;
 
 export const VisualMatrix: Story = {
@@ -31,7 +31,7 @@ export const VisualMatrix: Story = {
       sectionTitle='Layout'
       firstColumnHeader='layoutType'
       columnHeaders={['default']}
-      rows={layouts.map(({ layoutType, label }) => ({
+      rows={layouts.map(({ layoutType, label, isMobile }) => ({
         variantLabel: label,
         cells: [
           <LayoutScope key={label} layoutType={layoutType}>
@@ -41,7 +41,8 @@ export const VisualMatrix: Story = {
                 menu={<Menu />}
                 logo={<Logo />}
                 select={<ProjectSelect />}
-                breadcrumbs={<Breadcrumbs />}
+                breadcrumbs={isMobile ? <BreadcrumbsMobile /> : <Breadcrumbs />}
+                search={<Search />}
                 toolbar={<Toolbar />}
               />
             </div>
