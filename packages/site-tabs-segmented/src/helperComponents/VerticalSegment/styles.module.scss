@@ -1,0 +1,198 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+@use '@ds/materials' as m;
+
+// Отступы, промежутки, иконка и типографика вкладки из Figma (tabSegmentV2, orientation=vertical) по размеру.
+$sizes: (
+  's': (
+    'padding-block': base.$sn-primitive-dimension-6,
+    'padding-inline': base.$sn-primitive-dimension-12,
+    'gap': base.$sn-primitive-dimension-8,
+    'icon': base.$sn-primitive-dimension-16,
+    'title': 's',
+    'body': 's',
+  ),
+  'm': (
+    'padding-block': base.$sn-primitive-dimension-8,
+    'padding-inline': base.$sn-primitive-dimension-16,
+    'gap': base.$sn-primitive-dimension-12,
+    'icon': base.$sn-primitive-dimension-24,
+    'title': 'm',
+    'body': 'm',
+  ),
+  'l': (
+    'padding-block': base.$sn-primitive-dimension-10,
+    'padding-inline': base.$sn-primitive-dimension-16,
+    'gap': base.$sn-primitive-dimension-12,
+    'icon': base.$sn-primitive-dimension-24,
+    'title': 'l',
+    'body': 'm',
+  ),
+);
+
+$stroke: base.$sn-primitive-strokeWeight-strokeRegular;
+
+// Слои поверх ячейки вместе с её линиями обводки (Figma: inset −1 сверху и по бокам, снизу 0 —
+// нижнюю линию даёт верхняя линия следующей вкладки, у последней вкладки — её собственная).
+$over-lines: calc(#{$stroke} * -1) calc(#{$stroke} * -1) 0 calc(#{$stroke} * -1);
+
+// Провайдер темы содержимого несёт только классы `sn-*`, в раскладке его нет.
+.themeScope {
+  display: contents;
+}
+
+.stateLayer {
+  pointer-events: none;
+  position: absolute;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  padding-block: base.$sn-primitive-dimension-2;
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.textWrapper {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-8;
+  align-items: flex-start;
+
+  min-width: 0;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-4;
+  width: 100%;
+}
+
+.tab {
+  cursor: pointer;
+
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  color: base.$sn-theme-color-available-version-textMain;
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  background: transparent;
+  outline: 0;
+
+  // Кликабельна вся ячейка: псевдоэлемент растянут на неё вместе с линиями обводки. На нём же рамка фокуса.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: $over-lines;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // Рамка фокуса внутри вкладки использует схему её содержимого.
+  &:focus-visible::after {
+    @include m.focus-frame-styles('regular', 'inside');
+
+    bottom: calc(-1 * #{$stroke});
+  }
+}
+
+.description {
+  margin: 0;
+  color: base.$sn-theme-color-available-version-textSecondary;
+  overflow-wrap: anywhere;
+}
+
+// Ссылка поверх кликабельного псевдоэлемента вкладки.
+.link {
+  position: relative;
+  z-index: 1;
+}
+
+.cell {
+  isolation: isolate;
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  // Figma: у вкладки линии слева, справа и сверху, у последней ещё снизу — это нижняя линия ряда. Линии лежат
+  // внутри ячейки и высоту не добавляют, поэтому отступ сверху (у последней и снизу) меньше на толщину линии.
+  border: $stroke solid base.$sn-theme-color-neutral-accent;
+  border-bottom-width: 0;
+
+  &:last-child {
+    border-bottom-width: $stroke;
+  }
+
+  // Рамка фокуса перекрывает общую границу со следующей вкладкой.
+  &:has(.tab:focus-visible) {
+    z-index: 1;
+  }
+
+  @each $size, $config in $sizes {
+    &[data-size='#{$size}'] {
+      $padding-block: base.simple-var($config, 'padding-block');
+      $inside-line: calc(#{$padding-block} - #{$stroke});
+
+      gap: base.simple-var($config, 'gap');
+      padding: $inside-line base.simple-var($config, 'padding-inline') $padding-block;
+
+      &:last-child {
+        padding-bottom: $inside-line;
+      }
+
+      .icon > svg {
+        width: base.simple-var($config, 'icon');
+        height: base.simple-var($config, 'icon');
+      }
+
+      .tab {
+        @include base.composite-var(base.$sn-thin, 'title', base.simple-var($config, 'title'));
+      }
+
+      .description {
+        @include base.composite-var(base.$sn-thin, 'body', base.simple-var($config, 'body'));
+      }
+    }
+  }
+
+  // Обводка выбранной вкладки совпадает с заливкой.
+  &[data-selected] {
+    border-color: base.$sn-theme-color-invertNeutral-background1Level;
+    background-color: base.$sn-theme-color-invertNeutral-background1Level;
+  }
+
+  &[data-disabled] {
+    opacity: base.$sn-theme-effect-opacity-disabled;
+
+    .link {
+      opacity: 1;
+    }
+  }
+
+  &[data-appearance='onAccent'][data-selected] {
+    border-color: base.$sn-theme-color-primary-accent;
+    background-color: base.$sn-theme-color-primary-accent;
+  }
+
+  @include m.has-state-layer-as-child(#{stateLayer});
+
+  // После миксина: state layer покрывает и линии обводки, и лежит под содержимым ячейки.
+  .stateLayer {
+    z-index: -1;
+    inset: $over-lines;
+  }
+
+  &:last-child .stateLayer {
+    bottom: calc(#{$stroke} * -1);
+  }
+}

@@ -13,6 +13,18 @@ export const APPEARANCE = {
   OnAccent: 'onAccent',
 } as const;
 
+/** Направление вкладок. */
+export const ORIENTATION = {
+  /** «Сшитый» ряд коротких подписей в общей обводке. */
+  Horizontal: 'horizontal',
+  /** Боковое меню: вкладки столбцом, выбранная раскрывает описание и ссылку. */
+  Vertical: 'vertical',
+} as const;
+
 export const TEST_IDS = {
   root: 'tabs-segmented',
+  /** Описание выбранной вертикальной вкладки. */
+  itemDescription: 'tabs-segmented__item-description',
+  /** Ссылка «Подробнее» выбранной вертикальной вкладки, если у ссылки не задан свой `data-test-id`. */
+  itemLink: 'tabs-segmented__item-link',
 } as const;

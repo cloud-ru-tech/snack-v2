@@ -1,7 +1,7 @@
 ---
 title: TabsSegmented
 package: '@ds/site-tabs-segmented'
-description: Сегментированные вкладки для сайта — ряд подписей в общей обводке, выбранная вкладка залита.
+description: Сегментированные вкладки для сайта — ряд подписей в общей обводке или боковое меню, выбранная вкладка залита.
 order: 0
 ---
 
@@ -11,6 +11,8 @@ import { Controlled } from '../demos/examples/Controlled'
 import ControlledSrc from '../demos/examples/Controlled.tsx?raw'
 import { Wrap } from '../demos/examples/Wrap'
 import WrapSrc from '../demos/examples/Wrap.tsx?raw'
+import { SideMenu } from '../demos/examples/SideMenu'
+import SideMenuSrc from '../demos/examples/SideMenu.tsx?raw'
 import { Example } from '#docs/components/Example'
 import { PropsTable } from '#docs/components/PropsTable'
 import { StorybookEmbed } from '#docs/components/StorybookEmbed'
@@ -20,12 +22,14 @@ import tabsSegmentedDoc from './props.json'
 
 # TabsSegmented
 
-Горизонтальные вкладки сайта: подписи стоят вплотную в общей обводке, выбранная вкладка залита. Используются в секциях сайта (`@ds/site-section`) и отдельно.
+Вкладки сайта: подписи стоят вплотную в общей обводке, выбранная вкладка залита. Горизонтальный ряд переключает разделы над контентом, вертикальный — боковое меню рядом с контентом. Используются в секциях сайта (`@ds/site-section`) и отдельно.
 
 ## Когда использовать
 
 - Переключение 2–7 разделов контента на странице сайта.
 - Переключение периода или режима над списком или графиком.
+- Боковое меню рядом с медиа или контентом, где у выбранного пункта нужно описание и ссылка:
+  - `orientation='vertical'`.
 
 Когда **не** нужен:
 
@@ -38,11 +42,35 @@ import tabsSegmentedDoc from './props.json'
 
 Каждая вкладка — кнопка с подписью. Обводка общая: на стыке соседних вкладок и рядов линия одна. Выбранная вкладка залита, её обводка — цвета заливки.
 
+### Orientation (default `horizontal`)
+
+- `horizontal` — ряд коротких подписей по ширине содержимого.
+- `vertical` — боковое меню на всю ширину контейнера (в макете 280). Пункт может нести:
+  - `icon` — иконку перед подписью;
+  - `description` — описание под подписью, видно у выбранной вкладки;
+  - `link` — ссылку «Подробнее» под описанием, видна у выбранной вкладки. Без `href` рендерится кнопкой.
+
+Содержимое выбранной вертикальной вкладки окрашено токенами противоположной схемы: на светлой странице — светлый текст на тёмной заливке.
+
+Для типизации элементов горизонтального ряда используйте `TabsSegmentedItem`, для бокового меню с `orientation="vertical"` — `VerticalTabsSegmentedItem`. Поле `link` принимает `TabsSegmentedItemLink` с необязательными полями `label`, `href`, `onClick` и `data-test-id`.
+
+<Example title='Боковое меню' description='orientation=vertical, иконка, описание и ссылка' code={SideMenuSrc}>
+  <SideMenu client:visible />
+</Example>
+
 ### Size (default `m`)
+
+Horizontal:
 
 - `s` — отступы 6 / 12, текст `thin/body/m`.
 - `m` — отступы 8 / 16, текст `thin/body/l`.
 - `l` — отступы 12 / 20, текст `thin/body/l`.
+
+Vertical:
+
+- `s` — отступы 6 / 12, иконка 16, подпись `thin/title/s`, описание `thin/body/s`, ссылка размера `s`.
+- `m` — отступы 8 / 16, иконка 24, подпись `thin/title/m`, описание `thin/body/m`, ссылка размера `s`.
+- `l` — отступы 10 / 16, иконка 24, подпись `thin/title/l`, описание `thin/body/m`, ссылка размера `m`.
 
 <Example title='Размеры' description='s, m, l' code={SizesSrc}>
   <Sizes client:visible />
@@ -55,15 +83,18 @@ import tabsSegmentedDoc from './props.json'
 
 ### Wrap (default `false`)
 
+Только для `horizontal`.
+
 - `false` — ряд в одну строку, при нехватке ширины прокручивается по горизонтали.
 - `true` — вкладки переносятся на новые строки.
 
 ### Клавиатура
 
 - `Tab` — фокус на выбранную вкладку; в порядке Tab весь ряд — одна остановка.
-- `←` / `→` — фокус на соседнюю вкладку по кругу, недоступные пропускаются.
+- `←` / `→` у `horizontal`, `↑` / `↓` у `vertical` — фокус на соседнюю вкладку по кругу, недоступные пропускаются.
 - `Home` / `End` — фокус на первую / последнюю доступную вкладку.
 - `Enter` / `Space` — выбрать вкладку в фокусе.
+- Ссылка выбранной вертикальной вкладки — отдельная остановка Tab после вкладки; стрелки на ней не переключают вкладки.
 
 Имя ряда для экранных дикторов задаётся атрибутом `aria-label` или `aria-labelledby` — он передаётся на элемент `tablist`.
 

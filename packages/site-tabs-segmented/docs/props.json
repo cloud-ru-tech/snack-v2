@@ -72,7 +72,7 @@
   "TabsSegmented": {
     "displayName": "TabsSegmented",
     "propsTypeName": "TabsSegmentedProps",
-    "description": "Сегментированные вкладки (Figma `tabsSegmentedV2`, orientation=horizontal): ряд подписей в общей обводке.\nКлавиатура: в порядке Tab одна вкладка (выбранная), стрелки и Home/End переводят фокус, Enter/Space выбирают.",
+    "description": "Сегментированные вкладки (Figma `tabsSegmentedV2`): `horizontal` — ряд подписей в общей обводке,\n`vertical` — боковое меню, выбранная вкладка раскрывает описание и ссылку.\nКлавиатура: в порядке Tab одна вкладка (выбранная), стрелки по направлению ряда и Home/End переводят фокус,\nEnter/Space выбирают.",
     "props": {
       "appearance": {
         "type": "enum",
@@ -102,9 +102,9 @@
         "description": "Значение вкладки, выбранной изначально (uncontrolled). По умолчанию — первая вкладка."
       },
       "items": {
-        "type": "TabsSegmentedItem[]",
+        "type": "TabsSegmentedItem[] | VerticalTabsSegmentedItem[]",
         "required": true,
-        "description": "Вкладки.",
+        "description": "Горизонтальный ряд принимает `TabsSegmentedItem[]`, вертикальный — `VerticalTabsSegmentedItem[]`.",
         "typeRefs": [
           "TabsSegmentedItem"
         ]
@@ -113,6 +113,16 @@
         "type": "((value: string) => void)",
         "required": false,
         "description": "Колбэк выбора вкладки."
+      },
+      "orientation": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "horizontal",
+          "vertical"
+        ],
+        "defaultValue": "horizontal",
+        "description": "Направление вкладок."
       },
       "size": {
         "type": "enum",
@@ -137,7 +147,7 @@
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": "Переносить вкладки на новую строку. Без переноса ряд прокручивается по горизонтали."
+        "description": "Переносить горизонтальные вкладки на новую строку. Без переноса ряд прокручивается по горизонтали."
       }
     },
     "relatedTypes": {
@@ -194,5 +204,90 @@
         "own": true
       }
     }
+  },
+  "VerticalSegment": {
+    "displayName": "VerticalSegment",
+    "propsTypeName": null,
+    "description": "Вкладка бокового меню `TabsSegmented` (Figma `tabSegmentV2`, orientation=vertical).\n\nВкладка (`role=tab`) не может содержать ссылку, поэтому ячейка — обёртка без роли: в ней вкладка с подписью,\nописание и ссылка «Подробнее». Кликабельна вся ячейка — псевдоэлемент вкладки растянут на неё, ссылка поверх.",
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "default",
+          "onAccent"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс вкладки."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание под подписью, видно у выбранной вкладки."
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "description": "Вкладка недоступна для выбора."
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Иконка перед подписью."
+      },
+      "label": {
+        "type": "string",
+        "required": true,
+        "description": "Текст вкладки."
+      },
+      "link": {
+        "type": "TabsSegmentedItemLink",
+        "required": false,
+        "description": "Ссылка «Подробнее» под описанием, видна у выбранной вкладки."
+      },
+      "onClick": {
+        "type": "((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Колбэк клика по вкладке."
+      },
+      "onFocusSegment": {
+        "type": "(value: string) => void",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(value: string) => void",
+        "required": true
+      },
+      "selected": {
+        "type": "boolean",
+        "required": true
+      },
+      "size": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "l",
+          "m",
+          "s"
+        ]
+      },
+      "tabbable": {
+        "type": "boolean",
+        "required": true
+      },
+      "value": {
+        "type": "string",
+        "required": true,
+        "description": "Значение вкладки."
+      }
+    },
+    "relatedTypes": {}
   }
 }

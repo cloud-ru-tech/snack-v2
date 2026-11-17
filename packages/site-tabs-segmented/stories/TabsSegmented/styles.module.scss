@@ -14,3 +14,13 @@
 .narrow {
   width: 360px;
 }
+
+// Ширина бокового меню из мастера tabsSegmentedV2 vertical: ряд растягивается на ширину контейнера.
+.sideMenu {
+  width: 280px;
+}
+
+.demo {
+  display: grid;
+  gap: base.$sn-primitive-dimension-32;
+}

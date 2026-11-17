@@ -24,4 +24,12 @@ $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
     overflow-x: visible;
     flex-wrap: wrap;
   }
+
+  // Figma vertical: столбец на всю ширину контейнера; все линии, включая нижнюю линию ряда, — у вкладок.
+  &[data-orientation='vertical'] {
+    overflow-x: visible;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+  }
 }

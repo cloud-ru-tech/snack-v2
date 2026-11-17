@@ -2,15 +2,9 @@ import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, useCallback } from 'react';
 
-import { APPEARANCE } from '../../constants';
 import { Appearance, Size, TabsSegmentedItem } from '../../types';
+import { STATE_LAYER } from '../constants';
 import styles from './styles.module.scss';
-
-// Figma: stateLayer вкладки по оформлению и выбору.
-const STATE_LAYER: Record<Appearance, { selected: string; default: string }> = {
-  [APPEARANCE.Default]: { selected: 'emptyInversionOnColor', default: 'emptyNeutralOnBackground' },
-  [APPEARANCE.OnAccent]: { selected: 'emptyDarkOnAccent', default: 'emptyNeutralOnBackground' },
-};
 
 export type SegmentProps = TabsSegmentedItem & {
   size: Size;

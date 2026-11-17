@@ -16,12 +16,14 @@ test.describe('TabsSegmented — rendering', () => {
     await gotoStory(buildStoryOptions());
     const root = getByTestId(TEST_IDS.root);
 
-    for (const { size, appearance, wrap } of [
-      { size: 's', appearance: 'default', wrap: true },
-      { size: 'l', appearance: 'onAccent', wrap: false },
+    for (const { orientation, size, appearance, wrap } of [
+      { orientation: 'horizontal', size: 's', appearance: 'default', wrap: true },
+      { orientation: 'vertical', size: 'l', appearance: 'onAccent', wrap: false },
     ]) {
-      await test.step(`${size} + ${appearance} + wrap=${wrap}`, async () => {
-        await setStoryArgs({ size, appearance, wrap });
+      await test.step(`${orientation} + ${size} + ${appearance} + wrap=${wrap}`, async () => {
+        await setStoryArgs({ orientation, size, appearance, wrap });
+        await expect(root).toHaveAttribute('data-orientation', orientation);
+        await expect(root).toHaveAttribute('aria-orientation', orientation);
         await expect(root).toHaveAttribute('data-size', size);
         await expect(root).toHaveAttribute('data-appearance', appearance);
         if (wrap) {

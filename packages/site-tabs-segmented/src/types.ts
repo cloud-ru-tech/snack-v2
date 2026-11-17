@@ -1,11 +1,25 @@
 import { ValueOf, WithSupportProps } from '@ds/utils';
-import { MouseEvent } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 
-import { APPEARANCE, SIZE } from './constants';
+import { APPEARANCE, ORIENTATION, SIZE } from './constants';
 
 export type Size = ValueOf<typeof SIZE>;
 
 export type Appearance = ValueOf<typeof APPEARANCE>;
+
+export type Orientation = ValueOf<typeof ORIENTATION>;
+
+/** Ссылка «Подробнее» под описанием выбранной вертикальной вкладки. */
+export type TabsSegmentedItemLink = {
+  /** Текст ссылки. По умолчанию — «Подробнее» из локали пакета. */
+  label?: string;
+  /** Адрес. Если задан, ссылка рендерится как `<a>`, иначе как кнопка. */
+  href?: string;
+  /** Колбэк клика. */
+  onClick?(event: MouseEvent<HTMLElement>): void;
+  /** Тестовый id ссылки. По умолчанию — `TEST_IDS.itemLink`. */
+  'data-test-id'?: string;
+};
 
 export type TabsSegmentedItem = WithSupportProps<{
   /** Значение вкладки. */
@@ -20,9 +34,36 @@ export type TabsSegmentedItem = WithSupportProps<{
   onClick?(event: MouseEvent<HTMLButtonElement>): void;
 }>;
 
-export type TabsSegmentedProps = WithSupportProps<{
-  /** Вкладки. */
+export type VerticalTabsSegmentedItem = TabsSegmentedItem & {
+  /** Иконка перед подписью. */
+  icon?: ReactNode;
+  /** Описание под подписью, видно у выбранной вкладки. */
+  description?: string;
+  /** Ссылка «Подробнее» под описанием, видна у выбранной вкладки. */
+  link?: TabsSegmentedItemLink;
+};
+
+type HorizontalProps = {
+  /**
+   * Направление вкладок.
+   * @default horizontal
+   */
+  orientation?: typeof ORIENTATION.Horizontal;
+  /** Горизонтальный ряд принимает `TabsSegmentedItem[]`, вертикальный — `VerticalTabsSegmentedItem[]`. */
   items: TabsSegmentedItem[];
+  /**
+   * Переносить горизонтальные вкладки на новую строку. Без переноса ряд прокручивается по горизонтали.
+   * @default false
+   */
+  wrap?: boolean;
+};
+
+type VerticalProps = {
+  orientation: typeof ORIENTATION.Vertical;
+  items: VerticalTabsSegmentedItem[];
+};
+
+type CommonProps = WithSupportProps<{
   /** Значение выбранной вкладки (controlled). */
   value?: string;
   /** Значение вкладки, выбранной изначально (uncontrolled). По умолчанию — первая вкладка. */
@@ -33,8 +74,8 @@ export type TabsSegmentedProps = WithSupportProps<{
   size?: Size;
   /** Оформление. */
   appearance?: Appearance;
-  /** Переносить вкладки на новую строку. Без переноса ряд прокручивается по горизонтали. */
-  wrap?: boolean;
   /** CSS-класс корня. */
   className?: string;
 }>;
+
+export type TabsSegmentedProps = CommonProps & (HorizontalProps | VerticalProps);

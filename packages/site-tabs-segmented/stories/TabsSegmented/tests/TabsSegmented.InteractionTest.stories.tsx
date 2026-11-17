@@ -1,13 +1,31 @@
-import { TabsSegmented } from '@ds/site-tabs-segmented';
+import { ORIENTATION, TabsSegmented, VerticalTabsSegmentedItem } from '@ds/site-tabs-segmented';
 import { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
-import { ITEMS_WITH_DISABLED } from '../fixtures';
+import { ITEMS_WITH_DISABLED, RICH_ITEMS } from '../fixtures';
+import styles from '../styles.module.scss';
 import { TEST_IDS } from '../testIds';
 
 const onItemClick = fn();
+const onVerticalChange = fn();
+const onLinkClick = fn();
+
+const VERTICAL_ITEMS: VerticalTabsSegmentedItem[] = [
+  ...RICH_ITEMS.map(item => ({
+    ...item,
+    'data-test-id': `${TEST_IDS.verticalItemPrefix}-${item.value}`,
+    link: { onClick: onLinkClick },
+  })),
+  {
+    value: 'archive',
+    label: 'Архив',
+    disabled: true,
+    link: { href: '#archive', onClick: onLinkClick },
+    'data-test-id': `${TEST_IDS.verticalItemPrefix}-archive`,
+  },
+];
 
 const meta: Meta<typeof TabsSegmented> = {
   title: 'Site/TabsSegmented/Tests/Interaction',
@@ -24,6 +42,7 @@ export default meta;
 type Story = StoryObj<typeof TabsSegmented>;
 
 const itemId = (value: string) => `${TEST_IDS.itemPrefix}-${value}`;
+const verticalItemId = (value: string) => `${TEST_IDS.verticalItemPrefix}-${value}`;
 
 export const InteractionTest: Story = {
   tags: ['test', 'dev'],
@@ -31,9 +50,23 @@ export const InteractionTest: Story = {
     <DemoPage>
       <DemoPanel>
         <DemoTitle>InteractionTest</DemoTitle>
-        <DemoHint>Выбор кликом, фокус стрелками и Home/End, выбор Enter; недоступная вкладка пропускается.</DemoHint>
+        <DemoHint>
+          Выбор кликом, фокус стрелками по направлению ряда и Home/End, выбор Enter; недоступная вкладка пропускается. У
+          вертикального ряда выбранная вкладка раскрывает описание и ссылку.
+        </DemoHint>
         <DemoActions align='start'>
-          <TabsSegmented {...args} />
+          <div className={styles.demo}>
+            <TabsSegmented {...args} />
+            <div className={styles.sideMenu}>
+              <TabsSegmented
+                items={VERTICAL_ITEMS}
+                orientation={ORIENTATION.Vertical}
+                defaultValue='archive'
+                onChange={onVerticalChange}
+                data-test-id={TEST_IDS.verticalRoot}
+              />
+            </div>
+          </div>
         </DemoActions>
       </DemoPanel>
     </DemoPage>
@@ -97,6 +130,71 @@ export const InteractionTest: Story = {
       await userEvent.click(disabled, { pointerEventsCheck: 0 });
       await expect(disabled).toHaveAttribute('aria-selected', 'false');
       await expect(args.onChange).toHaveBeenCalledTimes(2);
+    });
+
+    const vertical = canvas.getByTestId(TEST_IDS.verticalRoot);
+    const vFirst = canvas.getByTestId(verticalItemId('infrastructure'));
+    const vSecond = canvas.getByTestId(verticalItemId('data'));
+    const vThird = canvas.getByTestId(verticalItemId('ai'));
+
+    await step('vertical: the selected disabled item cannot open its link', async () => {
+      const archive = canvas.getByTestId(verticalItemId('archive'));
+      const link = within(vertical).getByTestId(TEST_IDS.itemLink);
+      await expect(archive).toHaveAttribute('aria-selected', 'true');
+      await expect(link).toBeDisabled();
+      await expect(link).not.toHaveAttribute('href');
+      link.focus();
+      await expect(link).not.toHaveFocus();
+      await userEvent.click(link, { pointerEventsCheck: 0 });
+      await expect(onLinkClick).not.toHaveBeenCalled();
+    });
+
+    await step('vertical: only the selected item shows description and link', async () => {
+      await userEvent.click(vFirst);
+      await expect(vertical).toHaveAttribute('aria-orientation', 'vertical');
+      await expect(vFirst).toHaveAttribute('aria-selected', 'true');
+      await expect(within(vertical).getAllByTestId(TEST_IDS.itemDescription)).toHaveLength(1);
+      await expect(within(vertical).getAllByTestId(TEST_IDS.itemLink)).toHaveLength(1);
+      const descriptionId = vFirst.getAttribute('aria-describedby');
+      await expect(within(vertical).getByTestId(TEST_IDS.itemDescription)).toHaveAttribute('id', descriptionId);
+    });
+
+    await step('vertical keyboard: ArrowDown and ArrowUp move focus, Enter selects', async () => {
+      vFirst.focus();
+      await userEvent.keyboard('{ArrowDown}');
+      await expect(vSecond).toHaveFocus();
+      await userEvent.keyboard('{ArrowRight}');
+      await expect(vSecond).toHaveFocus();
+      await userEvent.keyboard('{Enter}');
+      await expect(vSecond).toHaveAttribute('aria-selected', 'true');
+      await expect(onVerticalChange).toHaveBeenLastCalledWith('data');
+      await expect(vSecond).toHaveAttribute('aria-describedby');
+      await expect(vFirst).not.toHaveAttribute('aria-describedby');
+      await userEvent.keyboard('{ArrowUp}');
+      await expect(vFirst).toHaveFocus();
+      await userEvent.keyboard('{ArrowUp}');
+      await expect(vThird).toHaveFocus();
+    });
+
+    await step('vertical click: selects the item', async () => {
+      await userEvent.click(vThird);
+      await expect(vThird).toHaveAttribute('aria-selected', 'true');
+      await expect(onVerticalChange).toHaveBeenLastCalledWith('ai');
+    });
+
+    await step('vertical link: click calls link onClick and keeps the selection', async () => {
+      const link = within(vertical).getByTestId(TEST_IDS.itemLink);
+      await userEvent.click(link);
+      await expect(onLinkClick).toHaveBeenCalledTimes(1);
+      await expect(vThird).toHaveAttribute('aria-selected', 'true');
+      await expect(onVerticalChange).toHaveBeenCalledTimes(3);
+    });
+
+    await step('vertical link: arrows on the link do not move focus between tabs', async () => {
+      const link = within(vertical).getByTestId(TEST_IDS.itemLink);
+      link.focus();
+      await userEvent.keyboard('{ArrowDown}');
+      await expect(link).toHaveFocus();
     });
   },
 };

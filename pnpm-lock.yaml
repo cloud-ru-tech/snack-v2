@@ -2445,6 +2445,15 @@ importers:
 
   packages/site-tabs-segmented:
     dependencies:
+      '@ds/button':
+        specifier: workspace:^
+        version: link:../button
+      '@ds/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@ds/locale':
+        specifier: workspace:^
+        version: link:../locale
       '@ds/materials':
         specifier: workspace:^
         version: link:../materials
