@@ -1,13 +1,15 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { BAR_HIDE_STRATEGY, Scroll, SIZE as SCROLL_SIZE } from '@ds/scroll';
+import { useLayoutEffect } from '@ds/utils';
 import { EditorContent, useEditor } from '@tiptap/react';
-import { MutableRefObject, useEffect, useMemo, useRef } from 'react';
+import { MutableRefObject, Ref, useEffect, useMemo, useRef } from 'react';
 
 import { SEARCH_TRIGGER } from '../../constants';
 import { EditorHandle, useAiFieldInputContext } from '../../context';
 import { aiFieldInputLocale } from '../../locale';
 import { AiFieldInputSearchPlaceholder, AiFieldInputValue, SearchTrigger } from '../../types';
 import { docToSegments, isValueEmpty, segmentsToDoc, serializeSegments } from '../../utils';
+import { assignRef } from '../shared';
 import { EditorViewContext } from './context';
 import {
   ChipExtension,
@@ -45,6 +47,10 @@ export type EditorProps = {
   /** `id` строки ошибки для `aria-describedby`. */
   describedBy?: string;
   handleRef: MutableRefObject<EditorHandle | null>;
+  /** Внешний ref на область редактора — `inputRef` из пропсов `AiFieldInput`. */
+  inputRef?: Ref<HTMLElement>;
+  /** Файлы из буфера при вставке. Задан — файл не вставляется в текст, а уходит сюда. */
+  onPasteFiles?(files: File[]): void;
 };
 
 export function Editor({
@@ -58,6 +64,8 @@ export function Editor({
   invalid,
   describedBy,
   handleRef,
+  inputRef,
+  onPasteFiles,
 }: EditorProps) {
   const { t } = aiFieldInputLocale.useTranslations();
   const { layoutType } = useAdaptiveLayout();
@@ -71,6 +79,7 @@ export function Editor({
   const getSearchPlaceholderRef = useRef<(trigger: SearchTrigger) => string>(() => '');
   const searchTriggersRef = useRef(searchTriggers);
   const wasFocusedRef = useRef(false);
+  const pointerDownRef = useRef(false);
   const getParamsPlaceholderRef = useRef<() => string>(() => '');
 
   onChangeRef.current = onChange;
@@ -81,6 +90,18 @@ export function Editor({
     (trigger === SEARCH_TRIGGER.Skill ? searchPlaceholder?.skill : searchPlaceholder?.mention) ??
     t('searchPlaceholder');
   getParamsPlaceholderRef.current = () => t('skillParamsPlaceholder');
+
+  const onPasteFilesRef = useRef(onPasteFiles);
+  onPasteFilesRef.current = onPasteFiles;
+  // Один обработчик на всё время жизни редактора: `setOptions` ниже заменяет `editorProps` целиком.
+  const handlePasteRef = useRef((_view: unknown, event: ClipboardEvent) => {
+    const handler = onPasteFilesRef.current;
+    const files = Array.from(event.clipboardData?.files ?? []);
+    if (!handler || !files.length) return false;
+    event.preventDefault();
+    handler(files);
+    return true;
+  });
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -106,9 +127,20 @@ export function Editor({
     ],
     editorProps: {
       attributes: buildEditorAttributes({ className: styles.content, placeholder, invalid, describedBy }),
+      handlePaste: handlePasteRef.current,
     },
-    onFocus: () => {
+    onFocus: ({ editor: instance }) => {
+      // Первый фокус не мышью (Tab, `inputRef.current.focus()`) ставит каретку в конец: иначе она в начале текста.
+      // Клик оставляет каретку там, куда кликнули.
+      const moveToEnd = !wasFocusedRef.current && !pointerDownRef.current;
       wasFocusedRef.current = true;
+      pointerDownRef.current = false;
+      if (moveToEnd) {
+        // Вне обработчика события: TipTap ещё диспатчит транзакцию фокуса.
+        queueMicrotask(() => {
+          if (!instance.isDestroyed) instance.commands.focus('end');
+        });
+      }
     },
     onUpdate: ({ editor: instance }) => {
       const next = docToSegments(instance.getJSON());
@@ -148,12 +180,15 @@ export function Editor({
     editor.setOptions({
       editorProps: {
         attributes: buildEditorAttributes({ className: styles.content, placeholder, invalid, describedBy }),
+        handlePaste: handlePasteRef.current,
       },
     });
   }, [editor, placeholder, invalid, describedBy]);
 
   useEffect(() => {
-    editor?.setEditable(!disabled);
+    // Без `update`: поле очищают и выключают в одном рендере, а новый контент встаёт только в микротаске.
+    // `update` отсюда отдал бы в `onChange` ещё старый текст.
+    editor?.setEditable(!disabled, false);
   }, [editor, disabled]);
 
   useEffect(() => {
@@ -172,6 +207,24 @@ export function Editor({
       handleRef.current = null;
     };
   }, [editor, handleRef]);
+
+  // Layout-эффект: при входе в `secure` очистка проходит до того, как поле секрета привяжет свой ref,
+  // и не затирает его.
+  useLayoutEffect(() => {
+    if (!editor) return;
+    const dom = editor.view.dom;
+    const handlePointerDown = () => {
+      pointerDownRef.current = true;
+    };
+
+    assignRef(inputRef, dom);
+    dom.addEventListener('pointerdown', handlePointerDown);
+
+    return () => {
+      dom.removeEventListener('pointerdown', handlePointerDown);
+      assignRef(inputRef, null);
+    };
+  }, [editor, inputRef]);
 
   const viewContext = useMemo(
     () => ({

@@ -1,6 +1,7 @@
 import { Tooltip } from '@ds/tooltip';
 import { ReactElement, RefObject } from 'react';
 
+import { TOOLTIP_HOVER_DELAY_OPEN } from '../../constants';
 import { AiFieldInputFooterButtonTooltip } from '../../types';
 import styles from './styles.module.scss';
 
@@ -21,6 +22,7 @@ export function FooterTooltip({ tooltip, children, triggerRef, hidden = false }:
       disableSpanWrapper
       triggerRef={triggerRef}
       open={hidden ? false : undefined}
+      hoverDelayOpen={TOOLTIP_HOVER_DELAY_OPEN}
       tip={
         <span className={styles.content}>
           <span>{tooltip.content}</span>

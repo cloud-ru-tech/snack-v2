@@ -1,4 +1,4 @@
-import { AiFieldInput, AiFieldInputValue } from '@ds/ai-field-input';
+import { AiFieldInput, AiFieldInputValue, SECURE_MODE } from '@ds/ai-field-input';
 import { useState } from 'react';
 
 export function Secure() {
@@ -7,10 +7,10 @@ export function Secure() {
 
   return (
     <AiFieldInput
-      secure
+      secure={SECURE_MODE.Singleline}
       value={value}
       onChange={setValue}
-      onSubmit={() => {
+      onSend={() => {
         setSaved(true);
         setValue([]);
       }}

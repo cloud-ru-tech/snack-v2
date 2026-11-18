@@ -12,9 +12,9 @@ import {
   SearchTrigger,
 } from '../../types';
 import { FooterTooltip } from '../FooterTooltip';
-import { useActionListLevels } from '../shared';
+import { assignRef, useActionListLevels } from '../shared';
 import styles from './styles.module.scss';
-import { assignRef, filterMenuItems, toDroplistItems } from './utils';
+import { filterMenuItems, toDroplistItems } from './utils';
 
 export type FooterMenuRenderParams = {
   pressed: boolean;

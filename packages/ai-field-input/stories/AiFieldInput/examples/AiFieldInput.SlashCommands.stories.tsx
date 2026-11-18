@@ -28,7 +28,7 @@ function SlashCommandsDemo(args: Parameters<typeof AiFieldInput>[0]) {
   const [sentCount, setSentCount] = useState(0);
   const [bannerVisible, setBannerVisible] = useState(true);
 
-  const handleSubmit = () => {
+  const handleSend = () => {
     setSentCount(count => count + 1);
     setValue([]);
   };
@@ -40,7 +40,7 @@ function SlashCommandsDemo(args: Parameters<typeof AiFieldInput>[0]) {
       {...args}
       value={value}
       onChange={setValue}
-      onSubmit={handleSubmit}
+      onSend={handleSend}
       placeholder={texts.slashPlaceholder}
       searchPlaceholder={texts.searchPlaceholder}
       skills={texts.skills}

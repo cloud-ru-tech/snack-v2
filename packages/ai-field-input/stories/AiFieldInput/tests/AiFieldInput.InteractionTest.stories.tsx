@@ -1,22 +1,54 @@
-import { AiFieldInput, AiFieldInputProps, AiFieldInputValue, SEND_STATE } from '@ds/ai-field-input';
+import { AiAttachment, ATTACHMENT_STATE, ATTACHMENT_TYPE } from '@ds/ai-attachment';
+import {
+  AiFieldInput,
+  AiFieldInputPlusButton,
+  AiFieldInputProps,
+  AiFieldInputValue,
+  SECURE_MODE,
+  SecureMode,
+  SEND_STATE,
+  SendState,
+} from '@ds/ai-field-input';
 import { Button } from '@ds/button';
 import { TEST_IDS as LIST_TEST_IDS } from '@ds/list';
 import { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
-import { expect, fn, mocked, userEvent, waitFor, within } from 'storybook/test';
+import { useRef, useState } from 'react';
+import { expect, fireEvent, fn, mocked, userEvent, waitFor, within } from 'storybook/test';
 
 import { DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
 import { FooterLeftActions, useStoryTexts } from '../../fixtures';
-import { TEST_IDS } from '../../testIds';
+import { PLUS_SELECTED_TEST_ID, SENT_COUNT_TEST_ID, TEST_IDS } from '../../testIds';
 
 const TOGGLE_TEST_ID = 'ai-field-input-toggle-disabled';
 const SECURE_TOGGLE_TEST_ID = 'ai-field-input-toggle-secure';
+const SECURE_MULTILINE_TOGGLE_TEST_ID = 'ai-field-input-toggle-secure-multiline';
+const SECURE_SINGLELINE_SWITCH_TEST_ID = 'ai-field-input-switch-secure-singleline';
 const FREEZE_TOGGLE_TEST_ID = 'ai-field-input-toggle-freeze';
+const FOCUS_TEST_ID = 'ai-field-input-focus';
+const CLEAR_AND_LOCK_TEST_ID = 'ai-field-input-clear-and-lock';
+const SEND_ACTIVE_TOGGLE_TEST_ID = 'ai-field-input-toggle-send-active';
 const handlePlusSelect = fn();
 
-function lastCallValue(callback?: (value: AiFieldInputValue) => void): AiFieldInputValue | undefined {
+type FocusDemoAttachment = {
+  id: string;
+  fileName: string;
+  failed: boolean;
+};
+
+const FOCUS_DEMO_ATTACHMENTS: FocusDemoAttachment[] = [
+  { id: 'report', fileName: 'report.pdf', failed: false },
+  { id: 'notes', fileName: 'notes.txt', failed: true },
+];
+
+function lastCallValue<Rest extends unknown[]>(
+  callback?: (value: AiFieldInputValue, ...rest: Rest) => void,
+): AiFieldInputValue | undefined {
   return callback ? mocked(callback).mock.lastCall?.[0] : undefined;
+}
+
+function toggleSecureMode(mode: SecureMode) {
+  return (prev: SecureMode) => (prev === SECURE_MODE.None ? mode : SECURE_MODE.None);
 }
 
 function isTextOnly(value?: AiFieldInputValue): boolean {
@@ -28,7 +60,7 @@ const meta: Meta<typeof AiFieldInput> = {
   component: AiFieldInput,
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   args: {
-    onSubmit: fn(),
+    onSend: fn(),
     onChange: fn(),
     'data-test-id': TEST_IDS.root,
   },
@@ -41,14 +73,16 @@ function Controlled(args: AiFieldInputProps) {
   const { valueTextAndSkill, skills } = useStoryTexts();
   const [value, setValue] = useState<AiFieldInputValue>(valueTextAndSkill);
   const [disabled, setDisabled] = useState(false);
-  const [secure, setSecure] = useState(false);
+  const [secure, setSecure] = useState<SecureMode>(SECURE_MODE.None);
   // Родитель, который не применяет `onChange`: так ведёт себя controlled-логика с асинхронным обновлением.
   const [frozen, setFrozen] = useState(false);
+  const fieldRef = useRef<HTMLElement>(null);
 
   return (
     <>
       <AiFieldInput
         {...args}
+        inputRef={fieldRef}
         value={value}
         skills={skills}
         disabled={disabled}
@@ -59,8 +93,32 @@ function Controlled(args: AiFieldInputProps) {
         }}
         footerLeftActions={<FooterLeftActions onPlusSelect={handlePlusSelect} modelSearchable />}
       />
-      <Button label='Toggle secure' data-test-id={SECURE_TOGGLE_TEST_ID} onClick={() => setSecure(prev => !prev)} />
+      <Button
+        label='Toggle secure'
+        data-test-id={SECURE_TOGGLE_TEST_ID}
+        onClick={() => setSecure(toggleSecureMode(SECURE_MODE.Singleline))}
+      />
+      <Button
+        label='Toggle secure multiline'
+        data-test-id={SECURE_MULTILINE_TOGGLE_TEST_ID}
+        onClick={() => setSecure(toggleSecureMode(SECURE_MODE.Multiline))}
+      />
+      <Button
+        label='Switch to secure singleline'
+        data-test-id={SECURE_SINGLELINE_SWITCH_TEST_ID}
+        onClick={() => setSecure(SECURE_MODE.Singleline)}
+      />
       <Button label='Toggle disabled' data-test-id={TOGGLE_TEST_ID} onClick={() => setDisabled(prev => !prev)} />
+      <Button label='Focus field' data-test-id={FOCUS_TEST_ID} onClick={() => fieldRef.current?.focus()} />
+      {/* Отправка в продукте: поле очищают и выключают на время ответа в одном рендере. */}
+      <Button
+        label='Clear and lock'
+        data-test-id={CLEAR_AND_LOCK_TEST_ID}
+        onClick={() => {
+          setValue([]);
+          setDisabled(true);
+        }}
+      />
       <Button
         label='Toggle frozen value'
         data-test-id={FREEZE_TOGGLE_TEST_ID}
@@ -79,7 +137,9 @@ export const InteractionTest: Story = {
         <DemoHint>
           Enter отправляет, Shift+Enter переносит строку, крестик удаляет чип, «/» вставляет скилл с подсказкой
           параметров, Backspace удаляет чип в два нажатия, кнопки футера открывают списки, secure заменяет редактор
-          полем пароля, disabled выключает футер.
+          полем пароля, многострочный secure сохраняет переносы и не отдаёт скрытое значение в буфер, при переходе на
+          однострочный переносы убираются, а Enter и кнопка отправляют одно значение, через inputRef ставится фокус,
+          очистка вместе с выключением не возвращает текст, disabled выключает футер.
         </DemoHint>
         <Controlled {...args} />
       </DemoPanel>
@@ -98,12 +158,13 @@ export const InteractionTest: Story = {
       await userEvent.click(editor);
       await userEvent.keyboard('{Shift>}{Enter}{/Shift}вторая строка');
       await waitFor(() => expect(args.onChange).toHaveBeenCalled());
-      expect(args.onSubmit).not.toHaveBeenCalled();
+      expect(args.onSend).not.toHaveBeenCalled();
     });
 
-    await step('keyboard: Enter submits the value', async () => {
+    await step('keyboard: Enter sends the value', async () => {
       await userEvent.keyboard('{Enter}');
-      expect(args.onSubmit).toHaveBeenCalledTimes(1);
+      expect(args.onSend).toHaveBeenCalledTimes(1);
+      expect(args.onSend).toHaveBeenLastCalledWith(expect.any(Array), SEND_STATE.Active);
     });
 
     await step('chip: remove button deletes the chip', async () => {
@@ -207,7 +268,7 @@ export const InteractionTest: Story = {
       await waitFor(() => expect(isTextOnly(lastCallValue(args.onChange))).toBe(true));
 
       await userEvent.click(canvas.getByTestId(TEST_IDS.send));
-      expect(isTextOnly(lastCallValue(args.onSubmit))).toBe(true);
+      expect(isTextOnly(lastCallValue(args.onSend))).toBe(true);
     });
 
     await step('secure: password input, eye keeps the caret, submit and exit hide the value', async () => {
@@ -229,7 +290,7 @@ export const InteractionTest: Story = {
       await expect(input).toHaveValue('sk/@1');
 
       await userEvent.keyboard('{Enter}');
-      await expect(args.onSubmit).toHaveBeenLastCalledWith([{ type: 'text', text: 'sk/@1' }]);
+      await expect(args.onSend).toHaveBeenLastCalledWith([{ type: 'text', text: 'sk/@1' }], SEND_STATE.Active);
       await expect(input).toHaveAttribute('type', 'password');
       await expect(eye).toHaveAttribute('aria-pressed', 'false');
 
@@ -244,10 +305,219 @@ export const InteractionTest: Story = {
       await userEvent.click(canvas.getByTestId(FREEZE_TOGGLE_TEST_ID));
     });
 
+    await step('secure multiline: textarea keeps line breaks, the hidden value is not copied', async () => {
+      await userEvent.click(canvas.getByTestId(SECURE_MULTILINE_TOGGLE_TEST_ID));
+      const textarea = await canvas.findByTestId(TEST_IDS.secureInput);
+      await expect(textarea.tagName).toBe('TEXTAREA');
+
+      // Родитель в прошлом шаге не применил очистку: в поле вернулось его значение.
+      await userEvent.clear(textarea);
+      await userEvent.type(textarea, 'key-line-1{Shift>}{Enter}{/Shift}key-line-2');
+      await expect(textarea).toHaveValue('key-line-1\nkey-line-2');
+      // Значение живёт только в DOM-свойстве, в разметку секрет не попадает.
+      await expect(textarea.outerHTML).not.toContain('key-line');
+
+      // `fireEvent` возвращает `false`, если обработчик отменил событие.
+      await expect(fireEvent.copy(textarea)).toBe(false);
+      await expect(fireEvent.cut(textarea)).toBe(false);
+      await userEvent.click(canvas.getByTestId(TEST_IDS.secureToggle));
+      await expect(fireEvent.copy(textarea)).toBe(true);
+      await expect(textarea).toHaveFocus();
+
+      await userEvent.keyboard('{Enter}');
+      await expect(args.onSend).toHaveBeenLastCalledWith(
+        [{ type: 'text', text: 'key-line-1\nkey-line-2' }],
+        SEND_STATE.Active,
+      );
+      await expect(canvas.getByTestId(TEST_IDS.secureToggle)).toHaveAttribute('aria-pressed', 'false');
+      await expect(fireEvent.copy(textarea)).toBe(false);
+    });
+
+    await step(
+      'secure multiline → singleline: line breaks are dropped, Enter and the button send the same value',
+      async () => {
+        const singleLineValue = [{ type: 'text', text: 'key-line-1key-line-2' }];
+
+        await userEvent.click(canvas.getByTestId(SECURE_SINGLELINE_SWITCH_TEST_ID));
+        const input = await canvas.findByTestId(TEST_IDS.secureInput);
+        await expect(input.tagName).toBe('INPUT');
+        await waitFor(() => expect(args.onChange).toHaveBeenLastCalledWith(singleLineValue));
+
+        await userEvent.click(input);
+        await userEvent.keyboard('{Enter}');
+        await expect(args.onSend).toHaveBeenLastCalledWith(singleLineValue, SEND_STATE.Active);
+
+        await userEvent.click(canvas.getByTestId(TEST_IDS.send));
+        await expect(args.onSend).toHaveBeenLastCalledWith(singleLineValue, SEND_STATE.Active);
+      },
+    );
+
+    await step('inputRef: focus() reaches the secure field and the editor', async () => {
+      await userEvent.click(canvas.getByTestId(FOCUS_TEST_ID));
+      await waitFor(() => expect(canvas.getByTestId(TEST_IDS.secureInput)).toHaveFocus());
+
+      await userEvent.click(canvas.getByTestId(SECURE_MULTILINE_TOGGLE_TEST_ID));
+      const plainEditor = await canvas.findByTestId(TEST_IDS.editor);
+      await userEvent.click(canvas.getByTestId(FOCUS_TEST_ID));
+      await waitFor(() => expect(plainEditor).toHaveFocus());
+    });
+
+    await step('submit: clearing and disabling in one render does not bring the text back', async () => {
+      await userEvent.keyboard('отправленный текст');
+      await waitFor(() => expect(canvas.getByTestId(TEST_IDS.editor)).toHaveTextContent('отправленный текст'));
+      if (args.onChange) mocked(args.onChange).mockClear();
+
+      await userEvent.click(canvas.getByTestId(CLEAR_AND_LOCK_TEST_ID));
+      // Новый контент редактор ставит в микротаске: ждём кадр, чтобы поймать возможный возврат текста.
+      await new Promise(resolve => requestAnimationFrame(resolve));
+
+      await expect(canvas.getByTestId(TEST_IDS.editor)).not.toHaveTextContent('отправленный текст');
+      await expect(args.onChange).not.toHaveBeenCalled();
+
+      await userEvent.click(canvas.getByTestId(TOGGLE_TEST_ID));
+    });
+
     await step('disabled: footer buttons follow the field', async () => {
       await userEvent.click(canvas.getByTestId(TOGGLE_TEST_ID));
       await expect(canvas.getByTestId(TEST_IDS.plus)).toBeDisabled();
       await expect(canvas.getByTestId(TEST_IDS.send)).toBeDisabled();
     });
   },
+};
+
+function SendEmptyDemo(args: AiFieldInputProps) {
+  const [sendActive, setSendActive] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+
+  return (
+    <>
+      <AiFieldInput {...args} disabled={disabled} send={sendActive ? { state: SEND_STATE.Active } : undefined} />
+      <Button
+        label='Toggle send active'
+        data-test-id={SEND_ACTIVE_TOGGLE_TEST_ID}
+        onClick={() => setSendActive(prev => !prev)}
+      />
+      <Button label='Toggle disabled' data-test-id={TOGGLE_TEST_ID} onClick={() => setDisabled(prev => !prev)} />
+    </>
+  );
+}
+
+export const SendEmpty: Story = {
+  tags: ['test', 'dev'],
+  render: args => (
+    <DemoPage>
+      <DemoPanel width='wide'>
+        <DemoTitle>Send empty</DemoTitle>
+        <DemoHint>
+          Без `send.state` пустое поле не отправляется. Явный `send.state: active` отправляет и пустое значение — так
+          отправляют одни вложения. Выключенное поле не отправляет ничего.
+        </DemoHint>
+        <SendEmptyDemo {...args} />
+      </DemoPanel>
+    </DemoPage>
+  ),
+  play: async ({ args, canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const editor = await canvas.findByTestId(TEST_IDS.editor);
+    const sendButton = canvas.getByTestId(TEST_IDS.send);
+
+    await step('auto state: empty value is not sent by Enter or the button', async () => {
+      await expect(sendButton).toHaveAttribute('data-state', SEND_STATE.Disabled);
+      await userEvent.click(editor);
+      await userEvent.keyboard('{Enter}');
+      // Выключенная кнопка не принимает указатель: клик проверяем событием напрямую.
+      fireEvent.click(sendButton);
+      expect(args.onSend).not.toHaveBeenCalled();
+    });
+
+    await step('explicit active: empty value is sent by the button and by Enter', async () => {
+      await userEvent.click(canvas.getByTestId(SEND_ACTIVE_TOGGLE_TEST_ID));
+      await expect(sendButton).toHaveAttribute('data-state', SEND_STATE.Active);
+
+      await userEvent.click(sendButton);
+      expect(args.onSend).toHaveBeenCalledTimes(1);
+      expect(args.onSend).toHaveBeenLastCalledWith([], SEND_STATE.Active);
+
+      await userEvent.click(editor);
+      await userEvent.keyboard('{Enter}');
+      expect(args.onSend).toHaveBeenCalledTimes(2);
+      expect(args.onSend).toHaveBeenLastCalledWith([], SEND_STATE.Active);
+    });
+
+    await step('disabled field: explicit active does not send', async () => {
+      if (args.onSend) mocked(args.onSend).mockClear();
+      await userEvent.click(canvas.getByTestId(TOGGLE_TEST_ID));
+      await expect(sendButton).toHaveAttribute('data-state', SEND_STATE.Disabled);
+
+      fireEvent.click(sendButton);
+      await userEvent.keyboard('{Enter}');
+      expect(args.onSend).not.toHaveBeenCalled();
+    });
+  },
+};
+
+function FieldFocusDemo(args: AiFieldInputProps) {
+  const { menus, tooltips } = useStoryTexts();
+  const [value, setValue] = useState<AiFieldInputValue>([]);
+  const [attachments, setAttachments] = useState(FOCUS_DEMO_ATTACHMENTS);
+  const [sentCount, setSentCount] = useState(0);
+  const [plusSelected, setPlusSelected] = useState('');
+
+  const handleSend = (next: AiFieldInputValue, state: SendState) => {
+    args.onSend?.(next, state);
+    setValue([]);
+    setSentCount(count => count + 1);
+  };
+
+  const removeAttachment = (id: string) => setAttachments(prev => prev.filter(item => item.id !== id));
+  const retryAttachment = (id: string) =>
+    setAttachments(prev => prev.map(item => (item.id === id ? { ...item, failed: false } : item)));
+
+  return (
+    <>
+      <AiFieldInput
+        {...args}
+        value={value}
+        onChange={setValue}
+        onSend={handleSend}
+        attachments={attachments.map(item => (
+          <AiAttachment
+            key={item.id}
+            type={ATTACHMENT_TYPE.File}
+            fileName={item.fileName}
+            state={item.failed ? ATTACHMENT_STATE.Error : ATTACHMENT_STATE.Default}
+            onRemove={() => removeAttachment(item.id)}
+            onRetry={() => retryAttachment(item.id)}
+          />
+        ))}
+        footerLeftActions={
+          <AiFieldInputPlusButton items={menus.plus} tooltip={{ content: tooltips.plus }} onSelect={setPlusSelected} />
+        }
+      />
+      <span data-test-id={SENT_COUNT_TEST_ID}>{sentCount}</span>
+      <span data-test-id={PLUS_SELECTED_TEST_ID}>{plusSelected}</span>
+    </>
+  );
+}
+
+/** Для Playwright: `__test__/AiFieldInput/interaction.spec.ts`, режим и выключение задаются аргументами. */
+export const FieldFocus: Story = {
+  tags: ['test', 'dev'],
+  args: {
+    secure: SECURE_MODE.None,
+    disabled: false,
+  },
+  render: args => (
+    <DemoPage>
+      <DemoPanel width='wide'>
+        <DemoTitle>Field focus</DemoTitle>
+        <DemoHint>
+          Клик в пустое место рамки — паддинг, промежуток над футером, пустое место футера — ставит фокус в поле и не
+          сбрасывает каретку. Кнопки футера, вложения и их кнопки работают как раньше, на выключенном поле фокус не
+          ставится.
+        </DemoHint>
+        <FieldFocusDemo {...args} />
+      </DemoPanel>
+    </DemoPage>
+  ),
 };

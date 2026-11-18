@@ -13,6 +13,7 @@ import {
   AiFieldInputValue,
   AiFieldInputVoiceButton,
   CONTEXT_PROGRESS,
+  SECURE_MODE,
   SEND_STATE,
 } from '@ds/ai-field-input';
 import { Meta, StoryObj } from '@storybook/react';
@@ -54,13 +55,24 @@ export const VisualMatrix: Story = {
       { label: 'text', value: texts.valueText, props: { attachments: <Attachments /> } },
       { label: 'text + skill', value: texts.valueTextAndSkill },
       { label: 'skill', value: texts.valueSkill },
-      { label: 'secure', value: texts.valueSecret, props: { secure: true } },
+      { label: 'secure', value: texts.valueSecret, props: { secure: SECURE_MODE.Singleline } },
+      {
+        label: 'secure (multiline)',
+        value: texts.valueSecretMultiline,
+        props: { secure: SECURE_MODE.Multiline },
+      },
       { label: 'disabled', value: [], props: { disabled: true, placeholder: texts.disabledPlaceholder } },
       { label: 'error', value: texts.valueTextAndSkill, props: { error: texts.error } },
       {
         label: 'error + counter (secure)',
         value: texts.valueSecret,
-        props: { secure: true, error: texts.errorLength, length: { current: 3002, max: 3000 } },
+        props: { secure: SECURE_MODE.Singleline, error: texts.errorLength, length: { current: 3002, max: 3000 } },
+      },
+      { label: 'error (long, wrap)', value: texts.valueTextAndSkill, props: { error: texts.errorLong } },
+      {
+        label: 'error (long, truncate)',
+        value: texts.valueTextAndSkill,
+        props: { error: texts.errorLong, truncate: { error: 1 } },
       },
       { label: 'error + disabled', value: [], props: { disabled: true, error: texts.error } },
     ];

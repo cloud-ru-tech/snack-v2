@@ -3,6 +3,8 @@
 
 // Под плитками зона 8 под полосу прокрутки (IA-2.1, ряд 96 = плитки 88 + полоса 8).
 .root {
+  // Рамка поля показывает текстовый курсор, а ряд вложений в поле фокус не переводит.
+  cursor: default;
   position: relative;
   min-width: 0;
   padding-bottom: base.$sn-primitive-dimension-8;

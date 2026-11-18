@@ -1,6 +1,7 @@
 export * from './ActionListPanel';
 export * from './Attachments';
 export * from './Editor';
+export * from './FileDropZone';
 export * from './FooterIconButton';
 export * from './FooterMenu';
 export * from './FooterTextButton';

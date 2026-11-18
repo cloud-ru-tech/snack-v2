@@ -9,7 +9,7 @@ export function Basic() {
     <AiFieldInput
       value={value}
       onChange={setValue}
-      onSubmit={current => {
+      onSend={current => {
         setLastSent(current.map(segment => (segment.type === 'text' ? segment.text : '')).join(''));
         setValue([]);
       }}

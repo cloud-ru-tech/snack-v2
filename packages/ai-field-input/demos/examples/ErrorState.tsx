@@ -18,7 +18,7 @@ export function ErrorState() {
     <AiFieldInput
       value={value}
       onChange={setValue}
-      onSubmit={() => setValue([])}
+      onSend={() => setValue([])}
       error={tooLong ? 'Сообщение слишком длинное' : undefined}
       length={{ current: length, max: MAX_LENGTH }}
       send={tooLong ? { state: 'disabled' } : undefined}

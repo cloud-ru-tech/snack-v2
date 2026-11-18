@@ -1,12 +1,13 @@
 import { StorybookUrlOptions, StoryRef } from '#playwright-tooling/utils';
 
-import { TEST_IDS } from '../../stories/testIds';
+import { ATTACHMENT_TEST_IDS, PLUS_SELECTED_TEST_ID, SENT_COUNT_TEST_ID, TEST_IDS } from '../../stories/testIds';
 
-export { TEST_IDS };
+export { ATTACHMENT_TEST_IDS, PLUS_SELECTED_TEST_ID, SENT_COUNT_TEST_ID, TEST_IDS };
 
 export const AI_FIELD_INPUT_STORIES = {
   playground: { name: 'aifieldinput', story: 'playground' },
   visualMatrix: { name: 'aifieldinput', story: 'visual-matrix' },
+  fieldFocus: { name: 'aifieldinput-tests-interaction', story: 'field-focus' },
 } as const satisfies Record<string, StoryRef>;
 
 export function buildStoryOptions(

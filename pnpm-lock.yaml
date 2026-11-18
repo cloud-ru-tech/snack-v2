@@ -1025,6 +1025,9 @@ importers:
       '@ds/button':
         specifier: workspace:^
         version: link:../button
+      '@ds/dropzone':
+        specifier: workspace:^
+        version: link:../dropzone
       '@ds/field-decorator':
         specifier: workspace:^
         version: link:../field-decorator

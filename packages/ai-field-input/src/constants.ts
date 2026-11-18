@@ -26,6 +26,29 @@ export const SEGMENT_TYPE = {
   Search: 'search',
 } as const;
 
+export const SECURE_MODE = {
+  None: 'none',
+  Singleline: 'singleline',
+  Multiline: 'multiline',
+} as const;
+
+export const TOOLTIP_HOVER_DELAY_OPEN = 500;
+
+/**
+ * Элементы рамки, клик по которым не переводит фокус в поле: они ставят каретку или обрабатывают клик сами.
+ * `data-field-focus-ignore` — ряд вложений.
+ */
+export const FIELD_FOCUS_IGNORE_SELECTOR = [
+  'button',
+  'a',
+  'input',
+  'textarea',
+  'select',
+  '[contenteditable="true"]',
+  '[role="button"]',
+  '[data-field-focus-ignore]',
+].join(', ');
+
 export const SEARCH_TRIGGER = {
   Skill: '/',
   Mention: '@',
@@ -44,6 +67,8 @@ export const TEST_IDS = {
   scrollButtonIndicator: 'ai-field-input__scroll-button-indicator',
   banner: 'ai-field-input__banner',
   field: 'ai-field-input__field',
+  dropZone: 'ai-field-input__drop-zone',
+  fileInput: 'ai-field-input__file-input',
   attachments: 'ai-field-input__attachments',
   attachmentsPrev: 'ai-field-input__attachments-prev',
   attachmentsNext: 'ai-field-input__attachments-next',

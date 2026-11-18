@@ -7,6 +7,9 @@ const AI_FIELD_INPUT_STORIES_MESSAGES = defineMessages({
     disabledPlaceholder: 'Sending messages is unavailable',
     error: 'Failed to send the message. Try again',
     errorLength: 'The message is too long',
+    errorLong:
+      'Failed to send the message: the agent did not respond in time. Check your connection and try again, ' +
+      'or shorten the message and attach fewer files',
     slashPlaceholder: 'Type / for skills or @ for mentions',
     searchSkill: 'Skill name',
     searchMention: 'Who to mention',
@@ -57,12 +60,22 @@ const AI_FIELD_INPUT_STORIES_MESSAGES = defineMessages({
     bannerContent: 'Description',
     bannerAction: 'Action',
     sentMessages: 'Messages sent: {{count}}',
+    sshPlaceholder: 'Paste a private SSH key or drop the key file',
+    sshDropTitle: 'Release to upload the key',
+    sshDropDescription: 'Private part of the SSH key (without .pub)',
+    attachFile: 'Attach a file',
+    chatPlaceholder: 'Describe the problem and attach files',
+    chatDropDescription: 'PDF, TXT and images up to 5 MB',
+    rejectedFiles: 'Not attached: {{names}}',
   },
   'ru-RU': {
     placeholder: 'Спросите что-нибудь',
     disabledPlaceholder: 'Отправка сообщений недоступна',
     error: 'Не удалось отправить сообщение. Попробуйте ещё раз',
     errorLength: 'Сообщение слишком длинное',
+    errorLong:
+      'Не удалось отправить сообщение: агент не ответил вовремя. Проверьте подключение и попробуйте ещё раз ' +
+      'или сократите сообщение и прикрепите меньше файлов',
     slashPlaceholder: 'Введите / для скиллов или @ для упоминаний',
     searchSkill: 'Название скилла',
     searchMention: 'Кого упомянуть',
@@ -113,6 +126,13 @@ const AI_FIELD_INPUT_STORIES_MESSAGES = defineMessages({
     bannerContent: 'Описание',
     bannerAction: 'Действие',
     sentMessages: 'Отправлено сообщений: {{count}}',
+    sshPlaceholder: 'Вставьте приватный SSH-ключ или перетащите файл ключа',
+    sshDropTitle: 'Отпустите, чтобы загрузить ключ',
+    sshDropDescription: 'Приватная часть SSH-ключа (без .pub)',
+    attachFile: 'Прикрепить файл',
+    chatPlaceholder: 'Опишите проблему и приложите файлы',
+    chatDropDescription: 'PDF, TXT и изображения до 5 МБ',
+    rejectedFiles: 'Не прикреплены: {{names}}',
   },
 });
 

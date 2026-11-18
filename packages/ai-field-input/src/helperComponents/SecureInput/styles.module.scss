@@ -1,5 +1,9 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 
+// Как у редактора (Editor/styles.module.scss): до десяти строк на desktop и до пяти на mobile.
+$maxLines: 10;
+$maxLinesMobile: 5;
+
 // Типографика и цвета совпадают с редактором: поле `secure` стоит на его месте.
 .input {
   box-sizing: border-box;
@@ -32,4 +36,26 @@
   }
 
   @include base.composite-var(base.$base-styles, 'sn', 'regular', 'body', 'm');
+
+  // Многострочное поле: высота по содержимому (хук useAutoHeight), предел строк — как у редактора.
+  &[data-multiline] {
+    resize: none;
+
+    overflow-y: auto;
+    display: block;
+
+    max-height: calc(#{base.$sn-density-typography-roleBody-lineHeightM} * #{$maxLines});
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  &[data-multiline][data-mobile] {
+    max-height: calc(#{base.$sn-density-typography-roleBody-lineHeightM} * #{$maxLinesMobile});
+  }
+
+  // Подсказку не прячем: точки ставятся только на введённое значение.
+  &[data-masked]:not(:placeholder-shown) {
+    -webkit-text-security: disc;
+  }
 }

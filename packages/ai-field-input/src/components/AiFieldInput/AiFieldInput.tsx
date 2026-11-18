@@ -1,4 +1,5 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
+import { buildAcceptAttribute, UPLOAD_MODE } from '@ds/dropzone';
 import { Hint, SIZE as HINT_SIZE } from '@ds/field-decorator';
 import { useValueControl } from '@ds/utils';
 import cn from 'classnames';
@@ -15,7 +16,7 @@ import {
   useState,
 } from 'react';
 
-import { SEARCH_TRIGGER, SEND_STATE, TEST_IDS } from '../../constants';
+import { SEARCH_TRIGGER, SECURE_MODE, SEND_STATE, TEST_IDS } from '../../constants';
 import {
   ActionListHandle,
   ActionListHost,
@@ -26,9 +27,11 @@ import {
 import {
   Attachments,
   Editor,
+  FileDropZone,
   MobileActionListSheet,
   ScrollButton,
   SearchActionList,
+  SecureFieldElement,
   SecureInput,
   SecureToggleButton,
 } from '../../helperComponents';
@@ -43,6 +46,7 @@ import {
   toSecureValue,
 } from '../../utils';
 import { AiFieldInputSendButton } from '../AiFieldInputSendButton';
+import { useFieldFocus, useFileDrag, useFileUpload } from './hooks';
 import styles from './styles.module.scss';
 
 const DEFAULT_SCROLL_STEP = 92;
@@ -52,30 +56,35 @@ export function AiFieldInput({
   value: valueProp,
   defaultValue,
   onChange,
-  onSubmit,
+  onSend,
   placeholder,
   searchPlaceholder,
   disabled = false,
-  secure = false,
+  secure: secureMode = SECURE_MODE.None,
   error,
   length,
+  truncate,
   banner,
   skills,
   mentions,
   onActionSelect,
   attachments,
   attachmentsScrollStep = DEFAULT_SCROLL_STEP,
+  files,
   footerLeftActions,
   footerRightActions,
   send,
   scrollButton,
   disclaimer,
+  inputRef,
   className,
   'data-test-id': dataTestId = TEST_IDS.root,
   ...rest
 }: AiFieldInputProps): ReactElement {
   const { t } = aiFieldInputLocale.useTranslations();
   const errorId = useId();
+  const secure = secureMode !== SECURE_MODE.None;
+  const secureMultiline = secureMode === SECURE_MODE.Multiline;
   const hasError = Boolean(error) && !disabled;
   const [value = EMPTY_VALUE, setValue] = useValueControl<AiFieldInputValue>({
     value: valueProp,
@@ -85,6 +94,7 @@ export function AiFieldInput({
 
   const actionListRef = useRef<ActionListHandle | null>(null);
   const editorRef = useRef<EditorHandle | null>(null);
+  const secureFieldRef = useRef<SecureFieldElement | null>(null);
   const searchListRef = useRef<HTMLDivElement>(null);
 
   const registerActionList = useCallback((handle: ActionListHandle | null) => {
@@ -98,23 +108,26 @@ export function AiFieldInput({
   const actionListHostRef = useRef<ActionListHost | null>(null);
   const [mobileSheetTrigger, setMobileSheetTrigger] = useState<SearchTrigger | null>(null);
   const [secureRevealed, setSecureRevealed] = useState(false);
-  const [prevSecure, setPrevSecure] = useState(secure);
+  const [prevSecureMode, setPrevSecureMode] = useState(secureMode);
   // Секрет на момент выхода из `secure`. Пока родитель не прислал другое значение (controlled-режим может
   // обновить `value` асинхронно или не обновить вовсе), редактор его не показывает.
   const [secretOnExit, setSecretOnExit] = useState<AiFieldInputValue | null>(null);
-  const [secureEntered, setSecureEntered] = useState(false);
+  const [secureSyncPending, setSecureSyncPending] = useState(false);
 
-  if (prevSecure !== secure) {
-    setPrevSecure(secure);
-    setSecureRevealed(false);
-    setSecretOnExit(!secure && value.length > 0 ? value : null);
-    setSecureEntered(secure);
+  if (prevSecureMode !== secureMode) {
+    const wasSecure = prevSecureMode !== SECURE_MODE.None;
+    setPrevSecureMode(secureMode);
+    if (wasSecure !== secure) {
+      setSecureRevealed(false);
+      setSecretOnExit(!secure && value.length > 0 ? value : null);
+    }
+    setSecureSyncPending(secure);
   } else if (secretOnExit !== null && value !== secretOnExit) {
     setSecretOnExit(null);
   }
 
   const isSecretHidden = secretOnExit !== null && value === secretOnExit;
-  const secureValue = useMemo(() => toSecureValue(value), [value]);
+  const secureValue = useMemo(() => toSecureValue(value, secureMultiline), [value, secureMultiline]);
   const effectiveValue = secure ? secureValue : value;
 
   const setValueRef = useRef(setValue);
@@ -124,14 +137,21 @@ export function AiFieldInput({
     if (secretOnExit) setValueRef.current(EMPTY_VALUE);
   }, [secretOnExit]);
 
-  // Вход в `secure`: из значения убираются чипы, иначе снаружи осталось бы не то, что видно в поле.
+  // Вход в `secure` или смена его режима: значение приводится к тому, что видно в поле — без чипов,
+  // а в однострочном поле и без переносов строк. Иначе снаружи осталось бы не то, что видно в поле.
   useEffect(() => {
-    if (!secureEntered) return;
-    setSecureEntered(false);
+    if (!secureSyncPending) return;
+    setSecureSyncPending(false);
     if (serializeSegments(secureValue) !== serializeSegments(value)) setValueRef.current(secureValue);
-  }, [secureEntered, secureValue, value]);
+  }, [secureSyncPending, secureValue, value]);
 
   const handleSecureToggle = useCallback(() => setSecureRevealed(prev => !prev), []);
+
+  const focusField = useCallback(() => {
+    if (secure) secureFieldRef.current?.focus();
+    else editorRef.current?.focus();
+  }, [secure]);
+  const handleFieldMouseDown = useFieldFocus(!disabled, focusField);
 
   const hostActionList = useCallback((host: ActionListHost | null) => {
     actionListHostRef.current = host;
@@ -166,6 +186,10 @@ export function AiFieldInput({
   const closeDetachedList = useCallback(() => setDetachedTrigger(null), []);
   const focusDetachedPanel = useCallback(() => searchListRef.current?.focus(), []);
   const closeMobileSheet = useCallback(() => setMobileSheetTrigger(null), []);
+  const hasFiles = Boolean(files);
+  const filesActive = hasFiles && !disabled && !files?.disabled;
+  const { inputRef: fileInputRef, acceptFiles, openFilePicker, handleInputChange } = useFileUpload(files, filesActive);
+
   const handleMobileSheetPick = useCallback(
     (item: AiFieldInputActionListItem) => {
       if (mobileSheetTrigger) pickActionListItem(item, mobileSheetTrigger);
@@ -182,32 +206,44 @@ export function AiFieldInput({
       openActionList,
       hostActionList,
       pickActionListItem,
+      openFilePicker: hasFiles ? openFilePicker : undefined,
     }),
-    [disabled, registerActionList, getActionList, getEditor, openActionList, hostActionList, pickActionListItem],
+    [
+      disabled,
+      registerActionList,
+      getActionList,
+      getEditor,
+      openActionList,
+      hostActionList,
+      pickActionListItem,
+      hasFiles,
+      openFilePicker,
+    ],
   );
 
+  // Явный `send.state` — решение потребителя: `active` разрешает отправить и пустое значение, например одни вложения.
+  const isSendStateControlled = send?.state !== undefined;
   const sendState = send?.state ?? (isValueEmpty(effectiveValue) ? SEND_STATE.Disabled : SEND_STATE.Active);
   const resolvedSendState = disabled ? SEND_STATE.Disabled : sendState;
 
-  const isBusy = resolvedSendState === SEND_STATE.Loading || resolvedSendState === SEND_STATE.Stop;
-
   const handleSubmit = useCallback(
     (current: AiFieldInputValue) => {
-      if (disabled || isBusy || isValueEmpty(current)) return;
-      onSubmit?.(current);
+      if (resolvedSendState !== SEND_STATE.Active) return;
+      if (!isSendStateControlled && isValueEmpty(current)) return;
+      onSend?.(current, SEND_STATE.Active);
       // Следующий секрет начинается скрытым.
       if (secure) setSecureRevealed(false);
     },
-    [disabled, isBusy, onSubmit, secure],
+    [resolvedSendState, isSendStateControlled, onSend, secure],
   );
 
   const handleSendClick = useCallback(
     (event: MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
       if (resolvedSendState === SEND_STATE.Active) handleSubmit(effectiveValue);
-      send?.onClick?.(resolvedSendState, effectiveValue);
+      else onSend?.(effectiveValue, resolvedSendState);
     },
-    [send, resolvedSendState, handleSubmit, effectiveValue],
+    [resolvedSendState, handleSubmit, onSend, effectiveValue],
   );
 
   const search = useMemo(() => findSearchSegment(value), [value]);
@@ -222,6 +258,8 @@ export function AiFieldInput({
   );
   const isActionListOpen = Boolean(listTrigger && searchItems) && !disabled && !secure;
   const isDetached = !search && Boolean(detachedTrigger);
+  const { dragging, handlers: fileDragHandlers } = useFileDrag(filesActive && !isActionListOpen, acceptFiles);
+  const pasteFiles = hasFiles ? acceptFiles : undefined;
 
   const handleActionSelect = useCallback(
     (item: AiFieldInputActionListItem) => {
@@ -296,6 +334,7 @@ export function AiFieldInput({
     <AiFieldInputContext.Provider value={contextValue}>
       <div
         {...rest}
+        {...fileDragHandlers}
         className={cn(styles.root, className)}
         data-disabled={disabled || undefined}
         data-error={hasError || undefined}
@@ -330,7 +369,13 @@ export function AiFieldInput({
             </div>
           )}
 
-          <div className={styles.field} data-test-id={TEST_IDS.field}>
+          {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- мышиный обход для пустого места рамки: с клавиатуры поле фокусируется само */}
+          <div
+            className={styles.field}
+            data-dragging={dragging || undefined}
+            data-test-id={TEST_IDS.field}
+            onMouseDown={handleFieldMouseDown}
+          >
             {hasAttachments && <Attachments scrollStep={attachmentsScrollStep}>{attachments}</Attachments>}
 
             {secure ? (
@@ -343,6 +388,10 @@ export function AiFieldInput({
                 invalid={hasError}
                 describedBy={hasError ? errorId : undefined}
                 masked={!secureRevealed}
+                multiline={secureMultiline}
+                inputRef={inputRef}
+                fieldRef={secureFieldRef}
+                onPasteFiles={pasteFiles}
               />
             ) : (
               <Editor
@@ -356,6 +405,8 @@ export function AiFieldInput({
                 invalid={hasError}
                 describedBy={hasError ? errorId : undefined}
                 handleRef={editorRef}
+                inputRef={inputRef}
+                onPasteFiles={pasteFiles}
               />
             )}
 
@@ -372,7 +423,31 @@ export function AiFieldInput({
               </div>
             </div>
           </div>
+
+          {files && dragging && (
+            <FileDropZone
+              title={files.title}
+              description={files.description}
+              multiple={files.mode !== UPLOAD_MODE.Single}
+              onFilesUpload={acceptFiles}
+            />
+          )}
         </div>
+
+        {files && (
+          <input
+            ref={fileInputRef}
+            type='file'
+            hidden
+            tabIndex={-1}
+            aria-hidden
+            multiple={files.mode !== UPLOAD_MODE.Single}
+            accept={buildAcceptAttribute(files.accept)}
+            disabled={!filesActive}
+            onChange={handleInputChange}
+            data-test-id={TEST_IDS.fileInput}
+          />
+        )}
 
         {isMobile && mobileSheetTrigger && (
           <MobileActionListSheet
@@ -382,14 +457,22 @@ export function AiFieldInput({
           />
         )}
 
-        {hasError && (
-          <div id={errorId}>
-            <Hint error={error} length={length} size={HINT_SIZE.S} data-test-id={TEST_IDS.error} />
+        {/* Ошибка встаёт на место дисклеймера: скрытый дисклеймер держит высоту строки, поле не сдвигается. */}
+        <div className={styles.caption}>
+          <div className={styles.disclaimer} data-hidden={hasError || undefined} data-test-id={TEST_IDS.disclaimer}>
+            {disclaimerContent}
           </div>
-        )}
-
-        <div className={styles.disclaimer} data-test-id={TEST_IDS.disclaimer}>
-          {disclaimerContent}
+          {hasError && (
+            <div id={errorId} className={styles.error}>
+              <Hint
+                error={error}
+                length={length}
+                maxLines={truncate?.error}
+                size={HINT_SIZE.S}
+                data-test-id={TEST_IDS.error}
+              />
+            </div>
+          )}
         </div>
       </div>
     </AiFieldInputContext.Provider>

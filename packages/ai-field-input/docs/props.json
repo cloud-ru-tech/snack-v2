@@ -102,12 +102,20 @@
       "disclaimer": {
         "type": "ReactNode",
         "required": false,
-        "description": "Текст под полем. По умолчанию — дисклеймер из локали; `null` скрывает текст, отступ сохраняется."
+        "description": "Текст под полем. По умолчанию — дисклеймер из локали; `null` скрывает текст, строка сохраняет высоту.\nПока показана ошибка (`error`), на месте дисклеймера стоит она."
       },
       "error": {
         "type": "string",
         "required": false,
-        "description": "Текст ошибки. Непустой — поле в состоянии ошибки: красная заливка рамки, в фокусе красная обводка,\nпод рамкой строка ошибки. Ввод и отправку не блокирует: доступностью отправки управляет `send`.\nНа выключенном поле (`disabled`) ошибка не показывается. В режиме `secure` текст не должен повторять значение."
+        "description": "Текст ошибки. Непустой — поле в состоянии ошибки: красная заливка рамки, в фокусе красная обводка,\nпод рамкой вместо дисклеймера строка ошибки той же высоты: поле при появлении ошибки не сдвигается.\nДлинный текст переносится на следующие строки, ограничить их число — `truncate.error`.\nВвод и отправку не блокирует: доступностью отправки управляет `send`.\nНа выключенном поле (`disabled`) ошибка не показывается. В режиме `secure` текст не должен повторять значение."
+      },
+      "files": {
+        "type": "AiFieldInputFiles",
+        "required": false,
+        "description": "Приём файлов. Не задан — поле файлы не принимает и ведёт себя как раньше.\n\nЗадан — файл, перетащенный на поле, показывает зону сброса размером с рамку поля; `AiFieldInputPlusButton`\nбез `items` открывает выбор файла; файл из буфера при вставке не попадает в текст. Перетаскивание текста\nи чипов внутри поля зону не показывает. На выключенном поле (`disabled`) и при открытом списке по `/` или `@`\nфайлы не принимаются.",
+        "typeRefs": [
+          "AiFieldInputFiles"
+        ]
       },
       "footerLeftActions": {
         "type": "ReactNode",
@@ -119,10 +127,15 @@
         "required": false,
         "description": "Слот дополнительных правых действий футера (перед кнопкой отправки)."
       },
+      "inputRef": {
+        "type": "Ref<HTMLElement>",
+        "required": false,
+        "description": "Ref на элемент, в который вводится текст: область редактора (`contenteditable`), а в режиме `secure` —\n`<input>` или `<textarea>`. При переключении `secure` ref переходит на новый элемент.\nФокус снаружи — `inputRef.current?.focus()`: каретка возвращается туда, где была,\nа при первом фокусе с клавиатуры или из кода встаёт в конец текста."
+      },
       "length": {
         "type": "FieldLength",
         "required": false,
-        "description": "Счётчик `current/max` в строке ошибки, например `3002/3000`. Показывается только вместе с `error`,\nкогда ошибка связана с длиной значения.",
+        "description": "Счётчик `current/max` справа в строке ошибки, например `3002/3000`. Показывается только вместе с `error`,\nкогда ошибка связана с длиной значения.",
         "typeRefs": [
           "FieldLength"
         ]
@@ -146,10 +159,10 @@
         "required": false,
         "description": "Изменение содержимого."
       },
-      "onSubmit": {
-        "type": "((value: AiFieldInputValue) => void)",
+      "onSend": {
+        "type": "((value: AiFieldInputValue, state: SendState) => void)",
         "required": false,
-        "description": "Отправка: Enter без Shift, когда поиск по `/` или `@` не активен, или нажатие кнопки в состоянии `active`. Пока кнопка в `loading` или `stop`, не вызывается."
+        "description": "Отправка или нажатие кнопки отправки. `state` — состояние кнопки в момент действия:\n\n- `active` — отправка: Enter без Shift, когда поиск по `/` или `@` не активен, или нажатие кнопки.\n  `value` не пустое, если `send.state` не задан. При явном `send.state: 'active'` `onSend` вызывается\n  и с пустым значением, например для отправки одних вложений.\n- `stop` — нажатие кнопки «Остановить генерацию».\n- `loading` — нажатие кнопки во время загрузки.\n\nВ состояниях `disabled`, `loading` и `stop` Enter не вызывает `onSend`."
       },
       "placeholder": {
         "type": "string",
@@ -173,15 +186,23 @@
         ]
       },
       "secure": {
-        "type": "boolean",
+        "type": "enum",
         "required": false,
-        "defaultValue": "false",
-        "description": "Ввод чувствительных данных: пароля, API-ключа, токена. Вместо редактора — однострочное поле\n`type=\"password\"`: значение скрыто, не копируется и не вырезается. В футере слева — кнопка «глаз»,\nкоторая показывает и снова скрывает значение; после отправки значение снова скрыто.\nЧипов, проверки орфографии, автозамены и списков по `/` и `@` нет: эти знаки вводятся как обычный текст.\nПри включении `secure` из значения убираются чипы, остаётся текст. При выключении значение очищается:\nпока родитель не пришлёт новое значение, редактор секрет не показывает. По умолчанию `false`."
+        "values": [
+          "multiline",
+          "none",
+          "singleline"
+        ],
+        "defaultValue": "none",
+        "description": "Ввод чувствительных данных: пароля, API-ключа, токена, SSH-ключа.\n\n- `none` — обычный редактор.\n- `singleline` — однострочное поле `type=\"password\"`: значение скрыто, не копируется и не вырезается,\n  переносы строк удаляются.\n- `multiline` — многострочное поле для SSH- и PEM-ключей: переносы сохраняются, Shift+Enter переносит\n  строку, поле растёт как редактор. Пока значение скрыто, оно заменено точками, не копируется,\n  не вырезается и не перетаскивается. Скринридер, в отличие от `singleline`, может зачитать значение.\n\nВ режимах `singleline` и `multiline` в футере слева — кнопка «глаз», которая показывает и снова скрывает\nзначение; после отправки значение снова скрыто. Чипов, проверки орфографии, автозамены и списков по `/`\nи `@` нет: эти знаки вводятся как обычный текст. При включении режима из значения убираются чипы,\nостаётся текст; при переходе на `singleline` убираются и переносы строк. При возврате к `none` значение\nочищается: пока родитель не пришлёт новое значение, редактор секрет не показывает.",
+        "typeRefs": [
+          "SecureMode"
+        ]
       },
       "send": {
         "type": "AiFieldInputSend",
         "required": false,
-        "description": "Кнопка отправки: состояние и нажатие.",
+        "description": "Кнопка отправки: состояние. Нажатие и отправка — `onSend`.",
         "typeRefs": [
           "AiFieldInputSend"
         ]
@@ -195,6 +216,11 @@
           "AiFieldInputActionListItem"
         ]
       },
+      "truncate": {
+        "type": "{ error?: number; }",
+        "required": false,
+        "description": "Ограничение числа строк текста под полем."
+      },
       "value": {
         "type": "AiFieldInputValue",
         "required": false,
@@ -205,6 +231,11 @@
       }
     },
     "relatedTypes": {
+      "AcceptInput": {
+        "kind": "alias",
+        "type": "string | string[] | undefined",
+        "own": false
+      },
       "ActionListItemType": {
         "kind": "union",
         "values": [
@@ -316,6 +347,62 @@
         },
         "own": true
       },
+      "AiFieldInputFiles": {
+        "kind": "interface",
+        "props": {
+          "accept": {
+            "type": "string | string[] | undefined",
+            "required": false,
+            "description": "Разрешённые типы, как в `@ds/dropzone`: MIME-тип (`image/png`), шаблон (`image/*`) или расширение (`.pub`).",
+            "typeRefs": [
+              "AcceptInput"
+            ]
+          },
+          "description": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Описание под заголовком зоны сброса, например допустимые форматы и размер."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Временно не принимать файлы, например пока читается предыдущий: зоны сброса нет, «плюс» не открывает\nвыбор файла, вставленные из буфера файлы отбрасываются."
+          },
+          "maxSize": {
+            "type": "number | undefined",
+            "required": false,
+            "description": "Максимальный размер одного файла в байтах."
+          },
+          "mode": {
+            "type": "UploadMode | undefined",
+            "required": false,
+            "values": [
+              "multiple",
+              "single"
+            ],
+            "description": "`single` — из нескольких файлов берётся только первый. По умолчанию `multiple`.",
+            "typeRefs": [
+              "UploadMode"
+            ]
+          },
+          "onFilesReject": {
+            "type": "((rejections: FileRejection[]) => void) | undefined",
+            "required": false,
+            "description": "Отклонённые файлы с причиной: `maxSize` или `mime`."
+          },
+          "onFilesUpload": {
+            "type": "(files: File[]) => void",
+            "required": true,
+            "description": "Принятые файлы: перетаскивание, кнопка «плюс», вставка из буфера. Пустым списком не вызывается."
+          },
+          "title": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Заголовок зоны сброса. По умолчанию из локали: «Отпустите, чтобы загрузить файл» или «…файлы» для `multiple`."
+          }
+        },
+        "own": true
+      },
       "AiFieldInputScrollButton": {
         "kind": "interface",
         "props": {
@@ -351,11 +438,6 @@
       "AiFieldInputSend": {
         "kind": "interface",
         "props": {
-          "onClick": {
-            "type": "((state: SendState, value: AiFieldInputValue) => void) | undefined",
-            "required": false,
-            "description": "Нажатие на кнопку отправки: текущее состояние и содержимое поля. В состоянии `active` поле само вызывает `onSubmit`."
-          },
           "state": {
             "type": "SendState | undefined",
             "required": false,
@@ -365,7 +447,7 @@
               "loading",
               "stop"
             ],
-            "description": "Состояние кнопки отправки. Не задано — выводится из содержимого: пусто `disabled`, иначе `active`.",
+            "description": "Состояние кнопки отправки. Не задано — выводится из содержимого: пусто `disabled`, иначе `active`.\nEnter отправляет только в состоянии `active`.",
             "typeRefs": [
               "SendState"
             ]
@@ -394,6 +476,15 @@
         },
         "own": false
       },
+      "SecureMode": {
+        "kind": "union",
+        "values": [
+          "multiline",
+          "none",
+          "singleline"
+        ],
+        "own": true
+      },
       "SendState": {
         "kind": "union",
         "values": [
@@ -403,6 +494,14 @@
           "stop"
         ],
         "own": true
+      },
+      "UploadMode": {
+        "kind": "union",
+        "values": [
+          "multiple",
+          "single"
+        ],
+        "own": false
       }
     }
   },
@@ -833,6 +932,7 @@
   "AiFieldInputPlusButton": {
     "displayName": "AiFieldInputPlusButton",
     "propsTypeName": "AiFieldInputPlusButtonProps",
+    "description": "Кнопка добавления в футере поля. Без `items` у поля с `files` открывает выбор файлов; `onClick`\nвызывается в любом случае. С `items` открывает список, выбор файла — через `openFilePicker`\nиз `useAiFieldInputActions` в `onSelect`.",
     "props": {
       "className": {
         "type": "string",
@@ -1155,6 +1255,11 @@
         "type": "MutableRefObject<EditorHandle | null>",
         "required": true
       },
+      "inputRef": {
+        "type": "Ref<HTMLElement>",
+        "required": false,
+        "description": "Внешний ref на область редактора — `inputRef` из пропсов `AiFieldInput`."
+      },
       "invalid": {
         "type": "boolean",
         "required": true,
@@ -1163,6 +1268,11 @@
       "onChange": {
         "type": "(value: AiFieldInputValue) => void",
         "required": true
+      },
+      "onPasteFiles": {
+        "type": "((files: File[]) => void)",
+        "required": false,
+        "description": "Файлы из буфера при вставке. Задан — файл не вставляется в текст, а уходит сюда."
       },
       "onSubmit": {
         "type": "(value: AiFieldInputValue) => void",
@@ -1183,6 +1293,33 @@
       "value": {
         "type": "AiFieldInputValue",
         "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
+  "FileDropZone": {
+    "displayName": "FileDropZone",
+    "propsTypeName": null,
+    "description": "Зона сброса поверх рамки поля на время перетаскивания файла. Сброс принимает корень поля\n(`useFileDrag`), зона только показывает, куда отпускать.",
+    "props": {
+      "description": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Описание под заголовком."
+      },
+      "multiple": {
+        "type": "boolean",
+        "required": true,
+        "description": "Поле принимает несколько файлов: заголовок по умолчанию во множественном числе."
+      },
+      "onFilesUpload": {
+        "type": "(files: File[]) => void",
+        "required": true
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Не задан — текст из локали."
       }
     },
     "relatedTypes": {}
@@ -1433,7 +1570,7 @@
   "SecureInput": {
     "displayName": "SecureInput",
     "propsTypeName": null,
-    "description": "Поле режима `secure`: нативный `<input>`. С `type=\"password\"` браузер сам скрывает значение, не даёт его\nскопировать или вырезать, а скринридер не зачитывает. Значение однострочное.",
+    "description": "Поле режима `secure`.\n\nОднострочное — нативный `<input>`: с `type=\"password\"` браузер сам скрывает значение, не даёт его\nскопировать или вырезать, а скринридер не зачитывает. Переносы строк при вставке браузер удаляет.\n\nМногострочное — `<textarea>` для SSH- и PEM-ключей. Скрытие — `-webkit-text-security: disc`;\nкопирование, вырезание и перетаскивание скрытого значения гасятся вручную, `type=\"password\"` здесь нет.",
     "props": {
       "describedBy": {
         "type": "string",
@@ -1444,6 +1581,16 @@
         "type": "boolean",
         "required": true
       },
+      "fieldRef": {
+        "type": "Ref<SecureFieldElement>",
+        "required": false,
+        "description": "Внутренний ref `AiFieldInput` на поле: через него ставится фокус по клику в рамку."
+      },
+      "inputRef": {
+        "type": "Ref<HTMLElement>",
+        "required": false,
+        "description": "Внешний ref на поле — `inputRef` из пропсов `AiFieldInput`."
+      },
       "invalid": {
         "type": "boolean",
         "required": true,
@@ -1452,11 +1599,21 @@
       "masked": {
         "type": "boolean",
         "required": true,
-        "description": "Значение скрыто: `type=\"password\"`."
+        "description": "Значение скрыто."
+      },
+      "multiline": {
+        "type": "boolean",
+        "required": true,
+        "description": "Многострочное поле `<textarea>` вместо однострочного `<input>`."
       },
       "onChange": {
         "type": "(value: AiFieldInputValue) => void",
         "required": true
+      },
+      "onPasteFiles": {
+        "type": "((files: File[]) => void)",
+        "required": false,
+        "description": "Файлы из буфера при вставке. Задан — файл не вставляется текстом, а уходит сюда."
       },
       "onSubmit": {
         "type": "(value: AiFieldInputValue) => void",

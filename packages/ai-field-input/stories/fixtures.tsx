@@ -25,12 +25,14 @@ type StoryTexts = {
   disabledPlaceholder: string;
   error: string;
   errorLength: string;
+  errorLong: string;
   slashPlaceholder: string;
   searchPlaceholder: AiFieldInputSearchPlaceholder;
   valueText: AiFieldInputValue;
   valueTextAndSkill: AiFieldInputValue;
   valueSkill: AiFieldInputValue;
   valueSecret: AiFieldInputValue;
+  valueSecretMultiline: AiFieldInputValue;
   skills: AiFieldInputActionListItem[];
   mentions: AiFieldInputActionListItem[];
   back: string;
@@ -47,6 +49,15 @@ type StoryTexts = {
   tooltips: { plus: string; settings: string; model: string; effort: string; context: string; voice: string };
   banner: { content: string; action: string };
   sentMessages(count: number): string;
+  files: {
+    sshPlaceholder: string;
+    sshDropTitle: string;
+    sshDropDescription: string;
+    attachFile: string;
+    chatPlaceholder: string;
+    chatDropDescription: string;
+    rejected(names: string): string;
+  };
 };
 
 const MODEL_NAMES = [
@@ -69,6 +80,7 @@ export function useStoryTexts(): StoryTexts {
     disabledPlaceholder: t('disabledPlaceholder'),
     error: t('error'),
     errorLength: t('errorLength'),
+    errorLong: t('errorLong'),
     slashPlaceholder: t('slashPlaceholder'),
     searchPlaceholder: { skill: t('searchSkill'), mention: t('searchMention') },
     valueText: [{ type: 'text', text: t('longText') }],
@@ -80,6 +92,12 @@ export function useStoryTexts(): StoryTexts {
     ],
     valueSkill: [{ type: 'skill', id: 'summarize', label: 'summarize', paramsPlaceholder: '' }],
     valueSecret: [{ type: 'text', text: 'sk-demo-4f9a2c7e1b' }],
+    valueSecretMultiline: [
+      {
+        type: 'text',
+        text: '-----BEGIN DEMO SSH KEY-----\nc2stZGVtby1rZXktbGluZS0x\nc2stZGVtby1rZXktbGluZS0y\n-----END DEMO SSH KEY-----',
+      },
+    ],
     skills: [
       { id: 'summarize', label: 'summarize', caption: t('summarizeCaption'), shortcut: '⌘ S', paramsPlaceholder: '' },
       {
@@ -140,6 +158,15 @@ export function useStoryTexts(): StoryTexts {
     },
     banner: { content: t('bannerContent'), action: t('bannerAction') },
     sentMessages: count => t('sentMessages', { count }),
+    files: {
+      sshPlaceholder: t('sshPlaceholder'),
+      sshDropTitle: t('sshDropTitle'),
+      sshDropDescription: t('sshDropDescription'),
+      attachFile: t('attachFile'),
+      chatPlaceholder: t('chatPlaceholder'),
+      chatDropDescription: t('chatDropDescription'),
+      rejected: names => t('rejectedFiles', { names }),
+    },
   };
 }
 
@@ -152,7 +179,7 @@ type FooterLeftActionsProps = {
 
 export function FooterLeftActions({ onPlusSelect, onSettingsSelect, modelSearchable }: FooterLeftActionsProps) {
   const { menus, tooltips } = useStoryTexts();
-  const { openActionList } = useAiFieldInputActions();
+  const { openActionList, openFilePicker } = useAiFieldInputActions();
   const [modelId, setModelId] = useState(menus.models[0].id);
   const [effortId, setEffortId] = useState('high');
 
@@ -160,6 +187,8 @@ export function FooterLeftActions({ onPlusSelect, onSettingsSelect, modelSearcha
   const effortLabel = menus.efforts.find(item => item.id === effortId)?.label ?? effortId;
 
   const handlePlusSelect = (id: string) => {
+    // Без `files` у поля ничего не делает.
+    if (id === 'files') openFilePicker();
     if (id === 'skills') openActionList(SEARCH_TRIGGER.Skill);
     if (id === 'connectors') openActionList(SEARCH_TRIGGER.Mention);
     onPlusSelect?.(id);

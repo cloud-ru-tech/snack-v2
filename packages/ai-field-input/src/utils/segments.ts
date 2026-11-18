@@ -3,6 +3,8 @@ import { JSONContent } from '@tiptap/react';
 import { SEGMENT_TYPE } from '../constants';
 import { AiFieldInputSegment, AiFieldInputValue, SearchTrigger } from '../types';
 
+const LINE_BREAKS = /[\r\n]/g;
+
 export const NODE_NAME = {
   Skill: 'aiSkill',
   Mention: 'aiMention',
@@ -154,9 +156,13 @@ export function textToSegments(text: string): AiFieldInputValue {
   return text ? [{ type: SEGMENT_TYPE.Text, text }] : [];
 }
 
-/** Значение режима `secure`: только текст, чипы и поиск отброшены. */
-export function toSecureValue(value: AiFieldInputValue): AiFieldInputValue {
-  return textToSegments(segmentsToText(value));
+/**
+ * Значение режима `secure`: только текст, чипы и поиск отброшены. В однострочном поле переносы строк
+ * удалены так же, как их удаляет браузер в `<input>`, — иначе Enter и кнопка отправки отдали бы разное значение.
+ */
+export function toSecureValue(value: AiFieldInputValue, multiline: boolean): AiFieldInputValue {
+  const text = segmentsToText(value);
+  return textToSegments(multiline ? text : text.replace(LINE_BREAKS, ''));
 }
 
 export function getChipMetaKey(type: string, id: string): string {

@@ -19,6 +19,8 @@ const AI_FIELD_INPUT_MESSAGES = defineMessages({
     secureToggle: 'Show value',
     secureShow: 'Show',
     secureHide: 'Hide',
+    dropZoneTitle: 'Release to upload the file',
+    dropZoneTitleMultiple: 'Release to upload the files',
   },
   'ru-RU': {
     disclaimer: 'Агент может ошибаться. Рекомендуем проверять ответы',
@@ -38,6 +40,8 @@ const AI_FIELD_INPUT_MESSAGES = defineMessages({
     secureToggle: 'Показать значение',
     secureShow: 'Показать',
     secureHide: 'Скрыть',
+    dropZoneTitle: 'Отпустите, чтобы загрузить файл',
+    dropZoneTitleMultiple: 'Отпустите, чтобы загрузить файлы',
   },
 });
 

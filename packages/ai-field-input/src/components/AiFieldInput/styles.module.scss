@@ -40,6 +40,9 @@
 }
 
 .field {
+  // Клик в пустое место рамки ставит фокус в поле. Кнопки и вложения задают свой курсор.
+  cursor: text;
+
   display: flex;
   flex-direction: column;
   gap: base.$sn-primitive-dimension-8;
@@ -65,8 +68,14 @@
   }
 
   .root[data-disabled] & {
+    cursor: default;
     border-color: base.$sn-theme-color-available-borderColor;
     background: base.$sn-theme-color-neutral-background;
+  }
+
+  // Над полем перетаскивают файл: на месте поля зона сброса, поле держит высоту, чтобы вёрстка не прыгала.
+  &[data-dragging] {
+    visibility: hidden;
   }
 }
 
@@ -95,10 +104,29 @@
   align-items: center;
 }
 
+// Строка под полем: дисклеймер и ошибка в одной ячейке. Пока показана ошибка, дисклеймер скрыт, но держит
+// высоту строки: появление и скрытие ошибки не сдвигает поле, даже если дисклеймер перенёсся на две строки.
+// Ошибка (label-s, ниже строки body-s) выравнивается по центру.
+.caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: base.$sn-density-typography-roleBody-lineHeightS;
+}
+
+.disclaimer,
+.error {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
 .disclaimer {
   @include base.composite-var(base.$base-styles, 'sn', 'regular', 'body', 's');
 
-  min-height: base.$sn-density-typography-roleBody-lineHeightS;
   color: base.$sn-theme-color-available-version-textTertiary;
   text-align: center;
+
+  &[data-hidden] {
+    visibility: hidden;
+  }
 }

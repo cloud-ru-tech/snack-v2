@@ -4,7 +4,7 @@ import { SIZE as TAG_SIZE, Tag } from '@ds/tag';
 import { Tooltip } from '@ds/tooltip';
 import { ReactNode } from 'react';
 
-import { ACTION_LIST_ITEM_TYPE } from '../../constants';
+import { ACTION_LIST_ITEM_TYPE, TOOLTIP_HOVER_DELAY_OPEN } from '../../constants';
 import { AiFieldInputActionListItem, AiFieldInputActionListProps } from '../../types';
 import { isActionListGroup } from '../../utils';
 
@@ -32,7 +32,7 @@ function toListItem(item: AiFieldInputActionListItem, onSelect: (item: AiFieldIn
     onClick: () => onSelect(item),
     itemWrapRender: tooltip
       ? node => (
-          <Tooltip tip={tooltip} placement='right' disableSpanWrapper>
+          <Tooltip tip={tooltip} placement='right' hoverDelayOpen={TOOLTIP_HOVER_DELAY_OPEN} disableSpanWrapper>
             {node}
           </Tooltip>
         )

@@ -8,6 +8,7 @@ import {
   segmentsToText,
   serializeSegments,
   textToSegments,
+  toSecureValue,
 } from '../src/utils/segments';
 
 describe('segments ⇄ doc', () => {
@@ -78,5 +79,17 @@ describe('segments ⇄ text (secure)', () => {
   it('wraps text into one segment, empty string into empty value', () => {
     expect(textToSegments('a/b@c')).toEqual([{ type: 'text', text: 'a/b@c' }]);
     expect(textToSegments('')).toEqual([]);
+  });
+
+  it('drops line breaks for the single-line field only', () => {
+    const value: AiFieldInputValue = [
+      { type: 'text', text: 'line-1\r\n' },
+      { type: 'mention', id: 'a', label: 'A' },
+      { type: 'text', text: 'line-2' },
+    ];
+
+    expect(toSecureValue(value, true)).toEqual([{ type: 'text', text: 'line-1\r\nline-2' }]);
+    expect(toSecureValue(value, false)).toEqual([{ type: 'text', text: 'line-1line-2' }]);
+    expect(toSecureValue([{ type: 'text', text: '\n' }], false)).toEqual([]);
   });
 });

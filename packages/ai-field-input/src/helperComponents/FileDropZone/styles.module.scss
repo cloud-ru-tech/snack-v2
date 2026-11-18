@@ -1,0 +1,59 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Зона накрывает рамку поля: родитель `.fieldArea` поля — `position: relative`, его высота равна высоте `.field`.
+// Минимальную высоту и скругление `Dropzone` берёт из своих токенов размера; здесь они переопределены
+// через те же переменные, чтобы зона совпала с рамкой поля и не была выше однострочного поля.
+.root {
+  --sn-dropzone-anatomy-size-s-borderRadius: #{base.$sn-density-radius-2xs};
+  --sn-dropzone-anatomy-size-s-minHeight: 0;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.zone {
+  flex: 1;
+  min-width: 0;
+}
+
+// Пунктир крупнее, чем у `Dropzone` по умолчанию: рамка 2px, как у зоны сброса в SSH-поле `uikit-product`.
+// Длина штрихов `dashed` растёт вместе с толщиной. Толщину слою рамки задаёт миксин state-layer
+// из `@ds/materials` (`.container .borderLayer[data-state]`), поэтому селектор длиннее на один класс:
+// так переопределение не зависит от порядка подключения CSS.
+.root .zone > [data-state-layer][data-state='borderOnBackground'] {
+  border-width: base.$sn-primitive-strokeWeight-strokeSemiBold;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-2;
+  align-items: center;
+
+  min-width: 0;
+  max-width: 100%;
+
+  text-align: center;
+}
+
+// В однострочном поле заголовок и описание помещаются целиком; многоточие — только в очень узком поле.
+.title,
+.description {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  @include base.composite-var(base.$base-styles, 'sn', 'regular', 'title', 's');
+
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.description {
+  @include base.composite-var(base.$base-styles, 'sn', 'regular', 'body', 's');
+
+  color: base.$sn-theme-color-available-version-textSecondary;
+}

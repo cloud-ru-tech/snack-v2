@@ -1,16 +1,7 @@
 import { ItemProps } from '@ds/list';
-import { MutableRefObject, Ref } from 'react';
 
 import { TEST_IDS } from '../../constants';
 import { AiFieldInputFooterMenuItem } from '../../types';
-
-export function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === 'function') {
-    ref(node);
-  } else if (ref) {
-    (ref as MutableRefObject<T | null>).current = node;
-  }
-}
 
 export function filterMenuItems(items: AiFieldInputFooterMenuItem[], query: string) {
   const normalizedQuery = query.trim().toLowerCase();

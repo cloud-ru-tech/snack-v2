@@ -31,7 +31,7 @@ export function SlashCommands() {
     <AiFieldInput
       value={value}
       onChange={setValue}
-      onSubmit={() => setValue([])}
+      onSend={() => setValue([])}
       placeholder='Введите / для скиллов или @ для упоминаний'
       skills={SKILLS}
       mentions={MENTIONS}

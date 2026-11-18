@@ -5,6 +5,14 @@
   padding-top: base.$sn-primitive-dimension-32;
 }
 
+// Контейнер чата: поле прижато к низу и растёт вверх, как над лентой сообщений.
+.chatFrame {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(#{base.$sn-primitive-dimension-88} * 4);
+}
+
 .grid {
   display: grid;
   gap: base.$sn-primitive-dimension-24;

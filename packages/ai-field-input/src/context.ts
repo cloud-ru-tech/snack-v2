@@ -46,6 +46,8 @@ export type AiFieldInputContextValue = {
   hostActionList?(host: ActionListHost | null): void;
   /** Ставит выбранную строку чипом в поле. */
   pickActionListItem?(item: AiFieldInputActionListItem, trigger: SearchTrigger): void;
+  /** Открывает выбор файлов. Есть, только когда у поля задан `files`. */
+  openFilePicker?(): void;
 };
 
 export const AiFieldInputContext = createContext<AiFieldInputContextValue>({ disabled: false });

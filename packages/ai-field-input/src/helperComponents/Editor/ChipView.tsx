@@ -4,13 +4,10 @@ import { Tooltip } from '@ds/tooltip';
 import { NodeViewProps, NodeViewWrapper } from '@tiptap/react';
 import { MouseEvent, useCallback } from 'react';
 
-import { SEGMENT_TYPE, TEST_IDS } from '../../constants';
+import { SEGMENT_TYPE, TEST_IDS, TOOLTIP_HOVER_DELAY_OPEN } from '../../constants';
 import { getChipMetaKey, NODE_NAME } from '../../utils';
 import { useEditorViewContext } from './context';
 import styles from './styles.module.scss';
-
-/** Задержка подсказки чипа (ISM-6.3). */
-const TOOLTIP_DELAY = 300;
 
 export function ChipView({ node, deleteNode, editor, selected }: NodeViewProps) {
   const { chips, removeLabel } = useEditorViewContext();
@@ -56,7 +53,7 @@ export function ChipView({ node, deleteNode, editor, selected }: NodeViewProps) 
   return (
     <NodeViewWrapper as='span' className={styles.chip} data-type={type}>
       {meta?.tooltip ? (
-        <Tooltip tip={meta.tooltip} hoverDelayOpen={TOOLTIP_DELAY} disableSpanWrapper>
+        <Tooltip tip={meta.tooltip} hoverDelayOpen={TOOLTIP_HOVER_DELAY_OPEN} disableSpanWrapper>
           {body}
         </Tooltip>
       ) : (

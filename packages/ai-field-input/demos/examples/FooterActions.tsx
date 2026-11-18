@@ -72,10 +72,8 @@ export function FooterActions() {
           <AiFieldInputVoiceButton tooltip={{ content: 'Голосовой ввод' }} />
         </>
       }
-      send={{
-        state,
-        onClick: current => setState(current === SEND_STATE.Stop ? undefined : SEND_STATE.Stop),
-      }}
+      send={{ state }}
+      onSend={(_, current) => setState(current === SEND_STATE.Stop ? undefined : SEND_STATE.Stop)}
     />
   );
 }
