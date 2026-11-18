@@ -103,6 +103,7 @@ export const FIGMA_NODES = {
 
   'ai-button-close': { ...INPUT_SPEC, nodeId: '11068-15848' }, // ai-button-close → Button Close
   'ai-button-controls': { ...INPUT_SPEC, nodeId: '11073-21939' }, // ai-button-controls → ButtonControls
+  'ai-pager': { ...AI_COMPONENTS, nodeId: '16689-32067' }, // ai-pager → Pager
   'ai-field-input': { ...INPUT_SPEC, nodeId: '11147-31864' }, // ai-field-input → Input
   chips: {
     _: { ...SNACK, nodeId: '28137-1776436' }, // chips → chips - Matrix (canvas)

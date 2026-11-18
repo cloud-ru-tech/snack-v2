@@ -1,0 +1,71 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+@use '@ds/figma-variables/build/scss/components/pagination.module' as pagination;
+@use '@ds/materials' as m;
+
+.stateLayer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.elementWrapper {
+  pointer-events: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: base.$sn-density-icon-xs;
+  height: base.$sn-density-icon-xs;
+
+  svg {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+.root {
+  cursor: pointer;
+
+  position: relative;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  width: base.$sn-primitive-dimension-24;
+  height: pagination.$sn-pagination-anatomy-size-s-paginationNumber-itemPaginationNumber-height;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: pagination.$sn-pagination-anatomy-size-s-paginationNumber-itemPaginationNumber-borderRadius;
+
+  color: base.$sn-theme-color-neutral-text;
+
+  appearance: none;
+  background: transparent;
+  outline: none;
+
+  &:focus-visible {
+    outline: base.$sn-primitive-strokeWeight-strokeSemiBold solid base.$sn-theme-color-available-complementary;
+    outline-offset: 0;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    color: base.$sn-theme-color-available-version-textTertiary;
+
+    .elementWrapper {
+      opacity: base.$sn-theme-effect-opacity-disabled;
+    }
+  }
+
+  @include m.has-state-layer-as-child(#{stateLayer});
+}
+
+.tooltipTrigger {
+  display: inline-flex;
+}

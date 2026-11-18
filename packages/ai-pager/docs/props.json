@@ -1,0 +1,81 @@
+{
+  "AiPager": {
+    "displayName": "AiPager",
+    "propsTypeName": "AiPagerProps",
+    "props": {
+      "currentItem": {
+        "type": "number",
+        "required": true,
+        "description": "Текущий элемент, начиная с 1. Значение хранит и обновляет потребитель."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "innerRef": {
+        "type": "Ref<HTMLDivElement>",
+        "required": false,
+        "description": "Ссылка на корневой элемент."
+      },
+      "itemsCount": {
+        "type": "number",
+        "required": true,
+        "description": "Количество элементов. Целое число не меньше 1."
+      },
+      "nextAction": {
+        "type": "AiPagerAction",
+        "required": false,
+        "description": "Настройки кнопки перехода вперёд.",
+        "typeRefs": [
+          "AiPagerAction"
+        ]
+      },
+      "onChange": {
+        "type": "(currentItem: number) => void",
+        "required": true,
+        "description": "Вызывается с номером соседнего элемента при нажатии доступной стрелки."
+      },
+      "previousAction": {
+        "type": "AiPagerAction",
+        "required": false,
+        "description": "Настройки кнопки перехода назад.",
+        "typeRefs": [
+          "AiPagerAction"
+        ]
+      },
+      "separator": {
+        "type": "string",
+        "required": false,
+        "description": "Разделитель чисел в подписи. По умолчанию — локализованное «из»."
+      }
+    },
+    "relatedTypes": {
+      "AiPagerAction": {
+        "kind": "interface",
+        "props": {
+          "aria-label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Доступное имя кнопки. По умолчанию — локализованное направление перехода."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Дополнительно блокирует переход независимо от текущего номера."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
+            "required": false,
+            "description": "Сообщает о нажатии доступной стрелки после onChange."
+          },
+          "tooltip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Подсказка при наведении и фокусе. Без значения подсказки нет."
+          }
+        },
+        "own": true
+      }
+    }
+  }
+}

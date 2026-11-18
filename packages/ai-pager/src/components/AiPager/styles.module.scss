@@ -1,0 +1,18 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.root {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: base.$sn-primitive-dimension-4;
+  align-items: center;
+
+  width: max-content;
+  padding: 0;
+}
+
+.label {
+  @include base.composite-var(base.$sn-regular-body-s);
+
+  color: base.$sn-theme-color-neutral-text;
+  white-space: nowrap;
+}

@@ -384,6 +384,9 @@
     },
     {
       "path": "./uikit-product-widget/tsconfig.cjs.json"
+    },
+    {
+      "path": "./ai-pager/tsconfig.cjs.json"
     }
   ]
 }

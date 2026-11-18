@@ -222,6 +222,7 @@ export const CATEGORIES_BY_DOMAIN: Readonly<Record<string, readonly Category[]>>
         'ai-button-controls',
         'ai-button-giga',
         'ai-icon-giga',
+        'ai-pager',
         'ai-code-diff',
       ],
     },
