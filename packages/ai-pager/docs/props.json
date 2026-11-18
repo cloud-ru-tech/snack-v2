@@ -77,5 +77,40 @@
         "own": true
       }
     }
+  },
+  "PagerButton": {
+    "displayName": "PagerButton",
+    "propsTypeName": null,
+    "props": {
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Дополнительно блокирует переход независимо от текущего номера."
+      },
+      "icon": {
+        "type": "ReactElement<any, string | JSXElementConstructor<any>>",
+        "required": true
+      },
+      "onClick": {
+        "type": "((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Сообщает о нажатии доступной стрелки после onChange."
+      },
+      "tooltip": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Подсказка при наведении и фокусе. Без значения подсказки нет."
+      },
+      "tooltipTestId": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
   }
 }
