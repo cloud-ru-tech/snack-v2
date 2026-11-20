@@ -382,6 +382,7 @@ export const FIGMA_NODES = {
     'section-content': { ...SITE, nodeId: '2807-4732' },
     'section-content-list': { ...SITE, nodeId: '2807-4732' },
     'section-content-tabs': { ...SITE, nodeId: '2807-4732' },
+    'section-experts': { ...SITE, nodeId: '4128-81451' },
   },
   'site-section-title': { ...SITE, nodeId: '2874-3271' }, // sectionTitle
   'site-tabs-segmented': { ...SITE, nodeId: '4625-6531' }, // tabsSegmentedV2

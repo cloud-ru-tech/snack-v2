@@ -43,6 +43,7 @@
     "@ds/adaptive": "workspace:^",
     "@ds/button": "workspace:^",
     "@ds/card": "workspace:^",
+    "@ds/carousel": "workspace:^",
     "@ds/fields": "workspace:^",
     "@ds/icons": "workspace:^",
     "@ds/locale": "workspace:^",

@@ -334,6 +334,7 @@ export function OldContainer() {
 - **SectionContent** — текст и кнопка рядом с изображением или видео.
 - **SectionContentList** — список пунктов рядом с медиа.
 - **SectionContentTabs** — вкладки с изображением или видео для каждого пункта.
+- **SectionExperts** — карусель карточек экспертов.
 ## Адаптивность
 
 Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет.
@@ -379,6 +380,51 @@ export function OldContainer() {
 | `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `onClick` | `(() => void) \| undefined` | — |  |
 | `title` | `string` | — |  |
+
+## SectionExperts
+
+Секция сайта с каруселью карточек экспертов.
+
+Секция с карточками экспертов внутри `SectionBasic`. Ширину и фон задают `container`, `background` и `containerBackground`. Карточка — фото, имя и фамилия одной строкой и должность. Длинное имя переносится. Карточка шириной 290px, между карточками 4px. Сколько их видно, зависит от ширины карусели: на широком экране четыре и край следующей, на планшете две и край, на телефоне одна и край. Если места меньше 290px, карточка сужается. На tablet и mobile стрелок нет, страницы переключаются свайпом и точками пагинации. На desktop стрелки есть. Без `image` или при ошибке загрузки — плитка с заглушкой.
+
+### Props
+
+**SectionExpertsProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionExpert` | — | Карточки экспертов. |
+| `title` | `string` | — | Заголовок секции. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionExpert**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `image` | `string \| undefined` | — | URL фотографии. Без значения или при ошибке загрузки — плитка с заглушкой. |
+| `name` | `string` | — | Имя. |
+| `position` | `string` | — | Должность. |
+| `surname` | `string` | — | Фамилия. |
 
 ## SectionMedia
 

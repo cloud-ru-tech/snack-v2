@@ -1,0 +1,33 @@
+---
+title: SectionExperts
+package: '@ds/site-section'
+description: Секция сайта с каруселью карточек экспертов.
+order: 1
+---
+
+import { SectionExpertsDemo } from '../demos/SectionExpertsDemo';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteSectionDoc from './props.json';
+
+# SectionExperts
+
+Секция с карточками экспертов внутри `SectionBasic`. Ширину и фон задают `container`, `background` и `containerBackground`. Карточка — фото, имя и фамилия одной строкой и должность. Длинное имя переносится. Карточка шириной 290px, между карточками 4px. Сколько их видно, зависит от ширины карусели: на широком экране четыре и край следующей, на планшете две и край, на телефоне одна и край. Если места меньше 290px, карточка сужается. На tablet и mobile стрелок нет, страницы переключаются свайпом и точками пагинации. На desktop стрелки есть. Без `image` или при ошибке загрузки — плитка с заглушкой.
+
+## Демо
+
+<SectionExpertsDemo client:visible />
+
+## Props
+
+<PropsTable data={siteSectionDoc.SectionExperts} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectionexperts--playground' height={640} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-experts')} />

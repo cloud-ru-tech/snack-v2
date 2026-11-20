@@ -56,6 +56,8 @@ export const TEST_IDS = {
   item: 'section-accordion__item',
   table: 'section-table__table',
   caption: 'section-table__caption',
+  experts: 'section-experts',
+  expert: 'section-experts__card',
   sectionContent: 'section-content',
   sectionContentList: 'section-content-list',
   sectionContentTabs: 'section-content-tabs',
