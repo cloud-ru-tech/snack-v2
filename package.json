@@ -43,6 +43,7 @@
     "lint": "eslint \"packages/**/*.{ts,tsx}\" \"apps/storybook/**/*.{ts,tsx}\" \"apps/docs/src/**/*.{ts,tsx}\" \"scripts/**/*.ts\" ",
     "stylelint": "stylelint \"**/*.css\" \"**/*.scss\" --fix",
     "typecheck": "pnpm --filter @ds/docs exec astro sync && tsc -b tsconfig.json",
+    "typecheck:strict-data-test-id": "tsc -p tsconfig.strict-data-test-id.json",
     "clean:modules": "rimraf --glob ./packages/*/node_modules",
     "clean:dist": "rimraf --glob ./packages/*/dist",
     "clean:buildinfo": "rimraf --glob ./packages/*/*.tsbuildinfo ./packages/*/*/*.tsbuildinfo",

@@ -3,6 +3,23 @@ import { AriaAttributes, ElementType, HTMLAttributes, KeyboardEventHandler } fro
 import { isVerticalArrowKey } from './keyboard';
 import { preventEventDefault, preventEventDefaultAndPropagation } from './preventEvent';
 
+declare global {
+  /** Настройки типов дизайн-системы, расширяемые в проекте потребителя. */
+  // Пустой интерфейс нужен для расширения через declare global в проекте потребителя.
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/consistent-type-definitions
+  interface GlobalSnackDsConfig {}
+}
+
+export type DataTestIdProps = GlobalSnackDsConfig extends { optionalDataTestId: true }
+  ? {
+      /** Идентификатор для поиска элемента в автотестах. */
+      'data-test-id'?: string;
+    }
+  : {
+      /** Идентификатор для поиска элемента в автотестах. */
+      'data-test-id': string;
+    };
+
 const DATA_TEST_REGEXP = /^data-test-/;
 const DATA_AND_ARIA_REGEXP = /^(data|aria)-/;
 
@@ -29,30 +46,28 @@ function extractProps<T extends Record<string, unknown>>(props: T, regex: RegExp
   );
 }
 
-export type WithSupportProps<T> = {
-  'data-test-id'?: string;
-} & AriaAttributes &
-  T;
+/**
+ * Дополняет свойства `T` ARIA-атрибутами и `data-test-id`.
+ * При значении `false` у `SnackConfig['optional-data-test-id']` свойство `data-test-id` обязательно.
+ */
+export type WithSupportProps<T> = DataTestIdProps & AriaAttributes & T;
 
 /**
- * Функция для исключения вспомогательных свойств (data-test-id & aria-*)
- * @function helper
+ * Возвращает свойства без атрибутов с префиксами `data-` и `aria-`.
  */
 export function excludeSupportProps<T extends Record<string, unknown>>(props: T) {
   return excludeProps(props, DATA_AND_ARIA_REGEXP) as Omit<T, `data-${string}` | `aria-${string}`>;
 }
 
 /**
- * Функция для отбора свойства data-test-id
- * @function helper
+ * Возвращает только свойства с префиксом `data-test-`, включая `data-test-id`.
  */
 export function extractDataTestProps<T extends Record<string, unknown>>(props: T) {
-  return extractProps(props, DATA_TEST_REGEXP) as Pick<T, `data-test-${string}`>;
+  return extractProps(props, DATA_TEST_REGEXP) as Pick<T, Extract<keyof T, `data-test-${string}`>>;
 }
 
 /**
- * Функция для отбора вспомогательных свойств (data-test-id & aria-*)
- * @function helper
+ * Возвращает только свойства с префиксом `data-` или `aria-`.
  */
 export function extractSupportProps<T extends Record<string, unknown>>(props: T) {
   return extractProps(props, DATA_AND_ARIA_REGEXP) as Pick<T, Extract<keyof T, `data-${string}` | `aria-${string}`>>;

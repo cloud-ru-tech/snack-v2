@@ -39,6 +39,7 @@ const root = resolve(__dirname, '..');
 const tsconfigPath = resolve(root, 'tsconfig.gen-props.json');
 
 const parser = withCustomConfig(tsconfigPath, {
+  shouldIncludeExpression: true,
   savePropValueAsString: true,
   shouldExtractLiteralValuesFromEnum: true,
   shouldRemoveUndefinedFromOptional: true,
@@ -486,6 +487,11 @@ for (const [pkgDir, files] of byPkg) {
   for (const comp of components) {
     if (isExternallyImported(comp.displayName, comp.filePath)) continue;
 
+    const component = comp.expression;
+    const declaration = component?.valueDeclaration ?? component?.declarations?.[0];
+    const propsType = checker && component && declaration
+      ? propsTypeFromComponentType(checker, checker.getTypeOfSymbolAtLocation(component, declaration))
+      : null;
     const props: Record<string, PropDef> = {};
 
     for (const [name, prop] of Object.entries(comp.props)) {
@@ -499,7 +505,9 @@ for (const [pkgDir, files] of byPkg) {
         if (extracted.length > 0) values = extracted;
       }
 
-      const def: PropDef = { type: typeStr, required: prop.required };
+      const property = propsType?.getProperty(name);
+      const required = property ? !(property.flags & ts.SymbolFlags.Optional) : prop.required;
+      const def: PropDef = { type: typeStr, required };
       if (values) def.values = values;
       if (prop.defaultValue?.value != null) {
         def.defaultValue = String(prop.defaultValue.value).replace(/^"|"$/g, '');

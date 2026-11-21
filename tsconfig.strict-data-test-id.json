@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "customConditions": ["source"]
+  },
+  "include": ["packages/*/src/**/*", "types/**/*.d.ts"],
+  "exclude": ["types/snack.d.ts"]
+}
