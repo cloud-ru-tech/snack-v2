@@ -1,0 +1,90 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Figma `sectionContentContent` и `sectionContentType` по раскладке: шаг между медиа и колонкой, шаг внутри
+// колонки, направление ряда. На desktop колонка идёт в DOM первой, поэтому медиа слева — `row-reverse`.
+$desktop: (
+  'direction': row-reverse,
+  'gap': base.$sn-primitive-dimension-40,
+  'column-gap': base.$sn-primitive-dimension-32,
+);
+$stacked: (
+  'direction': column,
+  'gap': base.$sn-primitive-dimension-24,
+  'column-gap': base.$sn-primitive-dimension-24,
+);
+$layouts: (
+  'desktop': $desktop,
+  'desktopSmall': $desktop,
+  'tablet': $stacked,
+  'mobile': $stacked,
+);
+$desktop-layouts: 'desktop', 'desktopSmall';
+
+// Размеры колонок из макета Figma.
+$column-max-width: 520px;
+$column-min-width: 320px;
+$media-min-width: 560px;
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+
+  @each $layout, $config in $layouts {
+    &[data-layout-type='#{$layout}'] {
+      flex-direction: base.simple-var($config, 'direction');
+      gap: base.simple-var($config, 'gap');
+    }
+  }
+
+  @each $layout in $desktop-layouts {
+    &[data-layout-type='#{$layout}'][data-media-position='right'] {
+      flex-direction: row;
+    }
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+
+  @each $layout, $config in $layouts {
+    .layout[data-layout-type='#{$layout}'] & {
+      gap: base.simple-var($config, 'column-gap');
+    }
+  }
+
+  .layout[data-layout-type='desktop'] & {
+    width: $column-max-width;
+  }
+
+  .layout[data-layout-type='desktopSmall'] & {
+    width: clamp($column-min-width, 100% - $media-min-width - base.simple-var($desktop, 'gap'), $column-max-width);
+  }
+
+  @each $layout in $desktop-layouts {
+    .layout[data-layout-type='#{$layout}'] &[data-type='tabs'] {
+      width: $column-min-width;
+    }
+  }
+}
+
+// Кнопка по содержимому; `fullWidth` растягивает её на колонку.
+.button {
+  align-self: flex-start;
+}
+
+.media {
+  width: 100%;
+  min-width: 0;
+
+  @each $layout in $desktop-layouts {
+    .layout[data-layout-type='#{$layout}'] & {
+      flex: 1 1 0;
+    }
+  }
+}

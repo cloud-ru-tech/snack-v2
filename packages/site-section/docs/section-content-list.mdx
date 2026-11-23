@@ -1,0 +1,123 @@
+---
+title: SectionContentList
+package: '@ds/site-section'
+description: Секция сайта «список + медиа» — список пунктов рядом с изображением или видео.
+order: 3
+---
+
+import { SectionContentListDemo } from '../demos/SectionContentListDemo';
+import { ContentListRichText } from '../demos/examples/ContentListRichText';
+import ContentListRichTextSrc from '../demos/examples/ContentListRichText.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteSectionDoc from './props.json';
+
+# SectionContentList
+
+Список пунктов рядом с изображением или видео. Медиа, `mediaPosition` и раскладка — как у [SectionContent](/components/site-section/section-content/). Кнопки под списком нет: в макете её нет.
+
+## Демо
+
+<SectionContentListDemo client:visible />
+
+## Когда использовать
+
+- Перечень возможностей или сервисов с короткими пояснениями и общей иллюстрацией.
+
+Когда **не** нужен:
+
+- Пункты переключают иллюстрацию:
+  - используйте `SectionContentTabs`.
+- Нужен только абзац текста рядом с медиа:
+  - используйте `SectionContent`.
+
+## Анатомия
+
+- Список — `items`. Пункт:
+  - `title` — заголовок пункта, простой текст, тег — `itemTitleTag`;
+  - `description` — описание. Строка — HTML из CMS, рендерится через `RichText` из `@ds/site-rich-text` с очисткой от XSS. `ReactNode` рендерится как есть.
+- Медиа — `media`, изображение или видео 16:9.
+
+### Media.type
+
+- `image` — изображение с обязательным `alt`.
+- `video` — видео с обложкой `poster`, события `onPlay` и `onError`.
+
+Поля — как у [SectionContent](/components/site-section/section-content/).
+
+### MediaPosition (default `left`)
+
+- `left` — медиа слева, список справа.
+- `right` — медиа справа, список слева.
+
+На tablet и mobile медиа всегда под списком.
+
+### Container (обязательный)
+
+- `new` — целевая геометрия макета.
+- `old` — совместимость со страницами до редизайна.
+
+### Фоны
+
+- `background` — внешний слой во всю ширину экрана: тема и заливка.
+- `containerBackground` — блок по ширине `container`: тема и заливка (default — подложка `neutralBackground`).
+
+Значения и сценарии — в разделе «Фоны» [SectionBasic](/components/site-section/).
+
+### Тег заголовка пункта (default `h3`)
+
+`itemTitleTag` задаёт уровень заголовков пунктов в иерархии страницы. Например, если список расположен сразу под `h1`, передайте `itemTitleTag="h2"`.
+
+## Адаптивность
+
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`). Расположение медиа и ширина колонки — как у `SectionContent`.
+
+| Раскладка                 | Заголовок пункта | Описание пункта | Шаг между пунктами |
+| ------------------------- | ---------------- | --------------- | ------------------ |
+| `desktop`, `desktopSmall` | headline l       | body l          | 32 px              |
+| `tablet`                  | headline s       | body m          | 24 px              |
+| `mobile`                  | title l          | body m          | 24 px              |
+
+Между заголовком и описанием пункта — 12 px, описание не шире 480 px. Абзацы описания разделены отступом стиля текста: 8 px на desktop, 7 px на tablet и mobile.
+
+<StorybookEmbed storyId='site-section-sectioncontentlist--visual-matrix' height={600} />
+
+## Установка
+
+```bash
+pnpm add @ds/site-section
+```
+
+```ts
+import { SectionContentList } from '@ds/site-section';
+```
+
+## Примеры использования
+
+<Example
+  title='Описание с разметкой'
+  description='description пункта — HTML: ссылки и выделение; пункт без описания'
+  code={ContentListRichTextSrc}
+>
+  <ContentListRichText client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={siteSectionDoc.SectionContentList} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectioncontentlist--playground' height={720} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-content-list')} />
+
+## Смотри также
+
+- [SectionContent](/components/site-section/section-content/) — абзац текста рядом с медиа.
+- [SectionContentTabs](/components/site-section/section-content-tabs/) — вкладки, медиа у каждой вкладки своё.

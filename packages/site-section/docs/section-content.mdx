@@ -1,0 +1,133 @@
+---
+title: SectionContent
+package: '@ds/site-section'
+description: Секция сайта «текст + медиа» — заголовок, описание и кнопка рядом с изображением или видео.
+order: 2
+---
+
+import { SectionContentDemo } from '../demos/SectionContentDemo';
+import { ContentWithButton } from '../demos/examples/ContentWithButton';
+import ContentWithButtonSrc from '../demos/examples/ContentWithButton.tsx?raw';
+import { ContentVideoRight } from '../demos/examples/ContentVideoRight';
+import ContentVideoRightSrc from '../demos/examples/ContentVideoRight.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteSectionDoc from './props.json';
+
+# SectionContent
+
+Секция «текст + медиа»: заголовок, описание и кнопка в колонке рядом с изображением или видео. Заголовок стоит в колонке, отдельной шапки над секцией нет. Ширина и фоны — как у `SectionBasic`.
+
+## Демо
+
+<SectionContentDemo client:visible />
+
+## Когда использовать
+
+- Рассказ об одном продукте или возможности с иллюстрацией или видео.
+- Чередование блоков «текст слева / текст справа» на лендинге.
+
+Когда **не** нужен:
+
+- Под текстом нужен список пунктов:
+  - используйте `SectionContentList`.
+- Медиа переключается по темам:
+  - используйте `SectionContentTabs`.
+- Медиа без текста рядом:
+  - используйте `SectionMedia`.
+
+## Анатомия
+
+- Колонка текста — `SectionTitle` из `@ds/site-section-title` (`title`, `description`) и кнопка `button`. Строки заголовка и описания могут содержать HTML: они рендерятся через `@ds/site-rich-text`.
+- Медиа — `media`: изображение или видео 16:9 из `@ds/site-media`.
+
+Колонка в DOM всегда первая: порядок чтения не зависит от стороны медиа.
+
+### Media.type
+
+- `image` — `src`, обязательный `alt`, опциональный `loading` (по умолчанию `lazy`).
+- `video` — `src`, опциональная обложка `poster` и параметры воспроизведения. События — `onPlay` и `onError`.
+
+### MediaPosition (default `left`)
+
+Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом.
+
+- `left` — медиа слева, текст справа.
+- `right` — медиа справа, текст слева.
+
+### Button
+
+Кнопка `filled` / `primary` размера `l` под текстом (Figma `showButton`). С `href` рендерится как `<a>`. Без `button` кнопки нет.
+
+### Container (обязательный)
+
+- `new` — целевая геометрия макета.
+- `old` — совместимость со страницами до редизайна.
+
+### Фоны
+
+- `background` — внешний слой во всю ширину экрана: тема и заливка.
+- `containerBackground` — блок по ширине `container`: тема и заливка (default — подложка `neutralBackground`).
+
+Значения и сценарии — в разделе «Фоны» [SectionBasic](/components/site-section/).
+
+### Тег заголовка (default `h2`)
+
+`titleTag` — `h1`, `h2`, `h3` или `h4`.
+
+## Адаптивность
+
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет.
+
+| Раскладка          | Расположение                      | Колонка текста | Шаг медиа — колонка | Кнопка         |
+| ------------------ | --------------------------------- | -------------- | ------------------- | -------------- |
+| `desktop`          | в ряд, сторона по `mediaPosition` | 520 px         | 40 px               | по содержимому |
+| `desktopSmall`     | в ряд, сторона по `mediaPosition` | 320–520 px     | 40 px               | по содержимому |
+| `tablet`, `mobile` | колонка над медиа                 | на всю ширину  | 24 px               | на всю ширину  |
+
+На `desktopSmall` текстовая колонка сужается, чтобы для медиа оставалось 560 px. Когда колонка достигает 320 px, при дальнейшем сужении секции уменьшается ширина медиа.
+
+Типографика заголовка — `SectionTitle` типа `small`, по раскладкам в документации `@ds/site-section-title`.
+
+<StorybookEmbed storyId='site-section-sectioncontent--visual-matrix' height={600} />
+
+## Установка
+
+```bash
+pnpm add @ds/site-section
+```
+
+```ts
+import { SectionContent } from '@ds/site-section';
+```
+
+## Примеры использования
+
+<Example title='Изображение и кнопка' description='media.type=image и button' code={ContentWithButtonSrc}>
+  <ContentWithButton client:visible />
+</Example>
+
+<Example title='Видео справа' description="media.type=video и mediaPosition='right'" code={ContentVideoRightSrc}>
+  <ContentVideoRight client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={siteSectionDoc.SectionContent} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectioncontent--playground' height={600} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-content')} />
+
+## Смотри также
+
+- [SectionContentList](/components/site-section/section-content-list/) — список пунктов рядом с медиа.
+- [SectionContentTabs](/components/site-section/section-content-tabs/) — вкладки, медиа у каждой вкладки своё.
+- [SectionMedia](/components/site-section/section-media/) — секция с изображением или видео без текста рядом.

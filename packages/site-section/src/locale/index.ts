@@ -1,8 +1,8 @@
 import { defineLocale, defineMessages } from '@ds/locale';
 
 const SITE_SECTION_MESSAGES = defineMessages({
-  'en-GB': { showMore: 'Show more' },
-  'ru-RU': { showMore: 'Показать еще' },
+  'en-GB': { showMore: 'Show more', contentTabsLabel: 'Section content' },
+  'ru-RU': { showMore: 'Показать еще', contentTabsLabel: 'Содержимое секции' },
 });
 
 export type SiteSectionMessages = (typeof SITE_SECTION_MESSAGES)['en-GB'];

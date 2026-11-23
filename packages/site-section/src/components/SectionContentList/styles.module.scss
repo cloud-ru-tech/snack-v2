@@ -1,0 +1,91 @@
+@use 'sass:list';
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Figma `sectionContentType` (`type=list`): типографика пункта (начертание `thin`) и шаг между пунктами
+// по раскладке. Шаг между заголовком и описанием пункта — 12 на всех раскладках.
+$desktop: (
+  'title': ('headline', 'l'),
+  'description': ('body', 'l'),
+  'gap': base.$sn-primitive-dimension-32,
+);
+$layouts: (
+  'desktop': $desktop,
+  'desktopSmall': $desktop,
+  'tablet': (
+    'title': ('headline', 's'),
+    'description': ('body', 'm'),
+    'gap': base.$sn-primitive-dimension-24,
+  ),
+  'mobile': (
+    'title': ('title', 'l'),
+    'description': ('body', 'm'),
+    'gap': base.$sn-primitive-dimension-24,
+  ),
+);
+
+// Figma: описание пункта не шире 480. Токена такой ширины нет.
+$description-max-width: 480px;
+
+@mixin typography($config, $slot) {
+  $role: base.simple-var($config, $slot);
+
+  @include base.composite-var(base.$sn-thin, list.nth($role, 1), list.nth($role, 2));
+}
+
+@function paragraph-spacing($config, $slot) {
+  $role: base.simple-var($config, $slot);
+
+  @return base.simple-var(base.$sn-thin, list.nth($role, 1), list.nth($role, 2), 'paragraph-spacing');
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  @each $layout, $config in $layouts {
+    &[data-layout-type='#{$layout}'] {
+      gap: base.simple-var($config, 'gap');
+    }
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-12;
+  overflow-wrap: break-word;
+}
+
+.itemTitle {
+  margin: 0;
+  color: base.$sn-theme-color-available-version-textMain;
+
+  @each $layout, $config in $layouts {
+    .list[data-layout-type='#{$layout}'] & {
+      @include typography($config, 'title');
+    }
+  }
+}
+
+.itemDescription {
+  max-width: $description-max-width;
+  margin: 0;
+  color: base.$sn-theme-color-available-version-textSecondary;
+
+  @each $layout, $config in $layouts {
+    .list[data-layout-type='#{$layout}'] & {
+      @include typography($config, 'description');
+
+      // Figma: отступ между абзацами — `paragraphSpacing` стиля текста. `composite-var` выводит его свойством,
+      // которого в CSS нет, а `RichText` обнуляет `margin` у `<p>`, поэтому отступ задаётся явно.
+      p + p {
+        margin-top: paragraph-spacing($config, 'description');
+      }
+    }
+  }
+}

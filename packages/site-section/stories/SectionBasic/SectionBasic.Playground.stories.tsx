@@ -1,34 +1,26 @@
-import {
-  CONTAINER,
-  SECTION_BACKGROUND_FILL,
-  SECTION_CONTAINER_BACKGROUND_TYPE,
-  SectionBackgroundFill,
-  SectionBasic,
-  SectionBasicProps,
-  SectionContainerBackground,
-  SectionContainerBackgroundType,
-} from '@ds/site-section';
-import { COLOR_SCHEME, ColorScheme } from '@ds/theme';
+import { CONTAINER, SectionBasic, SectionBasicProps } from '@ds/site-section';
 import { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { expect, fn, within } from 'storybook/test';
 
 import { DemoPage, DemoPanel } from '#storybook/components';
 
-import { ContentPlaceholder, DESCRIPTION, FILTERS, SAMPLE_IMAGE, TABS, TITLE } from './fixtures';
+import {
+  BACKGROUND_ARG_TYPES,
+  BACKGROUND_STORY_ARGS,
+  BackgroundStoryArgs,
+  getBackgrounds,
+} from '../shared/backgrounds';
+import { ContentPlaceholder, DESCRIPTION, FILTERS, TABS, TITLE } from './fixtures';
 import { TEST_IDS } from './testIds';
 
-type StoryProps = SectionBasicProps & {
-  backgroundColorScheme?: ColorScheme;
-  backgroundFill: SectionBackgroundFill;
-  containerColorScheme?: ColorScheme;
-  containerType: SectionContainerBackgroundType;
-  containerFill: SectionBackgroundFill;
-  showTabs: boolean;
-  showFilters: boolean;
-  showPagination: boolean;
-  showMoreButton: boolean;
-};
+type StoryProps = SectionBasicProps &
+  BackgroundStoryArgs & {
+    showTabs: boolean;
+    showFilters: boolean;
+    showPagination: boolean;
+    showMoreButton: boolean;
+  };
 
 const meta: Meta<StoryProps> = {
   title: 'Site/SectionBasic',
@@ -36,9 +28,7 @@ const meta: Meta<StoryProps> = {
   parameters: { layout: 'fullscreen' },
   args: {
     container: CONTAINER.New,
-    backgroundFill: SECTION_BACKGROUND_FILL.NeutralBackground,
-    containerType: SECTION_CONTAINER_BACKGROUND_TYPE.Bg,
-    containerFill: SECTION_BACKGROUND_FILL.NeutralBackground,
+    ...BACKGROUND_STORY_ARGS,
     title: TITLE,
     description: DESCRIPTION,
     showTabs: true,
@@ -48,35 +38,7 @@ const meta: Meta<StoryProps> = {
     'data-test-id': TEST_IDS.root,
   },
   argTypes: {
-    // Слои фона собираются из плоских контролов: тема и заливка на каждый слой, как в Figma.
-    backgroundColorScheme: {
-      name: '[Stories]: background.theme.colorScheme',
-      control: 'select',
-      options: Object.values(COLOR_SCHEME),
-    },
-    backgroundFill: {
-      name: '[Stories]: background.fill',
-      control: 'select',
-      options: Object.values(SECTION_BACKGROUND_FILL),
-    },
-    containerColorScheme: {
-      name: '[Stories]: containerBackground.theme.colorScheme',
-      control: 'select',
-      options: Object.values(COLOR_SCHEME),
-    },
-    containerType: {
-      name: '[Stories]: containerBackground.type',
-      control: 'radio',
-      options: Object.values(SECTION_CONTAINER_BACKGROUND_TYPE),
-    },
-    containerFill: {
-      name: '[Stories]: containerBackground.fill',
-      control: 'select',
-      options: Object.values(SECTION_BACKGROUND_FILL),
-      if: { arg: 'containerType', eq: SECTION_CONTAINER_BACKGROUND_TYPE.Bg },
-    },
-    background: { table: { disable: true } },
-    containerBackground: { table: { disable: true } },
+    ...BACKGROUND_ARG_TYPES,
     showTabs: { name: '[Stories]: showTabs', control: 'boolean' },
     showFilters: { name: '[Stories]: showFilters', control: 'boolean' },
     showPagination: { name: '[Stories]: showPagination', control: 'boolean' },
@@ -95,23 +57,6 @@ export default meta;
 type Story = StoryObj<StoryProps>;
 
 const onMoreButtonClick = fn();
-
-function getContainerBackground(
-  type: SectionContainerBackgroundType,
-  fill: SectionBackgroundFill,
-  colorScheme?: ColorScheme,
-): SectionContainerBackground {
-  const theme = colorScheme ? { colorScheme } : undefined;
-
-  switch (type) {
-    case SECTION_CONTAINER_BACKGROUND_TYPE.Image:
-      return { type, src: SAMPLE_IMAGE, theme };
-    case SECTION_CONTAINER_BACKGROUND_TYPE.Accent:
-      return { type, theme };
-    default:
-      return { type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg, fill, theme };
-  }
-}
 
 function PlaygroundRender({
   backgroundColorScheme,
@@ -132,11 +77,13 @@ function PlaygroundRender({
       <DemoPanel width='fluid'>
         <SectionBasic
           {...args}
-          background={{
-            fill: backgroundFill,
-            theme: backgroundColorScheme ? { colorScheme: backgroundColorScheme } : undefined,
-          }}
-          containerBackground={getContainerBackground(containerType, containerFill, containerColorScheme)}
+          {...getBackgrounds({
+            backgroundColorScheme,
+            backgroundFill,
+            containerColorScheme,
+            containerType,
+            containerFill,
+          })}
           tabBarItems={showTabs ? TABS : undefined}
           filterItems={showFilters ? FILTERS : undefined}
           pagination={showPagination ? { total: 10, page, onChange: setPage } : undefined}

@@ -31,6 +31,17 @@ export const SECTION_CONTAINER_BACKGROUND_TYPE = {
   Accent: 'accent',
 } as const;
 
+/** Тип медиа в секциях `SectionMedia` и `SectionContent*`. */
+export const MEDIA_TYPE = { Image: 'image', Video: 'video' } as const;
+
+/** Сторона медиа в секциях `SectionContent*` на desktop (Figma `sectionContentContent`: `desktop left` / `desktop right`). */
+export const MEDIA_POSITION = {
+  /** Медиа слева, текст справа. */
+  Left: 'left',
+  /** Медиа справа, текст слева. */
+  Right: 'right',
+} as const;
+
 export const TEST_IDS = {
   section: 'section-media',
   image: 'section-media__image',
@@ -45,4 +56,21 @@ export const TEST_IDS = {
   item: 'section-accordion__item',
   table: 'section-table__table',
   caption: 'section-table__caption',
+  sectionContent: 'section-content',
+  sectionContentList: 'section-content-list',
+  sectionContentTabs: 'section-content-tabs',
+  /** Раскладка «медиа + текст» секций `SectionContent*`: на ней `data-media-position`. */
+  contentLayout: 'section-content__layout',
+  /** Медиа секций `SectionContent*`. */
+  media: 'section-content__media',
+  /** Кнопка действия под текстом `SectionContent` и `SectionContentTabs`. */
+  actionButton: 'section-content__button',
+  /** Пункт списка `SectionContentList`. */
+  listItem: 'section-content__list-item',
+  /** Заголовок пункта списка `SectionContentList`. */
+  listItemTitle: 'section-content__list-item-title',
+  /** Вкладки `SectionContentTabs`. */
+  contentTabs: 'section-content__tabs',
+  /** Панель медиа выбранной вкладки `SectionContentTabs`. */
+  contentTabPanel: 'section-content__tab-panel',
 } as const;

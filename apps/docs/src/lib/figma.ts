@@ -368,9 +368,14 @@ export const FIGMA_NODES = {
   },
   'site-section': {
     _: { ...SITE, nodeId: '229-10362' }, // sectionBasic
-    'section-media': { fileKey: 'MvHKasIHFlsoJywtl4ncLE', fileName: 'upd-brand-mode', nodeId: '4254-16240' },
+    'section-media': { ...SITE, nodeId: '4254-16240' }, // sectionMedia
     'section-accordion': { ...SITE, fileKey: 'MvHKasIHFlsoJywtl4ncLE', nodeId: '2473-656' },
     'section-table': { ...SITE, nodeId: '4116-3192' }, // sectionTable, device=desktop
+    // Секция `sectionContent` (сет `sectionContent` по `device`): вид секции задаёт вложенный `sectionContentType.type`
+    // (titleDescription / list / tabs), поэтому у трёх компонентов узел общий.
+    'section-content': { ...SITE, nodeId: '2807-4732' },
+    'section-content-list': { ...SITE, nodeId: '2807-4732' },
+    'section-content-tabs': { ...SITE, nodeId: '2807-4732' },
   },
   'site-section-title': { ...SITE, nodeId: '2874-3271' }, // sectionTitle
   'site-tabs-segmented': { ...SITE, nodeId: '4625-6531' }, // tabsSegmentedV2

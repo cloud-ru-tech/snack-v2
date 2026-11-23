@@ -1,14 +1,15 @@
-import { LAYOUT_TYPE, useAdaptiveLayout } from '@ds/adaptive';
+import { useAdaptiveLayout } from '@ds/adaptive';
 import { FieldSelectProps } from '@ds/fields';
 import { PaginationProps } from '@ds/pagination';
 import { SectionTitle, SectionTitleProps } from '@ds/site-section-title';
-import { SIZE, TabsSegmented, TabsSegmentedItem } from '@ds/site-tabs-segmented';
+import { TabsSegmented, TabsSegmentedItem } from '@ds/site-tabs-segmented';
 import { WithSupportProps } from '@ds/utils';
 import { ReactNode } from 'react';
 
 import { SECTION_CONTAINER_BACKGROUND_TYPE, TEST_IDS } from '../../constants';
 import { SectionFilter, SectionFooter, SectionWrapper } from '../../helperComponents';
 import { SectionBackground, SectionContainer, SectionContainerBackground, SectionMoreButton } from '../../types';
+import { getSectionTabsSize } from '../../utils';
 
 export type SectionBasicProps = WithSupportProps<
   Pick<SectionTitleProps, 'title' | 'description' | 'titleTag'> & {
@@ -75,7 +76,7 @@ export function SectionBasic({
   const hasTitle = Boolean(title || description);
   const hasFooter = Boolean(pagination || moreButton);
   // Figma (container=new): на desktop вкладки size=l, на tablet и mobile — size=m. Для old так же.
-  const tabsSize = layoutType === LAYOUT_TYPE.Desktop || layoutType === LAYOUT_TYPE.DesktopSmall ? SIZE.L : SIZE.M;
+  const tabsSize = getSectionTabsSize(layoutType);
 
   return (
     <SectionWrapper

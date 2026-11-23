@@ -331,6 +331,9 @@ export function OldContainer() {
 
 - **SectionMedia** — секция с изображением или видео.
 - **SectionTable** — секция с таблицей.
+- **SectionContent** — текст и кнопка рядом с изображением или видео.
+- **SectionContentList** — список пунктов рядом с медиа.
+- **SectionContentTabs** — вкладки с изображением или видео для каждого пункта.
 ## Адаптивность
 
 Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет.
@@ -650,3 +653,518 @@ export function TableOldContainer() {
 ### Смотри также
 
 - **SectionBasic** — секция с произвольным содержимым.
+
+## SectionContent
+
+Секция сайта «текст + медиа» — заголовок, описание и кнопка рядом с изображением или видео.
+
+Секция «текст + медиа»: заголовок, описание и кнопка в колонке рядом с изображением или видео. Заголовок стоит в колонке, отдельной шапки над секцией нет. Ширина и фоны — как у `SectionBasic`.
+
+### Когда использовать
+
+- Рассказ об одном продукте или возможности с иллюстрацией или видео.
+- Чередование блоков «текст слева / текст справа» на лендинге.
+
+Когда **не** нужен:
+
+- Под текстом нужен список пунктов:
+  - используйте `SectionContentList`.
+- Медиа переключается по темам:
+  - используйте `SectionContentTabs`.
+- Медиа без текста рядом:
+  - используйте `SectionMedia`.
+
+### Анатомия
+
+- Колонка текста — `SectionTitle` из `@ds/site-section-title` (`title`, `description`) и кнопка `button`. Строки заголовка и описания могут содержать HTML: они рендерятся через `@ds/site-rich-text`.
+- Медиа — `media`: изображение или видео 16:9 из `@ds/site-media`.
+
+Колонка в DOM всегда первая: порядок чтения не зависит от стороны медиа.
+
+#### Media.type
+
+- `image` — `src`, обязательный `alt`, опциональный `loading` (по умолчанию `lazy`).
+- `video` — `src`, опциональная обложка `poster` и параметры воспроизведения. События — `onPlay` и `onError`.
+
+#### MediaPosition (default `left`)
+
+Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом.
+
+- `left` — медиа слева, текст справа.
+- `right` — медиа справа, текст слева.
+
+#### Button
+
+Кнопка `filled` / `primary` размера `l` под текстом (Figma `showButton`). С `href` рендерится как `<a>`. Без `button` кнопки нет.
+
+#### Container (обязательный)
+
+- `new` — целевая геометрия макета.
+- `old` — совместимость со страницами до редизайна.
+
+#### Фоны
+
+- `background` — внешний слой во всю ширину экрана: тема и заливка.
+- `containerBackground` — блок по ширине `container`: тема и заливка (default — подложка `neutralBackground`).
+
+Значения и сценарии — в разделе «Фоны» **SectionBasic**.
+
+#### Тег заголовка (default `h2`)
+
+`titleTag` — `h1`, `h2`, `h3` или `h4`.
+
+### Примеры использования
+
+#### Изображение и кнопка
+
+media.type=image и button
+
+```tsx
+import { SectionContent } from '@ds/site-section';
+
+import { POSTER } from '../mediaFixtures';
+
+export function ContentWithButton() {
+  return (
+    <SectionContent
+      container='new'
+      title='Облачная инфраструктура'
+      description='Виртуальные машины, сети и хранилища. Запуск сервисов за несколько минут.'
+      media={{ type: 'image', src: POSTER, alt: 'Панель управления облачной инфраструктурой' }}
+      button={{ label: 'Подробнее', href: '#details' }}
+    />
+  );
+}
+```
+
+#### Видео справа
+
+media.type=video и mediaPosition='right'
+
+```tsx
+import { SectionContent } from '@ds/site-section';
+
+import { VIDEO } from '../mediaFixtures';
+
+export function ContentVideoRight() {
+  return (
+    <SectionContent
+      container='new'
+      title='Как устроено облако'
+      description='Двухминутный обзор сервисов платформы.'
+      media={{ type: 'video', ...VIDEO }}
+      mediaPosition='right'
+    />
+  );
+}
+```
+
+### Props
+
+**SectionContentProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `button` | `SectionContentButton` | — | Кнопка действия под текстом (Figma `showButton`). |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео 16:9 рядом с текстом. |
+| `mediaPosition` | `"left"` \| `"right"` | `left` | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
+| `onError` | `(() => void)` | — | Вызывается при ошибке загрузки или воспроизведения видео. |
+| `onPlay` | `(() => void)` | — | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+
+##### Related types
+
+- `MediaPosition` = `"left"` \| `"right"`
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionContentButton**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`. |
+| `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
+| `label` | `string` | — | Текст кнопки. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+
+- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
+
+### Смотри также
+
+- **SectionContentList** — список пунктов рядом с медиа.
+- **SectionContentTabs** — вкладки, медиа у каждой вкладки своё.
+- **SectionMedia** — секция с изображением или видео без текста рядом.
+### Адаптивность
+
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет.
+
+| Раскладка          | Расположение                      | Колонка текста | Шаг медиа — колонка | Кнопка         |
+| ------------------ | --------------------------------- | -------------- | ------------------- | -------------- |
+| `desktop`          | в ряд, сторона по `mediaPosition` | 520 px         | 40 px               | по содержимому |
+| `desktopSmall`     | в ряд, сторона по `mediaPosition` | 320–520 px     | 40 px               | по содержимому |
+| `tablet`, `mobile` | колонка над медиа                 | на всю ширину  | 24 px               | на всю ширину  |
+
+На `desktopSmall` текстовая колонка сужается, чтобы для медиа оставалось 560 px. Когда колонка достигает 320 px, при дальнейшем сужении секции уменьшается ширина медиа.
+
+Типографика заголовка — `SectionTitle` типа `small`, по раскладкам в документации `@ds/site-section-title`.
+
+## SectionContentList
+
+Секция сайта «список + медиа» — список пунктов рядом с изображением или видео.
+
+Список пунктов рядом с изображением или видео. Медиа, `mediaPosition` и раскладка — как у **SectionContent**. Кнопки под списком нет: в макете её нет.
+
+### Когда использовать
+
+- Перечень возможностей или сервисов с короткими пояснениями и общей иллюстрацией.
+
+Когда **не** нужен:
+
+- Пункты переключают иллюстрацию:
+  - используйте `SectionContentTabs`.
+- Нужен только абзац текста рядом с медиа:
+  - используйте `SectionContent`.
+
+### Анатомия
+
+- Список — `items`. Пункт:
+  - `title` — заголовок пункта, простой текст, тег — `itemTitleTag`;
+  - `description` — описание. Строка — HTML из CMS, рендерится через `RichText` из `@ds/site-rich-text` с очисткой от XSS. `ReactNode` рендерится как есть.
+- Медиа — `media`, изображение или видео 16:9.
+
+#### Media.type
+
+- `image` — изображение с обязательным `alt`.
+- `video` — видео с обложкой `poster`, события `onPlay` и `onError`.
+
+Поля — как у **SectionContent**.
+
+#### MediaPosition (default `left`)
+
+- `left` — медиа слева, список справа.
+- `right` — медиа справа, список слева.
+
+На tablet и mobile медиа всегда под списком.
+
+#### Container (обязательный)
+
+- `new` — целевая геометрия макета.
+- `old` — совместимость со страницами до редизайна.
+
+#### Фоны
+
+- `background` — внешний слой во всю ширину экрана: тема и заливка.
+- `containerBackground` — блок по ширине `container`: тема и заливка (default — подложка `neutralBackground`).
+
+Значения и сценарии — в разделе «Фоны» **SectionBasic**.
+
+#### Тег заголовка пункта (default `h3`)
+
+`itemTitleTag` задаёт уровень заголовков пунктов в иерархии страницы. Например, если список расположен сразу под `h1`, передайте `itemTitleTag="h2"`.
+
+### Примеры использования
+
+#### Описание с разметкой
+
+description пункта — HTML: ссылки и выделение; пункт без описания
+
+```tsx
+import { SectionContentList } from '@ds/site-section';
+
+import { POSTER } from '../mediaFixtures';
+
+export function ContentListRichText() {
+  return (
+    <SectionContentList
+      container='new'
+      items={[
+        { title: 'Виртуальные машины', description: 'Конфигурации под любую нагрузку с <b>оплатой по факту</b>.' },
+        { title: 'Сеть', description: 'Балансировщики, VPN и <a href="#network">частные сети</a>.' },
+        { title: 'Поддержка' },
+      ]}
+      media={{ type: 'image', src: POSTER, alt: 'Панель управления облачной инфраструктурой' }}
+    />
+  );
+}
+```
+
+### Props
+
+**SectionContentListProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `itemTitleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h3` | Тег заголовков пунктов списка. По умолчанию `h3`. |
+| `items` | `SectionContentListItem` | — | Пункты списка рядом с медиа. |
+| `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео 16:9 рядом с текстом. |
+| `mediaPosition` | `"left"` \| `"right"` | `left` | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
+| `onError` | `(() => void)` | — | Вызывается при ошибке загрузки или воспроизведения видео. |
+| `onPlay` | `(() => void)` | — | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+
+##### Related types
+
+- `MediaPosition` = `"left"` \| `"right"`
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionContentListItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Описание пункта. Строка — HTML из CMS: рендерится через `RichText` из `@ds/site-rich-text`, который очищает <br/> разметку от XSS. `ReactNode` рендерится как есть. |
+| `title` | `string` | — | Заголовок пункта: простой текст, HTML не разбирается. Тег — `itemTitleTag` секции. |
+
+- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
+
+### Смотри также
+
+- **SectionContent** — абзац текста рядом с медиа.
+- **SectionContentTabs** — вкладки, медиа у каждой вкладки своё.
+### Адаптивность
+
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`). Расположение медиа и ширина колонки — как у `SectionContent`.
+
+| Раскладка                 | Заголовок пункта | Описание пункта | Шаг между пунктами |
+| ------------------------- | ---------------- | --------------- | ------------------ |
+| `desktop`, `desktopSmall` | headline l       | body l          | 32 px              |
+| `tablet`                  | headline s       | body m          | 24 px              |
+| `mobile`                  | title l          | body m          | 24 px              |
+
+Между заголовком и описанием пункта — 12 px, описание не шире 480 px. Абзацы описания разделены отступом стиля текста: 8 px на desktop, 7 px на tablet и mobile.
+
+## SectionContentTabs
+
+Секция сайта со вкладками. У каждой вкладки своё изображение или видео.
+
+Вкладки `TabsSegmented` из `@ds/site-tabs-segmented` и кнопка. Рядом — медиа выбранной вкладки: у каждой вкладки своё изображение или видео. Кнопка, `mediaPosition` и раскладка — как у **SectionContent**.
+
+### Когда использовать
+
+- Несколько сценариев одного продукта, каждый со своей иллюстрацией или видео.
+
+Когда **не** нужен:
+
+- Иллюстрация общая для всех пунктов:
+  - используйте `SectionContentList`.
+- Вкладки переключают содержимое всей секции (карточки, каталог):
+  - используйте `SectionBasic` с `tabBarItems`.
+
+### Анатомия
+
+- Вкладки — `items`, `TabsSegmented`. Пункт:
+  - `value`, `label`, `disabled`, `onClick`, `data-test-id` — как у вкладки `TabsSegmented`;
+  - `media` — изображение или видео вкладки.
+- Кнопка — `button`, под вкладками.
+- Медиа выбранной вкладки — в панели `role="tabpanel"`, подписанной названием вкладки. Вкладки ссылаются на панель через `aria-controls`. При смене вкладки плеер создаётся заново: воспроизведение одной вкладки не переходит на другую.
+
+Чтобы подписать группу вкладок, передайте секции `aria-label` или `aria-labelledby`.
+
+#### Выбор вкладки
+
+- Без `value` выбор хранится внутри секции. Изначально — `defaultValue` или первая доступная вкладка.
+- С `value` и `onChange` выбор управляется снаружи, например из параметра URL `?tab=data`.
+
+Если выбранного значения нет среди `items` (вкладки пришли позже, сменились или в URL неизвестное значение), выбрана первая доступная вкладка. При перестановке пунктов секция сохраняет выбор по `value`. При пустом `items` остаётся только контейнер секции.
+
+#### MediaPosition (default `left`)
+
+- `left` — медиа слева, вкладки справа.
+- `right` — медиа справа, вкладки слева.
+
+На tablet и mobile медиа всегда под вкладками.
+
+#### Media.type (у каждой вкладки)
+
+- `image` — изображение с обязательным `alt`.
+- `video` — видео с обложкой `poster`, события `onPlay` и `onError`.
+
+Поля — как у **SectionContent**.
+
+#### Button
+
+Кнопка `filled` / `primary` размера `l` под вкладками (Figma `showButton`). С `href` рендерится как `<a>`. Без `button` кнопки нет. Ширина по содержимому на всех раскладках.
+
+#### Container (обязательный)
+
+- `new` — целевая геометрия макета.
+- `old` — совместимость со страницами до редизайна.
+
+#### Фоны
+
+- `background` — внешний слой во всю ширину экрана: тема и заливка.
+- `containerBackground` — блок по ширине `container`: тема и заливка (default — подложка `neutralBackground`).
+
+Значения и сценарии — в разделе «Фоны» **SectionBasic**.
+
+### Примеры использования
+
+#### Медиа у каждой вкладки
+
+items[].media: изображение и видео
+
+```tsx
+import { SectionContentTabs } from '@ds/site-section';
+
+import { POSTER, VIDEO } from '../mediaFixtures';
+
+export function ContentTabs() {
+  return (
+    <SectionContentTabs
+      container='new'
+      items={[
+        {
+          value: 'infrastructure',
+          label: 'Создание инфраструктуры',
+          media: { type: 'image', src: POSTER, alt: 'Панель управления инфраструктурой' },
+        },
+        { value: 'data', label: 'Данные', media: { type: 'video', ...VIDEO } },
+        {
+          value: 'ai',
+          label: 'Искусственный интеллект',
+          media: { type: 'image', src: POSTER, alt: 'Сервисы искусственного интеллекта' },
+        },
+      ]}
+      button={{ label: 'Подробнее', href: '#details' }}
+    />
+  );
+}
+```
+
+#### Вкладка снаружи
+
+value и onChange
+
+```tsx
+import { SectionContentTabs } from '@ds/site-section';
+import { useState } from 'react';
+
+import { POSTER, VIDEO } from '../mediaFixtures';
+
+export function ContentTabsControlled() {
+  const [tab, setTab] = useState('data');
+
+  return (
+    <SectionContentTabs
+      container='new'
+      items={[
+        {
+          value: 'infrastructure',
+          label: 'Создание инфраструктуры',
+          media: { type: 'image', src: POSTER, alt: 'Панель управления инфраструктурой' },
+        },
+        { value: 'data', label: 'Данные', media: { type: 'video', ...VIDEO } },
+      ]}
+      value={tab}
+      onChange={setTab}
+    />
+  );
+}
+```
+
+### Props
+
+**SectionContentTabsProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `button` | `SectionContentButton` | — | Кнопка действия под текстом (Figma `showButton`). |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `defaultValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). По умолчанию — первая доступная. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionContentTab` | — | Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную. <br/> Пустой список — секция без вкладок, медиа и кнопки. |
+| `mediaPosition` | `"left"` \| `"right"` | `left` | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
+| `onChange` | `((value: string) => void)` | — | Колбэк выбора вкладки: значение `value` выбранного элемента `items`. |
+| `onError` | `(() => void)` | — | Вызывается при ошибке загрузки или воспроизведения видео. |
+| `onPlay` | `(() => void)` | — | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `value` | `string` | — | Выбранная вкладка (controlled). |
+
+##### Related types
+
+- `MediaPosition` = `"left"` \| `"right"`
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionContentButton**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`. |
+| `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
+| `label` | `string` | — | Текст кнопки. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+
+**SectionContentTab**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data-test-id` | `string \| undefined` | — |  |
+| `disabled` | `boolean \| undefined` | — | Вкладка недоступна для выбора. |
+| `label` | `string` | — | Текст вкладки. |
+| `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео вкладки: показывается рядом с вкладками, пока она выбрана. |
+| `onClick` | `((event: MouseEvent<HTMLButtonElement>) => void) \| undefined` | — | Колбэк клика по вкладке. |
+| `value` | `string` | — | Значение вкладки. |
+
+- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
+
+### Смотри также
+
+- **SectionContent** — абзац текста рядом с медиа.
+- **SectionContentList** — список пунктов рядом с медиа.
+### Адаптивность
+
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`). Расположение медиа — как у `SectionContent`. Отличия:
+
+- На desktop и desktopSmall вкладки размера `l` образуют вертикальную колонку шириной 320 px. Стрелки вверх и вниз перемещают фокус.
+- На tablet и mobile вкладки размера `m` образуют горизонтальный ряд. Если вкладки занимают больше доступной ширины, ряд прокручивается. Стрелки влево и вправо перемещают фокус.
+- Ширина кнопки определяется её содержимым.

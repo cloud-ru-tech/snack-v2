@@ -43,6 +43,29 @@
     },
     "relatedTypes": {}
   },
+  "MediaContent": {
+    "displayName": "MediaContent",
+    "propsTypeName": null,
+    "description": "Медиа секций: изображение или видео 16:9 со скруглением. Изображение по умолчанию загружается лениво.",
+    "props": {
+      "media": {
+        "type": "SectionMediaContent",
+        "required": true,
+        "description": "Изображение или видео."
+      },
+      "onError": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается при ошибке загрузки или воспроизведения видео."
+      },
+      "onPlay": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается один раз при начале воспроизведения. При смене src может вызваться снова."
+      }
+    },
+    "relatedTypes": {}
+  },
   "SectionAccordion": {
     "displayName": "SectionAccordion",
     "propsTypeName": "SectionAccordionProps",
@@ -838,6 +861,1068 @@
             "typeRefs": [
               "Platform"
             ]
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "SectionContent": {
+    "displayName": "SectionContent",
+    "propsTypeName": "SectionContentProps",
+    "description": "Секция «текст + медиа» (Figma `sectionContent`, `type=titleDescription`): заголовок, описание и кнопка рядом\nс медиа. Заголовок — в колонке рядом с медиа, отдельной шапки над секцией нет.",
+    "props": {
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "button": {
+        "type": "SectionContentButton",
+        "required": false,
+        "description": "Кнопка действия под текстом (Figma `showButton`).",
+        "typeRefs": [
+          "SectionContentButton"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "media": {
+        "type": "SectionMediaContent",
+        "required": true,
+        "description": "Изображение или видео 16:9 рядом с текстом.",
+        "typeRefs": [
+          "SectionMediaContent",
+          "VideoPlayerProps"
+        ]
+      },
+      "mediaPosition": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "left",
+          "right"
+        ],
+        "defaultValue": "left",
+        "description": "Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом.",
+        "typeRefs": [
+          "MediaPosition"
+        ]
+      },
+      "onError": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается при ошибке загрузки или воспроизведения видео."
+      },
+      "onPlay": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается один раз при начале воспроизведения. При смене src может вызваться снова."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      }
+    },
+    "relatedTypes": {
+      "MediaPosition": {
+        "kind": "union",
+        "values": [
+          "left",
+          "right"
+        ],
+        "own": true
+      },
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionContentButton": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Ссылка. Если задана, кнопка рендерится как `<a>`."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст кнопки."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика."
+          }
+        },
+        "own": true
+      },
+      "SectionMediaContent": {
+        "kind": "alias",
+        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
+          }
+        },
+        "own": false
+      },
+      "VideoPlayerProps": {
+        "kind": "interface",
+        "props": {
+          "autoPlay": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Автоматический запуск без звука, если разрешён браузером."
+          },
+          "controls": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Показать управление и кнопку Play. По умолчанию `true`."
+          },
+          "loop": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Повторять видео."
+          },
+          "muted": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключить звук."
+          },
+          "poster": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Обложка перед началом воспроизведения."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "URL файла MP4, плейлиста HLS, ролика YouTube или Rutube."
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "SectionContentLayout": {
+    "displayName": "SectionContentLayout",
+    "propsTypeName": null,
+    "description": "Раскладка секций `SectionContent*` (Figma `sectionContentContent`): медиа и колонка с текстом и кнопкой\n(`sectionContentType`). На desktop — в ряд, сторона медиа по `mediaPosition`; на tablet и mobile —\nколонка над медиа. Колонка в DOM всегда первая: порядок чтения не зависит от стороны медиа.",
+    "props": {
+      "button": {
+        "type": "SectionContentButton",
+        "required": false,
+        "description": "Кнопка под текстом."
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Текстовый блок."
+      },
+      "media": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Медиа."
+      },
+      "mediaPosition": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "left",
+          "right"
+        ],
+        "description": "Сторона медиа на desktop."
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "list",
+          "tabs",
+          "titleDescription"
+        ],
+        "description": "Тип текстового блока: от него зависят ширина колонки и ширина кнопки."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "SectionContentList": {
+    "displayName": "SectionContentList",
+    "propsTypeName": "SectionContentListProps",
+    "description": "Список пунктов рядом с изображением или видео.",
+    "props": {
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "itemTitleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "defaultValue": "h3",
+        "description": "Тег заголовков пунктов списка. По умолчанию `h3`.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      },
+      "items": {
+        "type": "SectionContentListItem[]",
+        "required": true,
+        "description": "Пункты списка рядом с медиа.",
+        "typeRefs": [
+          "SectionContentListItem"
+        ]
+      },
+      "media": {
+        "type": "SectionMediaContent",
+        "required": true,
+        "description": "Изображение или видео 16:9 рядом с текстом.",
+        "typeRefs": [
+          "SectionMediaContent",
+          "VideoPlayerProps"
+        ]
+      },
+      "mediaPosition": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "left",
+          "right"
+        ],
+        "defaultValue": "left",
+        "description": "Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом.",
+        "typeRefs": [
+          "MediaPosition"
+        ]
+      },
+      "onError": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается при ошибке загрузки или воспроизведения видео."
+      },
+      "onPlay": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается один раз при начале воспроизведения. При смене src может вызваться снова."
+      }
+    },
+    "relatedTypes": {
+      "MediaPosition": {
+        "kind": "union",
+        "values": [
+          "left",
+          "right"
+        ],
+        "own": true
+      },
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionContentListItem": {
+        "kind": "interface",
+        "props": {
+          "description": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Описание пункта. Строка — HTML из CMS: рендерится через `RichText` из `@ds/site-rich-text`, который очищает\nразметку от XSS. `ReactNode` рендерится как есть."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Заголовок пункта: простой текст, HTML не разбирается. Тег — `itemTitleTag` секции."
+          }
+        },
+        "own": true
+      },
+      "SectionMediaContent": {
+        "kind": "alias",
+        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
+          }
+        },
+        "own": false
+      },
+      "VideoPlayerProps": {
+        "kind": "interface",
+        "props": {
+          "autoPlay": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Автоматический запуск без звука, если разрешён браузером."
+          },
+          "controls": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Показать управление и кнопку Play. По умолчанию `true`."
+          },
+          "loop": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Повторять видео."
+          },
+          "muted": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключить звук."
+          },
+          "poster": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Обложка перед началом воспроизведения."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "URL файла MP4, плейлиста HLS, ролика YouTube или Rutube."
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "SectionContentTabs": {
+    "displayName": "SectionContentTabs",
+    "propsTypeName": "SectionContentTabsProps",
+    "description": "Вкладки с медиа выбранной вкладки.",
+    "props": {
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "button": {
+        "type": "SectionContentButton",
+        "required": false,
+        "description": "Кнопка действия под текстом (Figma `showButton`).",
+        "typeRefs": [
+          "SectionContentButton"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false,
+        "description": "Изначально выбранная вкладка (uncontrolled). По умолчанию — первая доступная."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "items": {
+        "type": "SectionContentTab[]",
+        "required": true,
+        "description": "Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную.\nПустой список — секция без вкладок, медиа и кнопки.",
+        "typeRefs": [
+          "SectionContentTab"
+        ]
+      },
+      "mediaPosition": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "left",
+          "right"
+        ],
+        "defaultValue": "left",
+        "description": "Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом.",
+        "typeRefs": [
+          "MediaPosition"
+        ]
+      },
+      "onChange": {
+        "type": "((value: string) => void)",
+        "required": false,
+        "description": "Колбэк выбора вкладки: значение `value` выбранного элемента `items`."
+      },
+      "onError": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается при ошибке загрузки или воспроизведения видео."
+      },
+      "onPlay": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается один раз при начале воспроизведения. При смене src может вызваться снова."
+      },
+      "value": {
+        "type": "string",
+        "required": false,
+        "description": "Выбранная вкладка (controlled)."
+      }
+    },
+    "relatedTypes": {
+      "MediaPosition": {
+        "kind": "union",
+        "values": [
+          "left",
+          "right"
+        ],
+        "own": true
+      },
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionContentButton": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Ссылка. Если задана, кнопка рендерится как `<a>`."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст кнопки."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика."
+          }
+        },
+        "own": true
+      },
+      "SectionContentTab": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Вкладка недоступна для выбора."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст вкладки."
+          },
+          "media": {
+            "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: \"image\"; }) | (VideoPlayerProps & { type: \"video\"; })",
+            "required": true,
+            "description": "Изображение или видео вкладки: показывается рядом с вкладками, пока она выбрана.",
+            "typeRefs": [
+              "SectionMediaContent",
+              "VideoPlayerProps"
+            ]
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика по вкладке."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Значение вкладки."
+          }
+        },
+        "own": true
+      },
+      "SectionMediaContent": {
+        "kind": "alias",
+        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
+        "own": true
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
+          }
+        },
+        "own": false
+      },
+      "VideoPlayerProps": {
+        "kind": "interface",
+        "props": {
+          "autoPlay": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Автоматический запуск без звука, если разрешён браузером."
+          },
+          "controls": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Показать управление и кнопку Play. По умолчанию `true`."
+          },
+          "loop": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Повторять видео."
+          },
+          "muted": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключить звук."
+          },
+          "poster": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Обложка перед началом воспроизведения."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "URL файла MP4, плейлиста HLS, ролика YouTube или Rutube."
           }
         },
         "own": false

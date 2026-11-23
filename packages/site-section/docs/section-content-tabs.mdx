@@ -1,0 +1,126 @@
+---
+title: SectionContentTabs
+package: '@ds/site-section'
+description: Секция сайта со вкладками. У каждой вкладки своё изображение или видео.
+order: 4
+---
+
+import { ContentTabs } from '../demos/examples/ContentTabs';
+import ContentTabsSrc from '../demos/examples/ContentTabs.tsx?raw';
+import { ContentTabsControlled } from '../demos/examples/ContentTabsControlled';
+import ContentTabsControlledSrc from '../demos/examples/ContentTabsControlled.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteSectionDoc from './props.json';
+
+# SectionContentTabs
+
+Вкладки `TabsSegmented` из `@ds/site-tabs-segmented` и кнопка. Рядом — медиа выбранной вкладки: у каждой вкладки своё изображение или видео. Кнопка, `mediaPosition` и раскладка — как у [SectionContent](/components/site-section/section-content/).
+
+## Когда использовать
+
+- Несколько сценариев одного продукта, каждый со своей иллюстрацией или видео.
+
+Когда **не** нужен:
+
+- Иллюстрация общая для всех пунктов:
+  - используйте `SectionContentList`.
+- Вкладки переключают содержимое всей секции (карточки, каталог):
+  - используйте `SectionBasic` с `tabBarItems`.
+
+## Анатомия
+
+- Вкладки — `items`, `TabsSegmented`. Пункт:
+  - `value`, `label`, `disabled`, `onClick`, `data-test-id` — как у вкладки `TabsSegmented`;
+  - `media` — изображение или видео вкладки.
+- Кнопка — `button`, под вкладками.
+- Медиа выбранной вкладки — в панели `role="tabpanel"`, подписанной названием вкладки. Вкладки ссылаются на панель через `aria-controls`. При смене вкладки плеер создаётся заново: воспроизведение одной вкладки не переходит на другую.
+
+Чтобы подписать группу вкладок, передайте секции `aria-label` или `aria-labelledby`.
+
+### Выбор вкладки
+
+- Без `value` выбор хранится внутри секции. Изначально — `defaultValue` или первая доступная вкладка.
+- С `value` и `onChange` выбор управляется снаружи, например из параметра URL `?tab=data`.
+
+Если выбранного значения нет среди `items` (вкладки пришли позже, сменились или в URL неизвестное значение), выбрана первая доступная вкладка. При перестановке пунктов секция сохраняет выбор по `value`. При пустом `items` остаётся только контейнер секции.
+
+### MediaPosition (default `left`)
+
+- `left` — медиа слева, вкладки справа.
+- `right` — медиа справа, вкладки слева.
+
+На tablet и mobile медиа всегда под вкладками.
+
+### Media.type (у каждой вкладки)
+
+- `image` — изображение с обязательным `alt`.
+- `video` — видео с обложкой `poster`, события `onPlay` и `onError`.
+
+Поля — как у [SectionContent](/components/site-section/section-content/).
+
+### Button
+
+Кнопка `filled` / `primary` размера `l` под вкладками (Figma `showButton`). С `href` рендерится как `<a>`. Без `button` кнопки нет. Ширина по содержимому на всех раскладках.
+
+### Container (обязательный)
+
+- `new` — целевая геометрия макета.
+- `old` — совместимость со страницами до редизайна.
+
+### Фоны
+
+- `background` — внешний слой во всю ширину экрана: тема и заливка.
+- `containerBackground` — блок по ширине `container`: тема и заливка (default — подложка `neutralBackground`).
+
+Значения и сценарии — в разделе «Фоны» [SectionBasic](/components/site-section/).
+
+## Адаптивность
+
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`). Расположение медиа — как у `SectionContent`. Отличия:
+
+- На desktop и desktopSmall вкладки размера `l` образуют вертикальную колонку шириной 320 px. Стрелки вверх и вниз перемещают фокус.
+- На tablet и mobile вкладки размера `m` образуют горизонтальный ряд. Если вкладки занимают больше доступной ширины, ряд прокручивается. Стрелки влево и вправо перемещают фокус.
+- Ширина кнопки определяется её содержимым.
+
+<StorybookEmbed storyId='site-section-sectioncontenttabs--visual-matrix' height={600} />
+
+## Установка
+
+```bash
+pnpm add @ds/site-section
+```
+
+```ts
+import { SectionContentTabs } from '@ds/site-section';
+```
+
+## Примеры использования
+
+<Example title='Медиа у каждой вкладки' description='items[].media: изображение и видео' code={ContentTabsSrc}>
+  <ContentTabs client:visible />
+</Example>
+
+<Example title='Вкладка снаружи' description='value и onChange' code={ContentTabsControlledSrc}>
+  <ContentTabsControlled client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={siteSectionDoc.SectionContentTabs} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectioncontenttabs--playground' height={720} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-content-tabs')} />
+
+## Смотри также
+
+- [SectionContent](/components/site-section/section-content/) — абзац текста рядом с медиа.
+- [SectionContentList](/components/site-section/section-content-list/) — список пунктов рядом с медиа.

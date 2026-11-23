@@ -1,0 +1,119 @@
+import { expect, test } from '#playwright-tooling/fixtures';
+
+import { buildStoryOptions, ROOT_TEST_ID, tabTestId, TEST_IDS } from './helpers';
+
+test.describe('SectionContentTabs — rendering', () => {
+  for (const [layoutType, width, size, orientation] of [
+    ['desktop', 1440, 'l', 'vertical'],
+    ['desktopSmall', 1024, 'l', 'vertical'],
+    ['tablet', 768, 'm', 'horizontal'],
+    ['mobile', 360, 'm', 'horizontal'],
+  ] as const) {
+    test(`${orientation} tabs on ${layoutType}`, async ({ page, gotoStory, getByTestId }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await gotoStory({ ...buildStoryOptions(), globals: { layoutType } });
+
+      const tabs = getByTestId(TEST_IDS.contentTabs);
+      await expect(tabs).toHaveAttribute('aria-orientation', orientation);
+      await expect(tabs).toHaveAttribute('data-size', size);
+      await expect(tabs).toHaveCSS('flex-direction', orientation === 'vertical' ? 'column' : 'row');
+      if (orientation === 'horizontal') {
+        await expect(tabs).toHaveCSS('flex-wrap', 'nowrap');
+        await expect(tabs).toHaveCSS('overflow-x', 'auto');
+      }
+
+      if (layoutType === 'mobile') {
+        await getByTestId(tabTestId('infrastructure')).focus();
+        await page.keyboard.press('End');
+        await expect(getByTestId(tabTestId('ai'))).toBeFocused();
+        await expect.poll(() => tabs.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+      }
+    });
+  }
+
+  test('preserves the selected media when items arrive and are reordered', async ({
+    gotoStory,
+    getByTestId,
+    setStoryArgs,
+  }) => {
+    await gotoStory(buildStoryOptions());
+    const panel = getByTestId(TEST_IDS.contentTabPanel);
+    const src = await getByTestId(TEST_IDS.image).getAttribute('src');
+    const media = { type: 'image', src, alt: '' };
+    const first = { value: 'a', label: 'A', media };
+    const second = { value: 'b', label: 'B', media };
+    await setStoryArgs({ items: [] });
+    await expect(panel).toHaveCount(0);
+    await setStoryArgs({ items: [first, second] });
+    await expect(panel).toHaveAccessibleName('A');
+    await setStoryArgs({ items: [second, first] });
+    await expect(getByTestId(TEST_IDS.contentTabs).getByRole('tab').first()).toHaveText('B');
+    await expect(panel).toHaveAccessibleName('A');
+    await setStoryArgs({ items: [second] });
+    await expect(panel).toHaveAccessibleName('B');
+    await setStoryArgs({ items: [first, second] });
+    await expect(getByTestId(TEST_IDS.contentTabs).getByRole('tab').first()).toHaveText('A');
+    await expect(panel).toHaveAccessibleName('B');
+  });
+
+  test('renders tabs and panel, propagates props', async ({ gotoStory, getByTestId, setStoryArgs }) => {
+    await gotoStory(buildStoryOptions());
+    const panel = getByTestId(TEST_IDS.contentTabPanel);
+
+    await test.step('renders the section without a SectionBasic heading', async () => {
+      await expect(getByTestId(ROOT_TEST_ID)).toBeVisible();
+      await setStoryArgs({ title: 'Legacy title', description: 'Legacy description' });
+      await expect(getByTestId(TEST_IDS.sectionTitle)).toHaveCount(0);
+    });
+
+    await test.step('named tablist, first tab selected', async () => {
+      const tabs = getByTestId(TEST_IDS.contentTabs);
+      await expect(tabs).toHaveAccessibleName(/.+/);
+      await setStoryArgs({ 'aria-label': 'Сервисы' });
+      await expect(tabs).toHaveAccessibleName('Сервисы');
+      await expect(getByTestId(ROOT_TEST_ID)).toHaveAccessibleName('Сервисы');
+      await expect(getByTestId(tabTestId('infrastructure'))).toHaveAttribute('aria-selected', 'true');
+    });
+
+    await test.step('tab panel: role, label, linked to tabs', async () => {
+      await expect(panel).toHaveAttribute('role', 'tabpanel');
+      await expect(panel).toHaveAttribute('aria-label', 'Создание инфраструктуры');
+
+      const panelId = await panel.getAttribute('id');
+      expect(panelId).toBeTruthy();
+      await expect(getByTestId(tabTestId('data'))).toHaveAttribute('aria-controls', panelId ?? '');
+    });
+
+    await test.step('media and button', async () => {
+      await expect(getByTestId(TEST_IDS.media)).toBeVisible();
+      await expect(getByTestId(TEST_IDS.actionButton)).toBeVisible();
+    });
+
+    // Сценарий `/services?tab=ai`: выбранная вкладка приходит снаружи.
+    await test.step('value selects the tab and labels the panel', async () => {
+      await setStoryArgs({ value: 'ai' });
+      await expect(getByTestId(tabTestId('ai'))).toHaveAttribute('aria-selected', 'true');
+      await expect(panel).toHaveAttribute('aria-label', 'Искусственный интеллект');
+    });
+
+    await test.step('unknown value falls back to the first available tab', async () => {
+      await setStoryArgs({ value: 'unknown' });
+      await expect(getByTestId(tabTestId('infrastructure'))).toHaveAttribute('aria-selected', 'true');
+      await expect(panel).toHaveAttribute('aria-label', 'Создание инфраструктуры');
+    });
+
+    for (const mediaPosition of ['left', 'right']) {
+      await test.step(`mediaPosition=${mediaPosition}`, async () => {
+        await setStoryArgs({ mediaPosition });
+        await expect(getByTestId(TEST_IDS.contentLayout)).toHaveAttribute('data-media-position', mediaPosition);
+      });
+    }
+
+    await test.step('empty items: no tabs, panel and button', async () => {
+      await setStoryArgs({ items: [] });
+      await expect(getByTestId(TEST_IDS.contentTabs)).toHaveCount(0);
+      await expect(panel).toHaveCount(0);
+      await expect(getByTestId(TEST_IDS.actionButton)).toHaveCount(0);
+    });
+  });
+});
