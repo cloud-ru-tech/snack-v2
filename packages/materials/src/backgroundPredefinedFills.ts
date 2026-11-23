@@ -36,6 +36,7 @@ const L = LEVEL;
 export const BACKGROUND_PREDEFINED_FILL = {
   Transparent: 'transparent',
   DecorTransparent: 'decorTransparent',
+  NeutralBackground: 'neutralBackground',
   PrimaryBackground: 'primaryBackground',
   NeutralBackground1Level: 'neutralBackground1Level',
   RedBackground: 'redBackground',
@@ -55,6 +56,7 @@ export const BACKGROUND_PREDEFINED_FILL_ACRYLIC: Record<
 > = {
   transparent: { appearance: A.Transparent, level: L.Default },
   decorTransparent: { appearance: A.DecorTransparent, level: L.Default },
+  neutralBackground: { appearance: A.Neutral, level: L.Default },
   primaryBackground: { appearance: A.Primary, level: L.Default },
   neutralBackground1Level: { appearance: A.Neutral, level: L.FirstLevel },
   redBackground: { appearance: A.Red, level: L.Default },

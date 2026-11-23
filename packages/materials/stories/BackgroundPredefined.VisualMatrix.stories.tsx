@@ -18,10 +18,11 @@ const FILLS_THEME_COLOR: BackgroundPredefinedFill[] = [
   BACKGROUND_PREDEFINED_FILL.PinkBackground,
 ];
 
-/** Transparent, decorTransparent, primary, neutral 1Level. */
+/** Transparent, decorTransparent, neutral, primary, neutral 1Level. */
 const FILLS_OTHER: BackgroundPredefinedFill[] = [
   BACKGROUND_PREDEFINED_FILL.Transparent,
   BACKGROUND_PREDEFINED_FILL.DecorTransparent,
+  BACKGROUND_PREDEFINED_FILL.NeutralBackground,
   BACKGROUND_PREDEFINED_FILL.PrimaryBackground,
   BACKGROUND_PREDEFINED_FILL.NeutralBackground1Level,
 ];

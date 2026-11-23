@@ -127,7 +127,7 @@ export function BackgroundPalette() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `backgroundPredefined` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | `neutralBackground1Level` | Слой backgroundPredefined + acrylic (см. `BACKGROUND_PREDEFINED_FILL` в `@ds/materials`). <br/> Задаёт палитру подложки: цвета, `transparent` и `decorTransparent`. <br/> По умолчанию `material/neutralBackground1Level`. |
+| `backgroundPredefined` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | `neutralBackground1Level` | Слой backgroundPredefined + acrylic (см. `BACKGROUND_PREDEFINED_FILL` в `@ds/materials`). <br/> Задаёт палитру подложки: цвета, `transparent` и `decorTransparent`. <br/> По умолчанию `material/neutralBackground1Level`. |
 | `children` | `ReactNode` | — | Содержимое |
 | `contentClassName` | `string` | — | Класс на внутренний слот содержимого (`.content`). Block — подложка, а не layout-контейнер <br/> (`display: block`); раскладку контента задаёт потребитель. Этот проп даёт управлять слотом <br/> содержимого напрямую — напр. растянуть его по высоте блока (`flex`/`height`), когда корень <br/> блока сделан flex-контейнером через `className`. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
