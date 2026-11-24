@@ -322,6 +322,7 @@ export function OldContainer() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `className` | `string \| undefined` | — | CSS-класс кнопки. |
 | `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
@@ -505,6 +506,7 @@ export function OldContainer() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `className` | `string \| undefined` | — | CSS-класс кнопки. |
 | `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
@@ -692,6 +694,7 @@ export function TableOldContainer() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `className` | `string \| undefined` | — | CSS-класс кнопки. |
 | `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
@@ -1844,6 +1847,7 @@ export function Benefits() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `className` | `string \| undefined` | — | CSS-класс кнопки. |
 | `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
@@ -2027,6 +2031,162 @@ export function PersonalManager() {
 | mobile       | Фото под текстом и тегами | Одна колонка, сначала элементы с `priority`    | Внизу, размер `xs` |
 
 Размеры CTA передаются через `layoutPresets` существующего компонента. Длинные тексты увеличивают высоту карточек.
+
+## SectionCardsBenefitsPromo
+
+Секция преимуществ с промокарточками.
+
+Секция преимуществ по макету `sectionCardsBenefitsPromo`: заголовок и сетка карточек с иконками. На desktop и tablet — три колонки с зазором 2px, на mobile — одна колонка.
+
+#### Преимущества
+
+```tsx
+import { AiAssistantSVG, CloudChartSVG, ShieldDatacenterSVG } from '@ds/icons/interface/web';
+import { SectionCardsBenefitsPromo } from '@ds/site-section';
+
+const ITEMS = [
+  {
+    icon: AiAssistantSVG,
+    title: 'Персональный ИИ-помощник',
+    description: 'Поможет с повседневными задачами в облаке',
+    link: '#assistant',
+  },
+  {
+    icon: CloudChartSVG,
+    title: '130+ сервисов',
+    description: 'От размещения сайта до запуска ML-моделей',
+    link: '#services',
+  },
+  {
+    icon: ShieldDatacenterSVG,
+    title: 'Защищенные ЦОД',
+    description: 'Надёжная инфраструктура для ваших данных',
+    link: '#security',
+  },
+];
+
+export function SectionCardsBenefitsPromoDemo() {
+  return <SectionCardsBenefitsPromo title='Почему нас выбирают' items={ITEMS} />;
+}
+```
+
+### Props
+
+**SectionCardsBenefitsPromoProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции. По умолчанию new. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `defaultTabBarValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `filterItems` | `CustomOptionProps` \| `DroplistAdaptiveProps` \| `DroplistListProps` \| `DroplistMobileSlots` \| `EmptyState` \| `FieldSelectDecoratorProps` \| `FieldSelectProps` \| `PublicListContextType` \| `ScrollProps` \| `SelectionState` | — | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `itemTitleTag` | `"h3"` \| `"h4"` \| `"h5"` \| `"h6"` | `h3` | HTML-тег заголовков карточек. По умолчанию h3. |
+| `items` | `SectionCardsBenefitsPromoItem` | — | Карточки в порядке отображения. При пустом списке сетка скрыта. |
+| `moreButton` | `SectionMoreButton` | — | Кнопка «Показать еще» в футере. |
+| `onTabBarChange` | `((value: string) => void)` | — | Колбэк выбора вкладки: значение `value` выбранного элемента `tabBarItems`. |
+| `pagination` | `PaginationProps` | — | Пагинация в футере. |
+| `tabBarItems` | `TabsSegmentedItem` | — | Вкладки под заголовком. Без `tabBarValue` / `defaultTabBarValue` изначально выбрана первая доступная. |
+| `tabBarValue` | `string` | — | Выбранная вкладка (controlled), например из параметра URL `?tab=ai`. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+| `titleType` | `"centered"` \| `"descriptionRight"` \| `"descriptionUnderTitle"` \| `"small"` | — | Раскладка заголовка. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+**SectionCardsBenefitsPromoItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `string \| undefined` | — | Адрес фонового изображения, которое появляется при наведении или фокусе. Если не задан, используется стандартный узор. |
+| `className` | `string \| undefined` | — | CSS-класс карточки. |
+| `data-test-id` | `string \| undefined` | — |  |
+| `description` | `string` | — | Текст под заголовком с поддержкой HTML и ссылок. У статичных карточек виден сразу. У карточек с действием на компьютере раскрывается при наведении или фокусе, на планшете и телефоне виден сразу. |
+| `disabled` | `boolean \| undefined` | — | Запрещает переход по ссылкам и вызов onClick. |
+| `icon` | `IconImage` \| `IconSource` | — | Иконка карточки. Принимает JSX, компонент иконки, URL или объект изображения с полями src и alt. |
+| `link` | `string \| undefined` | — | Адрес страницы, на которую ведёт карточка. Ссылки внутри description работают отдельно. |
+| `onClick` | `((event: MouseEvent<HTMLDivElement \| HTMLAnchorElement>) => void) \| undefined` | — | Вызывается при клике по карточке или её основной ссылке. Ссылки внутри description его не вызывают. Переход можно отменить через event.preventDefault(). |
+| `title` | `string` | — | Заголовок карточки. |
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionMoreButton**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string \| undefined` | — | CSS-класс кнопки. |
+| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
+| `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
+| `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+
+### Замена прежнего компонента
+
+Замените импорт из `src/components/SectionCardsBenefitsPromo` на `@ds/site-section`. Пропсы `title`, `id`, `items` и поля карточек `icon`, `title`, `description`, `link`, `background`, `onClick` сохраняются. Обязателен только `items`.
+
+`icon` принимает React-элемент, компонент иконки, URL или объект изображения с полями `src` и `alt`. Компоненты иконок, использовавшиеся во frontend, можно передавать без изменений. Строковые имена из локального реестра frontend нужно разрешать в иконку в приложении; UI-пакет не зависит от его реестра.
+
+Передайте прежний `subtitle` в `description` секции. По умолчанию подпись выводится под заголовком. Поле `items[].description` поддерживает HTML-разметку, в том числе ссылки. `link` задаёт переход по карточке; ссылки внутри описания работают независимо. `onClick` установлен на основной ссылке при наличии `link`, иначе — на карточке. Обработчик получает React `MouseEvent`: `currentTarget` — ссылка или карточка соответственно, `preventDefault()` отменяет переход. Для карточки с onClick без ссылки поддерживаются Enter и пробел. Статичная карточка без действия не включается в Tab-порядок. Аналитика и маршрутизация остаются в приложении.
+
+На странице «О компании» прежняя обёртка сама добавляла обработчик к карточкам со ссылкой. При замене обёртки передайте обработчик через `items[].onClick`. Хук приложения отправит событие `analytics.clicks` с прежним идентификатором карточки и вызовет `router.push` для внутреннего перехода. Ссылки на телефон и почту в описании сохранят своё действие.
+
+```tsx
+'use client';
+
+import { SectionCardsBenefitsPromo, type SectionCardsBenefitsPromoProps } from '@ds/site-section';
+import { useGetLinkClickHandler } from 'src/hooks/useGetLinkClickHandler';
+
+export function AboutBenefits({ items, ...props }: SectionCardsBenefitsPromoProps) {
+  const getLinkClickHandler = useGetLinkClickHandler();
+  const cards = items.map(item => {
+    if (!item.link || item.onClick) return item;
+
+    return {
+      ...item,
+      onClick: getLinkClickHandler(item.link, {
+        clickContent: 'card',
+        clickZoneCategory: 'site-body',
+        uniqueId: `benefits-card-promo-${item.title}`,
+      }),
+    };
+  });
+
+  return <SectionCardsBenefitsPromo {...props} items={cards} />;
+}
+```
+
+Добавлен необязательный `moreButton` в формате `SectionBasic`: `label`, `href`, `onClick`, `data-test-id`. Без него кнопка не отображается; список не обрезается автоматически.
+
+### Типографика и компоненты
+
+Каркас — `SectionBasic`, заголовочный блок — `SectionTitle`, кнопка футера — `Button`, изображения — `SiteImage`. Типографика названия и описания карточки задаётся в SCSS через `composite-var`; HTML описания очищается через `RichText`. Заголовок секции по умолчанию использует `h2`, заголовки карточек — `h3`. Для вложенной секции задайте уровни через `titleTag` и `itemTitleTag`.
+
+Поддерживаются `className`, `data-*` и ARIA-атрибуты секции и элементов `items`. `disabled` отключает действие карточки и ссылки в описании. Текст описания доступен скринридеру. `icon` поддерживает компоненты memo/forwardRef и иконки внутри Fragment.
+
+На desktop заголовок карточки использует `thin/headline/s`, описание — `thin/body/m` (16/24 при плотности comfort). На tablet/mobile — `thin/title/l` и `thin/body/m`. Размеры следуют платформе и плотности темы.
+
+### Раскладка и тема
+
+Компонент получает `layoutType` из `AdaptiveProvider`, новые обязательные пропсы не добавляются. В прежнем компоненте на tablet было две колонки, в новом макете — три. На desktop и desktopSmall обычная высота карточки — 312 px. Если заголовку нужно больше места, карточка растёт по высоте. Длинное описание можно прокрутить внутри карточки. На tablet и mobile высота зависит от содержимого.
+
+Внешний фон секции следует цветовой схеме страницы. По умолчанию контейнер с заголовком, карточками и кнопкой использует тёмную схему. Её можно изменить через `containerBackground.theme`. Плотность наследуется от страницы.
+
+### Состояния карточек
+
+У статичных карточек описание видно сразу на всех экранах. У карточек со ссылкой или обработчиком на desktop описание появляется при наведении или фокусе с клавиатуры, на tablet и mobile видно постоянно. Скрытое описание доступно скринридеру, а основная ссылка связана с ним через `aria-describedby`. Паттерн, иконка и заголовок плавно меняются через SCSS. В `background` можно передать собственный паттерн; без него используется ячейка паттерна из Figma в цветах текущей темы. Фокус обведён акцентной рамкой, при нажатии появляется слой состояния. Фоновое изображение выводится через `SiteImage`.
 
 ## SectionLeading
 

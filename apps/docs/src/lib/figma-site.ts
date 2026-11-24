@@ -13,6 +13,7 @@ export const SITE_FIGMA_NODES = {
   'site-card-feature': { ...SITE, nodeId: '5565-924' },
   'site-cta-accent-card': { ...SITE, nodeId: '2136-6230' },
   'site-section': {
+    'section-cards-benefits-promo': { ...SITE, nodeId: '4376-83982' },
     'section-catalog-block': { ...SITE, nodeId: '3492-72429' },
     'section-products': { ...SITE, nodeId: '3652-13402' },
     'section-personal-manager': { ...SITE, nodeId: '2665-4576' },

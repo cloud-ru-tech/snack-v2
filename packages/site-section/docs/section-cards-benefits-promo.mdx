@@ -1,0 +1,90 @@
+---
+title: SectionCardsBenefitsPromo
+package: '@ds/site-section'
+description: Секция преимуществ с промокарточками.
+order: 10
+---
+
+import { SectionCardsBenefitsPromoDemo } from '../demos/examples/SectionCardsBenefitsPromo';
+import DemoSrc from '../demos/examples/SectionCardsBenefitsPromo.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# SectionCardsBenefitsPromo
+
+Секция преимуществ по макету `sectionCardsBenefitsPromo`: заголовок и сетка карточек с иконками. На desktop и tablet — три колонки с зазором 2px, на mobile — одна колонка.
+
+<Example title='Преимущества' code={DemoSrc}>
+  <SectionCardsBenefitsPromoDemo client:visible />
+</Example>
+
+## Замена прежнего компонента
+
+Замените импорт из `src/components/SectionCardsBenefitsPromo` на `@ds/site-section`. Пропсы `title`, `id`, `items` и поля карточек `icon`, `title`, `description`, `link`, `background`, `onClick` сохраняются. Обязателен только `items`.
+
+`icon` принимает React-элемент, компонент иконки, URL или объект изображения с полями `src` и `alt`. Компоненты иконок, использовавшиеся во frontend, можно передавать без изменений. Строковые имена из локального реестра frontend нужно разрешать в иконку в приложении; UI-пакет не зависит от его реестра.
+
+Передайте прежний `subtitle` в `description` секции. По умолчанию подпись выводится под заголовком. Поле `items[].description` поддерживает HTML-разметку, в том числе ссылки. `link` задаёт переход по карточке; ссылки внутри описания работают независимо. `onClick` установлен на основной ссылке при наличии `link`, иначе — на карточке. Обработчик получает React `MouseEvent`: `currentTarget` — ссылка или карточка соответственно, `preventDefault()` отменяет переход. Для карточки с onClick без ссылки поддерживаются Enter и пробел. Статичная карточка без действия не включается в Tab-порядок. Аналитика и маршрутизация остаются в приложении.
+
+На странице «О компании» прежняя обёртка сама добавляла обработчик к карточкам со ссылкой. При замене обёртки передайте обработчик через `items[].onClick`. Хук приложения отправит событие `analytics.clicks` с прежним идентификатором карточки и вызовет `router.push` для внутреннего перехода. Ссылки на телефон и почту в описании сохранят своё действие.
+
+```tsx
+'use client';
+
+import { SectionCardsBenefitsPromo, type SectionCardsBenefitsPromoProps } from '@ds/site-section';
+import { useGetLinkClickHandler } from 'src/hooks/useGetLinkClickHandler';
+
+export function AboutBenefits({ items, ...props }: SectionCardsBenefitsPromoProps) {
+  const getLinkClickHandler = useGetLinkClickHandler();
+  const cards = items.map(item => {
+    if (!item.link || item.onClick) return item;
+
+    return {
+      ...item,
+      onClick: getLinkClickHandler(item.link, {
+        clickContent: 'card',
+        clickZoneCategory: 'site-body',
+        uniqueId: `benefits-card-promo-${item.title}`,
+      }),
+    };
+  });
+
+  return <SectionCardsBenefitsPromo {...props} items={cards} />;
+}
+```
+
+Добавлен необязательный `moreButton` в формате `SectionBasic`: `label`, `href`, `onClick`, `data-test-id`. Без него кнопка не отображается; список не обрезается автоматически.
+
+## Типографика и компоненты
+
+Каркас — `SectionBasic`, заголовочный блок — `SectionTitle`, кнопка футера — `Button`, изображения — `SiteImage`. Типографика названия и описания карточки задаётся в SCSS через `composite-var`; HTML описания очищается через `RichText`. Заголовок секции по умолчанию использует `h2`, заголовки карточек — `h3`. Для вложенной секции задайте уровни через `titleTag` и `itemTitleTag`.
+
+Поддерживаются `className`, `data-*` и ARIA-атрибуты секции и элементов `items`. `disabled` отключает действие карточки и ссылки в описании. Текст описания доступен скринридеру. `icon` поддерживает компоненты memo/forwardRef и иконки внутри Fragment.
+
+На desktop заголовок карточки использует `thin/headline/s`, описание — `thin/body/m` (16/24 при плотности comfort). На tablet/mobile — `thin/title/l` и `thin/body/m`. Размеры следуют платформе и плотности темы.
+
+## Раскладка и тема
+
+Компонент получает `layoutType` из `AdaptiveProvider`, новые обязательные пропсы не добавляются. В прежнем компоненте на tablet было две колонки, в новом макете — три. На desktop и desktopSmall обычная высота карточки — 312 px. Если заголовку нужно больше места, карточка растёт по высоте. Длинное описание можно прокрутить внутри карточки. На tablet и mobile высота зависит от содержимого.
+
+Внешний фон секции следует цветовой схеме страницы. По умолчанию контейнер с заголовком, карточками и кнопкой использует тёмную схему. Её можно изменить через `containerBackground.theme`. Плотность наследуется от страницы.
+
+## Состояния карточек
+
+У статичных карточек описание видно сразу на всех экранах. У карточек со ссылкой или обработчиком на desktop описание появляется при наведении или фокусе с клавиатуры, на tablet и mobile видно постоянно. Скрытое описание доступно скринридеру, а основная ссылка связана с ним через `aria-describedby`. Паттерн, иконка и заголовок плавно меняются через SCSS. В `background` можно передать собственный паттерн; без него используется ячейка паттерна из Figma в цветах текущей темы. Фокус обведён акцентной рамкой, при нажатии появляется слой состояния. Фоновое изображение выводится через `SiteImage`.
+
+## Props
+
+<PropsTable data={sectionDoc.SectionCardsBenefitsPromo} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectioncardsbenefitspromo--playground' height={900} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-cards-benefits-promo')} />

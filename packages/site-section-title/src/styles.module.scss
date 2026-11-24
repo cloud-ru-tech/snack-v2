@@ -121,6 +121,13 @@ $layouts: (
   }
 }
 
+.sectionTitle[data-layout-type='desktop'],
+.sectionTitle[data-layout-type='desktopSmall'] {
+  .title {
+    max-width: var(--section-title-max-width, none);
+  }
+}
+
 // Figma: на desktop у descriptionRight заголовок и описание делят ширину поровну, но описание не шире 480
 // (токена такой ширины нет); на широком контейнере остаток отдаётся заголовку.
 .sectionTitle[data-type='descriptionRight'][data-layout-type='desktop'],
@@ -129,10 +136,6 @@ $layouts: (
   .description {
     flex: 1 1 0;
     min-width: 0;
-  }
-
-  .title {
-    max-width: var(--section-title-max-width, none);
   }
 
   .description {

@@ -1,0 +1,16 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.layouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: base.$sn-primitive-dimension-32;
+  align-items: flex-start;
+
+  padding: base.$sn-primitive-dimension-24;
+
+  background-color: base.$sn-theme-color-neutral-background;
+}
+
+.preview {
+  background-color: base.$sn-theme-color-neutral-background;
+}

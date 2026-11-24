@@ -1,0 +1,250 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+$desktop-card-height: 312px;
+
+.title,
+.description {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.card {
+  --benefit-title-color: #{base.$sn-theme-color-available-version-textMain};
+  --benefit-description-color: #{base.$sn-theme-color-available-version-textSecondary};
+  --benefit-pattern-opacity: 0;
+  --benefit-description-rows: 0fr;
+  --benefit-description-opacity: 0;
+  --benefit-description-min-height: 0;
+  --benefit-description-gap: #{base.$sn-primitive-dimension-0};
+
+  position: relative;
+
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+
+  box-sizing: border-box;
+  min-width: 0;
+  height: $desktop-card-height;
+  min-height: min-content;
+  padding: base.$sn-primitive-dimension-24;
+  border-top: base.$sn-primitive-strokeWeight-strokeSemiBold solid base.$sn-theme-color-neutral-text;
+  border-right: base.$sn-primitive-strokeWeight-strokeSemiBold solid base.$sn-theme-color-neutral-text;
+  border-top-right-radius: base.$sn-primitive-dimension-4;
+
+  outline: none;
+
+  &[data-interactive] {
+    cursor: pointer;
+  }
+
+  &:not([data-interactive]) {
+    min-height: $desktop-card-height;
+  }
+
+  &:not([data-interactive]),
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    --benefit-description-rows: 1fr;
+    --benefit-description-opacity: 1;
+    --benefit-description-gap: #{base.$sn-primitive-dimension-8};
+
+    height: auto;
+  }
+
+  &[data-layout-type='tablet'] {
+    min-height: 240px;
+  }
+
+  &[data-layout-type='mobile'] {
+    min-height: 200px;
+    padding: base.$sn-primitive-dimension-16;
+  }
+
+  &:hover:not([data-disabled]),
+  &:focus-visible:not([data-disabled]),
+  &:focus-within:not([data-disabled]) {
+    --benefit-title-color: #{base.$sn-theme-color-primary-accent};
+    --benefit-pattern-opacity: 1;
+    --benefit-description-rows: 1fr;
+    --benefit-description-opacity: 1;
+    --benefit-description-min-height: 1lh;
+    --benefit-description-gap: #{base.$sn-primitive-dimension-8};
+  }
+
+  &:focus-visible:not([data-disabled]),
+  &:focus-within:not([data-disabled]) {
+    border-color: transparent;
+    border-radius: base.$sn-primitive-dimension-4;
+    outline: base.$sn-primitive-strokeWeight-strokeSemiBold solid base.$sn-theme-color-primary-accent;
+    outline-offset: calc(-1 * #{base.$sn-primitive-strokeWeight-strokeSemiBold});
+  }
+
+  &:active:not([data-disabled]) {
+    --benefit-state-color: #{base.$sn-theme-color-material-stateLayer-neutral-onBackground-pressed-filled};
+  }
+
+  &[data-disabled] {
+    --benefit-title-color: #{base.$sn-theme-color-available-version-textDisabled};
+    --benefit-description-color: #{base.$sn-theme-color-available-version-textDisabled};
+
+    cursor: default;
+  }
+}
+
+.pattern {
+  pointer-events: none;
+
+  position: absolute;
+  inset: base.$sn-primitive-dimension-4;
+
+  overflow: hidden;
+
+  opacity: var(--benefit-pattern-opacity);
+
+  transition: opacity 0.3s ease;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background-color: base.$sn-theme-color-available-version-textMain;
+
+    mask-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 .5H43.5V40.5M3.5 40.5L37.5 6.5' stroke='white' stroke-opacity='.12'/%3E%3C/svg%3E");
+    mask-position: top right;
+    mask-size: 44px 44px;
+  }
+
+  &[data-custom]::before {
+    content: none;
+  }
+}
+
+.backgroundImage {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top right;
+}
+
+.stateLayer {
+  pointer-events: none;
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: var(--benefit-state-color, transparent);
+
+  transition: background-color 0.3s ease;
+}
+
+.icon {
+  position: relative;
+
+  width: base.$sn-primitive-dimension-40;
+  height: base.$sn-primitive-dimension-40;
+  margin-bottom: base.$sn-primitive-dimension-24;
+
+  color: var(--benefit-title-color);
+
+  transition: color 0.3s ease;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    width: base.$sn-primitive-dimension-32;
+    height: base.$sn-primitive-dimension-32;
+  }
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.title {
+  align-self: end;
+  color: var(--benefit-title-color);
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+
+  @include base.composite-var(base.$sn-thin, 'headline', 's');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'title', 'l');
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.descriptionReveal {
+  display: grid;
+  grid-template-rows: var(--benefit-description-rows);
+
+  min-height: var(--benefit-description-min-height);
+  margin-top: var(--benefit-description-gap);
+
+  opacity: var(--benefit-description-opacity);
+
+  transition:
+    grid-template-rows 0.3s ease,
+    margin-top 0.3s ease,
+    opacity 0.3s ease;
+
+  @include base.composite-var(base.$sn-thin, 'body', 'm');
+}
+
+.descriptionClip {
+  position: relative;
+  overflow: auto;
+  min-height: 0;
+}
+
+.description {
+  pointer-events: none;
+  position: relative;
+  color: var(--benefit-description-color);
+  overflow-wrap: anywhere;
+}
+
+.descriptionLink {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  color: transparent;
+}
+
+.descriptionContent {
+  position: relative;
+}
+
+.description :global(mark) {
+  color: base.$sn-theme-color-primary-accent;
+  background: transparent;
+}
+
+.description[data-layout-type='tablet'] :global(mark),
+.description[data-layout-type='mobile'] :global(mark) {
+  color: inherit;
+}

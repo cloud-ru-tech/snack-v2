@@ -66,6 +66,8 @@ export type SectionContainerBackground = SectionContainerFill & {
 };
 
 export type SectionMoreButton = {
+  /** CSS-класс кнопки. */
+  className?: string;
   /** Текст кнопки. По умолчанию — «Показать еще» из локали пакета. */
   label?: string;
   /** Ссылка. Если задана, кнопка рендерится как `<a>`. */

@@ -28,6 +28,7 @@ export function SectionFooter({ pagination, moreButton }: SectionFooterProps) {
           view='outline'
           appearance='neutral'
           size='l'
+          className={moreButton.className}
           data-test-id={moreButton['data-test-id'] ?? TEST_IDS.moreButton}
         />
       )}
