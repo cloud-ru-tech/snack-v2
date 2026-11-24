@@ -47,6 +47,8 @@
     "@ds/avatar": "workspace:^",
     "@ds/breadcrumbs": "workspace:^",
     "@ds/button": "workspace:^",
+    "@ds/card": "workspace:^",
+    "@ds/carousel": "workspace:^",
     "@ds/dropdown": "workspace:^",
     "@ds/figma-variables": "workspace:^",
     "@ds/icons": "workspace:^",

@@ -1,0 +1,45 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.viewport {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.viewport[data-swipe] {
+  touch-action: pan-y pinch-zoom;
+}
+
+.pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page {
+  transform: translateX(var(--drag, 0));
+
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: base.$sn-primitive-dimension-4;
+}
+
+.pages[data-single] .page {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page[aria-hidden] {
+  visibility: hidden;
+}
+
+.page[data-preview] {
+  visibility: visible;
+}
+
+.page[data-preview='next'] {
+  transform: translateX(calc(100% + #{base.$sn-primitive-dimension-4} + var(--drag)));
+}
+
+.page[data-preview='previous'] {
+  transform: translateX(calc(-100% - #{base.$sn-primitive-dimension-4} + var(--drag)));
+}

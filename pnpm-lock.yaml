@@ -2587,6 +2587,12 @@ importers:
       '@ds/button':
         specifier: workspace:^
         version: link:../button
+      '@ds/card':
+        specifier: workspace:^
+        version: link:../card
+      '@ds/carousel':
+        specifier: workspace:^
+        version: link:../carousel
       '@ds/dropdown':
         specifier: workspace:^
         version: link:../dropdown

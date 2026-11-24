@@ -1,0 +1,29 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.arrow {
+  --hero-arrow-color: #{base.$sn-theme-color-available-version-textMain};
+
+  flex: none;
+  align-self: stretch;
+
+  width: base.$sn-primitive-dimension-40;
+  min-width: 0;
+
+  transition: background-color 0.3s ease;
+}
+
+.arrow[data-direction] {
+  background-color: base.$sn-theme-color-neutral-background1Level;
+}
+
+.arrow[data-direction]:hover,
+.arrow[data-direction]:focus-visible {
+  --hero-arrow-color: #{base.$sn-theme-color-primary-accent};
+
+  background-color: base.$sn-theme-color-neutral-background2Level;
+}
+
+.icon {
+  color: var(--hero-arrow-color);
+  transition: color 0.3s ease;
+}

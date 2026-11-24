@@ -1,0 +1,169 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.theme {
+  display: contents;
+}
+
+.hero {
+  --hero-backdrop: #{color-mix(
+      in srgb,
+      base.$sn-theme-color-neutral-background1Level 10%,
+      base.$sn-theme-color-forGradient-linear-mask-b
+    )};
+  --hero-fade-stop: 24.176%;
+  --hero-fade-opacity: 72%;
+  --hero-fade: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--hero-backdrop) var(--hero-fade-opacity), transparent) var(--hero-fade-stop),
+    color-mix(in srgb, var(--hero-backdrop) 85%, transparent) 86%,
+    var(--hero-backdrop)
+  );
+  --hero-inset: #{base.$sn-primitive-dimension-48};
+  --hero-stage-gap: #{base.$sn-primitive-dimension-32};
+  --hero-content-width: 1856px;
+
+  isolation: isolate;
+  position: relative;
+
+  container-type: inline-size;
+  overflow: clip;
+  display: flex;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: min(800px, 100svh - var(--hero-header-height, 0px) - #{base.$sn-primitive-dimension-16});
+  padding-bottom: base.$sn-primitive-dimension-16;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  background-color: var(--hero-backdrop);
+}
+
+.hero[data-container='old'] {
+  --hero-inset: #{base.$sn-primitive-dimension-112};
+  --hero-content-width: calc(1216px + 2 * var(--hero-inset));
+}
+
+.hero[data-layout-type='tablet'],
+.hero[data-layout-type='mobile'] {
+  --hero-stage-gap: #{base.$sn-primitive-dimension-24};
+}
+
+.hero[data-layout-type='tablet'] {
+  --hero-inset: #{base.$sn-primitive-dimension-24};
+  --hero-fade-offset: 116px;
+  --hero-fade-stop: 24.906%;
+  --hero-fade-opacity: 68%;
+}
+
+.hero[data-layout-type='tablet'][data-container='old'] {
+  --hero-inset: #{base.$sn-primitive-dimension-40};
+  --hero-content-width: 991px;
+}
+
+.hero[data-layout-type='mobile'] {
+  --hero-inset: #{base.$sn-primitive-dimension-16};
+  --hero-fade-offset: 135px;
+  --hero-fade-stop: 20.635%;
+  --hero-fade-opacity: 78%;
+}
+
+.backdrop {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  container-type: size;
+  overflow: hidden;
+}
+
+.background {
+  position: absolute;
+  top: calc(50% - 161px);
+  left: calc(50% + 31px);
+  transform: translate(-50%, -50%);
+
+  aspect-ratio: 1502 / 1122;
+  width: min(104.31%, 1502px);
+  max-width: none;
+
+  object-fit: cover;
+}
+
+.hero[data-layout-type='tablet'] .background {
+  top: -162px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 145.05%;
+}
+
+.hero[data-layout-type='mobile'] .background {
+  top: -106px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 168.89%;
+}
+
+@container (min-width: 1280px) {
+  .hero[data-layout-type='desktop'] .background {
+    top: auto;
+    bottom: min(0px, calc((100% - 800px) * 0.3));
+    transform: translateX(-50%);
+    width: min(calc(100% + 62px), 1710px);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: auto 0 0;
+
+  display: none;
+
+  height: min(100%, 546px);
+
+  background: var(--hero-fade);
+}
+
+.hero:is([data-layout-type='desktop'], [data-layout-type='desktopSmall'])[data-compact-fade] .overlay {
+  display: block;
+}
+
+@container (max-height: 680px) {
+  .hero:is([data-layout-type='desktop'], [data-layout-type='desktopSmall']) .overlay {
+    display: block;
+  }
+}
+
+.container {
+  isolation: isolate;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--hero-content-width);
+  margin-inline: auto;
+  padding-inline: var(--hero-inset);
+}
+
+.contentFade::before {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--hero-stage-gap) - var(--hero-fade-offset));
+  bottom: calc(-1 * #{base.$sn-primitive-dimension-16});
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100cqw;
+
+  background: var(--hero-fade);
+}

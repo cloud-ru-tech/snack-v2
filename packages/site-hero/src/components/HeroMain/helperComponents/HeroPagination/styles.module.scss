@@ -1,0 +1,77 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: base.$sn-primitive-dimension-4;
+  justify-content: center;
+
+  width: 100%;
+  min-height: base.$sn-primitive-dimension-4;
+}
+
+.item {
+  cursor: pointer;
+
+  position: relative;
+
+  flex: 0 1 70px;
+
+  width: 70px;
+  min-width: 24px;
+  height: 24px;
+  margin: -10px 0;
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+}
+
+.item[data-size='s'] {
+  flex-basis: 45px;
+  width: 45px;
+}
+
+.item:focus-visible {
+  border-radius: base.$sn-primitive-dimension-2;
+  outline: base.$sn-primitive-strokeWeight-strokeSemiBold solid base.$sn-theme-color-primary-accent;
+  outline-offset: base.$sn-primitive-dimension-2;
+}
+
+.track {
+  pointer-events: none;
+
+  position: absolute;
+  inset: 10px 0;
+
+  overflow: hidden;
+
+  border-radius: base.$sn-primitive-dimension-2;
+
+  background: base.$sn-theme-color-available-version-textTertiary;
+}
+
+.fill {
+  transform-origin: left;
+  display: block;
+  height: 100%;
+  background: base.$sn-theme-color-primary-accent;
+}
+
+.fill[data-animated] {
+  animation: fill-progress linear both;
+}
+
+.fill[data-paused] {
+  animation-play-state: paused;
+}
+
+@keyframes fill-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

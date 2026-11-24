@@ -1,0 +1,75 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--hero-stage-gap);
+  overflow-wrap: anywhere;
+}
+
+.stage:is([data-layout-type='desktop'], [data-layout-type='desktopSmall']) :is(.title, .subtitle) {
+  max-width: 1000px;
+}
+
+.title {
+  @include base.composite-var(base.$sn-thin, 'display', 'l');
+
+  margin: 0;
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.stage[data-layout-type='mobile'] .title {
+  @include base.composite-var(base.$sn-thin, 'display', 's');
+}
+
+.subtitle {
+  @include base.composite-var(base.$sn-thin, 'headline', 'm');
+
+  margin: base.$sn-primitive-dimension-16 0 0;
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.stage[data-layout-type='mobile'] .subtitle {
+  @include base.composite-var(base.$sn-thin, 'headline', 's');
+
+  margin-top: base.$sn-primitive-dimension-12;
+}
+
+.actions,
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.actions {
+  gap: base.$sn-primitive-dimension-12;
+  margin-top: base.$sn-primitive-dimension-40;
+}
+
+.stage[data-layout-type='tablet'] .actions,
+.stage[data-layout-type='mobile'] .actions {
+  margin-top: base.$sn-primitive-dimension-24;
+}
+
+.facts {
+  gap: base.$sn-primitive-dimension-24 base.$sn-primitive-dimension-40;
+  margin: base.$sn-primitive-dimension-56 0 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: base.$sn-primitive-dimension-4;
+}
+
+.fact dt {
+  @include base.composite-var(base.$sn-thin, 'body', 's');
+
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.fact dd {
+  @include base.composite-var(base.$sn-thin, 'headline', 's');
+
+  margin: 0;
+}

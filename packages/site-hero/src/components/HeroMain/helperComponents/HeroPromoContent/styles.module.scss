@@ -1,0 +1,82 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.content {
+  display: flex;
+  gap: base.$sn-primitive-dimension-16;
+  align-items: stretch;
+
+  box-sizing: border-box;
+  height: 100%;
+  padding: base.$sn-primitive-dimension-16;
+}
+
+.content[data-layout-type='mobile'] {
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-12;
+}
+
+.imageArea {
+  overflow: hidden;
+  flex: 0 0 224px;
+  align-self: flex-start;
+
+  aspect-ratio: 112 / 77;
+  min-width: 0;
+  border-radius: base.$sn-primitive-dimension-2;
+}
+
+.content[data-layout-type='mobile'] .imageArea {
+  flex: none;
+  width: base.$sn-primitive-dimension-112;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.more {
+  pointer-events: none;
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.content[data-layout-type='tablet'] .more {
+  min-height: base.$sn-primitive-dimension-40;
+}
+
+.title,
+.description {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  @include base.composite-var(base.$sn-thin, 'title', 'l');
+
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.content[data-layout-type='mobile'] .title {
+  @include base.composite-var(base.$sn-thin, 'title', 'm');
+}
+
+.description {
+  @include base.composite-var(base.$sn-thin, 'body', 'm');
+
+  margin-top: base.$sn-primitive-dimension-4;
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.content[data-layout-type='mobile'] .description {
+  @include base.composite-var(base.$sn-thin, 'body', 's');
+}

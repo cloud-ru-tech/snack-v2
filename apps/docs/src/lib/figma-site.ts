@@ -15,6 +15,7 @@ export const SITE_FIGMA_NODES = {
   'site-card-vacancy': { ...HR_PORTAL, nodeId: '766-17256' }, // site-card-vacancy → cardVacancy
   'site-hero': {
     _: { ...SITE, nodeId: '3087-14470' },
+    'hero-main': { fileKey: 'Z6xUroSD0RMbKXXXPZkwlB', fileName: 'PD-8546-HeroMain-V2', nodeId: '7883-207329' },
     'hero-webinar': { ...SITE, nodeId: '5998-21649' },
   },
   'site-media': {

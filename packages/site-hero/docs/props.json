@@ -423,6 +423,196 @@
     },
     "relatedTypes": {}
   },
+  "HeroIntro": {
+    "displayName": "HeroIntro",
+    "propsTypeName": null,
+    "props": {
+      "actions": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Кнопки под подзаголовком."
+      },
+      "facts": {
+        "type": "HeroFact[]",
+        "required": false,
+        "description": "Факты под кнопками."
+      },
+      "subtitle": {
+        "type": "string",
+        "required": false,
+        "description": "Подзаголовок под основным заголовком."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Основной заголовок. Поддерживает строчную HTML-разметку."
+      },
+      "titleId": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroMain": {
+    "displayName": "HeroMain",
+    "propsTypeName": "HeroMainProps",
+    "props": {
+      "actions": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Кнопки под подзаголовком."
+      },
+      "autoSwipe": {
+        "type": "number",
+        "required": false,
+        "defaultValue": "5",
+        "description": "Интервал автоматического перелистывания в секундах. По умолчанию 5. Значение 0 отключает автопрокрутку."
+      },
+      "backgroundImage": {
+        "type": "string",
+        "required": false,
+        "description": "URL фонового изображения. Заполняет весь hero с сохранением пропорций."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корневой секции."
+      },
+      "container": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "new",
+          "old"
+        ],
+        "defaultValue": "new",
+        "description": "Ширина контента и отступы, как у SectionBasic."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "facts": {
+        "type": "HeroFact[]",
+        "required": false,
+        "description": "Факты под кнопками.",
+        "typeRefs": [
+          "HeroFact"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут id секции."
+      },
+      "promos": {
+        "type": "HeroPromo[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "До шести промокарточек. При ширине от 1280 px видны две карточки, ниже — одна.",
+        "typeRefs": [
+          "HeroPromo"
+        ]
+      },
+      "showCompactBackgroundFade": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Включает нижний градиент на высоком desktop. При высоте hero до 680 px он включается автоматически."
+      },
+      "state": {
+        "type": "{ page: number; onChange(page: number): void; }",
+        "required": false,
+        "description": "Состояние карусели для управления извне. Номер страницы начинается с нуля."
+      },
+      "subtitle": {
+        "type": "string",
+        "required": false,
+        "description": "Подзаголовок под основным заголовком."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Основной заголовок. Поддерживает строчную HTML-разметку."
+      }
+    },
+    "relatedTypes": {
+      "HeroFact": {
+        "kind": "interface",
+        "props": {
+          "caption": {
+            "type": "string",
+            "required": true,
+            "description": "Подпись к значению."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Значение показателя."
+          }
+        },
+        "own": true
+      },
+      "HeroPromo": {
+        "kind": "interface",
+        "props": {
+          "description": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Краткое описание промокарточки."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключает взаимодействие с промокарточкой."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес перехода. Без href карточка с onClick становится кнопкой."
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "Стабильный идентификатор промокарточки."
+          },
+          "image": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "URL иллюстрации. Кадрирование зависит от layoutType."
+          },
+          "imageAlt": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Альтернативный текст иллюстрации. По умолчанию изображение декоративное."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void) | undefined",
+            "required": false,
+            "description": "Обработчик нажатия на промокарточку."
+          },
+          "showButton": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Показывает подпись «Подробнее» с шевроном вправо на компьютере и планшете. По умолчанию включена."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Целевое окно ссылки."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Заголовок промокарточки."
+          }
+        },
+        "own": true
+      }
+    }
+  },
   "HeroNavigation": {
     "displayName": "HeroNavigation",
     "propsTypeName": null,
@@ -431,6 +621,227 @@
         "type": "ReactNode | NavBarProps",
         "required": false,
         "description": "Настройки NavBar со ссылками на разделы страницы или собственная панель навигации."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroPagination": {
+    "displayName": "HeroPagination",
+    "propsTypeName": null,
+    "props": {
+      "cycle": {
+        "type": "number",
+        "required": true,
+        "description": "Счётчик перезапусков. Изменение значения запускает отсчёт заново даже при выборе той же страницы."
+      },
+      "duration": {
+        "type": "number",
+        "required": true,
+        "description": "Время заполнения активного сегмента в секундах. При 0 сегмент сразу заполнен, автопереход отключён."
+      },
+      "onAdvance": {
+        "type": "() => void",
+        "required": true,
+        "description": "Вызывается, когда активный сегмент полностью заполнился и пора перейти на следующую страницу."
+      },
+      "onChange": {
+        "type": "(page: number) => void",
+        "required": true,
+        "description": "Вызывается при нажатии на сегмент и получает индекс выбранной страницы, начиная с нуля."
+      },
+      "page": {
+        "type": "number",
+        "required": true,
+        "description": "Индекс активной страницы, начиная с нуля."
+      },
+      "paused": {
+        "type": "boolean",
+        "required": true,
+        "description": "Приостанавливает заполнение сегмента. После снятия паузы оно продолжается с того же места."
+      },
+      "total": {
+        "type": "number",
+        "required": true,
+        "description": "Количество страниц промокарусели. Каждой странице соответствует один сегмент."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroPromoCard": {
+    "displayName": "HeroPromoCard",
+    "propsTypeName": null,
+    "props": {
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Краткое описание промокарточки."
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "description": "Отключает взаимодействие с промокарточкой."
+      },
+      "href": {
+        "type": "string",
+        "required": false,
+        "description": "Адрес перехода. Без href карточка с onClick становится кнопкой."
+      },
+      "id": {
+        "type": "string",
+        "required": true,
+        "description": "Стабильный идентификатор промокарточки."
+      },
+      "image": {
+        "type": "string",
+        "required": false,
+        "description": "URL иллюстрации. Кадрирование зависит от layoutType."
+      },
+      "imageAlt": {
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Альтернативный текст иллюстрации. По умолчанию изображение декоративное."
+      },
+      "onClick": {
+        "type": "((event: MouseEvent<HTMLButtonElement | HTMLAnchorElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Обработчик нажатия на промокарточку."
+      },
+      "showButton": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показывает подпись «Подробнее» с шевроном вправо на компьютере и планшете. По умолчанию включена."
+      },
+      "target": {
+        "type": "HTMLAttributeAnchorTarget",
+        "required": false,
+        "description": "Целевое окно ссылки."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок промокарточки."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroPromoCarousel": {
+    "displayName": "HeroPromoCarousel",
+    "propsTypeName": null,
+    "props": {
+      "autoSwipe": {
+        "type": "number",
+        "required": true,
+        "description": "Интервал автоматического перелистывания в секундах."
+      },
+      "promos": {
+        "type": "HeroPromo[]",
+        "required": true,
+        "description": "Промокарточки для показа."
+      },
+      "state": {
+        "type": "{ page: number; onChange(page: number): void; }",
+        "required": false,
+        "description": "Состояние карусели для управления извне."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroPromoContent": {
+    "displayName": "HeroPromoContent",
+    "propsTypeName": null,
+    "props": {
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Краткое описание промокарточки."
+      },
+      "image": {
+        "type": "string",
+        "required": false,
+        "description": "URL иллюстрации. Кадрирование зависит от layoutType."
+      },
+      "imageAlt": {
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Альтернативный текст иллюстрации. По умолчанию изображение декоративное."
+      },
+      "showButton": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показывает подпись «Подробнее» с шевроном вправо на компьютере и планшете. По умолчанию включена."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок промокарточки."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroPromoPages": {
+    "displayName": "HeroPromoPages",
+    "propsTypeName": null,
+    "props": {
+      "navigation": {
+        "type": "MutableRefObject<PageChange | undefined>",
+        "required": true
+      },
+      "onStep": {
+        "type": "(direction: PageDirection) => void",
+        "required": true
+      },
+      "page": {
+        "type": "number",
+        "required": true
+      },
+      "perPage": {
+        "type": "number",
+        "required": true
+      },
+      "playing": {
+        "type": "boolean",
+        "required": true
+      },
+      "promos": {
+        "type": "HeroPromo[]",
+        "required": true
+      },
+      "reducedMotion": {
+        "type": "boolean",
+        "required": true
+      },
+      "swipe": {
+        "type": "boolean",
+        "required": true
+      },
+      "total": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroSliderArrow": {
+    "displayName": "HeroSliderArrow",
+    "propsTypeName": null,
+    "props": {
+      "direction": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "next",
+          "previous"
+        ],
+        "description": "Направление перелистывания."
+      },
+      "onClick": {
+        "type": "() => void",
+        "required": true,
+        "description": "Обработчик перелистывания."
       }
     },
     "relatedTypes": {}
