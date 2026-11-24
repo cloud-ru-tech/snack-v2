@@ -378,6 +378,7 @@ export const FIGMA_NODES = {
     _: { ...SITE, nodeId: '229-10362' }, // sectionBasic
     'section-media': { ...SITE, nodeId: '4254-16240' }, // sectionMedia
     'section-accordion': { ...SITE, fileKey: 'MvHKasIHFlsoJywtl4ncLE', nodeId: '2473-656' },
+    'section-stats': { ...SITE, nodeId: '4295-45235' },
     'section-table': { ...SITE, nodeId: '4116-3192' }, // sectionTable, device=desktop
     // Секция `sectionContent` (сет `sectionContent` по `device`): вид секции задаёт вложенный `sectionContentType.type`
     // (titleDescription / list / tabs), поэтому у трёх компонентов узел общий.

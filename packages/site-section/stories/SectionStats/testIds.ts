@@ -1,0 +1,7 @@
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../src/constants';
+
+export const TEST_IDS = {
+  root: 'section-stats',
+  item0: `${COMPONENT_TEST_IDS.statItem}-0`,
+  item3: `${COMPONENT_TEST_IDS.statItem}-3`,
+} as const;

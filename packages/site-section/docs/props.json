@@ -4271,6 +4271,230 @@
     },
     "relatedTypes": {}
   },
+  "SectionStats": {
+    "displayName": "SectionStats",
+    "propsTypeName": "SectionStatsProps",
+    "props": {
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "items": {
+        "type": "SectionStatsItem[]",
+        "required": true,
+        "description": "Пункты статистики.",
+        "typeRefs": [
+          "SectionStatsItem"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок секции на карточке."
+      }
+    },
+    "relatedTypes": {
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionStatsItem": {
+        "kind": "interface",
+        "props": {
+          "description": {
+            "type": "string",
+            "required": true,
+            "description": "Описание."
+          },
+          "subtitle": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Подзаголовок пункта — единица рядом с числом, например `%`."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Заголовок пункта — отображаемое число."
+          }
+        },
+        "own": true
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
+          }
+        },
+        "own": false
+      }
+    }
+  },
   "SectionTable": {
     "displayName": "SectionTable",
     "propsTypeName": "SectionTableProps",
@@ -4991,6 +5215,44 @@
         "type": "string",
         "required": false,
         "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "StatItem": {
+    "displayName": "StatItem",
+    "propsTypeName": null,
+    "props": {
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "description": "Стабильный идентификатор для e2e."
+      },
+      "description": {
+        "type": "string",
+        "required": true,
+        "description": "Описание."
+      },
+      "layoutType": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "desktop",
+          "desktopSmall",
+          "mobile",
+          "tablet"
+        ],
+        "description": "Раскладка: от неё зависит размер подписи."
+      },
+      "subtitle": {
+        "type": "string",
+        "required": false,
+        "description": "Подзаголовок пункта — единица рядом с числом, например `%`."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок пункта — отображаемое число."
       }
     },
     "relatedTypes": {}

@@ -75,6 +75,7 @@ export const TEST_IDS = {
   contentTabs: 'section-content__tabs',
   /** Панель медиа выбранной вкладки `SectionContentTabs`. */
   contentTabPanel: 'section-content__tab-panel',
+  statItem: 'section-stats__item',
 } as const;
 
 export const CATALOG_TEST_IDS = {

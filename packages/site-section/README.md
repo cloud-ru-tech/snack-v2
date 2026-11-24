@@ -330,6 +330,7 @@ export function OldContainer() {
 ## Смотри также
 
 - **SectionMedia** — секция с изображением или видео.
+- **SectionStats** — секция с цифрами на акцентной карточке.
 - **SectionTable** — секция с таблицей.
 - **SectionContent** — текст и кнопка рядом с изображением или видео.
 - **SectionContentList** — список пунктов рядом с медиа.
@@ -1050,6 +1051,78 @@ export function ContentVideoRight() {
 На `desktopSmall` текстовая колонка сужается, чтобы для медиа оставалось 560 px. Когда колонка достигает 320 px, при дальнейшем сужении секции уменьшается ширина медиа.
 
 Типографика заголовка — `SectionTitle` типа `small`, по раскладкам в документации `@ds/site-section-title`.
+
+## SectionStats
+
+Секция сайта с карточкой цифр на акцентной подложке. До четырёх чисел с единицей и подписью.
+
+Секция с цифрами-бенефитами. Каркас — `SectionBasic`: ширина и фоны задаются `container`, `background` и `containerBackground`. На акцентной карточке — заголовок секции и до четырёх пунктов `items`.
+
+### Когда использовать
+
+Для блока с несколькими короткими метриками на лендинге.
+
+### Анатомия
+
+Карточка внутри секции:
+
+- заголовок секции — проп `title` у `SectionStats`;
+- пункт `items[]` — `title` (заголовок, число), `subtitle` (подзаголовок, единица), `description` (описание).
+
+### Примеры использования
+
+```tsx
+<SectionStats
+  container='new'
+  title='Облако в цифрах'
+  items={[
+    { title: '99.95', subtitle: '%', description: 'Доступность сервисов' },
+    { title: '150', subtitle: '+', description: 'Регионов присутствия' },
+  ]}
+/>
+```
+
+### Props
+
+**SectionStatsProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionStatsItem` | — | Пункты статистики. |
+| `title` | `string` | — | Заголовок секции на карточке. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionStatsItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `description` | `string` | — | Описание. |
+| `subtitle` | `string \| undefined` | — | Подзаголовок пункта — единица рядом с числом, например `%`. |
+| `title` | `string` | — | Заголовок пункта — отображаемое число. |
+
+### Адаптивность
+
+Раскладка берётся из `AdaptiveProvider`. Заголовок секции: display S на desktop, headline L на tablet, headline M на mobile. Описание пункта (`description`): body L / M / S.
 
 ## SectionContentList
 

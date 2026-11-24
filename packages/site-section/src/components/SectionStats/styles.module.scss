@@ -1,0 +1,68 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Figma sectionStatsContent: акцентный фон, скругление 4.
+.card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: base.$sn-density-radius-2xs;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  background-color: base.$sn-theme-color-primary-accent;
+}
+
+.card[data-layout-type='desktop'],
+.card[data-layout-type='desktopSmall'] {
+  gap: base.$sn-primitive-dimension-48;
+  padding: base.$sn-primitive-dimension-40;
+}
+
+.card[data-layout-type='tablet'],
+.card[data-layout-type='mobile'] {
+  gap: base.$sn-primitive-dimension-24;
+  padding: base.$sn-primitive-dimension-16;
+}
+
+.title {
+  margin: 0;
+  color: inherit;
+}
+
+// Раскладка сетки по data-count и layout-type (Figma sectionStats).
+.items {
+  display: grid;
+  gap: base.$sn-primitive-dimension-24;
+  min-width: 0;
+}
+
+.card[data-layout-type='desktop'] .items,
+.card[data-layout-type='desktopSmall'] .items {
+  gap: base.$sn-primitive-dimension-32;
+}
+
+.card[data-layout-type='mobile'] .items {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card[data-layout-type='tablet']:not([data-count='4']) .items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card[data-layout-type='tablet'][data-count='4'] .items {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card[data-layout-type='desktop']:not([data-count='4']) .items,
+.card[data-layout-type='desktopSmall']:not([data-count='4']) .items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card[data-layout-type='desktop'][data-count='4'] .items,
+.card[data-layout-type='desktopSmall'][data-count='4'] .items {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}

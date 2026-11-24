@@ -1,0 +1,67 @@
+---
+title: SectionStats
+package: '@ds/site-section'
+description: Секция сайта с карточкой цифр на акцентной подложке. До четырёх чисел с единицей и подписью.
+order: 2
+---
+
+import { SectionStatsDemo } from '../demos/SectionStatsDemo'
+import { PropsTable } from '#docs/components/PropsTable'
+import { StorybookEmbed } from '#docs/components/StorybookEmbed'
+import { FigmaEmbed } from '#docs/components/FigmaEmbed'
+import { figmaNode } from '#docs/lib/figma'
+import siteSectionDoc from './props.json'
+
+# SectionStats
+
+Секция с цифрами-бенефитами. Каркас — `SectionBasic`: ширина и фоны задаются `container`, `background` и `containerBackground`. На акцентной карточке — заголовок секции и до четырёх пунктов `items`.
+
+## Демо
+
+<SectionStatsDemo client:visible />
+
+## Когда использовать
+
+Для блока с несколькими короткими метриками на лендинге.
+
+## Анатомия
+
+Карточка внутри секции:
+
+- заголовок секции — проп `title` у `SectionStats`;
+- пункт `items[]` — `title` (заголовок, число), `subtitle` (подзаголовок, единица), `description` (описание).
+
+## Адаптивность
+
+Раскладка берётся из `AdaptiveProvider`. Заголовок секции: display S на desktop, headline L на tablet, headline M на mobile. Описание пункта (`description`): body L / M / S.
+
+## Установка
+
+```tsx
+import { SectionStats } from '@ds/site-section';
+```
+
+## Примеры использования
+
+```tsx
+<SectionStats
+  container='new'
+  title='Облако в цифрах'
+  items={[
+    { title: '99.95', subtitle: '%', description: 'Доступность сервисов' },
+    { title: '150', subtitle: '+', description: 'Регионов присутствия' },
+  ]}
+/>
+```
+
+## Props
+
+<PropsTable data={siteSectionDoc.SectionStats} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectionstats--playground' height={640} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-stats')} />

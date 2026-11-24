@@ -1,4 +1,5 @@
 export * from './SectionWrapper';
+export * from './StatItem';
 export * from './SectionFilter';
 export * from './SectionFooter';
 export * from './BackgroundLayer';

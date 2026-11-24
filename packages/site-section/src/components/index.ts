@@ -5,6 +5,7 @@ export * from './SectionContentList';
 export * from './SectionContentTabs';
 export * from './SectionExperts';
 export * from './SectionMedia';
+export * from './SectionStats';
 export * from './SectionTable';
 export * from './SectionCatalogBlock';
 export * from './SectionProducts';
