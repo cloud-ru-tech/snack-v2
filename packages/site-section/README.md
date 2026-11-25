@@ -1718,6 +1718,152 @@ export function ContentTabsControlled() {
 - На tablet и mobile вкладки размера `m` образуют горизонтальный ряд. Если вкладки занимают больше доступной ширины, ряд прокручивается. Стрелки влево и вправо перемещают фокус.
 - Ширина кнопки определяется её содержимым.
 
+## SectionPersonalManager
+
+Секция с персональным менеджером, преимуществами сопровождения и действием для консультации.
+
+Секция на основе `SectionBasic`: карточка менеджера, список преимуществ и существующая `CtaAccentCard` для перехода к консультации.
+
+#### Персональный менеджер
+
+```tsx
+import { VniSVG } from '@ds/icons/interface/product';
+import { InstanceSVG, MultiCloudSVG } from '@ds/icons/interface/web';
+import { SectionPersonalManager, SectionPersonalManagerItem, SectionPersonalManagerProps } from '@ds/site-section';
+
+import managerImage from '../assets/personal-manager.png?url';
+
+export const MANAGER: SectionPersonalManagerProps['manager'] = {
+  title: 'Индивидуальный подход к каждому клиенту',
+  description: 'Проведем бесплатную консультацию по вашему проекту, ответим на вопросы и подберем лучшие решения.',
+  tags: ['Настройка сервисов', 'Проблемы с доступом', 'Производительность', 'Биллинг и оплата', 'Безопасность'],
+  image: { src: managerImage, alt: '' },
+};
+
+export const ITEMS: SectionPersonalManagerItem[] = [
+  { id: 'experts', icon: VniSVG, content: '1 400+ экспертов в области IT, кибербезопасности и AI' },
+  {
+    id: 'migration',
+    icon: MultiCloudSVG,
+    content: 'Проверенные методологии и лучшие практики бесшовной миграции в облако',
+  },
+  {
+    id: 'manager',
+    icon: InstanceSVG,
+    content: 'Персональный менеджер для сопровождения ваших задач',
+    priority: true,
+  },
+];
+
+export const PROMO: SectionPersonalManagerProps['promo'] = {
+  title: 'Получить консультацию',
+  compactTitle: 'Получить консультацию',
+  caption: 'Круглосуточно',
+  value: '24/7',
+  href: '/consultation',
+};
+
+export function PersonalManager() {
+  return (
+    <SectionPersonalManager
+      container='new'
+      title='Персональный менеджер'
+      manager={MANAGER}
+      items={ITEMS}
+      promo={PROMO}
+    />
+  );
+}
+```
+
+### Props
+
+**SectionPersonalManagerProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionPersonalManagerItem` | — | Массив `SectionPersonalManagerItem[]` в порядке отображения. Если список пуст или не задан, карточки преимуществ не показываются. |
+| `manager` | `SectionPersonalManagerInfo` | — | Данные большой карточки менеджера: заголовок, описание, темы консультации и изображение. |
+| `promo` | `SectionPersonalManagerPromo` | — | Акцентная карточка со ссылкой или кнопкой консультации. Если не задана, не показывается. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h2` | Тег заголовка. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionPersonalManagerInfo**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `description` | `string \| undefined` | — | Текст под заголовком карточки, например описание помощи менеджера. |
+| `image` | `SiteImageProps` | — | Изображение менеджера. Доступны поля `src`, `alt`, `loading` и `onError` из `SiteImageProps`. Передайте пустой alt, если изображение декоративное и не требует описания. |
+| `tags` | `string[] \| undefined` | — | Темы консультации, которые показываются тегами. Если список пуст или не задан, теги не показываются. |
+| `title` | `string` | — | Заголовок карточки менеджера. |
+
+**SectionPersonalManagerItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `content` | `string` | — | Текст на карточке преимущества. |
+| `icon` | `IconImage` \| `IconSource` | — | Иконка преимущества размером 40 пикселей. Принимает JSX, компонент иконки, URL или объект с src и alt. |
+| `id` | `string` | — | Уникальный идентификатор преимущества. |
+| `priority` | `boolean \| undefined` | — | Показывает это преимущество перед остальными на телефоне. На других экранах сохраняется порядок из items. |
+
+**SectionPersonalManagerPromo**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `caption` | `string \| undefined` | — | Подпись над заголовком. Показывается только в размерах l и xl. |
+| `compactTitle` | `string \| undefined` | — | Короткий заголовок для размеров xs, s и m. Если не задан, используется title. |
+| `disabled` | `boolean \| undefined` | — | Запрещает переход по ссылке и вызов onClick. |
+| `href` | `string \| undefined` | — | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault(). |
+| `target` | `string \| undefined` | — | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | Заголовок карточки. |
+| `value` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Крупное число или другой React-элемент вверху карточки. Показывается только в размерах l и xl. |
+
+### Содержимое
+
+`manager` задаёт заголовок карточки, описание, теги и изображение. Заголовок менеджера на один уровень ниже заголовка секции. Если у секции нет заголовка, карточка использует сам `titleTag` (по умолчанию `h2`). Описание выводится абзацем, теги — через `Tag`, изображение — через `SiteImage`. `manager.image` принимает поля `src`, `alt`, `loading` и `onError` из `SiteImageProps`.
+
+`items` принимает массив `SectionPersonalManagerItem[]`. У каждого преимущества есть уникальный `id`, текст `content` и необязательная иконка. В `icon` можно передать JSX, компонент иконки, URL или объект `{ src, alt }`. `priority` переносит выбранное преимущество в начало списка на мобильном экране.
+
+`promo` принимает содержимое и действие `CtaAccentCard`: ссылку `href` или обработчик `onClick(event)`. Обработчик получает событие исходной ссылки или кнопки и может отменить переход через `event.preventDefault()`. `disabled` отключает действие.
+
+Без `promo` карточка консультации скрыта. Пустой `items` скрывает преимущества, пустой `manager.tags` — теги. Без `manager.image` карточка использует всю ширину для текста. Загрузка данных остаётся у потребителя; `manager.image.onError` позволяет обработать ошибку изображения.
+
+### Адаптивность
+
+Раскладка наследуется из `AdaptiveProvider`; отдельного пропса `layoutType` нет. Тема внешней секции и её отступы настраиваются через пропсы `SectionBasic`. Карточки менеджера и преимуществ используют тёмную тему макета, CTA — акцент текущего бренда.
+
+| Раскладка    | Карточка менеджера        | Преимущества                                   | CTA                |
+| ------------ | ------------------------- | ---------------------------------------------- | ------------------ |
+| desktop      | Фото справа               | Три колонки, иконка рядом с текстом            | Справа, размер `l` |
+| desktopSmall | Фото справа               | Три колонки, иконка над текстом                | Внизу, размер `m`  |
+| tablet       | Фото справа               | Три колонки, иконка над текстом                | Внизу, размер `xs` |
+| mobile       | Фото под текстом и тегами | Одна колонка, сначала элементы с `priority`    | Внизу, размер `xs` |
+
+Размеры CTA передаются через `layoutPresets` существующего компонента. Длинные тексты увеличивают высоту карточек.
+
 ## SectionLeading
 
 Секция достижений с иллюстрациями, заголовками карточек и сноской.

@@ -90,6 +90,7 @@
     "@ds/site-section": "workspace:*",
     "@ds/site-section-title": "workspace:*",
     "@ds/site-tabs-segmented": "workspace:*",
+    "@ds/site-utils": "workspace:*",
     "@ds/skeleton": "workspace:*",
     "@ds/slider": "workspace:*",
     "@ds/status": "workspace:*",

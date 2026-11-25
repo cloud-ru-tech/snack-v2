@@ -41,12 +41,12 @@
         "description": "Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка."
       },
       "icon": {
-        "type": "CardFeatureIcon",
+        "type": "IconSource",
         "required": false,
         "description": "Иконка над заголовком: React-элемент, компонент иконки, адрес изображения или объект с src и alt.",
         "typeRefs": [
           "CardFeatureIcon",
-          "CardFeatureIconImage"
+          "IconImage"
         ]
       },
       "leading": {
@@ -121,24 +121,8 @@
       },
       "CardFeatureIcon": {
         "kind": "alias",
-        "type": "ReactNode | CardFeatureIconComponent | CardFeatureIconImage",
-        "own": true
-      },
-      "CardFeatureIconImage": {
-        "kind": "interface",
-        "props": {
-          "alt": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Текстовое описание изображения для скринридера."
-          },
-          "src": {
-            "type": "string",
-            "required": true,
-            "description": "Адрес изображения, которое заменяет иконку."
-          }
-        },
-        "own": true
+        "type": "ReactNode | IconComponent | IconImage",
+        "own": false
       },
       "CardFeatureTag": {
         "kind": "interface",
@@ -201,6 +185,22 @@
           }
         },
         "own": true
+      },
+      "IconImage": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текстовое описание изображения для скринридера."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес изображения, которое заменяет иконку."
+          }
+        },
+        "own": false
       },
       "TooltipProps": {
         "kind": "interface",

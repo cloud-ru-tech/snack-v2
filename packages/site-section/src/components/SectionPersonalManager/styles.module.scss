@@ -1,0 +1,44 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.root {
+  overflow-wrap: anywhere;
+}
+
+.content {
+  display: grid;
+  gap: base.$sn-primitive-dimension-4;
+  min-width: 0;
+
+  &[data-layout-type='desktop'][data-with-promo] {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 380px);
+  }
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: base.$sn-primitive-dimension-4;
+  align-items: stretch;
+
+  min-width: 0;
+
+  &[data-layout-type='mobile'] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &[data-layout-type='desktop'][data-with-promo] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.promo {
+  display: grid;
+  min-width: 0;
+
+  .content[data-layout-type='desktop'] & {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

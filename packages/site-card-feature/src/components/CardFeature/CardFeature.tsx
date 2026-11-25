@@ -1,6 +1,7 @@
 import { useAdaptiveLayout } from '@ds/adaptive';
 import { Card } from '@ds/card';
 import { BACKGROUND_PREDEFINED_FILL } from '@ds/materials';
+import { isIconDecorative, renderIcon } from '@ds/site-utils';
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { KeyboardEvent, MouseEvent } from 'react';
@@ -10,7 +11,6 @@ import { FeatureTags } from '../../helperComponents';
 import { Appearance, CardFeatureIcon, CardFeatureTag } from '../../types';
 import { ICON_SIZE_BY_LAYOUT } from './constants';
 import styles from './styles.module.scss';
-import { isFeatureIconDecorative, renderFeatureIcon } from './utils';
 
 type CardFeatureBaseProps = WithSupportProps<{
   /** Заголовок карточки. */
@@ -141,9 +141,9 @@ export function CardFeature({
             <span
               className={styles.icon}
               data-layout-type={layoutType}
-              aria-hidden={isFeatureIconDecorative(icon) || undefined}
+              aria-hidden={isIconDecorative(icon) || undefined}
             >
-              {renderFeatureIcon(icon, ICON_SIZE_BY_LAYOUT[layoutType], styles.iconElement)}
+              {renderIcon(icon, ICON_SIZE_BY_LAYOUT[layoutType], { className: styles.iconElement })}
             </span>
           )}
           <span className={styles.text} data-layout-type={layoutType}>

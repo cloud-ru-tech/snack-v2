@@ -34,6 +34,9 @@
       "path": "./site-reveal-section/tsconfig.esm.json"
     },
     {
+      "path": "./site-utils/tsconfig.esm.json"
+    },
+    {
       "path": "./theme/tsconfig.esm.json"
     },
     {

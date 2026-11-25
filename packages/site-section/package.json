@@ -55,6 +55,7 @@
     "@ds/site-rich-text": "workspace:^",
     "@ds/site-section-title": "workspace:^",
     "@ds/site-tabs-segmented": "workspace:^",
+    "@ds/site-utils": "workspace:^",
     "@ds/table": "workspace:^",
     "@ds/tag": "workspace:^",
     "@ds/theme": "workspace:^",

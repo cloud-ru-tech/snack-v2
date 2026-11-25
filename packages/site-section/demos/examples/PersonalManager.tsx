@@ -1,0 +1,47 @@
+import { VniSVG } from '@ds/icons/interface/product';
+import { InstanceSVG, MultiCloudSVG } from '@ds/icons/interface/web';
+import { SectionPersonalManager, SectionPersonalManagerItem, SectionPersonalManagerProps } from '@ds/site-section';
+
+import managerImage from '../assets/personal-manager.png?url';
+
+export const MANAGER: SectionPersonalManagerProps['manager'] = {
+  title: 'Индивидуальный подход к каждому клиенту',
+  description: 'Проведем бесплатную консультацию по вашему проекту, ответим на вопросы и подберем лучшие решения.',
+  tags: ['Настройка сервисов', 'Проблемы с доступом', 'Производительность', 'Биллинг и оплата', 'Безопасность'],
+  image: { src: managerImage, alt: '' },
+};
+
+export const ITEMS: SectionPersonalManagerItem[] = [
+  { id: 'experts', icon: VniSVG, content: '1 400+ экспертов в области IT, кибербезопасности и AI' },
+  {
+    id: 'migration',
+    icon: MultiCloudSVG,
+    content: 'Проверенные методологии и лучшие практики бесшовной миграции в облако',
+  },
+  {
+    id: 'manager',
+    icon: InstanceSVG,
+    content: 'Персональный менеджер для сопровождения ваших задач',
+    priority: true,
+  },
+];
+
+export const PROMO: SectionPersonalManagerProps['promo'] = {
+  title: 'Получить консультацию',
+  compactTitle: 'Получить консультацию',
+  caption: 'Круглосуточно',
+  value: '24/7',
+  href: '/consultation',
+};
+
+export function PersonalManager() {
+  return (
+    <SectionPersonalManager
+      container='new'
+      title='Персональный менеджер'
+      manager={MANAGER}
+      items={ITEMS}
+      promo={PROMO}
+    />
+  );
+}

@@ -35,11 +35,10 @@
     "@ds/adaptive": "workspace:^",
     "@ds/card": "workspace:^",
     "@ds/materials": "workspace:^",
+    "@ds/site-utils": "workspace:^",
     "@ds/tag": "workspace:^",
     "@ds/utils": "workspace:^",
-    "@types/react-is": "^19.2.0",
-    "classnames": "catalog:",
-    "react-is": "^19.2.8"
+    "classnames": "catalog:"
   },
   "publishConfig": {
     "access": "public"

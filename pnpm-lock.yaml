@@ -580,6 +580,9 @@ importers:
       '@ds/site-tabs-segmented':
         specifier: workspace:*
         version: link:../../packages/site-tabs-segmented
+      '@ds/site-utils':
+        specifier: workspace:*
+        version: link:../../packages/site-utils
       '@ds/skeleton':
         specifier: workspace:*
         version: link:../../packages/skeleton
@@ -2407,21 +2410,18 @@ importers:
       '@ds/materials':
         specifier: workspace:^
         version: link:../materials
+      '@ds/site-utils':
+        specifier: workspace:^
+        version: link:../site-utils
       '@ds/tag':
         specifier: workspace:^
         version: link:../tag
       '@ds/utils':
         specifier: workspace:^
         version: link:../utils
-      '@types/react-is':
-        specifier: ^19.2.0
-        version: 19.3.0
       classnames:
         specifier: 'catalog:'
         version: 2.5.1
-      react-is:
-        specifier: ^19.2.8
-        version: 19.3.1
 
   packages/site-card-vacancy:
     dependencies:
@@ -2568,6 +2568,9 @@ importers:
       '@ds/site-tabs-segmented':
         specifier: workspace:^
         version: link:../site-tabs-segmented
+      '@ds/site-utils':
+        specifier: workspace:^
+        version: link:../site-utils
       '@ds/table':
         specifier: workspace:^
         version: link:../table
@@ -2628,6 +2631,8 @@ importers:
       classnames:
         specifier: 'catalog:'
         version: 2.5.1
+
+  packages/site-utils: {}
 
   packages/skeleton:
     dependencies:

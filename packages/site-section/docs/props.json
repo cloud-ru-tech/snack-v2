@@ -251,6 +251,73 @@
     },
     "relatedTypes": {}
   },
+  "PersonalManagerBenefit": {
+    "displayName": "PersonalManagerBenefit",
+    "propsTypeName": null,
+    "props": {
+      "content": {
+        "type": "string",
+        "required": true,
+        "description": "Текст на карточке преимущества."
+      },
+      "icon": {
+        "type": "IconSource",
+        "required": false,
+        "description": "Иконка преимущества размером 40 пикселей. Принимает JSX, компонент иконки, URL или объект с src и alt."
+      },
+      "id": {
+        "type": "string",
+        "required": true,
+        "description": "Уникальный идентификатор преимущества."
+      },
+      "priority": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показывает это преимущество перед остальными на телефоне. На других экранах сохраняется порядок из items."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "PersonalManagerCard": {
+    "displayName": "PersonalManagerCard",
+    "propsTypeName": null,
+    "props": {
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Текст под заголовком карточки, например описание помощи менеджера."
+      },
+      "image": {
+        "type": "Pick<SiteImageProps, \"loading\" | \"src\" | \"onError\" | \"alt\">",
+        "required": false,
+        "description": "Изображение менеджера. Доступны поля `src`, `alt`, `loading` и `onError` из `SiteImageProps`. Передайте пустой alt, если изображение декоративное и не требует описания."
+      },
+      "tags": {
+        "type": "string[]",
+        "required": false,
+        "description": "Темы консультации, которые показываются тегами. Если список пуст или не задан, теги не показываются."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок карточки менеджера."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "description": "HTML-тег заголовка менеджера. При наличии заголовка секции используется следующий уровень."
+      }
+    },
+    "relatedTypes": {}
+  },
   "ProductCard": {
     "displayName": "ProductCard",
     "propsTypeName": null,
@@ -3930,6 +3997,401 @@
             "type": "string",
             "required": true,
             "description": "URL файла MP4, плейлиста HLS, ролика YouTube или Rutube."
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "SectionPersonalManager": {
+    "displayName": "SectionPersonalManager",
+    "propsTypeName": "SectionPersonalManagerProps",
+    "props": {
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "items": {
+        "type": "SectionPersonalManagerItem[]",
+        "required": false,
+        "description": "Массив `SectionPersonalManagerItem[]` в порядке отображения. Если список пуст или не задан, карточки преимуществ не показываются.",
+        "typeRefs": [
+          "SectionPersonalManagerItem"
+        ]
+      },
+      "manager": {
+        "type": "SectionPersonalManagerInfo",
+        "required": true,
+        "description": "Данные большой карточки менеджера: заголовок, описание, темы консультации и изображение.",
+        "typeRefs": [
+          "SectionPersonalManagerInfo"
+        ]
+      },
+      "promo": {
+        "type": "SectionPersonalManagerPromo",
+        "required": false,
+        "description": "Акцентная карточка со ссылкой или кнопкой консультации. Если не задана, не показывается.",
+        "typeRefs": [
+          "SectionPersonalManagerPromo"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "defaultValue": "h2",
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      }
+    },
+    "relatedTypes": {
+      "IconImage": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текстовое описание изображения для скринридера."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес изображения, которое заменяет иконку."
+          }
+        },
+        "own": false
+      },
+      "IconSource": {
+        "kind": "alias",
+        "type": "ReactNode | IconComponent | IconImage",
+        "own": false
+      },
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionPersonalManagerInfo": {
+        "kind": "interface",
+        "props": {
+          "description": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст под заголовком карточки, например описание помощи менеджера."
+          },
+          "image": {
+            "type": "Pick<SiteImageProps, \"loading\" | \"src\" | \"onError\" | \"alt\"> | undefined",
+            "required": false,
+            "description": "Изображение менеджера. Доступны поля `src`, `alt`, `loading` и `onError` из `SiteImageProps`. Передайте пустой alt, если изображение декоративное и не требует описания.",
+            "typeRefs": [
+              "SiteImageProps"
+            ]
+          },
+          "tags": {
+            "type": "string[] | undefined",
+            "required": false,
+            "description": "Темы консультации, которые показываются тегами. Если список пуст или не задан, теги не показываются."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Заголовок карточки менеджера."
+          }
+        },
+        "own": true
+      },
+      "SectionPersonalManagerItem": {
+        "kind": "interface",
+        "props": {
+          "content": {
+            "type": "string",
+            "required": true,
+            "description": "Текст на карточке преимущества."
+          },
+          "icon": {
+            "type": "ReactNode | IconComponent | IconImage",
+            "required": false,
+            "description": "Иконка преимущества размером 40 пикселей. Принимает JSX, компонент иконки, URL или объект с src и alt.",
+            "typeRefs": [
+              "IconImage",
+              "IconSource"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "Уникальный идентификатор преимущества."
+          },
+          "priority": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Показывает это преимущество перед остальными на телефоне. На других экранах сохраняется порядок из items."
+          }
+        },
+        "own": true
+      },
+      "SectionPersonalManagerPromo": {
+        "kind": "interface",
+        "props": {
+          "caption": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Подпись над заголовком. Показывается только в размерах l и xl."
+          },
+          "compactTitle": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Короткий заголовок для размеров xs, s и m. Если не задан, используется title."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Запрещает переход по ссылке и вызов onClick."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault()."
+          },
+          "target": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Заголовок карточки."
+          },
+          "value": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Крупное число или другой React-элемент вверху карточки. Показывается только в размерах l и xl."
+          }
+        },
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      },
+      "SiteImageProps": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string",
+            "required": true,
+            "description": "Альтернативный текст; пустая строка — для декоративного изображения."
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "URL изображения."
+          }
+        },
+        "own": false
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
           }
         },
         "own": false

@@ -42,7 +42,7 @@ export function CardFeatureDemo() {
 | `description` | `string` | — | Описание под заголовком. |
 | `disabled` | `boolean` | — | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string` | — | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
-| `icon` | `CardFeatureIcon` \| `CardFeatureIconImage` | — | Иконка над заголовком: React-элемент, компонент иконки, адрес изображения или объект с src и alt. |
+| `icon` | `CardFeatureIcon` \| `IconImage` | — | Иконка над заголовком: React-элемент, компонент иконки, адрес изображения или объект с src и alt. |
 | `leading` | `"icon"` \| `"none"` \| `"number"` | `icon` | Содержимое над заголовком: icon — иконка, number — число, none — ничего. По умолчанию icon. |
 | `number` | `number` | — | Число над заголовком. Обязательно при leading='number'. |
 | `onClick` | `((event: MouseEvent<HTMLDivElement \| HTMLAnchorElement, MouseEvent>) => void)` | — | Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault(). |
@@ -54,15 +54,6 @@ export function CardFeatureDemo() {
 #### Related types
 
 - `Appearance` = `"filled"` \| `"plain"`
-
-- `CardFeatureIcon` = `ReactNode | CardFeatureIconComponent | CardFeatureIconImage`
-
-**CardFeatureIconImage**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `alt` | `string \| undefined` | — | Текстовое описание изображения для скринридера. |
-| `src` | `string` | — | Адрес изображения, которое заменяет иконку. |
 
 **CardFeatureTag**
 

@@ -1,0 +1,68 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.card {
+  min-width: 0;
+}
+
+.body {
+  display: flex;
+  gap: base.$sn-primitive-dimension-8;
+  align-items: flex-start;
+
+  min-width: 0;
+  padding: base.$sn-primitive-dimension-24;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  &[data-layout-type='desktopSmall'],
+  &[data-layout-type='tablet'] {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    padding: base.$sn-primitive-dimension-16;
+  }
+
+  &[data-layout-type='mobile'] {
+    align-items: center;
+  }
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+
+  width: base.$sn-primitive-dimension-40;
+  height: base.$sn-primitive-dimension-40;
+
+  color: base.$sn-theme-color-primary-accent;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.text {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'body', 'l');
+
+  &[data-layout-type='tablet'] {
+    @include base.composite-var(base.$sn-thin, 'body', 'm');
+  }
+
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'body', 's');
+  }
+}

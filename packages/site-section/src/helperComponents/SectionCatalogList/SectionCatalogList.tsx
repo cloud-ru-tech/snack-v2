@@ -30,7 +30,7 @@ export type SectionCatalogListProps = WithSupportProps<{
 
 export function SectionCatalogList({
   title,
-  titleTag = 'h3',
+  titleTag: TitleTag = 'h3',
   list,
   onClickForClose,
   renderItem,
@@ -40,9 +40,9 @@ export function SectionCatalogList({
   ...rest
 }: SectionCatalogListProps) {
   const { layoutType } = useAdaptiveLayout();
-  const TitleTag = titleTag;
+
   const visibleGroups = list.filter(group => group.items.length > 0);
-  const groupTitleTag = getNestedHeadingTag(titleTag);
+  const groupTitleTag = getNestedHeadingTag(TitleTag);
 
   return (
     <div

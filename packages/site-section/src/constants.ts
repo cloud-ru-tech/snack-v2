@@ -100,3 +100,14 @@ export const PRODUCTS_TEST_IDS = {
   tariff: 'product-stats-column',
   resources: 'product-stats-column__resources',
 } as const;
+
+export const PERSONAL_MANAGER_TEST_IDS = {
+  root: 'section-personal-manager',
+  manager: 'section-personal-manager__manager',
+  managerTitle: 'section-personal-manager__manager-title',
+  image: 'section-personal-manager__image',
+  tags: 'section-personal-manager__tags',
+  benefits: 'section-personal-manager__benefits',
+  item: 'section-personal-manager__item',
+  promo: 'section-personal-manager__promo',
+} as const;

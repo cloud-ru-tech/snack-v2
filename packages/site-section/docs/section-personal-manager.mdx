@@ -1,0 +1,58 @@
+---
+title: SectionPersonalManager
+package: '@ds/site-section'
+description: Секция с персональным менеджером, преимуществами сопровождения и действием для консультации.
+order: 5
+---
+
+import { PersonalManager } from '../demos/examples/PersonalManager';
+import PersonalManagerSrc from '../demos/examples/PersonalManager.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# SectionPersonalManager
+
+Секция на основе `SectionBasic`: карточка менеджера, список преимуществ и существующая `CtaAccentCard` для перехода к консультации.
+
+<Example title='Персональный менеджер' code={PersonalManagerSrc}>
+  <PersonalManager client:visible />
+</Example>
+
+## Содержимое
+
+`manager` задаёт заголовок карточки, описание, теги и изображение. Заголовок менеджера на один уровень ниже заголовка секции. Если у секции нет заголовка, карточка использует сам `titleTag` (по умолчанию `h2`). Описание выводится абзацем, теги — через `Tag`, изображение — через `SiteImage`. `manager.image` принимает поля `src`, `alt`, `loading` и `onError` из `SiteImageProps`.
+
+`items` принимает массив `SectionPersonalManagerItem[]`. У каждого преимущества есть уникальный `id`, текст `content` и необязательная иконка. В `icon` можно передать JSX, компонент иконки, URL или объект `{ src, alt }`. `priority` переносит выбранное преимущество в начало списка на мобильном экране.
+
+`promo` принимает содержимое и действие `CtaAccentCard`: ссылку `href` или обработчик `onClick(event)`. Обработчик получает событие исходной ссылки или кнопки и может отменить переход через `event.preventDefault()`. `disabled` отключает действие.
+
+Без `promo` карточка консультации скрыта. Пустой `items` скрывает преимущества, пустой `manager.tags` — теги. Без `manager.image` карточка использует всю ширину для текста. Загрузка данных остаётся у потребителя; `manager.image.onError` позволяет обработать ошибку изображения.
+
+## Адаптивность
+
+Раскладка наследуется из `AdaptiveProvider`; отдельного пропса `layoutType` нет. Тема внешней секции и её отступы настраиваются через пропсы `SectionBasic`. Карточки менеджера и преимуществ используют тёмную тему макета, CTA — акцент текущего бренда.
+
+| Раскладка    | Карточка менеджера        | Преимущества                                   | CTA                |
+| ------------ | ------------------------- | ---------------------------------------------- | ------------------ |
+| desktop      | Фото справа               | Три колонки, иконка рядом с текстом            | Справа, размер `l` |
+| desktopSmall | Фото справа               | Три колонки, иконка над текстом                | Внизу, размер `m`  |
+| tablet       | Фото справа               | Три колонки, иконка над текстом                | Внизу, размер `xs` |
+| mobile       | Фото под текстом и тегами | Одна колонка, сначала элементы с `priority`    | Внизу, размер `xs` |
+
+Размеры CTA передаются через `layoutPresets` существующего компонента. Длинные тексты увеличивают высоту карточек.
+
+## Props
+
+<PropsTable data={sectionDoc.SectionPersonalManager} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectionpersonalmanager--playground' height={1000} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-personal-manager')} />

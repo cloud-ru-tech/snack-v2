@@ -29,6 +29,9 @@
       "path": "./site-reveal-section/tsconfig.cjs.json"
     },
     {
+      "path": "./site-utils/tsconfig.cjs.json"
+    },
+    {
       "path": "./theme/tsconfig.cjs.json"
     },
     {
