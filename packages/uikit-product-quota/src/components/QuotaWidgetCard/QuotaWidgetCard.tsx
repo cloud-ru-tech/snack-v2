@@ -11,7 +11,7 @@ import { WithSupportProps } from '@ds/utils';
 import { TEST_IDS } from '../../constants';
 import { quotaLocale } from '../../locale';
 import { QuotaItem } from '../../types';
-import { checkIsExceeded, formatNumber, getPercent } from '../../utils';
+import { checkIsExceeded, formatNumber, getBinaryQuotaStatus, getPercent } from '../../utils';
 import { QuotaTooltip } from './components/QuotaTooltip';
 import styles from './styles.module.scss';
 
@@ -95,6 +95,41 @@ export function QuotaWidgetCard({ quota, noData = false, loading = false, onRefr
         <SkeletonText data-test-id={TEST_IDS.quotaWidgetCardSkeletonText} loading lines={1} variant='body' size='m' />
         <SkeletonText data-test-id={TEST_IDS.quotaWidgetCardSkeletonText} loading lines={1} variant='body' size='l' />
       </div>
+    );
+  }
+
+  if (quota.isBinary) {
+    const status = getBinaryQuotaStatus(quota.limit);
+    const content = (
+      <div className={styles.card} data-binary {...props}>
+        <Typography
+          data-test-id={TEST_IDS.quotaWidgetCardTitleTypography}
+          variant='body'
+          size='m'
+          className={styles.title}
+        >
+          <TruncateString data-test-id={TEST_IDS.quotaWidgetCardNameTruncateString} maxLines={2} text={quota.name} />
+        </Typography>
+
+        <span className={styles.binaryStatus} data-status={status}>
+          {t(`binaryStatus.${status}`)}
+        </span>
+      </div>
+    );
+
+    if (status !== 'denied') {
+      return content;
+    }
+
+    return (
+      <Tooltip
+        data-test-id={TEST_IDS.quotaWidgetCardTooltip}
+        triggerClassName={styles.tooltip}
+        hoverDelayOpen={500}
+        tip={<QuotaTooltip quota={quota} />}
+      >
+        {content}
+      </Tooltip>
     );
   }
 

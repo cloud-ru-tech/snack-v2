@@ -14,6 +14,16 @@ type QuotaTooltipProps = {
 export function QuotaTooltip({ quota }: QuotaTooltipProps) {
   const { t } = quotaLocale.useTranslations();
 
+  if (quota.isBinary) {
+    return (
+      <div className={styles.content} data-test-id={TEST_IDS.quotaWidgetCard.tooltip}>
+        <Typography data-test-id={TEST_IDS.quotaTooltipTypography} variant='body' size='s'>
+          {t('tooltipBinaryHint')}
+        </Typography>
+      </div>
+    );
+  }
+
   const rows = [
     { label: t('tooltipAvailable'), value: quota.limit },
     { label: t('tooltipUsed'), value: quota.usage },

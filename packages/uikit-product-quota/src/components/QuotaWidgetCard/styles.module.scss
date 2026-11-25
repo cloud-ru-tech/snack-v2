@@ -103,3 +103,13 @@
 
   color: base.$sn-theme-color-available-version-textTertiary;
 }
+
+.binaryStatus {
+  @include base.composite-var(base.$base-styles, 'sn', 'thin', 'label', 'm');
+
+  color: base.$sn-theme-color-available-version-textTertiary;
+
+  &[data-status='allowed'] {
+    color: base.$sn-theme-color-primary-text;
+  }
+}

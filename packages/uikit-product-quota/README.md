@@ -190,6 +190,7 @@ export function QuotaWidgetError() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `isBinary` | `boolean \| undefined` | — | Бинарная квота: limit 1/0/-1 отображается как статус |
 | `limit` | `number` | — | Лимит квоты |
 | `name` | `string` | — | Название квоты |
 | `remains` | `number` | — | Остаток квоты |
@@ -224,6 +225,7 @@ export function QuotaWidgetError() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `isBinary` | `boolean \| undefined` | — | Бинарная квота: limit 1/0/-1 отображается как статус |
 | `limit` | `number` | — | Лимит квоты |
 | `name` | `string` | — | Название квоты |
 | `remains` | `number` | — | Остаток квоты |
@@ -327,6 +329,7 @@ export function QuotaWidgetMiniExpanded() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `isBinary` | `boolean \| undefined` | — | Бинарная квота: limit 1/0/-1 отображается как статус |
 | `limit` | `number` | — | Лимит квоты |
 | `name` | `string` | — | Название квоты |
 | `remains` | `number` | — | Остаток квоты |
@@ -365,6 +368,16 @@ export function QuotaWidgetMiniExpanded() {
 - `70–90%` — жёлтый.
 - `>= 90%` — красный; при `remains <= 0` квота считается исчерпанной.
 
+#### Бинарная квота
+
+При `isBinary: true` карточка показывает текстовый статус. Значение `limit` определяет статус.
+
+- `1` — «Можно использовать».
+- `0` — «Нельзя использовать».
+- `-1` — «Не установлено».
+
+При наведении на карточку «Нельзя использовать» появляется подсказка об обращении к администратору.
+
 #### Состояния
 
 - `loading` — skeleton вместо значений.
@@ -386,6 +399,28 @@ export function QuotaCardLevels() {
       <QuotaWidgetCard quota={{ name: 'RAM', limit: 100, usage: 75, remains: 25, unitDisplayName: 'GB' }} />
       <QuotaWidgetCard quota={{ name: 'vCPU', limit: 100, usage: 95, remains: 5, unitDisplayName: 'cores' }} />
       <QuotaWidgetCard quota={{ name: 'SSD', limit: 100, usage: 100, remains: 0, unitDisplayName: 'GB' }} />
+    </div>
+  );
+}
+```
+
+#### Статусы бинарной квоты
+
+```tsx
+import { QuotaItem, QuotaWidgetCard } from '@ds/uikit-product-quota';
+
+const binaryQuotas: QuotaItem[] = [
+  { name: 'Network', isBinary: true, limit: 1, usage: 0, remains: 1, unitDisplayName: '' },
+  { name: 'Public IP', isBinary: true, limit: 0, usage: 0, remains: 0, unitDisplayName: '' },
+  { name: 'S3 Storage', isBinary: true, limit: -1, usage: 0, remains: -1, unitDisplayName: '' },
+];
+
+export function QuotaCardBinaryStatuses() {
+  return (
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+      {binaryQuotas.map(quota => (
+        <QuotaWidgetCard key={quota.name} quota={quota} />
+      ))}
     </div>
   );
 }
@@ -445,6 +480,7 @@ export function QuotaCardNoData() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `isBinary` | `boolean \| undefined` | — | Бинарная квота: limit 1/0/-1 отображается как статус |
 | `limit` | `number` | — | Лимит квоты |
 | `name` | `string` | — | Название квоты |
 | `remains` | `number` | — | Остаток квоты |

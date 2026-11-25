@@ -3,7 +3,13 @@ import { Meta, StoryObj } from '@storybook/react';
 
 import { StoryTable } from '#storybook/components';
 
-import { MOCK_QUOTA_EXHAUSTED, MOCK_QUOTA_GREEN, MOCK_QUOTA_ORANGE, MOCK_QUOTA_RED } from '../mockData';
+import {
+  MOCK_BINARY_QUOTAS,
+  MOCK_QUOTA_EXHAUSTED,
+  MOCK_QUOTA_GREEN,
+  MOCK_QUOTA_ORANGE,
+  MOCK_QUOTA_RED,
+} from '../mockData';
 import styles from './QuotaWidgetCard.VisualMatrix.module.scss';
 
 const meta: Meta<typeof QuotaWidgetCard> = {
@@ -72,6 +78,14 @@ export const VisualMatrix: Story = {
             </div>,
           ],
         },
+        ...MOCK_BINARY_QUOTAS.map(quota => ({
+          variantLabel: `Binary (${quota.limit})`,
+          cells: [
+            <div key={quota.name} className={styles.cell}>
+              <QuotaWidgetCard quota={quota} />
+            </div>,
+          ],
+        })),
       ]}
     />
   ),

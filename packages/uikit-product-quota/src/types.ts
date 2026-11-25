@@ -9,6 +9,8 @@ export type QuotaItem = {
   remains: number;
   /** Единица измерения квоты */
   unitDisplayName: string;
+  /** Бинарная квота: limit 1/0/-1 отображается как статус */
+  isBinary?: boolean;
 };
 
 export type QuotaWidgetPropsBase = {

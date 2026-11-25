@@ -1229,6 +1229,11 @@
       "QuotaItem": {
         "kind": "interface",
         "props": {
+          "isBinary": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Бинарная квота: limit 1/0/-1 отображается как статус"
+          },
           "limit": {
             "type": "number",
             "required": true,
@@ -3774,6 +3779,11 @@
       "QuotaItem": {
         "kind": "interface",
         "props": {
+          "isBinary": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Бинарная квота: limit 1/0/-1 отображается как статус"
+          },
           "limit": {
             "type": "number",
             "required": true,

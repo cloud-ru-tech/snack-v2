@@ -5,6 +5,8 @@ description: Карточка одной квоты — прогресс-бар 
 order: 3
 ---
 
+import { QuotaCardBinaryStatuses } from '../demos/examples/QuotaCardBinaryStatuses'
+import QuotaCardBinaryStatusesSrc from '../demos/examples/QuotaCardBinaryStatuses.tsx?raw'
 import { QuotaCardLevels } from '../demos/examples/QuotaCardLevels'
 import QuotaCardLevelsSrc from '../demos/examples/QuotaCardLevels.tsx?raw'
 import { QuotaCardLoading } from '../demos/examples/QuotaCardLoading'
@@ -42,6 +44,16 @@ import componentDoc from './props.json'
 - `70–90%` — жёлтый.
 - `>= 90%` — красный; при `remains <= 0` квота считается исчерпанной.
 
+### Бинарная квота
+
+При `isBinary: true` карточка показывает текстовый статус. Значение `limit` определяет статус.
+
+- `1` — «Можно использовать».
+- `0` — «Нельзя использовать».
+- `-1` — «Не установлено».
+
+При наведении на карточку «Нельзя использовать» появляется подсказка об обращении к администратору.
+
 ### Состояния
 
 - `loading` — skeleton вместо значений.
@@ -65,6 +77,10 @@ import { QuotaWidgetCard } from '@ds/uikit-product-quota'
   code={QuotaCardLevelsSrc}
 >
   <QuotaCardLevels client:visible />
+</Example>
+
+<Example title='Статусы бинарной квоты' code={QuotaCardBinaryStatusesSrc}>
+  <QuotaCardBinaryStatuses client:visible />
 </Example>
 
 <Example title='Loading' code={QuotaCardLoadingSrc}>

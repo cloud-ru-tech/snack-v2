@@ -21,6 +21,12 @@ const QUOTA_MESSAGES = defineMessages({
     },
     errorText: 'Failed to load data',
     errorButton: 'Refresh',
+    binaryStatus: {
+      allowed: 'Can be used',
+      denied: 'Cannot be used',
+      unset: 'Not set',
+    },
+    tooltipBinaryHint: 'To change the quota, contact the quota or organization administrator',
   },
   'ru-RU': {
     quotas: 'Квоты',
@@ -42,6 +48,12 @@ const QUOTA_MESSAGES = defineMessages({
     },
     errorText: 'Не удалось загрузить данные',
     errorButton: 'Обновить',
+    binaryStatus: {
+      allowed: 'Можно использовать',
+      denied: 'Нельзя использовать',
+      unset: 'Не установлено',
+    },
+    tooltipBinaryHint: 'Чтобы изменить квоту, обратитесь к администратору квот или организации',
   },
 });
 

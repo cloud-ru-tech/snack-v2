@@ -49,6 +49,12 @@ export const MOCK_QUOTA_OVERUSE: QuotaItem = {
   unitDisplayName: 'GB',
 };
 
+export const MOCK_BINARY_QUOTAS: QuotaItem[] = [
+  { name: 'Network', isBinary: true, limit: 1, usage: 0, remains: 1, unitDisplayName: '' },
+  { name: 'Public IP', isBinary: true, limit: 0, usage: 0, remains: 0, unitDisplayName: '' },
+  { name: 'S3 Storage', isBinary: true, limit: -1, usage: 0, remains: -1, unitDisplayName: '' },
+];
+
 export const BASE_QUOTA_WIDGET_PROPS: Omit<QuotaWidgetProps, 'buttonProps'> = {
   quotas: MOCK_QUOTAS,
   loading: false,
