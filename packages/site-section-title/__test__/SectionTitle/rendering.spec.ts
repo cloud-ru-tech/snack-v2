@@ -3,6 +3,20 @@ import { expect, test } from '#playwright-tooling/fixtures';
 import { buildStoryOptions, TEST_IDS } from './helpers';
 
 test.describe('SectionTitle — rendering', () => {
+  test('wraps an unbroken heading inside a mobile viewport', async ({ gotoStory, getByTestId, page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const text = 'CloudInfrastructure'.repeat(8);
+    await gotoStory({ ...buildStoryOptions({ title: text }), globals: { layoutType: 'mobile' } });
+
+    const title = getByTestId(TEST_IDS.title);
+    await expect(title).toHaveText(text);
+    const fits = await title.evaluate(
+      element =>
+        element.scrollWidth <= element.clientWidth && element.getBoundingClientRect().right <= window.innerWidth,
+    );
+    expect(fits).toBe(true);
+  });
+
   test('renders slots and propagates type', async ({ gotoStory, getByTestId, setStoryArgs }) => {
     await gotoStory(buildStoryOptions());
 

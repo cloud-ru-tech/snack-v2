@@ -74,6 +74,7 @@ $layouts: (
 .sectionTitle {
   display: flex;
   flex-direction: column;
+  overflow-wrap: anywhere;
 
   &[data-type='centered'] {
     align-items: center;
