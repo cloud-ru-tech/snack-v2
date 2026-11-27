@@ -179,10 +179,6 @@ $toast-duration: 280ms;
   display: block;
 }
 
-.container[data-stacked='true'][data-collapsed='false'] .toastSlot {
-  display: contents;
-}
-
 .toast {
   pointer-events: auto;
   will-change: transform, opacity;
@@ -249,13 +245,24 @@ $toast-duration: 280ms;
       calc(100cqw - 2 * #{toaster.$sn-toaster-anatomy-toast-systemEvent-paddingHorizontal})
     );
   }
+}
 
-  // TODO(FF-8311): width=full сейчас не растягивает UserAction-тост — слот в
-  // column-flex с `align-items: center` шринкается под контент, и `width: 100%`
-  // на ToastUserAction.container считает от 0. Нужен совместный override на
-  // .toastSlot (align-self: stretch + width: 100%), .toast (width: 100%,
-  // max-width: none) и .container (width: 100%) — но он тянет за собой visual-
-  // регрессии в Composition-стори, нужна аккуратная сверка.
+.container[data-width='full'] {
+  width: calc(100% - 2 * #{toaster.$sn-toaster-anatomy-toast-systemEvent-paddingHorizontal});
+
+  .toastSlot,
+  .toast {
+    width: 100%;
+  }
+
+  .toast,
+  .toast > * {
+    max-width: none;
+  }
+}
+
+.container[data-stacked='true'][data-collapsed='false'] .toastSlot {
+  display: contents;
 }
 
 // Per-position enter/leave directions. Default (right-side, см. `.toast` выше) —
@@ -402,6 +409,10 @@ $anchor-positions: (
   justify-content: space-between;
 
   width: toaster.$sn-toaster-anatomy-toast-systemEvent-container-maxWidth;
+
+  .container[data-width='full'] & {
+    width: 100%;
+  }
 }
 
 // ============================================================================

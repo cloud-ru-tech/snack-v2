@@ -83,7 +83,7 @@ export function ToastSystemEvent({
               truncateVariant='end'
               onClick={link.onClick}
               appearance={APPEARANCE_TO_LINK_APPEARANCE[appearance]}
-              roleAppearance='onAccent'
+              roleAppearance={appearance === 'errorCritical' ? 'onAccent' : 'regular'}
               underlined
               className={styles.link}
               data-test-id={TEST_IDS.systemEventLink}
