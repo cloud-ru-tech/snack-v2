@@ -19,7 +19,7 @@ const GoogleChromeBrowserLogoLightSVG = createStandaloneIcon({
         />
         <path
           fill='#548EF2'
-          d='M11.996 17.06c-1.839 0-3.536-1-4.43-2.61a5.064 5.064 0 0 1 4.43-7.516 5.07 5.07 0 0 1 5.063 5.063 5.05 5.05 0 0 1-2.53 4.384 5.06 5.06 0 0 1-2.533.678'
+          d='M11.997 17.06c-1.84 0-3.537-1-4.43-2.61a5.064 5.064 0 0 1 4.43-7.516 5.07 5.07 0 0 1 5.062 5.063 5.05 5.05 0 0 1-2.53 4.384 5.06 5.06 0 0 1-2.533.678'
         />
         <path
           fill='#fff'
@@ -29,16 +29,16 @@ const GoogleChromeBrowserLogoLightSVG = createStandaloneIcon({
           fill='#25A061'
           d='m16.8 14.868-5.26 9.11C5.13 23.738.006 18.466.006 11.997c0-2.348.675-4.538 1.841-6.387h.001l5.253 9.098a5.59 5.59 0 0 0 4.895 2.884 5.59 5.59 0 0 0 4.803-2.724'
         />
-        <path fill='url(#GoogleChromeBrowserLogoLight_svg__b)' d='M11.996 6.401h10.605L11.996 9.065z' opacity={0.1} />
+        <path fill='url(#GoogleChromeBrowserLogoLight_svg__b)' d='M11.997 6.401H22.6L11.997 9.065z' opacity={0.1} />
         <path
           fill='url(#GoogleChromeBrowserLogoLight_svg__c)'
-          d='m16.842 14.794-5.302 9.184 2.995-10.516z'
+          d='m16.842 14.794-5.302 9.184 2.994-10.516z'
           opacity={0.1}
         />
-        <path fill='url(#GoogleChromeBrowserLogoLight_svg__d)' d='M7.15 14.794 1.849 5.61l7.61 7.852z' opacity={0.1} />
+        <path fill='url(#GoogleChromeBrowserLogoLight_svg__d)' d='M7.15 14.794 1.85 5.61l7.61 7.852z' opacity={0.1} />
         <path
           fill='#548EF2'
-          d='M11.996 17.06a5.07 5.07 0 0 1-5.062-5.063 5.07 5.07 0 0 1 5.062-5.063 5.07 5.07 0 0 1 5.063 5.063 5.07 5.07 0 0 1-5.063 5.062'
+          d='M11.997 17.06a5.07 5.07 0 0 1-5.063-5.063 5.07 5.07 0 0 1 5.062-5.063 5.07 5.07 0 0 1 5.063 5.063 5.07 5.07 0 0 1-5.063 5.062'
         />
         <path
           fill='#fff'
@@ -48,7 +48,7 @@ const GoogleChromeBrowserLogoLightSVG = createStandaloneIcon({
       <defs>
         <linearGradient
           id='GoogleChromeBrowserLogoLight_svg__b'
-          x1={11.996}
+          x1={11.997}
           x2={22.601}
           y1={7.733}
           y2={7.733}
@@ -72,7 +72,7 @@ const GoogleChromeBrowserLogoLightSVG = createStandaloneIcon({
         </linearGradient>
         <linearGradient
           id='GoogleChromeBrowserLogoLight_svg__d'
-          x1={8.304}
+          x1={8.305}
           x2={3.002}
           y1={14.128}
           y2={4.944}

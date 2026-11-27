@@ -8,7 +8,7 @@ export { default as LicensesOfBasaltSpoProductsSVG } from './LicensesOfBasaltSpo
 export { default as ManagedServicesSVG } from './ManagedServices';
 export { default as MigrationInTheCloudVMwareSVG } from './MigrationInTheCloudVMware';
 export { default as RentUsbPortsSVG } from './RentUsbPorts';
-export { default as RosaOperationSystemSVG } from './RosaOperationSystem';
+export { default as RosaOperatingSystemSVG } from './RosaOperatingSystem';
 export { default as S3SVG } from './S3';
 export { default as SapInTheCloudSVG } from './SapInTheCloud';
 export { default as ServicesSVG } from './Services';

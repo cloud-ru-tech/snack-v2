@@ -4,8 +4,8 @@
 
 Каждая группа генерируется **ровно в одном** варианте — какой именно, решает `GROUP_CONFIG.needsSprite` (`scripts/shared/groupConfig.ts`):
 
-- **`needsSprite: true`** (`system`, `product`, `web`) — только sprite-компонент. Экспортируется под обычным именем `XSVG` (без суффикса `Sprite`) — отдельного standalone-варианта для этих групп не существует.
-- **`needsSprite: false`** (`flags`, `logos`, `services`, `extensions`) — только standalone (полный инлайн-SVG), без спрайта.
+- **`needsSprite: true`** (`system`, `product`, `web`, `services`, `extensions`) — sprite-компонент с инлайн-fallback. Экспортируется под именем `XSVG`.
+- **`needsSprite: false`** (`flags`, `logos`) — standalone-компонент с инлайн-SVG, без спрайта. Для логотипов дополнительно собирается компонент с переключением темы.
 
 ---
 
@@ -15,8 +15,8 @@
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | `svgs/`                              | Исходные SVG (ручное редактирование). Группы = подпапки верхнего уровня в `svgs/` (например system, product, web, flags, logos, services, extensions).                         | да                                       |
 | `svgs-fixed/`                        | Результат fixIcons: нормализованные SVG (currentColor, stroke-width через переменную). Вход для SVGR и createSprite. Временная папка для генерации/отладки. | нет (игнорируется корневым `.gitignore`) |
-| `src/components/<group>/sprite/`     | Только для групп с `needsSprite: true` — React-компоненты (`*SVG`, рендерят `<use>`), генерируются SVGR из svgs-fixed.                                     | нет                                      |
-| `src/components/<group>/standalone/` | Только для групп с `needsSprite: false` — React-компоненты инлайн-иконок (`*SVG`), генерируются SVGR из svgs-fixed.                                        | нет                                      |
+| `src/components/<group>/sprite/`     | Для групп с `needsSprite: true` — сгенерированные React-компоненты (`*SVG`) со спрайтом и fallback. | да |
+| `src/components/<group>/standalone/` | Для групп с `needsSprite: false` — сгенерированные React-компоненты инлайн-иконок. | да |
 | `src/sprite/`                        | Компонент `Sprite.tsx` и сгенерированный barrel `index.ts` (экспорт Sprite + сырые SVG спрайтов по группам).                                                | да                                       |
 | `templates/`                         | Конфиги и шаблоны SVGR (sprite/standalone), generateDataTestId.                                                                                             | да                                       |
 

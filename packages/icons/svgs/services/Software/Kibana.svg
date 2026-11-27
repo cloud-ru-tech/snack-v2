@@ -1,4 +1,3 @@
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M7 4H18.0897L7 16.1154V4Z" stroke="black" stroke-width="1.5"/>
-<path d="M7 19V9.76922C15.9646 8.6033 18.8132 15.4051 19 19H7Z" stroke="black" stroke-width="1.5"/>
+<path d="M7 4H18.0897L7 16.1154V4ZM7 9.76922V19H19C18.8132 15.4051 15.9646 8.6033 7 9.76922Z" stroke-width="1.5" stroke="black"/>
 </svg>

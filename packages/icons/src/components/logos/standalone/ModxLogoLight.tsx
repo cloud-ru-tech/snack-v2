@@ -9,8 +9,8 @@ const ModxLogoLightSVG = createStandaloneIcon({
   children: (
     <svg xmlns='http://www.w3.org/2000/svg' width={24} height={24} fill='none'>
       <g clipPath='url(#ModxLogoLight_svg__a)'>
-        <path fill='url(#ModxLogoLight_svg__b)' d='m18.65 10.026 4.75-7.708H11.976l-1.58 2.569z' />
-        <path fill='#000' d='m10.397 4.888.809-1.319 7.445 6.458z' opacity={0.15} />
+        <path fill='url(#ModxLogoLight_svg__b)' d='m18.65 10.026 4.75-7.708H11.975l-1.578 2.569z' />
+        <path fill='#000' d='m10.398 4.888.808-1.319 7.445 6.458z' opacity={0.15} />
         <path fill='url(#ModxLogoLight_svg__c)' d='M21.162 24V12.413l-2.464-1.562-5.183 8.302z' />
         <path fill='#000' d='m13.515 19.153 1.28.81 3.903-9.112z' opacity={0.15} />
         <path fill='url(#ModxLogoLight_svg__d)' d='M2.761 0v11.587l2.644 1.562 13.243-3.124z' />
@@ -19,7 +19,7 @@ const ModxLogoLightSVG = createStandaloneIcon({
       <defs>
         <linearGradient
           id='ModxLogoLight_svg__b'
-          x1={21.464}
+          x1={21.463}
           x2={12.919}
           y1={6.618}
           y2={1.132}

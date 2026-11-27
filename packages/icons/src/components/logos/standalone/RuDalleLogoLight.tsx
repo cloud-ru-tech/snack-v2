@@ -23,7 +23,7 @@ const RuDalleLogoLightSVG = createStandaloneIcon({
             />
           </g>
           <g filter='url(#RuDalleLogoLight_svg__e)'>
-            <rect width={2.277} height={2.4} x={10.579} y={4.399} fill='#fff' rx={1.138} />
+            <rect width={2.277} height={2.4} x={10.58} y={4.399} fill='#fff' rx={1.138} />
           </g>
         </g>
         <g clipPath='url(#RuDalleLogoLight_svg__f)'>
@@ -144,7 +144,7 @@ const RuDalleLogoLightSVG = createStandaloneIcon({
           id='RuDalleLogoLight_svg__e'
           width={34.277}
           height={34.4}
-          x={-5.421}
+          x={-5.42}
           y={-3.401}
           colorInterpolationFilters='sRGB'
           filterUnits='userSpaceOnUse'

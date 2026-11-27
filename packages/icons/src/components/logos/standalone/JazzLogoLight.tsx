@@ -15,11 +15,11 @@ const JazzLogoLightSVG = createStandaloneIcon({
         />
         <path
           fill='url(#JazzLogoLight_svg__c)'
-          d='M19.006 2.897c1.145 0 2.053.93 2.053 2.055v.021a2.053 2.053 0 1 1-4.108 0v-.021c0-1.146.93-2.055 2.055-2.055'
+          d='M19.006 2.897c1.146 0 2.054.93 2.054 2.055v.021a2.053 2.053 0 1 1-4.108 0v-.021c0-1.146.93-2.055 2.054-2.055'
         />
         <path
           fill='url(#JazzLogoLight_svg__d)'
-          d='M19.006 2.897c1.145 0 2.053.93 2.053 2.055v.021a2.053 2.053 0 1 1-4.108 0v-.021c0-1.146.93-2.055 2.055-2.055'
+          d='M19.006 2.897c1.146 0 2.054.93 2.054 2.055v.021a2.053 2.053 0 1 1-4.108 0v-.021c0-1.146.93-2.055 2.054-2.055'
         />
         <path
           fill='url(#JazzLogoLight_svg__e)'
@@ -74,7 +74,7 @@ const JazzLogoLightSVG = createStandaloneIcon({
         />
         <path
           fill='url(#JazzLogoLight_svg__p)'
-          d='M14.919 10.703c.346-.346.26-1.038-.216-1.514-.476-.497-1.168-.605-1.514-.26-.346.347-.26 1.039.216 1.515.476.475 1.168.605 1.514.259'
+          d='M14.92 10.703c.345-.346.259-1.038-.217-1.514-.476-.497-1.168-.605-1.514-.26-.345.347-.259 1.039.217 1.515.475.475 1.167.605 1.513.259'
         />
         <mask
           id='JazzLogoLight_svg__q'
@@ -92,7 +92,7 @@ const JazzLogoLightSVG = createStandaloneIcon({
         <g mask='url(#JazzLogoLight_svg__q)'>
           <path
             fill='url(#JazzLogoLight_svg__r)'
-            d='M2.595 29.687a7.85 7.85 0 0 0 7.848-7.85 7.85 7.85 0 0 0-7.848-7.848 7.85 7.85 0 0 0-7.85 7.849 7.834 7.834 0 0 0 7.85 7.849'
+            d='M2.595 29.687a7.85 7.85 0 0 0 7.848-7.85 7.85 7.85 0 0 0-7.848-7.848 7.85 7.85 0 0 0-7.849 7.849 7.834 7.834 0 0 0 7.849 7.849'
           />
         </g>
       </g>
@@ -102,7 +102,7 @@ const JazzLogoLightSVG = createStandaloneIcon({
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='translate(19.013 4.969)scale(2.07513)'
+          gradientTransform='translate(19.014 4.969)scale(2.07513)'
           gradientUnits='userSpaceOnUse'
         >
           <stop offset={0.26} stopColor='#7DCC3E' />
@@ -113,7 +113,7 @@ const JazzLogoLightSVG = createStandaloneIcon({
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='matrix(-2.05993 2.56938 -2.56613 -2.05733 19.341 4.254)'
+          gradientTransform='matrix(-2.05993 2.56938 -2.56613 -2.05733 19.342 4.254)'
           gradientUnits='userSpaceOnUse'
         >
           <stop offset={0.49} stopColor='#9BF40F' />
@@ -261,7 +261,7 @@ const JazzLogoLightSVG = createStandaloneIcon({
           cx={0}
           cy={0}
           r={1}
-          gradientTransform='rotate(90 -13.912 12.553)scale(15.3203)'
+          gradientTransform='rotate(90 -13.912 12.554)scale(15.3203)'
           gradientUnits='userSpaceOnUse'
         >
           <stop offset={0.36} stopColor='#429457' />

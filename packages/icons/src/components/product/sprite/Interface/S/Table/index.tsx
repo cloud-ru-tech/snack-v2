@@ -5,6 +5,6 @@ export { default as SortDownSVG } from './SortDown';
 export { default as SortUpSVG } from './SortUp';
 export { default as SortSVG } from './Sort';
 export { default as TableSettingsSVG } from './TableSettings';
-export { default as ViewCardSVG } from './ViewCard';
 export { default as ViewTableSVG } from './ViewTable';
+export { default as ViewCardSVG } from './ViewCard';
 export { default as ViewTileSVG } from './ViewTile';

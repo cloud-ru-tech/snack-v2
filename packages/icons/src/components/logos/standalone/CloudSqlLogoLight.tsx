@@ -15,7 +15,7 @@ const CloudSqlLogoLightSVG = createStandaloneIcon({
       <path
         fill='#000'
         fillRule='evenodd'
-        d='m21.918 15.828-3.348 5.8c-.279.482-.793.78-1.35.78h-2.716L7.598 15.6V8.7L11.7 6.6l4.5 1.64h-.028z'
+        d='m21.918 15.828-3.348 5.8c-.278.482-.793.78-1.35.78h-2.716L7.6 15.6V8.7L11.7 6.6l4.5 1.64h-.028z'
         clipRule='evenodd'
         opacity={0.1}
       />

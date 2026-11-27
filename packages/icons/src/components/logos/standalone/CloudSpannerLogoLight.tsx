@@ -2,15 +2,15 @@
 import { createStandaloneIcon } from '../../../factory/createStandaloneIcon';
 const CloudSpannerLogoLightSVG = createStandaloneIcon({
   testId: '-cloud-spanner-logo-light',
-  nativeWidth: 25,
+  nativeWidth: 24,
   nativeHeight: 24,
   preserveColor: true,
   rootFill: 'none',
   children: (
-    <svg xmlns='http://www.w3.org/2000/svg' width={25} height={24} fill='none'>
+    <svg xmlns='http://www.w3.org/2000/svg' width={24} height={24} fill='none'>
       <path
         fill='url(#CloudSpannerLogoLight_svg__a)'
-        d='M5.212 21.485.29 12.959a2.16 2.16 0 0 1 0-2.156l4.922-8.525A2.16 2.16 0 0 1 7.079 1.2h9.844a2.16 2.16 0 0 1 1.868 1.078l4.921 8.525a2.16 2.16 0 0 1 0 2.157l-4.921 8.524a2.16 2.16 0 0 1-1.868 1.079H7.08a2.16 2.16 0 0 1-1.867-1.079'
+        d='M5.212 21.485.29 12.959a2.16 2.16 0 0 1 0-2.156l4.922-8.525A2.16 2.16 0 0 1 7.079 1.2h9.844a2.16 2.16 0 0 1 1.867 1.078l4.922 8.525a2.16 2.16 0 0 1 0 2.157l-4.922 8.524a2.16 2.16 0 0 1-1.867 1.079H7.079a2.16 2.16 0 0 1-1.867-1.079'
       />
       <path
         fill='#000'
@@ -32,7 +32,7 @@ const CloudSpannerLogoLightSVG = createStandaloneIcon({
       <path
         fill='#fff'
         fillRule='evenodd'
-        d='M12.67 12.38V10.2H12v2.56l-2.22 1.29.336.58L12 13.54l1.885 1.09.67-1.16z'
+        d='M12.67 12.38V10.2H12v2.56l-2.22 1.29.335.58L12 13.54l1.885 1.09.67-1.16z'
         clipRule='evenodd'
       />
       <path

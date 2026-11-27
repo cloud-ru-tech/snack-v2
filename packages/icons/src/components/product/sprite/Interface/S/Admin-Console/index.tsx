@@ -8,7 +8,7 @@ export { default as ClusterSVG } from './Cluster';
 export { default as ComponentSVG } from './Component';
 export { default as ConfigurationsSVG } from './Configurations';
 export { default as ControlPanelSVG } from './ControlPanel';
-export { default as CoolinfSVG } from './Coolinf';
+export { default as CoolingSVG } from './Cooling';
 export { default as DatabaseClusterSVG } from './DatabaseCluster';
 export { default as DeploymentKubernetesSVG } from './DeploymentKubernetes';
 export { default as ExtchassisSVG } from './Extchassis';

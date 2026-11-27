@@ -1,9 +1,9 @@
 export { default as BlogSVG } from './Blog';
-export { default as BrouserCodeSVG } from './BrouserCode';
-export { default as BrouserGeerSVG } from './BrouserGeer';
-export { default as BrouserTestSVG } from './BrouserTest';
 export { default as BrowserSVG } from './Browser';
+export { default as BrowserCodeSVG } from './BrowserCode';
+export { default as BrowserGearSVG } from './BrowserGear';
 export { default as BrowserListSVG } from './BrowserList';
+export { default as BrowserTestSVG } from './BrowserTest';
 export { default as CloseSidebarSVG } from './CloseSidebar';
 export { default as DocumentCheckSVG } from './DocumentCheck';
 export { default as ExpandWindowSVG } from './ExpandWindow';
