@@ -3,7 +3,7 @@ import { CheckSVG, CopySVG } from '@ds/icons/interface/system';
 import { TruncateString } from '@ds/truncate-string';
 import { extractSupportProps, useCopyToClipboard, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
-import { MouseEvent, MouseEventHandler, ReactNode } from 'react';
+import { MouseEventHandler, ReactNode } from 'react';
 
 import { TEST_IDS } from '../../constants';
 import { isStringOrNumber } from '../../utils';
@@ -39,7 +39,7 @@ export function CopyLine({
 
   const handleClick: MouseEventHandler<HTMLDivElement> = event => {
     event.stopPropagation();
-    if (valueToCopy) copy(String(valueToCopy));
+    copy(String(valueToCopy));
     onClick?.(event);
   };
 
@@ -63,10 +63,6 @@ export function CopyLine({
         aria-label='Copy'
         data-test-id={TEST_IDS.copyLine.copyButton}
         icon={isChecked ? <CheckSVG size={ICON_SIZE} /> : <CopySVG size={ICON_SIZE} />}
-        onClick={(e: MouseEvent<HTMLButtonElement>) => {
-          e.stopPropagation();
-          if (valueToCopy) copy(String(valueToCopy));
-        }}
       />
     </div>
   );

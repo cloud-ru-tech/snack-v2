@@ -35,39 +35,34 @@ export const InteractionTest: Story = {
     </DemoPage>
   ),
   play: async ({ args, canvasElement, step }) => {
+    const user = userEvent.setup({ document: canvasElement.ownerDocument });
     const canvas = within(canvasElement);
     const root = canvas.getByTestId(TEST_IDS.copyLine.root);
     const copyButton = canvas.getByTestId(TEST_IDS.copyLine.copyButton);
 
-    await step('click: root fires onClick', async () => {
-      await userEvent.click(root);
-      expect(args.onClick).toHaveBeenCalled();
+    const expectOneClick = async (activate: () => Promise<void>) => {
+      const callsBefore = (args.onClick as ReturnType<typeof fn>).mock.calls.length;
+      await activate();
+      expect(args.onClick).toHaveBeenCalledTimes(callsBefore + 1);
+    };
+
+    await step('click: text fires onClick once', async () => {
+      await expectOneClick(() => user.click(canvas.getByText('value-to-copy')));
     });
 
-    await step('click: inner copy button is reachable and clickable', async () => {
-      // Click на внутреннюю copy-кнопку запускает copy-action (через clipboard
-      // API), но НЕ всплывает до root onClick — copyButton делает stopPropagation.
-      // Поэтому здесь проверяем только, что элемент доступен и кликабелен; mock
-      // root onClick остаётся неизменным.
-      const callsBefore = (args.onClick as ReturnType<typeof fn>).mock.calls.length;
-      await userEvent.click(copyButton);
-      expect((args.onClick as ReturnType<typeof fn>).mock.calls.length).toBe(callsBefore);
+    await step('click: copy button fires onClick once', async () => {
+      await expectOneClick(() => user.click(copyButton));
     });
 
     await step('keyboard: Tab focuses the inner copy button', async () => {
       root.blur();
       copyButton.blur();
-      await userEvent.tab();
+      await user.tab();
       await expect(copyButton).toHaveFocus();
     });
 
-    await step('keyboard: Enter activates focused copy button without bubbling to root onClick', async () => {
-      // Enter на сфокусированной copy-button нативно вызывает click. CopyLine'овский
-      // onClick (на root) НЕ вызывается — copy-button делает stopPropagation (как и
-      // на mouse-click выше). Проверяем, что root onClick остался прежним.
-      const callsBefore = (args.onClick as ReturnType<typeof fn>).mock.calls.length;
-      await userEvent.keyboard('{Enter}');
-      expect((args.onClick as ReturnType<typeof fn>).mock.calls.length).toBe(callsBefore);
+    await step('keyboard: Enter fires onClick once', async () => {
+      await expectOneClick(() => user.keyboard('{Enter}'));
     });
   },
 };
