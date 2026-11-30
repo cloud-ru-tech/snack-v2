@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.1.26 (2026-11-30)
+
+### Bug Fixes
+
+- **FF-9536:** unify behavior for text and button click ([7472a02](https://github.com/cloud-ru-tech/snack-v2/commit/7472a0251fdc9a086d9be189212e75b0c46c72ec))
+
 ## 1.1.25 (2026-11-27)
 
 **Note:** Version bump only for package @ds/uikit-product-copy
