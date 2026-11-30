@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.1.13 (2026-11-30)
+
+### Bug Fixes
+
+- **PDS-4496:** add virtualization to toast upload ([fed52ae](https://github.com/cloud-ru-tech/snack-v2/commit/fed52ae3ed6083e12df68a5a3388d52d2a18b3a3))
+
 ## 1.1.12 (2026-11-27)
 
 **Note:** Version bump only for package @ds/toaster
