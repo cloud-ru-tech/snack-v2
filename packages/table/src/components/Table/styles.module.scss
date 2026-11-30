@@ -73,11 +73,20 @@ $divider-width: base.simple-var(
 
 // ─── Sticky chrome: toolbar / pagination ────────────────────────────────────
 
+.toolbarWrapper {
+  min-width: 0;
+}
+
 .wrapper[data-sticky-controls] .toolbarWrapper {
   position: sticky;
   z-index: 4;
   top: var(--table-sticky-controls-offset-top, 0);
+
   flex: 0 0 auto;
+
+  margin-bottom: -8px;
+  // Это нужно для создания прикрытого отступа между стики тулбаром и стики хедером таблицы.
+  padding-bottom: 8px;
 }
 
 .stickyFooter {

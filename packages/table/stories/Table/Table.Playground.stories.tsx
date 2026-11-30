@@ -1,5 +1,4 @@
 import { APPEARANCE as BUTTON_APPEARANCE, Button, VIEW as BUTTON_VIEW } from '@ds/button';
-import { TrashSVG } from '@ds/icons/interface/system';
 import {
   ClientTableProps,
   ColumnDefinition,
@@ -17,9 +16,12 @@ import { Meta, StoryObj } from '@storybook/react';
 import { ComponentType, useEffect, useMemo, useState } from 'react';
 import { fn } from 'storybook/test';
 
+import { bulkActionPresets } from '../../../toolbar/stories/bulkActions';
 import { withTableStorySurface } from '../decorators';
 import { buildUserColumns, filterUsers, SAMPLE_USERS, User, USER_FILTERS, UserFiltersState } from '../fixtures';
 import { TEST_IDS } from '../testIds';
+
+const BULK_ACTION_COUNTS = [1, 3, 5, 8] as const;
 
 // Тогглы фич уровня story (`[Stories]: show*`) — собираются в render в реальные
 // пропсы/колонки таблицы. В API компонента их нет.
@@ -33,6 +35,7 @@ type StoryToggles = {
   showSelection: boolean;
   showFilters: boolean;
   showBulkActions: boolean;
+  bulkActionCount: (typeof BULK_ACTION_COUNTS)[number];
   showRowColors: boolean;
   showHeaderRowColor: TableRowColor | 'none';
 };
@@ -111,6 +114,7 @@ const meta: Meta<StoryArgs> = {
     showSelection: true,
     showFilters: true,
     showBulkActions: true,
+    bulkActionCount: 1,
     showRowColors: true,
     showHeaderRowColor: 'none',
 
@@ -179,6 +183,12 @@ const meta: Meta<StoryArgs> = {
     showFilters: { name: '[Stories]: showFilters', control: 'boolean' },
     // массовые операции имеют смысл только при включённом выборе строк
     showBulkActions: { name: '[Stories]: showBulkActions', control: 'boolean', if: { arg: 'showSelection', eq: true } },
+    bulkActionCount: {
+      name: '[Stories]: bulkActionCount',
+      control: 'select',
+      options: BULK_ACTION_COUNTS,
+      if: { arg: 'showBulkActions', eq: true },
+    },
     showRowColors: { name: '[Stories]: showRowColors (радуга)', control: 'boolean' },
     showHeaderRowColor: {
       name: '[Stories]: showHeaderRowColor',
@@ -261,6 +271,7 @@ function PlaygroundRender({
   showSelection,
   showFilters,
   showBulkActions,
+  bulkActionCount,
   showRowColors,
   showHeaderRowColor,
   stickyControlsEnabled,
@@ -317,6 +328,17 @@ function PlaygroundRender({
     return cols;
   }, [showStatusColumn, showCopyColumn, showColumnSettings, wideColumns, showSorting, showRowActions]);
 
+  const bulkActions = useMemo<ClientTableProps<User>['bulkActions']>(
+    () =>
+      showBulkActions
+        ? bulkActionPresets.slice(0, bulkActionCount).map(action => ({
+            ...action,
+            onClick: (_state, resetRowSelection) => resetRowSelection(),
+          }))
+        : undefined,
+    [bulkActionCount, showBulkActions],
+  );
+
   const stickyControls = useMemo(
     () =>
       buildStickyControlsProp({
@@ -342,17 +364,7 @@ function PlaygroundRender({
       columnFilters={
         showFilters ? { filters: USER_FILTERS, value: filters, onChange: setFilters, initialOpen: true } : undefined
       }
-      bulkActions={
-        showBulkActions
-          ? [
-              {
-                label: 'Удалить выбранные',
-                icon: TrashSVG,
-                onClick: (_state, resetRowSelection) => resetRowSelection(),
-              },
-            ]
-          : undefined
-      }
+      bulkActions={bulkActions}
       getRowBackgroundColor={showRowColors ? user => rowColorById.get(user.id) : undefined}
       headerRowBackgroundColor={showHeaderRowColor !== 'none' ? showHeaderRowColor : undefined}
     />
