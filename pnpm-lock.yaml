@@ -2410,6 +2410,12 @@ importers:
       '@ds/materials':
         specifier: workspace:^
         version: link:../materials
+      '@ds/promo-tag':
+        specifier: workspace:^
+        version: link:../promo-tag
+      '@ds/site-rich-text':
+        specifier: workspace:^
+        version: link:../site-rich-text
       '@ds/site-utils':
         specifier: workspace:^
         version: link:../site-utils

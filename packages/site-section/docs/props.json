@@ -1341,6 +1341,462 @@
       }
     }
   },
+  "SectionBenefits": {
+    "displayName": "SectionBenefits",
+    "propsTypeName": "SectionBenefitsProps",
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "filled",
+          "plain"
+        ],
+        "defaultValue": "filled",
+        "description": "Оформление всех карточек. По умолчанию filled с тёмной подложкой. Карточки plain используют тему контейнера.",
+        "typeRefs": [
+          "Appearance"
+        ]
+      },
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "columns": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "description": "Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4.",
+        "typeRefs": [
+          "SectionBenefitsColumns"
+        ]
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "defaultTabBarValue": {
+        "type": "string",
+        "required": false,
+        "description": "Вкладка, выбранная при первом показе без tabBarValue. По умолчанию — первая доступная вкладка."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
+      "emptyState": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "items": {
+        "type": "SectionBenefitsItem[]",
+        "required": true,
+        "description": "Массив `SectionBenefitsItem[]` в порядке отображения. Каждый элемент содержит id и содержимое CardFeature.",
+        "typeRefs": [
+          "SectionBenefitsItem"
+        ]
+      },
+      "layoutPresets": {
+        "type": "SectionBenefitsLayoutPresets",
+        "required": false,
+        "description": "Количество колонок для отдельных раскладок. На tablet и mobile доступны 1 и 2, по умолчанию 2 и 1 соответственно.",
+        "typeRefs": [
+          "SectionBenefitsLayoutPresets"
+        ]
+      },
+      "moreButton": {
+        "type": "SectionMoreButton",
+        "required": false,
+        "description": "Кнопка «Показать еще» в футере.",
+        "typeRefs": [
+          "SectionMoreButton"
+        ]
+      },
+      "onTabBarChange": {
+        "type": "((value: string) => void)",
+        "required": false,
+        "description": "Получает value при выборе вкладки пользователем или автоматической замене недоступной вкладки. Родитель обновляет items."
+      },
+      "tabBarItems": {
+        "type": "TabsSegmentedItem[]",
+        "required": false,
+        "description": "Вкладки над карточками. Каждая содержит label и уникальное value. Без списка вкладки не отображаются.",
+        "typeRefs": [
+          "TabsSegmentedItem"
+        ]
+      },
+      "tabBarValue": {
+        "type": "string",
+        "required": false,
+        "description": "Выбранная вкладка. Используется вместе с onTabBarChange, если выбором управляет родительский компонент."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      }
+    },
+    "relatedTypes": {
+      "Appearance": {
+        "kind": "union",
+        "values": [
+          "filled",
+          "plain"
+        ],
+        "own": false
+      },
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionBenefitsColumns": {
+        "kind": "union",
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "own": true
+      },
+      "SectionBenefitsItem": {
+        "kind": "alias",
+        "type": "CardFeatureContentProps & { id: string; }",
+        "own": true
+      },
+      "SectionBenefitsLayoutPresets": {
+        "kind": "interface",
+        "props": {
+          "desktop": {
+            "type": "{ columns: SectionBenefitsColumns; } | undefined",
+            "required": false,
+            "typeRefs": [
+              "SectionBenefitsColumns"
+            ]
+          },
+          "desktopSmall": {
+            "type": "{ columns: SectionBenefitsColumns; } | undefined",
+            "required": false,
+            "typeRefs": [
+              "SectionBenefitsColumns"
+            ]
+          },
+          "mobile": {
+            "type": "{ columns: 1 | 2; } | undefined",
+            "required": false
+          },
+          "tablet": {
+            "type": "{ columns: 1 | 2; } | undefined",
+            "required": false
+          }
+        },
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionMoreButton": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Ссылка. Если задана, кнопка рендерится как `<a>`."
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст кнопки. По умолчанию — «Показать еще» из локали пакета."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика."
+          }
+        },
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      },
+      "TabsSegmentedItem": {
+        "kind": "interface",
+        "props": {
+          "className": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс вкладки."
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Вкладка недоступна для выбора."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст вкладки."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика по вкладке."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Значение вкладки."
+          }
+        },
+        "own": false
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "SectionBenefitsContent": {
+    "displayName": "SectionBenefitsContent",
+    "propsTypeName": null,
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "filled",
+          "plain"
+        ]
+      },
+      "columns": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "emptyState": {
+        "type": "ReactNode",
+        "required": true
+      },
+      "items": {
+        "type": "SectionBenefitsItem[]",
+        "required": true
+      },
+      "panelId": {
+        "type": "string",
+        "required": true
+      },
+      "tabLabel": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "relatedTypes": {}
+  },
   "SectionCatalogBlock": {
     "displayName": "SectionCatalogBlock",
     "propsTypeName": "SectionCatalogBlockProps",

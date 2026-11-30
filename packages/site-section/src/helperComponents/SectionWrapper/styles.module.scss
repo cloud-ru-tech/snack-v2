@@ -98,6 +98,10 @@ $containers: (
       }
     }
   }
+
+  .sectionWrapper[data-container='new'][data-layout-type='mobile'] & {
+    max-width: 735px;
+  }
 }
 
 // Цвет текста задаётся здесь, в теме блока: иначе текст содержимого наследует цвет страницы

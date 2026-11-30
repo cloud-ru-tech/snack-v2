@@ -35,6 +35,8 @@
     "@ds/adaptive": "workspace:^",
     "@ds/card": "workspace:^",
     "@ds/materials": "workspace:^",
+    "@ds/promo-tag": "workspace:^",
+    "@ds/site-rich-text": "workspace:^",
     "@ds/site-utils": "workspace:^",
     "@ds/tag": "workspace:^",
     "@ds/utils": "workspace:^",

@@ -1,5 +1,7 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 
+$appearances: 'neutral', 'primary', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'pink';
+
 .tags {
   position: absolute;
   top: base.$sn-primitive-dimension-4;
@@ -14,5 +16,14 @@
     position: static;
     flex-wrap: wrap;
     max-width: 100%;
+  }
+}
+
+.decorative {
+  @each $appearance in $appearances {
+    &[data-appearance='#{$appearance}'] {
+      --sn-theme-color-available-version-textSecondary: #{base.simple-var(base.$sn-theme, 'color', $appearance, 'text')};
+      --sn-theme-color-#{$appearance}-decorTransparent: #{base.simple-var(base.$sn-theme, 'color', $appearance, 'decor')};
+    }
   }
 }

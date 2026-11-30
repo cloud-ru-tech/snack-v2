@@ -1,0 +1,70 @@
+---
+title: SectionBenefits
+package: '@ds/site-section'
+description: Секция преимуществ с адаптивной сеткой карточек и необязательными вкладками.
+order: 5
+---
+
+import { Benefits } from '../demos/examples/Benefits';
+import BenefitsSrc from '../demos/examples/Benefits.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# SectionBenefits
+
+Секция преимуществ объединяет заголовок, описание, вкладки и сетку карточек `CardFeature`.
+
+## Примеры использования
+
+<Example title='Выбор категории преимуществ' code={BenefitsSrc}>
+  <Benefits client:visible />
+</Example>
+
+## Данные и вкладки
+
+`items` задаёт порядок карточек. У каждого элемента есть стабильный `id` и заголовок `title`.
+
+| Карточка | Настройка |
+| --- | --- |
+| Информационная | `icon` над заголовком и необязательная угловая метка `tag` |
+| Числовая | `leading="number"`, обязательное `number` и необязательная угловая метка `tag` |
+| Продуктовая | `leading="none"` и список `tags` под описанием |
+| Базовая | `appearance="plain"` у секции. Вся сетка использует тему контейнера и карточки без подложки |
+
+Метка `tag` принимает `label`, `appearance` и `roleAppearance` из `PromoTag`. В списке `tags` видны первые два тега с непустой подписью. `href` делает карточку ссылкой. Карточка с одним `onClick` работает как кнопка. `disabled` отключает действие карточки.
+
+Передайте в `items[].description` обычный текст или HTML-строку из CMS. Карточка очищает HTML через `RichText` и сохраняет ссылки и списки. Для карточки со ссылками внутри описания опустите `href` и `onClick` самой карточки.
+
+Вкладки необязательны. `tabBarItems` задаёт их подписи и значения, `defaultTabBarValue` — начальный выбор. Для внешнего управления используются `tabBarValue` и `onTabBarChange`. Компонент сообщает о выборе, а потребитель передаёт нужный массив `items`. Запросов, фильтрации данных и маршрутизации внутри секции нет. При удалении или отключении выбранной вкладки в неуправляемом режиме секция выбирает первую доступную и вызывает `onTabBarChange` с её значением.
+
+При пустом `items` выводится `emptyState` или текст «Ничего не найдено» из локали пакета. Для загрузки или ошибки в `emptyState` можно передать соответствующий элемент. `moreButton` добавляет кнопку внизу секции; решение о загрузке или раскрытии следующих карточек принимает потребитель.
+
+## Адаптивность и тема
+
+| Раскладка | Колонки по умолчанию | Допустимые значения | Вкладки |
+| --- | --- | --- | --- |
+| desktop / desktopSmall | 3 | 1–4 | Переносятся на следующую строку |
+| tablet | 2 | 1–2 | Прокручиваются горизонтально |
+| mobile | 1 | 1–2 | Прокручиваются горизонтально |
+
+`columns` принимает числа `1 | 2 | 3 | 4` для desktop и desktopSmall. В `layoutPresets` можно переопределить любую раскладку. Например, `layoutPresets={{ mobile: { columns: 2 } }}` размещает карточки в две колонки на телефоне. Ширина экрана для каждой раскладки задаётся в `AdaptiveProvider`.
+
+По умолчанию у карточек тёмная подложка и расстояние 2 px между ними. В режиме `appearance="plain"` расстояние составляет 32 px на desktop и desktopSmall, 16 px на tablet и mobile. Высота карточек в одной строке выравнивается по самой высокой карточке. У вкладок размер `l` на всех раскладках.
+
+`background` и `containerBackground` настраивают фон и тему секции так же, как в `SectionBasic`. Карточки наследуют плотность, платформу и бренд.
+
+## Props
+
+<PropsTable data={sectionDoc.SectionBenefits} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectionbenefits--playground' />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-benefits')} />

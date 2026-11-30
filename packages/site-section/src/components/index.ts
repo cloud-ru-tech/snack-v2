@@ -1,5 +1,6 @@
 export * from './SectionAccordion';
 export * from './SectionBasic';
+export * from './SectionBenefits';
 export * from './SectionContent';
 export * from './SectionContentList';
 export * from './SectionContentTabs';

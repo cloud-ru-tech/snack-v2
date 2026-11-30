@@ -1,6 +1,8 @@
 import { useAdaptiveLayout } from '@ds/adaptive';
 import { Card } from '@ds/card';
 import { BACKGROUND_PREDEFINED_FILL } from '@ds/materials';
+import { PromoTag } from '@ds/promo-tag';
+import { RichText } from '@ds/site-rich-text';
 import { isIconDecorative, renderIcon } from '@ds/site-utils';
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
@@ -8,16 +10,18 @@ import { KeyboardEvent, MouseEvent } from 'react';
 
 import { APPEARANCE, LEADING, TEST_IDS } from '../../constants';
 import { FeatureTags } from '../../helperComponents';
-import { Appearance, CardFeatureIcon, CardFeatureTag } from '../../types';
+import { Appearance, CardFeatureIcon, CardFeaturePromoTag, CardFeatureTag } from '../../types';
 import { ICON_SIZE_BY_LAYOUT } from './constants';
 import styles from './styles.module.scss';
 
 type CardFeatureBaseProps = WithSupportProps<{
   /** Заголовок карточки. */
   title: string;
-  /** Описание под заголовком. */
+  /** Описание под заголовком. Поддерживает обычный текст и HTML со ссылками и списками. */
   description?: string;
-  /** Теги карточки. Отображаются первые два элемента с непустой подписью. */
+  /** Метка в правом верхнем углу карточки: подпись и оформление PromoTag размера s. Без tag метки нет. */
+  tag?: CardFeaturePromoTag;
+  /** Теги карточки. Отображаются первые два с непустой подписью. При наличии tag список размещается под описанием. */
   tags?: CardFeatureTag[];
   /** Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. */
   href?: string;
@@ -29,8 +33,6 @@ type CardFeatureBaseProps = WithSupportProps<{
   disabled?: boolean;
   /** CSS-класс карточки. */
   className?: string;
-  /** Фон карточки: filled — заливка в цветах текущей темы, plain — без фона и внутренних отступов. По умолчанию filled. */
-  appearance?: Appearance;
 }>;
 
 type CardFeatureIconProps = CardFeatureBaseProps & {
@@ -58,17 +60,26 @@ type CardFeatureWithoutLeadingProps = CardFeatureBaseProps & {
   number?: never;
 };
 
-export type CardFeatureProps = CardFeatureIconProps | CardFeatureNumberProps | CardFeatureWithoutLeadingProps;
+export type CardFeatureContentProps = CardFeatureIconProps | CardFeatureNumberProps | CardFeatureWithoutLeadingProps;
+
+export type CardFeatureProps = CardFeatureContentProps & {
+  /** Фон карточки: filled — заливка в цветах текущей темы, plain — без фона и внутренних отступов. По умолчанию filled. */
+  appearance?: Appearance;
+  /** Размещает список tags под текстом. В карточке plain и при наличии угловой метки tag список всегда под текстом. */
+  inlineTags?: boolean;
+};
 
 export function CardFeature({
   title,
   description,
   icon,
+  tag,
   tags,
   href,
   target,
   onClick,
   disabled,
+  inlineTags = false,
   showIcon = true,
   className,
   appearance = APPEARANCE.Filled,
@@ -77,9 +88,13 @@ export function CardFeature({
   ...rest
 }: CardFeatureProps) {
   const { layoutType } = useAdaptiveLayout();
+
   const interactive = Boolean(href || onClick);
   const hasVisibleTags = tags?.some(tag => Boolean(tag.label));
   const hasLeading = leading === LEADING.Number || (leading === LEADING.Icon && showIcon && Boolean(icon));
+  const hasTag = Boolean(tag?.label);
+  const tagsBelowText = inlineTags || appearance === APPEARANCE.Plain || hasTag;
+  const hasCornerTag = hasTag || (!tagsBelowText && hasVisibleTags);
 
   const handleClick = (event: MouseEvent<HTMLDivElement | HTMLAnchorElement>) => {
     if (disabled) {
@@ -108,7 +123,7 @@ export function CardFeature({
   };
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-tagged-leading={(hasTag && hasLeading) || undefined}>
       <Card
         {...(href ? { as: 'a', href, target } : { as: 'div', role: onClick ? 'button' : undefined })}
         className={cn(styles.card, className)}
@@ -129,7 +144,7 @@ export function CardFeature({
           className={styles.content}
           data-layout-type={layoutType}
           data-appearance={appearance}
-          data-with-tags={hasVisibleTags || undefined}
+          data-with-tags={hasCornerTag || undefined}
           data-with-leading={hasLeading || undefined}
         >
           {leading === LEADING.Number && number != null && (
@@ -146,20 +161,21 @@ export function CardFeature({
               {renderIcon(icon, ICON_SIZE_BY_LAYOUT[layoutType], { className: styles.iconElement })}
             </span>
           )}
-          <span className={styles.text} data-layout-type={layoutType}>
-            <span className={styles.title} data-layout-type={layoutType} data-test-id={TEST_IDS.title}>
-              {title}
-            </span>
-            {description && (
-              <span className={styles.description} data-layout-type={layoutType}>
-                {description}
+          <div className={styles.body}>
+            <div className={styles.text} data-layout-type={layoutType}>
+              <span className={styles.title} data-layout-type={layoutType} data-test-id={TEST_IDS.title}>
+                {title}
               </span>
-            )}
-          </span>
-          {appearance === APPEARANCE.Plain && <FeatureTags tags={tags} inline />}
+              {description && (
+                <RichText content={description} className={styles.description} data-layout-type={layoutType} />
+              )}
+            </div>
+            {tagsBelowText && <FeatureTags tags={tags} inline decorative={inlineTags && leading === LEADING.None} />}
+          </div>
         </div>
-        {appearance === APPEARANCE.Filled && <FeatureTags tags={tags} />}
+        {!tagsBelowText && <FeatureTags tags={tags} />}
       </Card>
+      {hasTag && <PromoTag roleAppearance='decor' {...tag} size='s' className={styles.tag} />}
     </div>
   );
 }

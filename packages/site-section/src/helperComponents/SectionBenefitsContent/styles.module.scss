@@ -1,0 +1,32 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.grid {
+  display: grid;
+  gap: base.$sn-primitive-dimension-2;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  @for $columns from 1 through 4 {
+    &[data-columns='#{$columns}'] {
+      grid-template-columns: repeat($columns, minmax(0, 1fr));
+    }
+  }
+
+  &[data-appearance='plain'] {
+    gap: base.$sn-primitive-dimension-32;
+
+    &[data-layout-type='tablet'],
+    &[data-layout-type='mobile'] {
+      gap: base.$sn-primitive-dimension-16;
+    }
+  }
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+}

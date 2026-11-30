@@ -111,3 +111,10 @@ export const PERSONAL_MANAGER_TEST_IDS = {
   item: 'section-personal-manager__item',
   promo: 'section-personal-manager__promo',
 } as const;
+
+export const BENEFITS_TEST_IDS = {
+  root: 'section-benefits',
+  tabs: 'section-benefits__tabs',
+  content: 'section-benefits__content',
+  card: 'section-benefits__card',
+} as const;

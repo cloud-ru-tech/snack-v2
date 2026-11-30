@@ -1718,6 +1718,170 @@ export function ContentTabsControlled() {
 - На tablet и mobile вкладки размера `m` образуют горизонтальный ряд. Если вкладки занимают больше доступной ширины, ряд прокручивается. Стрелки влево и вправо перемещают фокус.
 - Ширина кнопки определяется её содержимым.
 
+## SectionBenefits
+
+Секция преимуществ с адаптивной сеткой карточек и необязательными вкладками.
+
+Секция преимуществ объединяет заголовок, описание, вкладки и сетку карточек `CardFeature`.
+
+### Примеры использования
+
+#### Выбор категории преимуществ
+
+```tsx
+import { PresentSVG } from '@ds/icons/interface/web';
+import { SectionBenefits, SectionBenefitsItem } from '@ds/site-section';
+import { useState } from 'react';
+
+const TABS = [
+  { value: 'infrastructure', label: 'Инфраструктура' },
+  { value: 'support', label: 'Поддержка' },
+];
+
+const ITEMS: Record<string, SectionBenefitsItem[]> = {
+  infrastructure: [
+    {
+      id: 'trial',
+      icon: PresentSVG,
+      title: 'Попробуйте бесплатно',
+      description: 'Проверьте, как сервис подходит вашему проекту, перед подключением.',
+      tag: { label: 'Бесплатно', appearance: 'blue' },
+    },
+    {
+      id: 'regions',
+      leading: 'number',
+      number: 3,
+      title: 'Зоны доступности',
+      tag: { label: 'Инфраструктура' },
+    },
+    {
+      id: 'scale',
+      leading: 'none',
+      title: 'Рост вместе с проектом',
+      description: 'Добавляйте ресурсы по мере роста нагрузки.',
+      tags: [{ label: 'IaaS' }, { label: 'PaaS' }],
+    },
+  ],
+  support: [
+    { id: 'manager', title: 'Помощь экспертов', description: 'Специалисты помогут выбрать и настроить сервисы.' },
+  ],
+};
+
+export function Benefits() {
+  const [value, setValue] = useState(TABS[0].value);
+
+  return (
+    <SectionBenefits
+      container='new'
+      title='Преимущества'
+      description='Что вы получаете, выбирая наш продукт'
+      items={ITEMS[value]}
+      columns={3}
+      layoutPresets={{ mobile: { columns: 2 } }}
+      tabBarItems={TABS}
+      tabBarValue={value}
+      onTabBarChange={setValue}
+    />
+  );
+}
+```
+
+### Props
+
+**SectionBenefitsProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `appearance` | `"filled"` \| `"plain"` | `filled` | Оформление всех карточек. По умолчанию filled с тёмной подложкой. Карточки plain используют тему контейнера. |
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `columns` | `"1"` \| `"2"` \| `"3"` \| `"4"` | — | Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `defaultTabBarValue` | `string` | — | Вкладка, выбранная при первом показе без tabBarValue. По умолчанию — первая доступная вкладка. |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `emptyState` | `ReactNode` | — | Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionBenefitsItem` | — | Массив `SectionBenefitsItem[]` в порядке отображения. Каждый элемент содержит id и содержимое CardFeature. |
+| `layoutPresets` | `SectionBenefitsLayoutPresets` | — | Количество колонок для отдельных раскладок. На tablet и mobile доступны 1 и 2, по умолчанию 2 и 1 соответственно. |
+| `moreButton` | `SectionMoreButton` | — | Кнопка «Показать еще» в футере. |
+| `onTabBarChange` | `((value: string) => void)` | — | Получает value при выборе вкладки пользователем или автоматической замене недоступной вкладки. Родитель обновляет items. |
+| `tabBarItems` | `TabsSegmentedItem` | — | Вкладки над карточками. Каждая содержит label и уникальное value. Без списка вкладки не отображаются. |
+| `tabBarValue` | `string` | — | Выбранная вкладка. Используется вместе с onTabBarChange, если выбором управляет родительский компонент. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionBenefitsColumns` = `"1"` \| `"2"` \| `"3"` \| `"4"`
+
+- `SectionBenefitsItem` = `CardFeatureContentProps & { id: string; }`
+
+**SectionBenefitsLayoutPresets**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `desktop` | `SectionBenefitsColumns` | — |  |
+| `desktopSmall` | `SectionBenefitsColumns` | — |  |
+| `mobile` | `{ columns: 1 \| 2; } \| undefined` | — |  |
+| `tablet` | `{ columns: 1 \| 2; } \| undefined` | — |  |
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionMoreButton**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
+| `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
+| `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+
+### Данные и вкладки
+
+`items` задаёт порядок карточек. У каждого элемента есть стабильный `id` и заголовок `title`.
+
+| Карточка | Настройка |
+| --- | --- |
+| Информационная | `icon` над заголовком и необязательная угловая метка `tag` |
+| Числовая | `leading="number"`, обязательное `number` и необязательная угловая метка `tag` |
+| Продуктовая | `leading="none"` и список `tags` под описанием |
+| Базовая | `appearance="plain"` у секции. Вся сетка использует тему контейнера и карточки без подложки |
+
+Метка `tag` принимает `label`, `appearance` и `roleAppearance` из `PromoTag`. В списке `tags` видны первые два тега с непустой подписью. `href` делает карточку ссылкой. Карточка с одним `onClick` работает как кнопка. `disabled` отключает действие карточки.
+
+Передайте в `items[].description` обычный текст или HTML-строку из CMS. Карточка очищает HTML через `RichText` и сохраняет ссылки и списки. Для карточки со ссылками внутри описания опустите `href` и `onClick` самой карточки.
+
+Вкладки необязательны. `tabBarItems` задаёт их подписи и значения, `defaultTabBarValue` — начальный выбор. Для внешнего управления используются `tabBarValue` и `onTabBarChange`. Компонент сообщает о выборе, а потребитель передаёт нужный массив `items`. Запросов, фильтрации данных и маршрутизации внутри секции нет. При удалении или отключении выбранной вкладки в неуправляемом режиме секция выбирает первую доступную и вызывает `onTabBarChange` с её значением.
+
+При пустом `items` выводится `emptyState` или текст «Ничего не найдено» из локали пакета. Для загрузки или ошибки в `emptyState` можно передать соответствующий элемент. `moreButton` добавляет кнопку внизу секции; решение о загрузке или раскрытии следующих карточек принимает потребитель.
+
+### Адаптивность и тема
+
+| Раскладка | Колонки по умолчанию | Допустимые значения | Вкладки |
+| --- | --- | --- | --- |
+| desktop / desktopSmall | 3 | 1–4 | Переносятся на следующую строку |
+| tablet | 2 | 1–2 | Прокручиваются горизонтально |
+| mobile | 1 | 1–2 | Прокручиваются горизонтально |
+
+`columns` принимает числа `1 | 2 | 3 | 4` для desktop и desktopSmall. В `layoutPresets` можно переопределить любую раскладку. Например, `layoutPresets={{ mobile: { columns: 2 } }}` размещает карточки в две колонки на телефоне. Ширина экрана для каждой раскладки задаётся в `AdaptiveProvider`.
+
+По умолчанию у карточек тёмная подложка и расстояние 2 px между ними. В режиме `appearance="plain"` расстояние составляет 32 px на desktop и desktopSmall, 16 px на tablet и mobile. Высота карточек в одной строке выравнивается по самой высокой карточке. У вкладок размер `l` на всех раскладках.
+
+`background` и `containerBackground` настраивают фон и тему секции так же, как в `SectionBasic`. Карточки наследуют плотность, платформу и бренд.
+
 ## SectionPersonalManager
 
 Секция с персональным менеджером, преимуществами сопровождения и действием для консультации.

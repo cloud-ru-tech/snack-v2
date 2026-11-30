@@ -28,7 +28,7 @@
       "description": {
         "type": "string",
         "required": false,
-        "description": "Описание под заголовком."
+        "description": "Описание под заголовком. Поддерживает обычный текст и HTML со ссылками и списками."
       },
       "disabled": {
         "type": "boolean",
@@ -48,6 +48,12 @@
           "CardFeatureIcon",
           "IconImage"
         ]
+      },
+      "inlineTags": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Размещает список tags под текстом. В карточке plain и при наличии угловой метки tag список всегда под текстом."
       },
       "leading": {
         "type": "enum",
@@ -76,10 +82,18 @@
         "defaultValue": "true",
         "description": "Показывает переданную иконку при leading='icon'. По умолчанию true."
       },
+      "tag": {
+        "type": "CardFeaturePromoTag",
+        "required": false,
+        "description": "Метка в правом верхнем углу карточки: подпись и оформление PromoTag размера s. Без tag метки нет.",
+        "typeRefs": [
+          "CardFeaturePromoTag"
+        ]
+      },
       "tags": {
         "type": "CardFeatureTag[]",
         "required": false,
-        "description": "Теги карточки. Отображаются первые два элемента с непустой подписью.",
+        "description": "Теги карточки. Отображаются первые два с непустой подписью. При наличии tag список размещается под описанием.",
         "typeRefs": [
           "CardFeatureTag"
         ]
@@ -104,6 +118,21 @@
         ],
         "own": true
       },
+      "Appearance (@ds/promo-tag)": {
+        "kind": "union",
+        "values": [
+          "blue",
+          "green",
+          "neutral",
+          "orange",
+          "pink",
+          "primary",
+          "red",
+          "violet",
+          "yellow"
+        ],
+        "own": false
+      },
       "Appearance (@ds/tag)": {
         "kind": "union",
         "values": [
@@ -123,6 +152,48 @@
         "kind": "alias",
         "type": "ReactNode | IconComponent | IconImage",
         "own": false
+      },
+      "CardFeaturePromoTag": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "Appearance | undefined",
+            "required": false,
+            "values": [
+              "blue",
+              "green",
+              "neutral",
+              "orange",
+              "pink",
+              "primary",
+              "red",
+              "violet",
+              "yellow"
+            ],
+            "description": "Внешний вид",
+            "typeRefs": [
+              "Appearance (@ds/promo-tag)"
+            ]
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст компонента"
+          },
+          "roleAppearance": {
+            "type": "RoleAppearance | undefined",
+            "required": false,
+            "values": [
+              "accent",
+              "decor"
+            ],
+            "description": "Роль, в которой применяется `appearance`: акцентная заливка или декоративная",
+            "typeRefs": [
+              "RoleAppearance"
+            ]
+          }
+        },
+        "own": true
       },
       "CardFeatureTag": {
         "kind": "interface",
@@ -200,6 +271,14 @@
             "description": "Адрес изображения, которое заменяет иконку."
           }
         },
+        "own": false
+      },
+      "RoleAppearance": {
+        "kind": "union",
+        "values": [
+          "accent",
+          "decor"
+        ],
         "own": false
       },
       "TooltipProps": {
@@ -332,6 +411,11 @@
     "displayName": "FeatureTags",
     "propsTypeName": null,
     "props": {
+      "decorative": {
+        "type": "boolean",
+        "required": false,
+        "description": "Использует декоративные цвета для тегов продуктовой карточки."
+      },
       "inline": {
         "type": "boolean",
         "required": false,

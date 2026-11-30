@@ -58,3 +58,36 @@ test.describe('CardFeature — rendering', () => {
     await expect(root).toHaveAttribute('rel', 'noopener noreferrer');
   });
 });
+
+test('CardFeature — owns its optional corner tag without blocking the card link', async ({
+  page,
+  gotoStory,
+  getByTestId,
+  setStoryArgs,
+}) => {
+  await gotoStory(buildStoryOptions());
+  await setStoryArgs({ tag: { label: 'Бесплатно', appearance: 'blue' } });
+
+  const card = getByTestId(TEST_IDS.root);
+  const root = card.locator('..');
+  const tag = root.getByText('Бесплатно', { exact: true });
+
+  await expect(tag).toBeVisible();
+  await expect(card.getByText('Бесплатно', { exact: true })).toHaveCount(0);
+  const bounds = await tag.boundingBox();
+
+  if (!bounds) {
+    throw new Error('Corner tag has no visible bounds');
+  }
+
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await expect(page).toHaveURL(/#product$/);
+
+  await setStoryArgs({ tags: [{ label: 'Новинка' }] });
+  await expect(tag).toBeVisible();
+  await expect(card.getByText('Новинка', { exact: true })).toBeVisible();
+
+  await setStoryArgs({ tag: undefined });
+  await expect(tag).toHaveCount(0);
+  await expect(card.getByText('Новинка', { exact: true })).toBeVisible();
+});

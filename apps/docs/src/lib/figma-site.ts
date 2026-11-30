@@ -16,6 +16,7 @@ export const SITE_FIGMA_NODES = {
     'section-catalog-block': { ...SITE, nodeId: '3492-72429' },
     'section-products': { ...SITE, nodeId: '3652-13402' },
     'section-personal-manager': { ...SITE, nodeId: '2665-4576' },
+    'section-benefits': { ...SITE, nodeId: '5730-38586' },
     'product-stats-column': { ...SITE, nodeId: '3670-76228' },
     'section-leading': { ...SITE, nodeId: '4533-16343' },
     _: { ...SITE, nodeId: '229-10362' }, // sectionBasic
