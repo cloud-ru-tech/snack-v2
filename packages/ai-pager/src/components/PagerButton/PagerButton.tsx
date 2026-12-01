@@ -26,7 +26,7 @@ export function PagerButton({ icon, disabled = false, tooltip, tooltipTestId, on
     </button>
   );
 
-  if (tooltip === undefined || tooltip === null || tooltip === false || tooltip === '') {
+  if (tooltip == null || tooltip === false || tooltip === '') {
     return button;
   }
 
