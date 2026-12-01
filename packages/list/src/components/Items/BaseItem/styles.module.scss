@@ -32,15 +32,6 @@ $sizes: 's', 'm', 'l';
   box-sizing: content-box;
 
   color: base.$sn-theme-color-available-version-textTertiary;
-
-  // Слот зажимает иконку потребителя: инлайновый размер из `@ds/icons` перебивает `width: 100%`,
-  // и строка растёт. Приём тот же, что в `@ds/button`.
-  svg {
-    width: 100%;
-    max-width: 100%;
-    height: 100%;
-    max-height: 100%;
-  }
 }
 
 // Ручка drag&drop (Figma `centeredWrapper`) — та же icon-сетка, что у beforeContent, но
@@ -48,6 +39,13 @@ $sizes: 's', 'm', 'l';
 // (режим `onItemsReorder` у `List`/`Droplist`), здесь только layout-слот.
 .dragHandle {
   cursor: grab;
+
+  svg {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+  }
 
   &:active {
     cursor: grabbing;
@@ -203,14 +201,16 @@ $level: var(--level, 0);
         height: base.simple-var(icons.$iconSizeMap, $size);
         padding-top: base.simple-var(list.$list, 'anatomy', 'size', $size, 'listItem', 'centeredWrapper', 'padding-top');
         padding-bottom: base.simple-var(list.$list, 'anatomy', 'size', $size, 'listItem', 'centeredWrapper', 'padding-bottom');
+      }
 
-        // Иконка в слоте ограничена icon-сеткой размера. Через max-*, потому что у svg
-        // из @ds/icons размер приходит инлайновым style и обычный width его не перебивает.
-        // Произвольный контент (counter, tag) правило не задевает — адресуется только прямой svg.
-        > svg {
-          max-width: base.simple-var(icons.$iconSizeMap, $size);
-          max-height: base.simple-var(icons.$iconSizeMap, $size);
-        }
+      .beforeContent > svg,
+      .afterContent > svg {
+        $iconSize: base.simple-var(icons.$iconSizeMap, $size);
+
+        min-width: $iconSize;
+        max-width: $iconSize;
+        min-height: $iconSize;
+        max-height: $iconSize;
       }
 
       // Switch выравнивается по центру первой строки текста тем же centeredWrapper-паддингом,
