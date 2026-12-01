@@ -1,8 +1,27 @@
+import { createRequire } from 'module';
+import { dirname, join } from 'path';
+
 import { expect, test } from '#playwright-tooling/fixtures';
 
 import { TEST_IDS } from './helpers';
 
 const PLAYGROUND_URL = '/?path=/story/ai-aipager--playground&args=currentItem:3;itemsCount:15;separator:из';
+
+const { resolve: resolvePackage } = createRequire(import.meta.url);
+const MANAGER_REACT_SCRIPTS = [
+  ['react', 'react.production.min.js'],
+  ['react-dom', 'react-dom.production.min.js'],
+] as const;
+
+test.beforeEach(async ({ page }) => {
+  // UMD-скрипты блокируют загрузку менеджера Storybook. В CI используем React из workspace.
+  for (const [packageName, fileName] of MANAGER_REACT_SCRIPTS) {
+    const path = join(dirname(resolvePackage(`${packageName}/package.json`)), 'umd', fileName);
+    await page.route(`https://unpkg.com/${packageName}@18.2.0/umd/${fileName}`, route =>
+      route.fulfill({ path, contentType: 'application/javascript' }),
+    );
+  }
+});
 
 // Проверяем Controls менеджера Storybook: из iframe play эта панель недоступна.
 // У сторонних числовых контролов нет наших data-test-id, поэтому используем их строки и нативные роли.
