@@ -2,10 +2,12 @@ import { expect, test } from '#playwright-tooling/fixtures';
 
 import { TEST_IDS } from './helpers';
 
+const PLAYGROUND_URL = '/?path=/story/ai-aipager--playground&args=currentItem:3;itemsCount:15;separator:из';
+
 // Проверяем Controls менеджера Storybook: из iframe play эта панель недоступна.
 // У сторонних числовых контролов нет наших data-test-id, поэтому используем их строки и нативные роли.
 test('component Controls drive the controlled Pager', async ({ page }) => {
-  await page.goto('/?path=/story/ai-aipager--playground&args=currentItem:3;itemsCount:15;separator:из');
+  await page.goto(PLAYGROUND_URL, { waitUntil: 'domcontentloaded' });
   const preview = page.frameLocator('#storybook-preview-iframe');
   const label = preview.getByTestId(TEST_IDS.label);
   const previous = preview.getByTestId(TEST_IDS.previous);
@@ -92,7 +94,7 @@ test('Interaction story reports PASS in the Storybook manager', async ({ page })
       },
     });
   });
-  await page.goto('/?path=/story/ai-aipager--playground&args=currentItem:3;itemsCount:15;separator:из');
+  await page.goto(PLAYGROUND_URL, { waitUntil: 'domcontentloaded' });
   const canvas = page.frameLocator('#storybook-preview-iframe');
   await expect(canvas.getByTestId(TEST_IDS.label)).toHaveText('3 из 15');
   await canvas.getByTestId(TEST_IDS.next).click();
@@ -135,7 +137,7 @@ test('Interaction story reports PASS in the Storybook manager', async ({ page })
 
 // CSS :focus-visible зависит от доверенных событий браузера, поэтому этот кейс не выполняется синтетическим userEvent.tab в play.
 test('real keyboard focus opens arrow tooltips after pointer input', async ({ page }) => {
-  await page.goto('/?path=/story/ai-aipager--playground&args=currentItem:3;itemsCount:15;separator:из');
+  await page.goto(PLAYGROUND_URL, { waitUntil: 'domcontentloaded' });
   const preview = page.frameLocator('#storybook-preview-iframe');
   const previous = preview.getByTestId(TEST_IDS.previous);
   const next = preview.getByTestId(TEST_IDS.next);
