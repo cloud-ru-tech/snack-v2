@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.5.0 (2026-12-01)
+
+### Features
+
+- **SITE-12379:** add SectionContent, SectionContentList and SectionContentTabs ([845b738](https://github.com/cloud-ru-tech/snack-v2/commit/845b738d43d00579d1b1aed5329adc4e2deace76))
+
 ## 1.4.3 (2026-11-27)
 
 **Note:** Version bump only for package @ds/site-section

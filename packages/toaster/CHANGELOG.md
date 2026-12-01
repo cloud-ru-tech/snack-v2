@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.1.14 (2026-12-01)
+
+### Bug Fixes
+
+- **FF-8817:** toasts width and link color ([f3b1881](https://github.com/cloud-ru-tech/snack-v2/commit/f3b18815e198de923c7a6cac3f77c27eeccc43e9))
+
 ## 1.1.13 (2026-11-30)
 
 ### Bug Fixes

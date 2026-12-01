@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.2.0 (2026-12-01)
+
+### Features
+
+- **SITE-12379:** add vertical orientation to site-tabs-segmented ([571e906](https://github.com/cloud-ru-tech/snack-v2/commit/571e90621d5353e379030bc5137dbc60c4d32018))
+
 ## 1.1.3 (2026-11-27)
 
 **Note:** Version bump only for package @ds/site-tabs-segmented

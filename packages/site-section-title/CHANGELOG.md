@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.1.4 (2026-12-01)
+
+### Bug Fixes
+
+- **SITE-12379:** wrap long words in site-section-title headings and descriptions ([1d3b35a](https://github.com/cloud-ru-tech/snack-v2/commit/1d3b35a04302479bea9ef9b46189f5a4d13ed9c4))
+
 ## 1.1.3 (2026-11-27)
 
 **Note:** Version bump only for package @ds/site-section-title
