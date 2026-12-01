@@ -86,8 +86,19 @@ export function Separator({
     );
   }
 
-  if (label) {
-    return (
+  const dividerRow = divider ? (
+    <div className={styles.dividerRow} data-size={size}>
+      <Divider variant={label && groupVariant === 'subtitleTertiary' ? VARIANT.Thin : VARIANT.Regular} />
+    </div>
+  ) : null;
+
+  if (!label) {
+    return dividerRow;
+  }
+
+  return (
+    <div className={styles.groupHeader}>
+      {dividerRow}
       <div
         className={styles.separatorWithLabel}
         data-size={size}
@@ -112,23 +123,7 @@ export function Separator({
             {selectButtonJSX}
           </div>
         </div>
-
-        {/* Figma weight-ось дивайдера = @ds/divider `variant`: subtitle → regular, subtitleTertiary → thin (легаси light).
-            Линия отделяет группу от предыдущей над заголовком, поэтому вынесена из потока. */}
-        {divider && (
-          <Divider className={styles.divider} variant={groupVariant === 'subtitle' ? VARIANT.Regular : VARIANT.Thin} />
-        )}
       </div>
-    );
-  }
-
-  if (divider) {
-    return (
-      <div className={styles.separatorWithoutLabel} data-size={size}>
-        <Divider variant={VARIANT.Regular} />
-      </div>
-    );
-  }
-
-  return null;
+    </div>
+  );
 }

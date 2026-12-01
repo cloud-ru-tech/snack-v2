@@ -52,10 +52,12 @@ $level: var(--level, 0);
   }
 }
 
+.groupHeader {
+  width: 100%;
+}
+
 // Figma listItemGroup: отступ вложенности — как у строки (BaseItem), фокус — outline внутри.
 .separatorWithLabel {
-  position: relative;
-
   display: flex;
   align-items: center;
 
@@ -212,7 +214,7 @@ $level: var(--level, 0);
 
 // Группа-разделитель в макете не голая линия: у неё те же поля, что у строки списка
 // (`listItem` padding — 2/4 у s и m, 4/8 у l), поэтому вариант занимает 5 / 5 / 9 по высоте.
-.separatorWithoutLabel {
+.dividerRow {
   display: flex;
   align-items: flex-end;
   box-sizing: border-box;
@@ -259,17 +261,6 @@ $level: var(--level, 0);
   &[data-group-variant='subtitleTertiary'] {
     color: base.$sn-theme-color-available-version-textTertiary;
   }
-}
-
-// Линия над заголовком — отделяет группу от предыдущей; до текста её отводит padding-top заголовка.
-.divider {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-
-  width: auto;
-  min-width: 0;
 }
 
 .selectButton {
