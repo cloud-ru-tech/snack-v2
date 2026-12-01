@@ -1,4 +1,6 @@
 import { APPEARANCE as BUTTON_APPEARANCE, Button, VIEW as BUTTON_VIEW } from '@ds/button';
+import { CopySVG, TrashSVG } from '@ds/icons/interface/system';
+import { ArchiveSVG } from '@ds/icons/interface/web';
 import {
   ClientTableProps,
   ColumnDefinition,
@@ -133,7 +135,7 @@ const meta: Meta<StoryArgs> = {
     fullWidth: true,
     loading: false,
     pagination: { options: [5, 10, 20] },
-    moreActions: [{ content: { label: 'Архивировать' }, onClick: fn() }],
+    moreActions: [{ content: { label: 'Архивировать' }, icon: <ArchiveSVG />, onClick: fn() }],
     toolbarCheckBoxMode: ToolbarCheckBoxMode.PageRows,
     onRefresh: fn(),
     onExport: fn(),
@@ -318,8 +320,8 @@ function PlaygroundRender({
         getRowActionsColumnDef<User>({
           pinned: true,
           actionsGenerator: () => [
-            { content: { label: 'Дублировать' }, onClick: rowActionClick },
-            { content: { label: 'Удалить' }, onClick: rowActionClick },
+            { content: { label: 'Дублировать' }, beforeContent: <CopySVG />, onClick: rowActionClick },
+            { content: { label: 'Удалить' }, beforeContent: <TrashSVG />, onClick: rowActionClick },
           ],
         }),
       ];
