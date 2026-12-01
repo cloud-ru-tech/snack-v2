@@ -1,33 +1,28 @@
-import { Ref } from 'react';
-
 import { Tag } from '../../components/Tag';
 import { SIZE } from '../../constants';
 import { Size, TagRowItemInner } from '../../types';
 import styles from './styles.module.scss';
 
-type SetTagRef = (item: TagRowItemInner) => Ref<HTMLDivElement>;
-
 type TagListProps = {
   items: TagRowItemInner[];
   size?: Size;
   onItemRemove?(item: string): void;
-  setTagRef?: SetTagRef;
 };
 
 type OnDeleteHandler = () => void;
 
-function renderTag(size: Size, handleRemoveItem?: (item: TagRowItemInner) => OnDeleteHandler, setRef?: SetTagRef) {
+function renderTag(size: Size, handleRemoveItem?: (item: TagRowItemInner) => OnDeleteHandler) {
   return function TagRowItem(item: TagRowItemInner) {
     return (
-      <div key={item.id ?? item.label} ref={setRef?.(item)} className={styles.tagWrapper}>
+      <div key={item.id ?? item.label} className={styles.tagWrapper}>
         <Tag size={size} {...(item.href ? {} : { onDelete: handleRemoveItem?.(item) })} {...item} />
       </div>
     );
   };
 }
 
-export function TagList({ items, size = SIZE.S, onItemRemove, setTagRef }: TagListProps) {
+export function TagList({ items, size = SIZE.S, onItemRemove }: TagListProps) {
   const handleRemoveItem = onItemRemove ? (item: TagRowItemInner) => () => onItemRemove(item.label) : undefined;
 
-  return <>{items.map(renderTag(size, handleRemoveItem, setTagRef))}</>;
+  return <>{items.map(renderTag(size, handleRemoveItem))}</>;
 }

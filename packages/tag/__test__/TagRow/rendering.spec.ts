@@ -29,6 +29,29 @@ test.describe('TagRow — rendering', () => {
     await expect(visibleRow.locator('button')).toHaveCount(0);
   });
 
+  test('keeps the overflow button on the first row at fractional widths', async ({ gotoStory, getByTestId }) => {
+    await gotoStory(buildStoryOptions({ itemCount: 4, rowLimit: 1 }));
+    const root = getByTestId(TEST_IDS.tagRow.root);
+    const visibleRow = root.locator('[data-test-id="tag-row__visible-row"]');
+    await expect(visibleRow.getByText('Frontend', { exact: true })).toBeVisible();
+
+    await root.evaluate(element => {
+      const measurementRow = element.firstElementChild as HTMLElement;
+      const gap = parseFloat(getComputedStyle(measurementRow).columnGap);
+      const sheet = document.createElement('style');
+      sheet.textContent = `
+        [data-test-id="${element.dataset.testId}"] > div:first-child > div,
+        [data-test-id="tag-row__visible-row"] > div:first-child { width: 80.375px; }
+        [data-test-id="tag-row__more-button"] { width: 32.375px; }
+      `;
+      document.head.append(sheet);
+      element.style.width = `${80.375 + gap + 32.375 - 0.125}px`;
+    });
+
+    await expect(visibleRow.getByRole('button')).toHaveText('+4');
+    await expect(visibleRow.getByText('Frontend', { exact: true })).toHaveCount(0);
+  });
+
   test.describe('props propagation', () => {
     for (const { size } of TAG_ROW_KEY_COMBOS) {
       test(`size=${size}`, async ({ gotoStory, getByTestId }) => {

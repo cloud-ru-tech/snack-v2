@@ -1,7 +1,3 @@
-import { RefObject } from 'react';
-
-export const getGapWidth = (elementRef: RefObject<HTMLDivElement | null>): number => {
-  const cssValue = elementRef.current ? getComputedStyle(elementRef.current, null).getPropertyValue('gap') : '0px';
-
-  return parseInt(cssValue, 10) || 0;
-};
+export function getGapWidth(row: HTMLElement): number {
+  return parseFloat(getComputedStyle(row).columnGap) || 0;
+}

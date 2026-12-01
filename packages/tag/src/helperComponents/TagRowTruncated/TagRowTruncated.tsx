@@ -1,14 +1,13 @@
 import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
-import { memo, MutableRefObject, useEffect, useRef, useState } from 'react';
+import { memo, useMemo } from 'react';
 
 import { TEST_IDS } from '../../constants';
 import { Size, TagRowItemInner } from '../../types';
 import { TagList } from '../TagList';
 import { TagMore } from '../TagMore';
-import { useResizeObserver } from './hooks';
+import { useTagRowMeasurements } from './hooks';
 import styles from './styles.module.scss';
-import { getGapWidth } from './utils';
 
 type TagRowTruncatedProps = {
   items: TagRowItemInner[];
@@ -19,16 +18,6 @@ type TagRowTruncatedProps = {
   onItemRemove?(item: string): void;
 };
 
-function setTagElement(tag: TagRowItemInner, tagsMapRef: MutableRefObject<Map<TagRowItemInner, HTMLElement | null>>) {
-  return (tagElement: HTMLElement | null) => {
-    if (tagElement === null) {
-      tagsMapRef.current.delete(tag);
-    } else {
-      tagsMapRef.current.set(tag, tagElement);
-    }
-  };
-}
-
 function TagRowTruncatedInner({
   items,
   rowLimit,
@@ -38,50 +27,12 @@ function TagRowTruncatedInner({
   onItemRemove,
   ...rest
 }: TagRowTruncatedProps) {
-  const [visibleTags, setVisibleTags] = useState<TagRowItemInner[]>([]);
-  const [hiddenTags, setHiddenTags] = useState<TagRowItemInner[]>([]);
-
-  const hiddenRowElementRef = useRef<HTMLDivElement>(null);
-  const hiddenMoreButtonRef = useRef<HTMLButtonElement>(null);
-
-  const tagsMapRef = useRef(new Map<TagRowItemInner, HTMLElement | null>());
-
-  const { width: maxWidth } = useResizeObserver(hiddenRowElementRef.current);
-
-  // Ширины тегов доезжают позже монтирования (шрифты, вложенные измерения), поэтому
-  // пересчитываем упаковку, пока они меняются, а не по одному первому тегу.
-  const [measuredWidths, setMeasuredWidths] = useState('');
-
-  useEffect(() => {
-    const observer = new ResizeObserver(() =>
-      setMeasuredWidths([...tagsMapRef.current.values()].map(element => element?.offsetWidth ?? 0).join()),
-    );
-
-    tagsMapRef.current.forEach(element => element && observer.observe(element));
-
-    if (hiddenMoreButtonRef.current) {
-      observer.observe(hiddenMoreButtonRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [items]);
-
-  const gapWidth = getGapWidth(hiddenRowElementRef);
-
-  useEffect(() => {
-    if (maxWidth < 1) {
-      return;
-    }
-
+  const { rowRef, buttonRef, measurements } = useTagRowMeasurements(items, size);
+  const [visibleTags, hiddenTags] = useMemo(() => {
     const newVisibleTags: TagRowItemInner[] = [];
     const newHiddenTags: TagRowItemInner[] = [];
-
-    const moreButtonWidth = hiddenMoreButtonRef.current?.offsetWidth || 0;
-
-    const measuredTags = [...tagsMapRef.current].map(([item, element]) => ({
-      item,
-      width: element?.offsetWidth || 0,
-    }));
+    if (!measurements) return [newVisibleTags, newHiddenTags];
+    const { maxWidth, moreButtonWidth, gapWidth, measuredTags } = measurements;
 
     let rowWidth = 0;
     let rowCount = 1;
@@ -129,19 +80,16 @@ function TagRowTruncatedInner({
       newVisibleTags.push(item);
     });
 
-    setVisibleTags(newVisibleTags);
-    setHiddenTags(newHiddenTags);
-  }, [items, rowLimit, maxWidth, gapWidth, measuredWidths]);
-
-  const setTagRef = (item: TagRowItemInner) => setTagElement(item, tagsMapRef);
+    return [newVisibleTags, newHiddenTags];
+  }, [measurements, rowLimit]);
 
   return (
     <div className={cn(styles.wrapper, className)} {...extractSupportProps(rest)} data-size={size}>
-      <div className={styles.hiddenRow} ref={hiddenRowElementRef} data-size={size}>
-        <TagList items={items} size={size} onItemRemove={onItemRemove} setTagRef={setTagRef} />
+      <div className={styles.hiddenRow} ref={rowRef} data-size={size}>
+        <TagList items={items} size={size} onItemRemove={onItemRemove} />
       </div>
       <div className={styles.hiddenMoreButton}>
-        <TagMore items={items} text={moreButtonLabel} size={size} buttonRef={hiddenMoreButtonRef} />
+        <TagMore items={items} text={moreButtonLabel} size={size} buttonRef={buttonRef} />
       </div>
       <div className={styles.visibleRow} data-size={size} data-test-id={TEST_IDS.tagRow.visibleTagsWrapper}>
         <TagList items={visibleTags} size={size} onItemRemove={onItemRemove} />

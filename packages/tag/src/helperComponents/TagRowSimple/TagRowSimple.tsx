@@ -1,6 +1,5 @@
 import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
-import { Ref } from 'react';
 
 import { Size, TagRowItemInner } from '../../types';
 import { TagList } from '../TagList';
@@ -10,14 +9,13 @@ type TagRowSimpleProps = {
   items: TagRowItemInner[];
   size: Size;
   onItemRemove?(item: string): void;
-  setTagRef?: (item: TagRowItemInner) => Ref<HTMLDivElement>;
   className?: string;
 };
 
-export function TagRowSimple({ items, size, onItemRemove, setTagRef, className, ...rest }: TagRowSimpleProps) {
+export function TagRowSimple({ items, size, onItemRemove, className, ...rest }: TagRowSimpleProps) {
   return (
     <div className={cn(styles.tagRowSimpleWrapper, className)} {...extractSupportProps(rest)} data-size={size}>
-      <TagList items={items} size={size} onItemRemove={onItemRemove} setTagRef={setTagRef} />
+      <TagList items={items} size={size} onItemRemove={onItemRemove} />
     </div>
   );
 }

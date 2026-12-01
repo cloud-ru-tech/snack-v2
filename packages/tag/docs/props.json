@@ -428,10 +428,6 @@
         "type": "((item: string) => void)",
         "required": false
       },
-      "setTagRef": {
-        "type": "SetTagRef",
-        "required": false
-      },
       "size": {
         "type": "enum",
         "required": false,
@@ -533,10 +529,6 @@
       },
       "onItemRemove": {
         "type": "((item: string) => void)",
-        "required": false
-      },
-      "setTagRef": {
-        "type": "((item: TagRowItemInner) => Ref<HTMLDivElement>)",
         "required": false
       },
       "size": {
