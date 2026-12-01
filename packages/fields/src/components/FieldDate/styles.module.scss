@@ -6,14 +6,6 @@ $sizes: 's', 'm', 'l';
 .trigger {
   cursor: pointer;
 
-  &[data-disabled='true'] {
-    cursor: not-allowed;
-
-    input {
-      cursor: not-allowed;
-    }
-  }
-
   &[data-readonly='true'] {
     cursor: default;
   }

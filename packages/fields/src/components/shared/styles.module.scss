@@ -385,6 +385,11 @@ $sizes: 's', 'm', 'l';
     cursor: not-allowed;
     opacity: base.$sn-theme-effect-opacity-disabled;
 
+    input:disabled,
+    textarea:disabled {
+      cursor: not-allowed;
+    }
+
     // Кнопка сегмента, которая в макете не переходит в disabled вместе с полем (глаз FieldSecure):
     // поле уже затемнено целиком, собственное затемнение кнопки (FieldElementButton) снимаем.
     .elementButtonInheritDisabled[data-disabled='true'] > * {
