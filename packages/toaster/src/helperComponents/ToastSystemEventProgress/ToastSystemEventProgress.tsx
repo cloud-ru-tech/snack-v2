@@ -1,58 +1,91 @@
-import { CSSProperties } from 'react';
+import { useLayoutEffect } from '@ds/utils';
+import { useContext, useRef } from 'react';
 
 import { ToastSystemEventAppearance } from '../../components/ToastSystemEvent/types';
 import { TEST_IDS } from '../../constants';
-import { useToastProgress } from '../../context';
+import { ToastRuntimeContext } from '../../context';
+import { toasterManager } from '../../manager';
 import styles from './styles.module.scss';
 
 export type ToastSystemEventProgressProps = {
   /** Цветовая схема — берётся из appearance тоста. */
   appearance: ToastSystemEventAppearance;
-  /**
-   * Зарезервирован. Раньше задавал `animation-duration` CSS-кейфрейма; сейчас
-   * scaleX полоски считается из реального состояния авто-close таймера через
-   * `useToastProgress`, и этот параметр в рантайме не используется. Оставлен
-   * в API на случай standalone-рендера карточки вне `ToasterContainer` —
-   * там контекста менеджера нет, и полоска зафиксируется на `scaleX(1)`.
-   */
+  /** Зарезервировано для совместимости. Длительность задаёт таймер тоста. */
   durationMs?: number;
-  /**
-   * Статическое значение 0..1 для визуальных матриц. Когда задано — рендер без
-   * подписки на менеджер, бар замораживается на этом scaleX.
-   */
-  value?: number;
 };
 
-/**
- * Прогресс-полоса нижней части `ToastSystemEvent`. По Figma —
- * filler `<appearance>-accent` без track (выводится поверх тёмной подложки).
- *
- * `scaleX` берётся из `useToastProgress` — она тикает в rAF и подписана на
- * фактический `elapsedMs/autoClose` менеджера, поэтому полоска корректно
- * паузится на hover/touch и не «перезапускается» при раскрытии стопки
- * (collapsed↔expanded), как это делала старая CSS-keyframe анимация.
- */
-export function ToastSystemEventProgress({ appearance, value }: ToastSystemEventProgressProps) {
-  const isStatic = typeof value === 'number';
-  const live = useToastProgress();
+const ACCESSIBLE_PROGRESS_INTERVAL_MS = 1000;
 
-  const scaleX = isStatic ? Math.min(1, Math.max(0, value as number)) : live.progress;
+/** Показывает долю времени до автоматического закрытия системного тоста. */
+export function ToastSystemEventProgress({ appearance }: ToastSystemEventProgressProps) {
+  const runtime = useContext(ToastRuntimeContext);
+  const ref = useRef<HTMLDivElement>(null);
+  const scaleX = 1;
 
-  const style: CSSProperties = {
-    transform: `scaleX(${scaleX})`,
-  };
+  useLayoutEffect(() => {
+    const bar = ref.current;
+    if (!bar) return;
+    bar.style.transform = `scaleX(${scaleX})`;
+    bar.setAttribute('aria-valuenow', String(scaleX));
+
+    if (!runtime) return;
+
+    let animation: Animation | undefined;
+    let interval: number | undefined;
+    let duration: number | false | undefined;
+    let running = false;
+
+    const sync = () => {
+      const timer = toasterManager.getTimerSnapshot(runtime.id, runtime.containerId);
+      if (!timer || (timer.autoClose === duration && timer.running === running)) return;
+      const total = timer.autoClose;
+      duration = total;
+      running = timer.running;
+      animation?.cancel();
+      window.clearInterval(interval);
+
+      const remaining = total ? Math.max(0, total - timer.elapsedMs) : 0;
+      const progress = total && total > 0 ? remaining / total : 1;
+      const transform = `scaleX(${progress})`;
+      bar.style.transform = transform;
+      bar.setAttribute('aria-valuenow', String(progress));
+      if (!running || !remaining || !total) return;
+
+      animation = bar.animate([{ transform }, { transform: 'scaleX(0)' }], {
+        duration: remaining,
+        easing: 'linear',
+        fill: 'forwards',
+      });
+      animation.onfinish = () => {
+        bar.setAttribute('aria-valuenow', '0');
+        window.clearInterval(interval);
+      };
+      interval = window.setInterval(() => {
+        const snapshot = toasterManager.getTimerSnapshot(runtime.id, runtime.containerId);
+        if (snapshot) bar.setAttribute('aria-valuenow', String(Math.max(0, 1 - snapshot.elapsedMs / total)));
+      }, ACCESSIBLE_PROGRESS_INTERVAL_MS);
+    };
+
+    sync();
+    const unsubscribe = toasterManager.subscribe(runtime.containerId, sync);
+    return () => {
+      unsubscribe();
+      animation?.cancel();
+      window.clearInterval(interval);
+    };
+  }, [runtime]);
 
   return (
     <div
+      ref={ref}
       role='progressbar'
       aria-valuemin={0}
       aria-valuemax={1}
       aria-valuenow={scaleX}
       data-test-id={TEST_IDS.systemEventProgressBar}
       data-appearance={appearance}
-      data-static={isStatic || undefined}
       className={styles.progress}
-      style={style}
+      style={{ transform: `scaleX(${scaleX})` }}
     />
   );
 }

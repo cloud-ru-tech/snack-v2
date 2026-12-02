@@ -9,10 +9,6 @@ $bar-backgrounds: (
   'errorCritical': base.$sn-theme-color-red-decor,
 );
 
-// scaleX полоски задаётся inline из React (`useToastProgress`).
-// CSS отвечает только за позиционирование, цвет и сглаживание шага между
-// кадрами rAF — короткий `transition` маскирует ступеньки, не сбивая фактический
-// прогресс (мы всё равно перезаписываем transform на каждом активном тике).
 .progress {
   position: absolute;
   right: 0;
@@ -24,24 +20,9 @@ $bar-backgrounds: (
 
   background: base.$sn-theme-color-available-inversion-textTertiary;
 
-  transition: transform 80ms linear;
-
   @each $appearance, $color in $bar-backgrounds {
     &[data-appearance='#{$appearance}'] {
       background: $color;
     }
-  }
-
-  &[data-static='true'] {
-    transition: none;
-  }
-}
-
-// Reduced motion: убираем сглаживающий transition. Фактический scaleX всё
-// равно обновляется через inline-style на каждом rAF-тике — прогресс остаётся
-// корректным, просто без межкадровой интерполяции.
-@media (prefers-reduced-motion: reduce) {
-  .progress {
-    transition: none;
   }
 }

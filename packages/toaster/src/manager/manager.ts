@@ -203,8 +203,8 @@ class ToasterManager {
       if (!target) return;
       if (target.status !== 'entering') return;
       if (this.transition(current, id, 'visible')) {
-        this.emit(input.containerId);
         this.startCloseTimer(input.containerId, id);
+        this.emit(input.containerId);
       }
     });
     return id;

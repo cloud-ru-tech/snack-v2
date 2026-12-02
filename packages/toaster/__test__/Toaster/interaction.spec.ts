@@ -23,6 +23,26 @@ test.describe('Toaster — interaction', () => {
       await expect(toast).toBeHidden();
     });
 
+    test('индикатор autoClose продолжает отсчёт после касания вне тоста', async ({ page, gotoStory, getByTestId }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await gotoStory(buildStoryOptions({ autoCloseEnabled: true, autoCloseMs: 5000 }));
+      const trigger = getByTestId(TEST_IDS.playground.triggerOpen);
+      await trigger.click();
+      const bar = getByTestId(TEST_IDS.systemEventProgressBar);
+      const scale = () => bar.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).a);
+      await expect.poll(() => bar.evaluate(el => el.getAnimations().length)).toBe(1);
+      await expect.poll(scale).toBeLessThan(0.95);
+
+      await getByTestId(TEST_IDS.systemEventRoot).dispatchEvent('pointerup', { pointerType: 'touch' });
+      await expect.poll(() => bar.evaluate(el => el.getAnimations().length)).toBe(0);
+      const pausedScale = await scale();
+      expect(pausedScale).toBeGreaterThan(0);
+
+      await trigger.dispatchEvent('pointerdown', { pointerType: 'touch' });
+      await expect.poll(scale).toBeLessThan(pausedScale);
+      await expect(bar).toBeHidden({ timeout: 8000 });
+    });
+
     test('многократный spawn копит тосты до limit', async ({ gotoStory, getByTestId }) => {
       await gotoStory(buildStoryOptions(undefined, TOASTER_STORIES.playground));
 
