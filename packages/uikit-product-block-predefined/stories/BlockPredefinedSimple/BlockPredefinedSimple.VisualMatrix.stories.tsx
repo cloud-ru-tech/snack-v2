@@ -26,7 +26,11 @@ export const VisualMatrix: StoryObj<typeof BlockPredefinedSimple> = {
         cells: ['wide', 'narrow'].map(width => (
           <LayoutScope key={width} layoutType={layoutType}>
             <div className={styles[width]}>
-              <BlockPredefinedSimple title='Участники проекта и управление доступом' actions={actions}>
+              <BlockPredefinedSimple
+                title='Участники проекта и управление доступом'
+                actions={actions}
+                maxVisibleActionsItems={width === 'wide' ? 2 : 1}
+              >
                 В проекте три участника.
               </BlockPredefinedSimple>
             </div>
