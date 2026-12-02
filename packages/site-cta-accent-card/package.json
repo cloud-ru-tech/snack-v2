@@ -1,0 +1,45 @@
+{
+  "name": "@ds/site-cta-accent-card",
+  "version": "1.0.0",
+  "description": "Акцентная карточка перехода с пятью размерами и состояниями взаимодействия.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloud-ru-tech/snack-v2.git",
+    "directory": "packages/site-cta-accent-card"
+  },
+  "homepage": "https://github.com/cloud-ru-tech/snack-v2/tree/master/packages/site-cta-accent-card",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "./CHANGELOG.md",
+    "./LICENSE"
+  ],
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@ds/adaptive": "workspace:^",
+    "@ds/card": "workspace:^",
+    "@ds/icons": "workspace:^",
+    "@ds/materials": "workspace:^",
+    "@ds/utils": "workspace:^",
+    "classnames": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

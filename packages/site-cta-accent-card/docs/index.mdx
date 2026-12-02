@@ -1,0 +1,39 @@
+---
+title: CtaAccentCard
+package: '@ds/site-cta-accent-card'
+description: Акцентная карточка перехода с пятью размерами и состояниями взаимодействия.
+order: 1
+---
+
+import { CtaAccentCardDemo } from '../demos/CtaAccentCardDemo';
+import DemoSrc from '../demos/CtaAccentCardDemo.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import cardDoc from './props.json';
+
+# CtaAccentCard
+
+Переиспользуемая акцентная карточка из `@ds/site-cta-accent-card`, соответствующая `ctaAccentCard` в Figma. Поддерживает размеры `xs`, `s`, `m`, `l`, `xl`. Размер адаптируется через `CTA_ACCENT_CARD_LAYOUT_PRESETS`: `xl` на desktop, `l` на desktopSmall, `m` на tablet, `s` на mobile.
+
+Для этой карточки `size` входит в адаптивные пресеты: между раскладками меняется не только масштаб, но и состав содержимого — крупное значение и подпись показаны в `l`/`xl`, компактная ссылка используется в `xs`/`s`/`m`. Это согласованное для `CtaAccentCard` исключение из общего правила о неизменном `size`.
+
+`size` задаёт базовый размер на desktop. Для переопределения размера в конкретной раскладке передайте `layoutPresets`, например `layoutPresets={{ mobile: { size: 'xs' } }}`.
+
+В размерах `l` и `xl` отображаются `value`, `caption` и `title`. Компактные размеры используют `compactTitle` или `title`. Высоты минимальные: карточка растягивается по контейнеру и растёт при длинном содержимом.
+
+Ссылка задаётся через `href`, кнопка — через `onClick`. Hover, нажатие и фокус оформляются в SCSS; переход цвета занимает 200ms. При reduced-motion анимация отключается.
+
+<Example title='CtaAccentCard' code={DemoSrc}>
+  <CtaAccentCardDemo client:visible />
+</Example>
+
+<PropsTable data={cardDoc.CtaAccentCard} />
+
+<StorybookEmbed storyId='site-ctaaccentcard--playground' height={460} />
+
+Матрица `VisualMatrix` показывает пять размеров. Скриншотные тесты проверяют default, hover, pressed и focus реальными действиями браузера. Тема и плотность переключаются в тулбаре Storybook.
+
+<FigmaEmbed node={figmaNode('site-cta-accent-card')} />

@@ -556,6 +556,9 @@ importers:
       '@ds/site-card-vacancy':
         specifier: workspace:*
         version: link:../../packages/site-card-vacancy
+      '@ds/site-cta-accent-card':
+        specifier: workspace:*
+        version: link:../../packages/site-cta-accent-card
       '@ds/site-media':
         specifier: workspace:*
         version: link:../../packages/site-media
@@ -2371,6 +2374,27 @@ importers:
       '@ds/typography':
         specifier: workspace:^
         version: link:../typography
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
+      classnames:
+        specifier: 'catalog:'
+        version: 2.5.1
+
+  packages/site-cta-accent-card:
+    dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
+      '@ds/card':
+        specifier: workspace:^
+        version: link:../card
+      '@ds/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@ds/materials':
+        specifier: workspace:^
+        version: link:../materials
       '@ds/utils':
         specifier: workspace:^
         version: link:../utils

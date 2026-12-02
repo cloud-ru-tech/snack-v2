@@ -1,0 +1,119 @@
+{
+  "CtaAccentCard": {
+    "displayName": "CtaAccentCard",
+    "propsTypeName": "CtaAccentCardProps",
+    "props": {
+      "caption": {
+        "type": "string",
+        "required": false,
+        "description": "Подпись над заголовком. Показывается только в размерах l и xl."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс карточки."
+      },
+      "compactTitle": {
+        "type": "string",
+        "required": false,
+        "description": "Короткий заголовок для размеров xs, s и m. Если не задан, используется title."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "description": "Запрещает переход по ссылке и вызов onClick."
+      },
+      "href": {
+        "type": "string",
+        "required": false,
+        "description": "Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка."
+      },
+      "layoutPresets": {
+        "type": "Partial<Record<LayoutType, Partial<CtaAccentCardLayoutDefaults>>>",
+        "required": false,
+        "description": "Размеры карточки для отдельных типов экрана. Пресет выбранного экрана имеет приоритет над size и стандартными настройками.",
+        "typeRefs": [
+          "CtaAccentCardLayoutDefaults",
+          "LayoutPresets"
+        ]
+      },
+      "onClick": {
+        "type": "((event: MouseEvent<HTMLElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault()."
+      },
+      "size": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "l",
+          "m",
+          "s",
+          "xl",
+          "xs"
+        ],
+        "description": "Базовый размер на desktop, по умолчанию xl. На остальных экранах используются layoutPresets: l для desktopSmall, m для tablet и s для mobile."
+      },
+      "target": {
+        "type": "string",
+        "required": false,
+        "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок карточки."
+      },
+      "value": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Крупное число или другой React-элемент вверху карточки. Показывается только в размерах l и xl."
+      }
+    },
+    "relatedTypes": {
+      "CtaAccentCardLayoutDefaults": {
+        "kind": "interface",
+        "props": {
+          "size": {
+            "type": "\"s\" | \"xs\" | \"m\" | \"l\" | \"xl\"",
+            "required": true,
+            "values": [
+              "l",
+              "m",
+              "s",
+              "xl",
+              "xs"
+            ]
+          }
+        },
+        "own": true
+      },
+      "LayoutPresets": {
+        "kind": "interface",
+        "props": {
+          "desktop": {
+            "type": "any",
+            "required": false
+          },
+          "desktopSmall": {
+            "type": "any",
+            "required": false
+          },
+          "mobile": {
+            "type": "any",
+            "required": false
+          },
+          "tablet": {
+            "type": "any",
+            "required": false
+          }
+        },
+        "own": false
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.title,
+.caption,
+.value {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  overflow-wrap: break-word;
+}
+
+.card {
+  display: grid;
+  flex: 1;
+
+  width: 100%;
+  border: 0;
+
+  text-align: start;
+
+  background-color: base.$sn-theme-color-primary-accent;
+
+  &::before {
+    pointer-events: none;
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background-color: transparent;
+
+    transition: background-color 200ms ease-out;
+  }
+
+  &[data-interactive][data-view='simple']:not([data-disabled]):hover {
+    box-shadow: none;
+  }
+
+  &[data-interactive]:not([data-disabled]):hover::before {
+    background-color: base.$sn-theme-color-material-stateLayer-versionOnColor-hovered-filled;
+  }
+
+  &[data-interactive]:not([data-disabled]):active::before {
+    background-color: base.$sn-theme-color-material-stateLayer-versionOnColor-pressed-filled;
+  }
+
+  &[data-interactive]:focus-visible::after {
+    border-color: base.$sn-theme-color-primary-onAccent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+.body {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-24;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 308px;
+  padding: base.$sn-primitive-dimension-24;
+
+  color: base.$sn-theme-color-primary-onAccent;
+
+  &[data-size='l'] {
+    min-height: 220px;
+  }
+
+  &[data-size='m'] {
+    justify-content: center;
+    min-height: 88px;
+  }
+
+  &[data-size='s'] {
+    justify-content: center;
+    min-height: 60px;
+    padding: base.$sn-primitive-dimension-16;
+  }
+
+  &[data-size='xs'] {
+    justify-content: center;
+    min-height: 52px;
+    padding: base.$sn-primitive-dimension-12;
+  }
+}
+
+.value {
+  padding-right: base.$sn-primitive-dimension-32;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'display', 'l');
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  margin-top: auto;
+
+  overflow-wrap: anywhere;
+
+  &[data-size='m'] {
+    margin-top: 0;
+    padding-right: base.$sn-primitive-dimension-32;
+  }
+
+  &[data-size='s'],
+  &[data-size='xs'] {
+    margin-top: 0;
+    padding-right: base.$sn-primitive-dimension-16;
+  }
+}
+
+.caption {
+  opacity: 0.5;
+
+  @include base.composite-var(base.$sn-thin, 'title', 'l');
+
+  &[data-size='l'] {
+    @include base.composite-var(base.$sn-thin, 'label', 'm');
+  }
+}
+
+.title {
+  @include base.composite-var(base.$sn-thin, 'title', 'l');
+
+  &[data-size='m'] {
+    @include base.composite-var(base.$sn-thin, 'headline', 'l');
+  }
+
+  &[data-size='l'] {
+    @include base.composite-var(base.$sn-thin, 'display', 's');
+  }
+
+  &[data-size='xl'] {
+    @include base.composite-var(base.$sn-thin, 'display', 'l');
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: base.$sn-primitive-dimension-4;
+  right: base.$sn-primitive-dimension-4;
+}

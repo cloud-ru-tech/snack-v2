@@ -284,6 +284,9 @@
       "path": "./site-card-feature/tsconfig.cjs.json"
     },
     {
+      "path": "./site-cta-accent-card/tsconfig.cjs.json"
+    },
+    {
       "path": "./site-section/tsconfig.cjs.json"
     },
     {
