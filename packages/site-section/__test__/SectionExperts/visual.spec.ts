@@ -14,6 +14,7 @@ test.describe('SectionExperts — visual regression', () => {
   });
 
   test('visual-matrix', async ({ page, gotoStory, waitForFonts }) => {
+    await page.setViewportSize({ width: 1680, height: 1080 });
     await gotoStory(buildStoryOptions(undefined, SECTION_EXPERTS_STORIES.visualMatrix));
     await waitForFonts();
 
