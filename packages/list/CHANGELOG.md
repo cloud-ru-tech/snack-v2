@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.2.5 (2026-12-02)
+
+### Bug Fixes
+
+- **FF-9577:** dividers size in group title ([a4670d9](https://github.com/cloud-ru-tech/snack-v2/commit/a4670d950878b7c840b2b23e325cfc2948556b82))
+- **FF-9577:** icon size in before and after slots ([f9d8122](https://github.com/cloud-ru-tech/snack-v2/commit/f9d8122b820016d71e57a5ee0e5cebc2fc59f6c4))
+
 ## 3.2.4 (2026-11-27)
 
 **Note:** Version bump only for package @ds/list

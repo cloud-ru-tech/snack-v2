@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.2.5 (2026-12-02)
+
+### Bug Fixes
+
+- **FF-9577:** bulk actions styles ([7618420](https://github.com/cloud-ru-tech/snack-v2/commit/761842026c452eaaee0cb5cf8fe9376465c8bdc1))
+
 ## 2.2.4 (2026-11-27)
 
 **Note:** Version bump only for package @ds/toolbar
