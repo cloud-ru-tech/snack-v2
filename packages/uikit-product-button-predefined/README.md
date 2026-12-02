@@ -188,14 +188,15 @@ export function MobileLayout() {
 | `fullWidth` | `boolean` | — | На всю ширину |
 | `innerRef` | `PolymorphicRef` | — | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `items` | `BaseItemWithoutNonGroup` \| `CommonGroupItem` \| `Item` \| `ScrollProps` | — | Основные элементы списка |
-| `label` | `string` | — | Текст кнопки |
+| `label` | `string` | — | Текст кнопки. |
 | `loading` | `boolean` | — | Состояние загрузки |
-| `minWidth` | `boolean` | — | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `boolean` | — | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. <br/> При truncate минимальная ширина не применяется. |
 | `onOpenChange` | `((open: boolean) => void)` | — | Колбэк изменения раскрытия. |
 | `open` | `boolean` | — | Контролируемое состояние раскрытия. |
 | `placement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | `top` | Положение поповера относительно своего триггера (children). |
 | `size` | `"l"` \| `"m"` \| `"s"` \| `"xs"` | `s` | Размер триггера; для `xs` применяется кнопка `s`. |
 | `triggerClassName` | `string` | — | CSS-класс триггера |
+| `truncate` | `ButtonTruncate` | — | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 
 #### Related types
 

@@ -85,7 +85,7 @@
       "label": {
         "type": "string",
         "required": false,
-        "description": "Текст кнопки"
+        "description": "Текст кнопки."
       },
       "loading": {
         "type": "boolean",
@@ -95,7 +95,7 @@
       "minWidth": {
         "type": "boolean",
         "required": false,
-        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
       },
       "onOpenChange": {
         "type": "((open: boolean) => void)",
@@ -149,6 +149,14 @@
         "type": "string",
         "required": false,
         "description": "CSS-класс триггера"
+      },
+      "truncate": {
+        "type": "ButtonTruncate",
+        "required": false,
+        "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+        "typeRefs": [
+          "ButtonTruncate"
+        ]
       }
     },
     "relatedTypes": {
@@ -291,6 +299,24 @@
           "xs"
         ],
         "own": true
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
+            ]
+          }
+        },
+        "own": false
       },
       "CommonGroupItem": {
         "kind": "interface",
@@ -546,6 +572,14 @@
         "values": [
           "s",
           "xs"
+        ],
+        "own": false
+      },
+      "TruncateVariant": {
+        "kind": "union",
+        "values": [
+          "end",
+          "middle"
         ],
         "own": false
       },
