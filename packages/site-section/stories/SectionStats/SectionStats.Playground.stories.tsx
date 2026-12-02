@@ -14,6 +14,7 @@ import { expect, within } from 'storybook/test';
 
 import { DemoPage, DemoPanel } from '#storybook/components';
 
+import { MAX_STAT_ITEMS } from '../../src/components/SectionStats/constants';
 import { SAMPLE_IMAGE } from '../SectionBasic/fixtures';
 import { ITEMS_4, TITLE } from './fixtures';
 import { TEST_IDS } from './testIds';
@@ -93,10 +94,9 @@ export const Playground: Story = {
     </DemoPage>
   ),
 
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId(TEST_IDS.root)).toBeVisible();
-    await expect(canvas.getByTestId(TEST_IDS.item0)).toBeVisible();
-    await expect(canvas.getByTestId(TEST_IDS.item3)).toBeVisible();
+    await expect(canvas.queryAllByTestId(TEST_IDS.items)).toHaveLength(Math.min(args.items.length, MAX_STAT_ITEMS));
   },
 };

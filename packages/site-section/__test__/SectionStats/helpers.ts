@@ -5,7 +5,7 @@ import { TEST_IDS as STORY_TEST_IDS } from '../../stories/SectionStats/testIds';
 export const TEST_IDS = STORY_TEST_IDS;
 
 /** Две desktop-ячейки по 1440px + колонка layout; дефолтный chrome viewport (1200) обрезает сетку. */
-export const VISUAL_MATRIX_VIEWPORT = { width: 3000, height: 2400 } as const;
+export const VISUAL_MATRIX_VIEWPORT = { width: 3200, height: 2400 } as const;
 
 export const SECTION_STATS_STORIES = {
   playground: { name: 'sectionstats', group: 'section', story: 'playground' },
