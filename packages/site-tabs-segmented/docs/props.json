@@ -10,7 +10,8 @@
         "values": [
           "default",
           "onAccent"
-        ]
+        ],
+        "description": "Цветовое оформление вкладки."
       },
       "className": {
         "type": "string",
@@ -38,15 +39,18 @@
       },
       "onFocusSegment": {
         "type": "(value: string) => void",
-        "required": true
+        "required": true,
+        "description": "Вызывается при получении фокуса и передаёт value вкладки."
       },
       "onSelect": {
         "type": "(value: string) => void",
-        "required": true
+        "required": true,
+        "description": "Вызывается при выборе вкладки и передаёт её value."
       },
       "selected": {
         "type": "boolean",
-        "required": true
+        "required": true,
+        "description": "Выбрана ли вкладка."
       },
       "size": {
         "type": "enum",
@@ -55,11 +59,13 @@
           "l",
           "m",
           "s"
-        ]
+        ],
+        "description": "Размер вкладки."
       },
       "tabbable": {
         "type": "boolean",
-        "required": true
+        "required": true,
+        "description": "Позволяет попасть на вкладку клавишей Tab. Остальные вкладки доступны через стрелки."
       },
       "value": {
         "type": "string",

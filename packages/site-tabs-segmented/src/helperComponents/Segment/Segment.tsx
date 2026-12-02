@@ -7,11 +7,17 @@ import { STATE_LAYER } from '../constants';
 import styles from './styles.module.scss';
 
 export type SegmentProps = TabsSegmentedItem & {
+  /** Размер вкладки. */
   size: Size;
+  /** Цветовое оформление вкладки. */
   appearance: Appearance;
+  /** Выбрана ли вкладка. */
   selected: boolean;
+  /** Позволяет попасть на вкладку клавишей Tab. Остальные вкладки доступны через стрелки. */
   tabbable: boolean;
+  /** Вызывается при выборе вкладки и передаёт её value. */
   onSelect(value: string): void;
+  /** Вызывается при получении фокуса и передаёт value вкладки. */
   onFocusSegment(value: string): void;
 };
 
