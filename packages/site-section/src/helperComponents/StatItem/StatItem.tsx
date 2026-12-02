@@ -1,4 +1,5 @@
 import { LAYOUT_TYPE, LayoutType } from '@ds/adaptive';
+import { RichText } from '@ds/site-rich-text';
 import { SIZE, Typography, TypographySize, WEIGHT } from '@ds/typography';
 
 import styles from './styles.module.scss';
@@ -36,8 +37,14 @@ export function StatItem({ title, subtitle, description, layoutType, 'data-test-
           </Typography>
         )}
       </div>
-      <Typography variant='body' size={CAPTION_SIZE[layoutType]} weight={WEIGHT.thin} className={styles.description}>
-        {description}
+      <Typography
+        as='div'
+        variant='body'
+        size={CAPTION_SIZE[layoutType]}
+        weight={WEIGHT.thin}
+        className={styles.description}
+      >
+        <RichText content={description} />
       </Typography>
     </div>
   );

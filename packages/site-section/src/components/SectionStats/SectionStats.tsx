@@ -1,6 +1,6 @@
 import { LAYOUT_TYPE, useAdaptiveLayout } from '@ds/adaptive';
 import { SIZE, Typography, TypographyProps, WEIGHT } from '@ds/typography';
-import { WithSupportProps } from '@ds/utils';
+import { extractSupportProps, WithSupportProps } from '@ds/utils';
 
 import { TEST_IDS } from '../../constants';
 import { StatItem } from '../../helperComponents';
@@ -58,7 +58,7 @@ export function SectionStats({
       container={container}
       background={background}
       containerBackground={containerBackground}
-      {...rest}
+      {...extractSupportProps(rest)}
     >
       <div className={styles.card} data-layout-type={layoutType} data-count={visibleItems.length}>
         {title && (
