@@ -832,7 +832,7 @@
       "label": {
         "type": "any",
         "required": false,
-        "description": "Текст кнопки"
+        "description": "Текст кнопки."
       },
       "loading": {
         "type": "any",
@@ -842,7 +842,7 @@
       "minWidth": {
         "type": "any",
         "required": false,
-        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
       },
       "tooltip": {
         "type": "Omit<TooltipProps, \"placement\">",
@@ -850,6 +850,14 @@
         "description": "Настройки тултипа. `placement` и `disableSpanWrapper` зафиксированы под анатомию хедера",
         "typeRefs": [
           "TooltipProps"
+        ]
+      },
+      "truncate": {
+        "type": "any",
+        "required": false,
+        "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+        "typeRefs": [
+          "ButtonTruncate"
         ]
       }
     },
@@ -867,6 +875,24 @@
           "violet",
           "yellow"
         ],
+        "own": false
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
+            ]
+          }
+        },
         "own": false
       },
       "ChildrenFunction": {
@@ -1141,6 +1167,14 @@
           "hover",
           "hoverAndFocus",
           "hoverAndFocusVisible"
+        ],
+        "own": false
+      },
+      "TruncateVariant": {
+        "kind": "union",
+        "values": [
+          "end",
+          "middle"
         ],
         "own": false
       },
