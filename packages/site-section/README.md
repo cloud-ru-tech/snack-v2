@@ -654,6 +654,184 @@ export function TableOldContainer() {
 
 - **SectionBasic** — секция с произвольным содержимым.
 
+## SectionCatalogBlock
+
+Секция каталога с фильтром категорий и группами карточек сервисов, решений и маркетплейса.
+
+Каталог для продуктовых и платформенных страниц, решений и акций. Публичный компонент один — `SectionCatalogBlock`. Он сам собирает заголовок, фильтр категорий, группы карточек и дополнительные ссылки. `SectionCatalogFilter` и `SectionCatalogList` — отдельные внутренние компоненты пакета.
+
+### Props
+
+**SectionCatalogBlockProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `bottomContent` | `ReactNode` | — | Дополнительное содержимое под группами карточек. |
+| `categories` | `ProductCategory` | — | Категории в фильтре, в порядке отображения. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `emptyState` | `ReactNode` | — | Содержимое вместо пустого списка. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
+| `footer` | `SectionCatalogAction` | — | Дополнительные ссылки: под фильтром на компьютере и под списком карточек на планшете и телефоне. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `onCategorySelect` | `((category: string) => void)` | — | Вызывается при выборе категории в фильтре. Получает её id; в ответ передайте новую selectedCategory. |
+| `onClickForClose` | `(() => void)` | — | Вызывается при выборе карточки или дополнительной ссылки. Например, чтобы закрыть меню. |
+| `renderItem` | `((item: CategoryElementItem) => ReactNode)` | — | Отображает карточку вместо стандартной. Получает данные элемента каталога. |
+| `selectedCategory` | `ProductCategory` | — | Категория, содержимое которой нужно показать. Обновляйте её при выборе в фильтре; секция сама выбор не хранит. |
+| `showFilter` | `boolean` | `true` | Показывает фильтр категорий. По умолчанию true. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h2` | Тег заголовка. |
+
+##### Related types
+
+**CategoryElement**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `string` | — | Уникальный идентификатор группы карточек. |
+| `items` | `CategoryElementItem` | — | Карточки группы в порядке отображения. |
+| `label` | `string` | — | Название группы в данных каталога. Сохраняется для совместимости с прежним форматом. |
+| `maxLength` | `number \| undefined` | — | Сколько карточек показать в группе. Если не задано или равно 0, показываются все карточки. |
+| `moreButton` | `SectionCatalogAction` | — | Ссылка или кнопка справа от заголовка, например «Ещё продукты». Если не задана или равна false, не показывается. |
+| `title` | `string` | — | Заголовок над группой карточек. |
+
+**ProductCategory**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `disabled` | `boolean \| undefined` | — | Делает категорию недоступной для выбора в фильтре. |
+| `id` | `string` | — | Уникальный идентификатор категории. Передаётся в onCategorySelect при выборе. |
+| `label` | `string` | — | Название категории в фильтре и заголовке списка. |
+| `list` | `CategoryElement` | — | Группы карточек категории. |
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+**SectionCatalogAction**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `count` | `number \| undefined` | — | Число в скобках после текста. Остаётся видимым, даже если длинный текст обрезается. |
+| `data-test-id` | `string \| undefined` | — |  |
+| `href` | `string \| undefined` | — | Адрес ссылки. Без него отображается кнопка. |
+| `label` | `string` | — | Текст ссылки или кнопки. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при клике по ссылке или кнопке. |
+| `shortLabel` | `string \| undefined` | — | Короткая подпись только для mobile. Если не задана, на всех экранах используется label. Счётчик добавляется отдельно. |
+| `target` | `string \| undefined` | — | Где открыть ссылку. Например, _blank — в новой вкладке. |
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+### Использование
+
+Компонент отображает готовую категорию из `selectedCategory`. Состояние выбора хранит потребитель: `onCategorySelect` передаёт идентификатор нажатой категории, после чего страница передаёт новое значение.
+
+#### Каталог с управляемым фильтром
+
+```tsx
+import { MultiCloudSVG } from '@ds/icons/interface/web';
+import { ProductCategory, SectionCatalogBlock } from '@ds/site-section';
+import { useState } from 'react';
+
+const GROUPS = [
+  { id: 'products', title: 'Сервисы', label: 'сервисы', count: 8, maxLength: 4 },
+  { id: 'solutions', title: 'Решения', label: 'решения', count: 4, maxLength: 2 },
+  { id: 'marketplace', title: 'Маркетплейс', label: 'продукты маркетплейса', count: 6, maxLength: 2 },
+];
+
+const CATEGORIES: ProductCategory[] = [
+  ['popular', 'Популярное'],
+  ['infrastructure', 'Инфраструктура'],
+  ['network', 'Сети'],
+  ['storage', 'Хранение'],
+  ['containers', 'Контейнеры'],
+  ['data', 'Платформа данных'],
+  ['security', 'Безопасность'],
+].map(([id, label]) => ({
+  id,
+  label,
+  list: GROUPS.map(group => ({
+    id: group.id,
+    title: group.title,
+    label: group.label,
+    maxLength: group.maxLength,
+    moreButton: {
+      label: `Ещё ${group.label}`,
+      shortLabel: group.id === 'marketplace' ? 'Ещё продукты' : undefined,
+      count: group.count - group.maxLength,
+      href: `/products/${id}`,
+    },
+    items: Array.from({ length: group.count }, (_, index) => ({
+      title: ['Виртуальные машины', 'Объектное хранилище', 'Облачные базы данных', 'Сеть и балансировка'][index % 4],
+      description: 'Облачные сервисы для запуска и развития вашего проекта',
+      icon: MultiCloudSVG,
+      href: `/products/${id}/${index}`,
+      tags: index === 0 ? [{ text: 'Бесплатно', appearance: 'primary' as const }] : undefined,
+    })),
+  })),
+}));
+
+export function SectionCatalog() {
+  const [selectedCategory, setSelectedCategory] = useState('popular');
+
+  return (
+    <SectionCatalogBlock
+      container='new'
+      title='Продукты Cloud.ru Evolution'
+      description='Каталог сервисов и решений платформы'
+      categories={CATEGORIES}
+      selectedCategory={CATEGORIES.find(category => category.id === selectedCategory)}
+      onCategorySelect={setSelectedCategory}
+      footer={[
+        { label: 'Все сервисы', href: '/products' },
+        { label: 'Marketplace', href: '/marketplace' },
+      ]}
+    />
+  );
+}
+```
+
+### Данные и действия
+
+- `categories` задаёт пункты фильтра: используются `id`, `label` и `disabled`.
+- `selectedCategory` — готовый объект `ProductCategory` с `id`, `label` и `list`. Компонент показывает именно его, даже если такого объекта нет в `categories`. Без выбранной категории отображается пустое состояние.
+- `selectedCategory.list` содержит группы `CategoryElement` с `id`, `title`, `items` и необязательными `maxLength` и `moreButton`.
+- `maxLength` ограничивает число показанных карточек. Не задан или 0 — показать все.
+- `moreButton` — готовое действие группы: `{ label, shortLabel?, count?, href?, target?, onClick? }`. Подпись, счётчик и адрес определяет потребитель. `shortLabel` задаёт короткую подпись только для телефона: например, «Ещё продукты» вместо «Ещё продукты маркетплейса». На остальных экранах используется `label`; счётчик добавляется отдельно. Без `moreButton` или при `false` действие скрыто.
+- `showFilter={false}` скрывает меню. `footer` принимает готовые дополнительные ссылки. `bottomContent` добавляет содержимое под списком.
+- `renderItem` заменяет стандартную карточку и получает исходный `CategoryElementItem`. `emptyState` заменяет локализованный текст «Ничего не найдено».
+- `onClickForClose` уведомляет о действии с карточкой или дополнительной ссылкой; решение о закрытии принимает внешний обработчик.
+
+Поиск, выбор начальной категории, добавление дополнительных групп, формирование URL, query-параметров и счётчиков остаются на странице. Для результатов поиска передайте объект с нужным `label` и подготовленным `list`.
+
+Карточки сохраняют `title`, `description`, `href`, `target`, `onClickElement`, `disabled`, `showIcon`, `className` и `tags`. `onClickElement` вызывается при клике по карточке; переход по ссылке можно отменить через `event.preventDefault()`. Иконка принимает React-элемент, компонент, строковый URL или `{ src, alt }`.
+
+### Адаптивность
+
+Раскладка читается из `AdaptiveProvider`. Темы, фоны и внешний контейнер переиспользуют `SectionBasic`.
+
+| Раскладка              | Категории                                 | Карточки                    | Дополнительные ссылки          |
+| ---------------------- | ----------------------------------------- | --------------------------- | ------------------------------ |
+| desktop / desktopSmall | Вертикальное меню 280px, размер l         | Две колонки, промежуток 2px | Сразу под меню с отступом 32px |
+| tablet                 | Горизонтальный ряд с прокруткой, размер l | Две колонки                 | Под списком                    |
+| mobile                 | Горизонтальный ряд с прокруткой, размер l | Одна колонка                | Под списком                    |
+
+Длинные подписи категорий переносятся в боковом меню. У действия группы обрезается только текст: счётчик и стрелка остаются видимыми. Полная подпись доступна через `title` и `aria-label`. Для своей ссылки счётчик передаётся отдельным полем `count`. Размеры кнопок наследуют платформу и плотность страницы. Клавиши ↑ / ↓ на desktop и ← / → на tablet/mobile перемещают фокус; Enter / Space выбирают категорию. Home / End переводят фокус на первую / последнюю доступную категорию.
+
+В карточке отображаются первые два видимых тега. `CardFeature` из `@ds/site-card-feature` можно использовать отдельно: доступны оформления `filled` и `plain`, а также ведущая иконка, число или вариант без ведущего элемента.
+
+На tablet каталог использует desktop-вариант `CardFeature`: иконку 40px и заголовок 24/32px. Самостоятельная планшетная карточка сохраняет свои размеры. Вкладки связаны с именованной панелью результатов через `aria-controls`; панель доступна по Tab. Заголовки категории и групп получают следующие уровни после `titleTag` секции.
+
 ## SectionContent
 
 Секция сайта «текст + медиа» — заголовок, описание и кнопка рядом с изображением или видео.

@@ -370,6 +370,7 @@ export const FIGMA_NODES = {
   'site-card-feature': { ...SITE, nodeId: '5565-924' },
   'site-cta-accent-card': { ...SITE, nodeId: '2136-6230' },
   'site-section': {
+    'section-catalog-block': { ...SITE, nodeId: '3492-72429' },
     _: { ...SITE, nodeId: '229-10362' }, // sectionBasic
     'section-media': { ...SITE, nodeId: '4254-16240' }, // sectionMedia
     'section-accordion': { ...SITE, fileKey: 'MvHKasIHFlsoJywtl4ncLE', nodeId: '2473-656' },

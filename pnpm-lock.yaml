@@ -2475,6 +2475,9 @@ importers:
       '@ds/fields':
         specifier: workspace:^
         version: link:../fields
+      '@ds/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@ds/locale':
         specifier: workspace:^
         version: link:../locale
@@ -2484,6 +2487,9 @@ importers:
       '@ds/pagination':
         specifier: workspace:^
         version: link:../pagination
+      '@ds/site-card-feature':
+        specifier: workspace:^
+        version: link:../site-card-feature
       '@ds/site-media':
         specifier: workspace:^
         version: link:../site-media
@@ -2499,6 +2505,9 @@ importers:
       '@ds/table':
         specifier: workspace:^
         version: link:../table
+      '@ds/tag':
+        specifier: workspace:^
+        version: link:../tag
       '@ds/theme':
         specifier: workspace:^
         version: link:../theme

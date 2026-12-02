@@ -5,3 +5,4 @@ export * from './SectionContentList';
 export * from './SectionContentTabs';
 export * from './SectionMedia';
 export * from './SectionTable';
+export * from './SectionCatalogBlock';

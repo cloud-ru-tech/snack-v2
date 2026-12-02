@@ -74,3 +74,14 @@ export const TEST_IDS = {
   /** Панель медиа выбранной вкладки `SectionContentTabs`. */
   contentTabPanel: 'section-content__tab-panel',
 } as const;
+
+export const CATALOG_TEST_IDS = {
+  root: 'section-catalog-block',
+  filter: 'section-catalog-filter',
+  list: 'section-catalog-list',
+  categoryTitle: 'section-catalog-list__title',
+  group: 'section-catalog-list__group',
+  moreButton: 'catalog-more',
+  card: 'section-catalog-list__card',
+  links: 'section-catalog-block__links',
+} as const;

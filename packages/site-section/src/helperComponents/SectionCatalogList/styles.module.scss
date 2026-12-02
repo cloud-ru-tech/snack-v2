@@ -1,0 +1,42 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-24;
+
+  min-width: 0;
+
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  min-height: base.$sn-primitive-dimension-40;
+
+  &[data-layout-type='mobile'] {
+    min-height: 0;
+  }
+}
+
+.categoryTitle {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'headline', 'l');
+
+  &[data-layout-type='tablet'] {
+    @include base.composite-var(base.$sn-thin, 'headline', 's');
+  }
+
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'title', 'l');
+  }
+}

@@ -5,3 +5,7 @@ export * from './BackgroundLayer';
 export * from './BgLocal';
 export * from './SectionContentLayout';
 export * from './MediaContent';
+export * from './CatalogAction';
+export * from './CatalogGroup';
+export * from './SectionCatalogFilter';
+export * from './SectionCatalogList';

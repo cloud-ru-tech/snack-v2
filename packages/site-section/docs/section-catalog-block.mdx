@@ -1,0 +1,70 @@
+---
+title: SectionCatalogBlock
+package: '@ds/site-section'
+description: Секция каталога с фильтром категорий и группами карточек сервисов, решений и маркетплейса.
+order: 2
+---
+
+import { SectionCatalog } from '../demos/examples/SectionCatalog';
+import SectionCatalogSrc from '../demos/examples/SectionCatalog.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteSectionDoc from './props.json';
+
+# SectionCatalogBlock
+
+Каталог для продуктовых и платформенных страниц, решений и акций. Публичный компонент один — `SectionCatalogBlock`. Он сам собирает заголовок, фильтр категорий, группы карточек и дополнительные ссылки. `SectionCatalogFilter` и `SectionCatalogList` — отдельные внутренние компоненты пакета.
+
+## Использование
+
+Компонент отображает готовую категорию из `selectedCategory`. Состояние выбора хранит потребитель: `onCategorySelect` передаёт идентификатор нажатой категории, после чего страница передаёт новое значение.
+
+<Example title='Каталог с управляемым фильтром' code={SectionCatalogSrc}>
+  <SectionCatalog client:visible />
+</Example>
+
+## Данные и действия
+
+- `categories` задаёт пункты фильтра: используются `id`, `label` и `disabled`.
+- `selectedCategory` — готовый объект `ProductCategory` с `id`, `label` и `list`. Компонент показывает именно его, даже если такого объекта нет в `categories`. Без выбранной категории отображается пустое состояние.
+- `selectedCategory.list` содержит группы `CategoryElement` с `id`, `title`, `items` и необязательными `maxLength` и `moreButton`.
+- `maxLength` ограничивает число показанных карточек. Не задан или 0 — показать все.
+- `moreButton` — готовое действие группы: `{ label, shortLabel?, count?, href?, target?, onClick? }`. Подпись, счётчик и адрес определяет потребитель. `shortLabel` задаёт короткую подпись только для телефона: например, «Ещё продукты» вместо «Ещё продукты маркетплейса». На остальных экранах используется `label`; счётчик добавляется отдельно. Без `moreButton` или при `false` действие скрыто.
+- `showFilter={false}` скрывает меню. `footer` принимает готовые дополнительные ссылки. `bottomContent` добавляет содержимое под списком.
+- `renderItem` заменяет стандартную карточку и получает исходный `CategoryElementItem`. `emptyState` заменяет локализованный текст «Ничего не найдено».
+- `onClickForClose` уведомляет о действии с карточкой или дополнительной ссылкой; решение о закрытии принимает внешний обработчик.
+
+Поиск, выбор начальной категории, добавление дополнительных групп, формирование URL, query-параметров и счётчиков остаются на странице. Для результатов поиска передайте объект с нужным `label` и подготовленным `list`.
+
+Карточки сохраняют `title`, `description`, `href`, `target`, `onClickElement`, `disabled`, `showIcon`, `className` и `tags`. `onClickElement` вызывается при клике по карточке; переход по ссылке можно отменить через `event.preventDefault()`. Иконка принимает React-элемент, компонент, строковый URL или `{ src, alt }`.
+
+## Адаптивность
+
+Раскладка читается из `AdaptiveProvider`. Темы, фоны и внешний контейнер переиспользуют `SectionBasic`.
+
+| Раскладка              | Категории                                 | Карточки                    | Дополнительные ссылки          |
+| ---------------------- | ----------------------------------------- | --------------------------- | ------------------------------ |
+| desktop / desktopSmall | Вертикальное меню 280px, размер l         | Две колонки, промежуток 2px | Сразу под меню с отступом 32px |
+| tablet                 | Горизонтальный ряд с прокруткой, размер l | Две колонки                 | Под списком                    |
+| mobile                 | Горизонтальный ряд с прокруткой, размер l | Одна колонка                | Под списком                    |
+
+Длинные подписи категорий переносятся в боковом меню. У действия группы обрезается только текст: счётчик и стрелка остаются видимыми. Полная подпись доступна через `title` и `aria-label`. Для своей ссылки счётчик передаётся отдельным полем `count`. Размеры кнопок наследуют платформу и плотность страницы. Клавиши ↑ / ↓ на desktop и ← / → на tablet/mobile перемещают фокус; Enter / Space выбирают категорию. Home / End переводят фокус на первую / последнюю доступную категорию.
+
+В карточке отображаются первые два видимых тега. `CardFeature` из `@ds/site-card-feature` можно использовать отдельно: доступны оформления `filled` и `plain`, а также ведущая иконка, число или вариант без ведущего элемента.
+
+На tablet каталог использует desktop-вариант `CardFeature`: иконку 40px и заголовок 24/32px. Самостоятельная планшетная карточка сохраняет свои размеры. Вкладки связаны с именованной панелью результатов через `aria-controls`; панель доступна по Tab. Заголовки категории и групп получают следующие уровни после `titleTag` секции.
+
+## Props
+
+<PropsTable data={siteSectionDoc.SectionCatalogBlock} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-sectioncatalogblock--playground' height={960} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-catalog-block')} />

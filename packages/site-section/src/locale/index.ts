@@ -1,8 +1,22 @@
 import { defineLocale, defineMessages } from '@ds/locale';
 
 const SITE_SECTION_MESSAGES = defineMessages({
-  'en-GB': { showMore: 'Show more', contentTabsLabel: 'Section content' },
-  'ru-RU': { showMore: 'Показать еще', contentTabsLabel: 'Содержимое секции' },
+  'en-GB': {
+    showMore: 'Show more',
+    contentTabsLabel: 'Section content',
+    catalogCategories: 'Catalog categories',
+    catalogMore: 'More {{label}}',
+    catalogEmpty: 'Nothing found',
+    catalogSearchResults: 'Search results',
+  },
+  'ru-RU': {
+    showMore: 'Показать еще',
+    contentTabsLabel: 'Содержимое секции',
+    catalogCategories: 'Категории каталога',
+    catalogMore: 'Ещё {{label}}',
+    catalogEmpty: 'Ничего не найдено',
+    catalogSearchResults: 'Результаты поиска',
+  },
 });
 
 export type SiteSectionMessages = (typeof SITE_SECTION_MESSAGES)['en-GB'];

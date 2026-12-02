@@ -1,0 +1,57 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-16;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  gap: base.$sn-primitive-dimension-16;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: base.$sn-primitive-dimension-40;
+
+  &[data-with-action] {
+    display: grid;
+    grid-template-columns: fit-content(50%) minmax(0, max-content);
+  }
+}
+
+.title {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'title', 'm');
+}
+
+.moreButton {
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: base.$sn-primitive-dimension-2;
+
+  &[data-layout-type='mobile'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
