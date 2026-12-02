@@ -80,7 +80,7 @@
       "label": {
         "type": "string",
         "required": false,
-        "description": "Текст кнопки"
+        "description": "Текст кнопки."
       },
       "list": {
         "type": "WidgetActionListProps",
@@ -94,7 +94,7 @@
       "minWidth": {
         "type": "boolean",
         "required": false,
-        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
       },
       "size": {
         "type": "enum",
@@ -110,6 +110,11 @@
         "type": "TooltipProps",
         "required": false,
         "description": "Tooltip вокруг кнопки действия."
+      },
+      "truncate": {
+        "type": "ButtonTruncate",
+        "required": false,
+        "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится."
       },
       "variant": {
         "type": "enum",
@@ -479,7 +484,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -489,7 +494,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -502,6 +507,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size (@ds/button)"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
