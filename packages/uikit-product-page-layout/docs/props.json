@@ -125,7 +125,7 @@
       "label": {
         "type": "string",
         "required": false,
-        "description": "Текст кнопки"
+        "description": "Текст кнопки."
       },
       "list": {
         "type": "Pick<DroplistProps, \"className\" | \"open\" | \"onOpenChange\" | \"items\" | \"closeDroplistOnItemClick\">",
@@ -139,7 +139,7 @@
       "minWidth": {
         "type": "boolean",
         "required": false,
-        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+        "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
       },
       "onIncreaseQuotaClick": {
         "type": "(() => void)",
@@ -240,6 +240,11 @@
         "type": "string",
         "required": false,
         "description": "CSS-класс триггера"
+      },
+      "truncate": {
+        "type": "ButtonTruncate",
+        "required": false,
+        "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится."
       },
       "variant": {
         "type": "enum",
@@ -395,7 +400,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -405,7 +410,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -418,6 +423,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -434,6 +447,24 @@
             "description": "Вариант кнопки (Figma: filled, outline, function, simple, elevated)",
             "typeRefs": [
               "View"
+            ]
+          }
+        },
+        "own": false
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
             ]
           }
         },
@@ -984,39 +1015,6 @@
             "description": "Экран при отсутствии результатов поиска или фильтров",
             "typeRefs": [
               "EmptyStateProps"
-            ]
-          }
-        },
-        "own": false
-      },
-      "EmptyStateProps": {
-        "kind": "interface",
-        "props": {
-          "className": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Дополнительный класс"
-          },
-          "content": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Подзаголовок"
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false
-          },
-          "footer": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Вложенный контент (например ButtonGroup)"
-          },
-          "icon": {
-            "type": "IconPredefinedProps | undefined",
-            "required": false,
-            "description": "Иконка",
-            "typeRefs": [
-              "IconPredefinedProps"
             ]
           }
         },
@@ -1364,7 +1362,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -1374,7 +1372,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -1387,6 +1385,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -1403,6 +1409,24 @@
             "description": "Вариант кнопки (Figma: filled, outline, function, simple, elevated)",
             "typeRefs": [
               "View"
+            ]
+          }
+        },
+        "own": false
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
             ]
           }
         },
@@ -1953,39 +1977,6 @@
             "description": "Экран при отсутствии результатов поиска или фильтров",
             "typeRefs": [
               "EmptyStateProps"
-            ]
-          }
-        },
-        "own": false
-      },
-      "EmptyStateProps": {
-        "kind": "interface",
-        "props": {
-          "className": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Дополнительный класс"
-          },
-          "content": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Подзаголовок"
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false
-          },
-          "footer": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Вложенный контент (например ButtonGroup)"
-          },
-          "icon": {
-            "type": "IconPredefinedProps | undefined",
-            "required": false,
-            "description": "Иконка",
-            "typeRefs": [
-              "IconPredefinedProps"
             ]
           }
         },
@@ -2378,7 +2369,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -2388,7 +2379,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -2401,6 +2392,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -2417,6 +2416,24 @@
             "description": "Вариант кнопки (Figma: filled, outline, function, simple, elevated)",
             "typeRefs": [
               "View"
+            ]
+          }
+        },
+        "own": false
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
             ]
           }
         },
@@ -2888,7 +2905,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -2898,7 +2915,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -2911,6 +2928,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -2939,6 +2964,24 @@
           "cancel"
         ],
         "own": true
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
+            ]
+          }
+        },
+        "own": false
       },
       "ChildrenFunction": {
         "kind": "alias",
@@ -3927,7 +3970,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -3937,7 +3980,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -3950,6 +3993,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -4969,7 +5020,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -4979,7 +5030,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -4992,6 +5043,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -5020,6 +5079,24 @@
           "cancel"
         ],
         "own": true
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
+            ]
+          }
+        },
+        "own": false
       },
       "ChildrenFunction": {
         "kind": "alias",
@@ -5660,7 +5737,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -5670,7 +5747,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -5683,6 +5760,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -6557,7 +6642,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -6567,7 +6652,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -6580,6 +6665,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -7599,7 +7692,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -7609,7 +7702,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -7622,6 +7715,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {
@@ -7650,6 +7751,24 @@
           "cancel"
         ],
         "own": true
+      },
+      "ButtonTruncate": {
+        "kind": "interface",
+        "props": {
+          "variant": {
+            "type": "\"end\" | \"middle\"",
+            "required": true,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Положение многоточия при сокращении подписи.",
+            "typeRefs": [
+              "TruncateVariant"
+            ]
+          }
+        },
+        "own": false
       },
       "ChildrenFunction": {
         "kind": "alias",
@@ -8314,7 +8433,7 @@
           "label": {
             "type": "string | undefined",
             "required": false,
-            "description": "Текст кнопки"
+            "description": "Текст кнопки."
           },
           "loading": {
             "type": "boolean | undefined",
@@ -8324,7 +8443,7 @@
           "minWidth": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума."
+            "description": "Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.\n`false` — кнопка сжимается по контенту вместо фиксированного минимума.\nПри truncate минимальная ширина не применяется."
           },
           "size": {
             "type": "Size | undefined",
@@ -8337,6 +8456,14 @@
             "description": "Размер",
             "typeRefs": [
               "Size"
+            ]
+          },
+          "truncate": {
+            "type": "ButtonTruncate | undefined",
+            "required": false,
+            "description": "Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится.",
+            "typeRefs": [
+              "ButtonTruncate"
             ]
           },
           "view": {

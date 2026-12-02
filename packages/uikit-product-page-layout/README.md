@@ -539,10 +539,10 @@ const actions: Action[] = [
 | `id` | `string` | — |  |
 | `innerRef` | `((instance: HTMLButtonElement \| null) => void) \| RefObject<HTMLButtonElement> \| ((instance: HTMLAnchorElement \| null) => void) \| RefObject<...> \| null` | — | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `items` | `Item[]` | — | Основные элементы списка |
-| `label` | `string` | — | Текст кнопки |
+| `label` | `string` | — | Текст кнопки. |
 | `list` | `Pick<DroplistProps, "className" \| "open" \| "onOpenChange" \| "items" \| "closeDroplistOnItemClick">` | — |  |
 | `loading` | `boolean` | — | Состояние загрузки <br/> Флаг загрузки квот |
-| `minWidth` | `boolean` | — | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `boolean` | — | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. <br/> При truncate минимальная ширина не применяется. |
 | `onIncreaseQuotaClick` | `(() => void)` | — | Колбек нажатия на кнопку увеличения квот |
 | `onOpenChange` | `((open: boolean) => void)` | — | Колбэк изменения раскрытия. |
 | `onQuotasUrlClick` | `(() => void)` | — | Колбек клика по ссылке на страницу квот по проекту |
@@ -559,6 +559,7 @@ const actions: Action[] = [
 | `target` | `HTMLAttributeAnchorTarget` | — |  |
 | `tooltip` | `TooltipProps` | — |  |
 | `triggerClassName` | `string` | — | CSS-класс триггера |
+| `truncate` | `ButtonTruncate` | — | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 | `variant` | `"custom"` \| `"dropdown"` \| `"droplist"` \| `"filled"` \| `"function"` \| `"kebab"` \| `"outline"` \| `"quota"` \| `"simple"` \| `"tonal"` | — |  |
 | `view` | `"elevated"` \| `"filled"` \| `"function"` \| `"outline"` \| `"simple"` \| `"tonal"` | — | Вариант кнопки (Figma: filled, outline, function, simple, elevated) |
 
