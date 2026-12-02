@@ -29,9 +29,12 @@
 
 .placeholder {
   display: block;
+
   width: 100%;
   height: 100%;
   margin-top: base.$sn-primitive-dimension-36;
+
+  color: base.$sn-theme-color-available-version-textDisabled;
 }
 
 .details {
