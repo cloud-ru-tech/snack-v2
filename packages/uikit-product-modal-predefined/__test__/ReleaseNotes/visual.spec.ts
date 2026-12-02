@@ -50,6 +50,16 @@ test.describe('ReleaseNotes — visual regression', () => {
     expect(composite).toMatchSnapshot('content-states.png', MATCH_SNAPSHOT_DEFAULT_OPTS);
   });
 
+  test('next slide in the desktop modal', async ({ page, gotoStory, getByTestId, waitForFonts }) => {
+    await gotoStory(buildStoryOptions(undefined, RELEASE_NOTES_STORIES.visualMatrix));
+    await getByTestId(VM_TRIGGER_TEST_ID('data')).click();
+    await getByTestId(TEST_IDS.releaseNotesNextButton).click();
+    await expect(getByTestId(TEST_IDS.releaseNotesNextButton)).toBeDisabled();
+    await waitForImages(page);
+    await waitForFonts();
+    await expect(getByTestId(TEST_IDS.releaseNotes)).toHaveScreenshot('next-slide.png', SCREENSHOT_DEFAULT_OPTS);
+  });
+
   // Mobile-поверхность (bottom sheet): форсим тулбар-глобалом `layoutType='mobile'` + mobile viewport.
   // Композит по всем состояниям контента — симметрично desktop-снимку `content-states.png`.
   test('content states (mobile surface)', async ({ page, gotoStory, getByTestId, waitForFonts, remountStory }) => {
