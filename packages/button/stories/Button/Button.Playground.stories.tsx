@@ -1,5 +1,6 @@
 import { APPEARANCE, Button, ICON_POSITION, SIZE, VIEW } from '@ds/button';
 import { DownloadSVG, PlusSVG, SettingsSVG } from '@ds/icons/interface/system';
+import { VARIANT as TRUNCATE_VARIANT } from '@ds/truncate-string';
 import { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
 
@@ -35,6 +36,15 @@ const meta: Meta<typeof Button> = {
   },
   argTypes: {
     label: { control: 'text', description: 'Текст кнопки' },
+    truncate: {
+      control: 'radio',
+      options: ['none', ...Object.values(TRUNCATE_VARIANT)],
+      mapping: {
+        none: undefined,
+        [TRUNCATE_VARIANT.End]: { variant: TRUNCATE_VARIANT.End },
+        [TRUNCATE_VARIANT.Middle]: { variant: TRUNCATE_VARIANT.Middle },
+      },
+    },
     appearance: {
       control: 'radio',
       options: Object.values(APPEARANCE),
@@ -51,7 +61,7 @@ const meta: Meta<typeof Button> = {
       options: ['none', 'settings', 'download', 'plus'],
       mapping: {
         none: undefined,
-        settings: <SettingsSVG />,
+        settings: <SettingsSVG data-test-id={TEST_IDS.button.icon} />,
         download: <DownloadSVG />,
         plus: <PlusSVG />,
       },

@@ -1,6 +1,8 @@
 export const TEST_IDS = {
   button: {
     root: 'button',
+    icon: 'button-icon',
+    counter: 'button-counter',
   },
   buttonGroup: {
     root: 'button-group',

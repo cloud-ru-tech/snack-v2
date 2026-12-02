@@ -53,6 +53,11 @@ import { Button, ButtonGroup } from '@ds/button'
 #### Icon position
 Положение иконки относительно лейбла: `before` — слева, `after` — справа. Для icon-only варианта `label` не задаётся.
 
+#### Обрезание подписи
+По умолчанию длинная подпись переносится. Чтобы уместить её в одну строку, передайте `truncate={{ variant: 'end' }}` для многоточия в конце или `truncate={{ variant: 'middle' }}` для многоточия в середине. Полная подпись остаётся доступной скринридеру. Иконка и счётчик сохраняют размер.
+
+При заданном `truncate` кнопка может сжиматься ниже минимума из `minWidth`. Ширину можно ограничить контейнером, стилем кнопки или `fullWidth`.
+
 ### Примеры использования
 Минимум, который покрывает 80% реальных случаев. Каждый пример — отдельный файл в `packages/button/demos/examples/`, который можно скопировать целиком.
 
@@ -207,15 +212,22 @@ export function Loading() {
 | `icon` | `ReactNode` | — | Иконка |
 | `iconPosition` | `"after"` \| `"before"` | `before` | Позиция иконки относительно текста |
 | `innerRef` | `PolymorphicRef` | — | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
-| `label` | `string` | — | Текст кнопки |
+| `label` | `string` | — | Текст кнопки. |
 | `loading` | `boolean` | `false` | Состояние загрузки |
-| `minWidth` | `boolean` | `true` | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `boolean` | `true` | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. <br/> При truncate минимальная ширина не применяется. |
 | `size` | `"l"` \| `"m"` \| `"s"` | `m` | Размер |
+| `truncate` | `ButtonTruncate` | — | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 | `view` | `"elevated"` \| `"filled"` \| `"function"` \| `"outline"` \| `"simple"` \| `"tonal"` | `filled` | Вариант кнопки (Figma: filled, outline, function, simple, elevated) |
 
 ##### Related types
 
 - `Appearance` = `"critical"` \| `"neutral"` \| `"primary"`
+
+**ButtonTruncate**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `"end"` \| `"middle"` | — | Положение многоточия при сокращении подписи. |
 
 - `IconPosition` = `"after"` \| `"before"`
 

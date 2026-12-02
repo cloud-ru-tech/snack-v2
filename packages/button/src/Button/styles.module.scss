@@ -146,6 +146,10 @@ $label-typo: (
     }
   }
 
+  &[data-truncate] {
+    max-width: 100%;
+  }
+
   // тут подключаем state-layer
   @include m.has-state-layer-as-child(#{stateLayer});
 }
@@ -154,6 +158,10 @@ $label-typo: (
   display: flex;
   align-items: center;
   justify-content: center;
+
+  .root[data-truncate] & {
+    flex-shrink: 0;
+  }
 }
 
 /* stylelint-disable-next-line no-duplicate-selectors */
@@ -189,6 +197,10 @@ $label-typo: (
   border-radius: inherit;
 
   color: inherit;
+
+  .root[data-truncate] & {
+    max-width: 100%;
+  }
 }
 
 // Обёртка иконки со счётчиком — слой elementWrapper из макета: бейдж крепится
@@ -197,12 +209,23 @@ $label-typo: (
   position: relative;
   display: inline-flex;
   align-items: center;
+
+  .root[data-truncate] & {
+    display: grid;
+    grid-template-columns: auto auto;
+    flex-shrink: 0;
+    align-self: stretch;
+  }
 }
 
 // Counter инлайн: в потоке контента после label/иконки, когда нет иконки после текста (iconPosition=before или без icon)
 .counterSlot {
   display: inline-flex;
   align-items: center;
+
+  .root[data-truncate] & {
+    flex-shrink: 0;
+  }
 
   &[data-absolute] {
     pointer-events: none;
@@ -213,23 +236,29 @@ $label-typo: (
 
     justify-content: center;
   }
+
+  // При обрезании бейдж участвует в раскладке вместе с иконкой: его ширина не выходит за край кнопки.
+  .root[data-truncate] &[data-absolute] {
+    position: static;
+    transform: none;
+    align-self: start;
+    margin-inline-start: calc(-1 * #{base.$sn-primitive-dimension-8});
+  }
 }
 
 .label {
   @each $size in $sizes {
     .root[data-size='#{$size}'] & {
-      @include base.composite-var(
-        base.$base-styles,
-        'sn',
-        'regular',
-        'label',
-        base.simple-var($label-typo, $size)
-      );
+      @include base.composite-var(base.$base-styles, 'sn', 'regular', 'label', base.simple-var($label-typo, $size));
     }
   }
 
   display: inline-flex;
   align-items: center;
+
+  .root[data-truncate] & {
+    min-width: 0;
+  }
 }
 
 // --- VIEW: filled ---
@@ -347,7 +376,7 @@ $label-typo: (
       padding-right: 0;
       padding-left: 0;
 
-      &:not([data-variant='icon-only']) {
+      &:not([data-variant='icon-only'], [data-truncate]) {
         min-width: initial;
       }
 

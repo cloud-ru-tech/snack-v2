@@ -1,5 +1,6 @@
 import { Counter } from '@ds/counter';
 import { Sun } from '@ds/loader';
+import { TruncateString } from '@ds/truncate-string';
 import { withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { ComponentPropsWithoutRef, ElementType, MouseEvent, ReactElement } from 'react';
@@ -14,6 +15,7 @@ const TARGET_BLANK = '_blank';
 export function Button<T extends ElementType = 'button'>({
   className,
   label,
+  truncate,
   icon,
   iconPosition = ICON_POSITION.Before,
   appearance = 'primary',
@@ -31,6 +33,7 @@ export function Button<T extends ElementType = 'button'>({
   const Component: ElementType = as ?? 'button';
   const variant = getVariant({ label, icon, iconPosition });
   const isDisabled = disabled && !loading;
+  const hasTruncate = truncate?.variant !== undefined;
 
   let spreadProps: Record<string, unknown>;
   if (Component === 'a') {
@@ -76,6 +79,8 @@ export function Button<T extends ElementType = 'button'>({
   );
 
   const iconNode = loading ? <Sun /> : icon;
+  const labelContent =
+    label && hasTruncate ? <TruncateString text={label} variant={truncate.variant} hideTooltip /> : label;
 
   return (
     <Component
@@ -88,7 +93,8 @@ export function Button<T extends ElementType = 'button'>({
       data-disabled={isDisabled || undefined}
       data-loading={loading || undefined}
       data-full-width={fullWidth || undefined}
-      data-min-width={minWidth || undefined}
+      data-min-width={(minWidth && !hasTruncate) || undefined}
+      data-truncate={hasTruncate ? truncate.variant : undefined}
       data-counter={counter != null || undefined}
       aria-disabled={Component === 'a' && isDisabled ? true : undefined}
       aria-busy={loading ?? undefined}
@@ -115,7 +121,7 @@ export function Button<T extends ElementType = 'button'>({
 
             {label && (
               <span className={styles.label} data-text-opacity>
-                {variant === 'label-only' && loading ? <Sun /> : label}
+                {variant === 'label-only' && loading ? <Sun /> : labelContent}
               </span>
             )}
 

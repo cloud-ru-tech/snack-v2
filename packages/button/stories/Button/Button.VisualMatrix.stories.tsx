@@ -1,5 +1,6 @@
 import { APPEARANCE, Button, ICON_POSITION, SIZE, VIEW } from '@ds/button';
 import { SettingsSVG } from '@ds/icons/interface/system';
+import { VARIANT as TRUNCATE_VARIANT } from '@ds/truncate-string';
 import { Meta, StoryObj } from '@storybook/react';
 import { ComponentProps, ReactElement } from 'react';
 
@@ -117,6 +118,39 @@ export const VisualMatrix: Story = {
         rows={[true, false].map(minWidth => ({
           variantLabel: String(minWidth),
           cells: keySizes.map(size => renderButton({ size, minWidth, label: 'A' })),
+        }))}
+      />
+
+      <StoryTable
+        sectionTitle='Truncate (container=180px)'
+        firstColumnHeader='View / truncate'
+        columnHeaders={['Label', 'Icon after', 'Counter', 'Icon after + counter']}
+        rows={[
+          { view: VIEW.Filled, variant: undefined },
+          { view: VIEW.Filled, variant: TRUNCATE_VARIANT.End },
+          { view: VIEW.Filled, variant: TRUNCATE_VARIANT.Middle },
+          { view: VIEW.Function, variant: TRUNCATE_VARIANT.End },
+        ].map(({ view, variant }) => ({
+          variantLabel: `${view} / ${variant ?? 'none'}`,
+          cells: [
+            { key: 'label', props: {} },
+            { key: 'icon', props: { icon: <SettingsSVG />, iconPosition: ICON_POSITION.After } },
+            { key: 'counter', props: { counter: { value: 12 } } },
+            {
+              key: 'icon-counter',
+              props: { icon: <SettingsSVG />, iconPosition: ICON_POSITION.After, counter: { value: 12 } },
+            },
+          ].map(({ key, props }) => (
+            <div key={key} className={styles.truncate}>
+              <Button
+                {...props}
+                view={view}
+                label='Очень длинная подпись кнопки'
+                fullWidth
+                truncate={variant && { variant }}
+              />
+            </div>
+          )),
         }))}
       />
 

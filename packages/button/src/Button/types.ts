@@ -1,4 +1,5 @@
 import { CounterProps } from '@ds/counter';
+import { Variant as TruncateVariant } from '@ds/truncate-string';
 import { ValueOf, WithSupportProps } from '@ds/utils';
 import { ComponentPropsWithoutRef, ComponentPropsWithRef, ElementType, ReactNode } from 'react';
 
@@ -9,9 +10,16 @@ export type IconPosition = ValueOf<typeof ICON_POSITION>;
 export type Size = ValueOf<typeof SIZE>;
 export type View = ValueOf<typeof VIEW>;
 
+type ButtonTruncate = {
+  /** Положение многоточия при сокращении подписи. */
+  variant: TruncateVariant;
+};
+
 export type BaseButtonProps = WithSupportProps<{
-  /** Текст кнопки */
+  /** Текст кнопки. */
   label?: string;
+  /** Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. */
+  truncate?: ButtonTruncate;
   /** Иконка */
   icon?: ReactNode;
   /** Позиция иконки относительно текста */
@@ -29,6 +37,7 @@ export type BaseButtonProps = WithSupportProps<{
   /**
    * Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`.
    * `false` — кнопка сжимается по контенту вместо фиксированного минимума.
+   * При truncate минимальная ширина не применяется.
    */
   minWidth?: boolean;
   /** Дополнительный класс */
