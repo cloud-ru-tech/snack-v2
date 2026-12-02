@@ -1,6 +1,6 @@
 import { LayoutPresets, mergePresets, useLayoutDefaults } from '@ds/adaptive';
 import { PaginationSlider } from '@ds/pagination';
-import { extractSupportProps, useUncontrolledProp, WithSupportProps } from '@ds/utils';
+import { extractSupportProps, useLayoutEffect, useUncontrolledProp, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactElement, useCallback, useEffect, useMemo, useRef } from 'react';
 
@@ -123,17 +123,26 @@ export function Carousel({
 
   const scrollBy = useMemo(() => scrollByProp ?? Math.trunc(showItems), [showItems, scrollByProp]);
 
-  const [page, setPage] = useUncontrolledProp<number>(state?.page, state?.page ?? 0, newPage => {
-    const result = typeof newPage === 'function' ? newPage(page) : newPage;
-    state?.onChange(result);
-  });
-
   const total = useMemo(() => {
     if (items.length <= showItems) {
       return 1;
     }
     return 1 + Math.ceil((items.length - showItems) / scrollBy);
   }, [items.length, scrollBy, showItems]);
+
+  const lastPage = total - 1;
+  const controlledPage = state && Math.max(0, Math.min(state.page, lastPage));
+  const [requestedPage, setPage] = useUncontrolledProp<number>(controlledPage, 0, newPage => {
+    const result = typeof newPage === 'function' ? newPage(requestedPage) : newPage;
+    state?.onChange(result);
+  });
+
+  const page = Math.min(requestedPage, lastPage);
+  useLayoutEffect(() => {
+    if (requestedPage > lastPage) {
+      setPage(lastPage);
+    }
+  }, [lastPage, requestedPage, setPage]);
 
   const onLeftArrowClick = useCallback(() => {
     setPage((page: number) => (infiniteScroll ? (total + page - 1) % total : Math.max(0, page - 1)));
