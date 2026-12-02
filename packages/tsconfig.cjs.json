@@ -281,6 +281,9 @@
       "path": "./markdown/tsconfig.cjs.json"
     },
     {
+      "path": "./site-card-feature/tsconfig.cjs.json"
+    },
+    {
       "path": "./site-section/tsconfig.cjs.json"
     },
     {

@@ -1,0 +1,121 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.title,
+.description,
+.number {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  overflow-wrap: break-word;
+}
+
+.root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  text-align: start;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-16;
+
+  padding: base.$sn-primitive-dimension-24;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    gap: base.$sn-primitive-dimension-12;
+  }
+
+  &[data-layout-type='mobile'] {
+    padding: base.$sn-primitive-dimension-16;
+  }
+
+  &[data-appearance='plain'] {
+    padding: 0;
+  }
+
+  &[data-appearance='filled'][data-with-tags]:not([data-with-leading]) {
+    padding-top: base.$sn-primitive-dimension-32;
+  }
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+
+  width: base.$sn-primitive-dimension-40;
+  height: base.$sn-primitive-dimension-40;
+
+  color: base.$sn-theme-color-primary-accent;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    width: base.$sn-primitive-dimension-32;
+    height: base.$sn-primitive-dimension-32;
+  }
+}
+
+.iconElement {
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-8;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    gap: base.$sn-primitive-dimension-4;
+  }
+}
+
+.description {
+  color: base.$sn-theme-color-available-version-textSecondary;
+
+  @include base.composite-var(base.$sn-thin, 'body', 'l');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'body', 'm');
+  }
+}
+
+.number {
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'headline', 'm');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'headline', 's');
+  }
+}
+
+.title {
+  @include base.composite-var(base.$sn-thin, 'headline', 's');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'title', 'l');
+  }
+}

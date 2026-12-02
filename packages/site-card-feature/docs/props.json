@@ -1,0 +1,349 @@
+{
+  "CardFeature": {
+    "displayName": "CardFeature",
+    "propsTypeName": "CardFeatureProps",
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "filled",
+          "plain"
+        ],
+        "defaultValue": "filled",
+        "description": "Фон карточки: filled — заливка в цветах текущей темы, plain — без фона и внутренних отступов. По умолчанию filled.",
+        "typeRefs": [
+          "Appearance"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс карточки."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание под заголовком."
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "description": "Запрещает переход по ссылке и вызов onClick."
+      },
+      "href": {
+        "type": "string",
+        "required": false,
+        "description": "Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка."
+      },
+      "icon": {
+        "type": "CardFeatureIcon",
+        "required": false,
+        "description": "Иконка над заголовком: React-элемент, компонент иконки, адрес изображения или объект с src и alt.",
+        "typeRefs": [
+          "CardFeatureIcon",
+          "CardFeatureIconImage"
+        ]
+      },
+      "leading": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "icon",
+          "none",
+          "number"
+        ],
+        "defaultValue": "icon",
+        "description": "Содержимое над заголовком: icon — иконка, number — число, none — ничего. По умолчанию icon."
+      },
+      "number": {
+        "type": "number",
+        "required": false,
+        "description": "Число над заголовком. Обязательно при leading='number'."
+      },
+      "onClick": {
+        "type": "((event: MouseEvent<HTMLDivElement | HTMLAnchorElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Вызывается при клике по карточке. Переход по ссылке можно отменить через event.preventDefault()."
+      },
+      "showIcon": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показывает переданную иконку при leading='icon'. По умолчанию true."
+      },
+      "tags": {
+        "type": "CardFeatureTag[]",
+        "required": false,
+        "description": "Теги карточки. Отображаются первые два элемента с непустой подписью.",
+        "typeRefs": [
+          "CardFeatureTag"
+        ]
+      },
+      "target": {
+        "type": "string",
+        "required": false,
+        "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок карточки."
+      }
+    },
+    "relatedTypes": {
+      "Appearance": {
+        "kind": "union",
+        "values": [
+          "filled",
+          "plain"
+        ],
+        "own": true
+      },
+      "Appearance (@ds/tag)": {
+        "kind": "union",
+        "values": [
+          "blue",
+          "green",
+          "neutral",
+          "orange",
+          "pink",
+          "primary",
+          "red",
+          "violet",
+          "yellow"
+        ],
+        "own": false
+      },
+      "CardFeatureIcon": {
+        "kind": "alias",
+        "type": "ReactNode | CardFeatureIconComponent | CardFeatureIconImage",
+        "own": true
+      },
+      "CardFeatureIconImage": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текстовое описание изображения для скринридера."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес изображения, которое заменяет иконку."
+          }
+        },
+        "own": true
+      },
+      "CardFeatureTag": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "Appearance | undefined",
+            "required": false,
+            "values": [
+              "blue",
+              "green",
+              "neutral",
+              "orange",
+              "pink",
+              "primary",
+              "red",
+              "violet",
+              "yellow"
+            ],
+            "typeRefs": [
+              "Appearance (@ds/tag)"
+            ]
+          },
+          "className": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "innerRef": {
+            "type": "((instance: HTMLAnchorElement | null) => void | DO_NOT_USE_OR_YOU_WILL_BE_FIRED_CALLBACK_REF_RETURN_VALUES[keyof DO_NOT_USE_OR_YOU_WILL_BE_FIRED_CALLBACK_REF_RETURN_VALUES]) | RefObject<HTMLAnchorElement> | Ref<HTMLSpanElement> | undefined",
+            "required": false,
+            "description": "Ref на корневой DOM-элемент.\nИспользуем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт.\n\n\nRef на реальный DOM-элемент/инстанс, который рендерится через `as`.\nИспользуем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт."
+          },
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "tabIndex": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "tooltip": {
+            "type": "TooltipProps | undefined",
+            "required": false,
+            "description": "Тултип над тегом",
+            "typeRefs": [
+              "TooltipProps"
+            ]
+          },
+          "truncateVariant": {
+            "type": "\"end\" | \"middle\" | undefined",
+            "required": false,
+            "values": [
+              "end",
+              "middle"
+            ],
+            "description": "Вариант обрезания подписи, не поместившейся в тег."
+          }
+        },
+        "own": true
+      },
+      "TooltipProps": {
+        "kind": "interface",
+        "props": {
+          "children": {
+            "type": "ReactNode | ChildrenFunction",
+            "required": false,
+            "description": "Триггер поповера (подробнее читайте ниже)",
+            "typeRefs": [
+              "ChildrenFunction"
+            ]
+          },
+          "className": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "closeOnPopstate": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Закрывать ли поповер при переходе по истории браузера"
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "disableMaxWidth": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключение ограничения ширины тултипа"
+          },
+          "disableSpanWrapper": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключает для `isValidElement` внешнюю обертку триггера\n<br/>\nПригодится для элементов с `position: absolute`\n<br/>\nРаботает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты\nи компоненты, помеченные `withInnerRefSupport` из `@ds/utils`. Остальные всё равно получают `<span>` —\nбез ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение."
+          },
+          "fallbackPlacements": {
+            "type": "Placement[] | undefined",
+            "required": false,
+            "description": "Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает.",
+            "typeRefs": [
+              "Placement"
+            ]
+          },
+          "hoverDelayClose": {
+            "type": "number | undefined",
+            "required": false,
+            "description": "Задержка закрытия по ховеру"
+          },
+          "hoverDelayOpen": {
+            "type": "number | undefined",
+            "required": false,
+            "description": "Задержка открытия по ховеру"
+          },
+          "offset": {
+            "type": "number | undefined",
+            "required": false,
+            "description": "Отступ поповера от его триггер-элемента (в пикселях)."
+          },
+          "onOpenChange": {
+            "type": "((isOpen: boolean) => void) | undefined",
+            "required": false,
+            "description": "Колбек отображения компонента. Срабатывает при изменении состояния open."
+          },
+          "open": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Управляет состоянием показан/не показан."
+          },
+          "placement": {
+            "type": "Placement | undefined",
+            "required": false,
+            "values": [
+              "bottom",
+              "bottom-end",
+              "bottom-start",
+              "left",
+              "left-end",
+              "left-start",
+              "right",
+              "right-end",
+              "right-start",
+              "top",
+              "top-end",
+              "top-start"
+            ],
+            "description": "Положение поповера относительно своего триггера (children).",
+            "typeRefs": [
+              "Placement"
+            ]
+          },
+          "tip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": true,
+            "description": "Содержимое тултипа (текст или разметка)"
+          },
+          "trigger": {
+            "type": "Trigger | undefined",
+            "required": false,
+            "values": [
+              "click",
+              "clickAndFocusVisible",
+              "focus",
+              "focusVisible",
+              "hover",
+              "hoverAndFocus",
+              "hoverAndFocusVisible"
+            ],
+            "description": "Условие отображения поповера:\n<br/> - `click` - открывать по клику\n<br/> - `hover` - открывать по ховеру\n<br/> - `focusVisible` - открывать по focus-visible\n<br/> - `focus` - открывать по фокусу\n<br/> - `hoverAndFocusVisible` - открывать по ховеру и focus-visible\n<br/> - `hoverAndFocus` - открывать по ховеру и фокусу\n<br/> - `clickAndFocusVisible` - открывать по клику и focus-visible",
+            "typeRefs": [
+              "Trigger"
+            ]
+          },
+          "triggerClassName": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс триггера"
+          },
+          "triggerRef": {
+            "type": "ForwardedRef<HTMLElement | ReferenceType | null> | undefined",
+            "required": false,
+            "description": "Ref ссылка на триггер"
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "FeatureTags": {
+    "displayName": "FeatureTags",
+    "propsTypeName": null,
+    "props": {
+      "inline": {
+        "type": "boolean",
+        "required": false,
+        "description": "Размещает теги под описанием. Используется для карточки без фона."
+      },
+      "tags": {
+        "type": "CardFeatureTag[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Теги карточки. Отображаются первые два элемента с непустой подписью."
+      }
+    },
+    "relatedTypes": {}
+  }
+}

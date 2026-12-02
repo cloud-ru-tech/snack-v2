@@ -1,0 +1,41 @@
+---
+title: CardFeature
+package: '@ds/site-card-feature'
+description: Карточка возможностей и каталога с подложкой или без неё, иконкой или числом.
+order: 1
+---
+
+import { CardFeatureDemo } from '../demos/CardFeatureDemo';
+import DemoSrc from '../demos/CardFeatureDemo.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import cardDoc from './props.json';
+
+# CardFeature
+
+Переиспользуемый компонент из `@ds/site-card-feature`, соответствующий `cardFeature` в Figma. Принимает `title`, `description`, `icon`, `tags` и параметры взаимодействия напрямую через props.
+
+`appearance='filled'` добавляет подложку текущей темы. `appearance='plain'` показывает содержимое без подложки. Оба варианта наследуют тему окружения; при живом переключении light/dark цвета обновляются автоматически. `leading` выбирает иконку, число из `number` или отсутствие ведущего элемента. При `leading="number"` обязательно передать число в `number`, включая допустимое значение `0`. `showIcon` позволяет скрыть иконку только при `leading="icon"`. Типизация запрещает передавать иконку для `number` и `none`, а число — для `icon` и `none`.
+
+Значения `appearance` и `leading` доступны через публичные константы `APPEARANCE` и `LEADING`. Для `appearance` доступен тип `Appearance`; допустимые сочетания `leading`, `icon` и `number` описаны в `CardFeatureProps`.
+
+В `SectionCatalogBlock` карточка оборачивается в тёмную тему на уровне секции, как предусмотрено макетом. Это не влияет на самостоятельное использование `CardFeature`.
+
+Иконка имеет размер 40px на desktop и 32px на tablet/mobile. Вариант с подложкой использует отступы 24px на desktop/tablet и 16px на mobile; у plain нет внутренних отступов. Теги ограничены первыми двумя видимыми элементами. В filled они размещаются в правом верхнем углу, в plain — после содержимого.
+
+У изображения с непустым `alt` описание доступно скринридеру; декоративные иконки скрыты от дерева доступности. У статической карточки ссылки в тегах сохраняют собственное действие. Без иконки или числа над заголовком остаётся место для видимых тегов.
+
+<Example title='CardFeature' code={DemoSrc}>
+  <CardFeatureDemo client:visible />
+</Example>
+
+<PropsTable data={cardDoc.CardFeature} />
+
+<StorybookEmbed storyId='site-cardfeature--playground' height={380} />
+
+Матрица `VisualMatrix` показывает оформления и ведущие элементы во всех раскладках, варианты содержимого и недоступное состояние. `Tests/Interaction` проверяет клики, клавиатуру и ограничение числа тегов. Скриншотные тесты проверяют наведение, нажатие и фокус реальными действиями браузера.
+
+<FigmaEmbed node={figmaNode('site-card-feature')} />

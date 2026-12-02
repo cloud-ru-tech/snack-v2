@@ -80,6 +80,7 @@
     "@ds/search": "workspace:*",
     "@ds/search-private": "workspace:*",
     "@ds/segment-control": "workspace:*",
+    "@ds/site-card-feature": "workspace:*",
     "@ds/site-card-vacancy": "workspace:*",
     "@ds/site-media": "workspace:*",
     "@ds/site-reveal-section": "workspace:*",

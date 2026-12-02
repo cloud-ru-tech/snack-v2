@@ -1,0 +1,23 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.playground {
+  width: 328px;
+  max-width: 100%;
+}
+
+.preview {
+  width: 400px;
+
+  &[data-layout-type='tablet'] {
+    width: 336px;
+  }
+
+  &[data-layout-type='mobile'] {
+    width: 328px;
+  }
+}
+
+.matrix {
+  display: grid;
+  gap: base.$sn-primitive-dimension-24;
+}

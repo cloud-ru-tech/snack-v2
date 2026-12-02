@@ -1,0 +1,18 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.tags {
+  position: absolute;
+  top: base.$sn-primitive-dimension-4;
+  right: base.$sn-primitive-dimension-4;
+
+  display: flex;
+  gap: base.$sn-primitive-dimension-4;
+
+  max-width: calc(100% - #{base.$sn-primitive-dimension-8});
+
+  &[data-inline] {
+    position: static;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}

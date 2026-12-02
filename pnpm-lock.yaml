@@ -550,6 +550,9 @@ importers:
       '@ds/segment-control':
         specifier: workspace:*
         version: link:../../packages/segment-control
+      '@ds/site-card-feature':
+        specifier: workspace:*
+        version: link:../../packages/site-card-feature
       '@ds/site-card-vacancy':
         specifier: workspace:*
         version: link:../../packages/site-card-vacancy
@@ -2332,6 +2335,33 @@ importers:
       classnames:
         specifier: 'catalog:'
         version: 2.5.1
+
+  packages/site-card-feature:
+    dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
+      '@ds/card':
+        specifier: workspace:^
+        version: link:../card
+      '@ds/materials':
+        specifier: workspace:^
+        version: link:../materials
+      '@ds/tag':
+        specifier: workspace:^
+        version: link:../tag
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
+      '@types/react-is':
+        specifier: ^19.2.0
+        version: 19.3.0
+      classnames:
+        specifier: 'catalog:'
+        version: 2.5.1
+      react-is:
+        specifier: ^19.2.8
+        version: 19.3.1
 
   packages/site-card-vacancy:
     dependencies:

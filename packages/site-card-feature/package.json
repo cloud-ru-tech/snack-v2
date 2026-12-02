@@ -1,0 +1,47 @@
+{
+  "name": "@ds/site-card-feature",
+  "version": "1.0.0",
+  "description": "Карточка возможностей с подложкой или без неё, ведущей иконкой или числом.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloud-ru-tech/snack-v2.git",
+    "directory": "packages/site-card-feature"
+  },
+  "homepage": "https://github.com/cloud-ru-tech/snack-v2/tree/master/packages/site-card-feature",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "./CHANGELOG.md",
+    "./LICENSE"
+  ],
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@ds/adaptive": "workspace:^",
+    "@ds/card": "workspace:^",
+    "@ds/materials": "workspace:^",
+    "@ds/tag": "workspace:^",
+    "@ds/utils": "workspace:^",
+    "@types/react-is": "^19.2.0",
+    "classnames": "catalog:",
+    "react-is": "^19.2.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

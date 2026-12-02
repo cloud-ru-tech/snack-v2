@@ -286,6 +286,9 @@
       "path": "./markdown/tsconfig.esm.json"
     },
     {
+      "path": "./site-card-feature/tsconfig.esm.json"
+    },
+    {
       "path": "./site-section/tsconfig.esm.json"
     },
     {

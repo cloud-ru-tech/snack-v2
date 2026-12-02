@@ -367,6 +367,7 @@ export const FIGMA_NODES = {
     _: { fileKey: 'MvHKasIHFlsoJywtl4ncLE', fileName: 'upd-brand-mode', nodeId: '4254-16240' },
     'site-video': { fileKey: 'MvHKasIHFlsoJywtl4ncLE', fileName: 'upd-brand-mode', nodeId: '4254-16167' },
   },
+  'site-card-feature': { ...SITE, nodeId: '5565-924' },
   'site-section': {
     _: { ...SITE, nodeId: '229-10362' }, // sectionBasic
     'section-media': { ...SITE, nodeId: '4254-16240' }, // sectionMedia
