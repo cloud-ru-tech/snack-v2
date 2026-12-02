@@ -60,3 +60,57 @@ export const InteractionTest: Story = {
     });
   },
 };
+
+export const DisabledActions: Story = {
+  tags: ['dev', 'test'],
+  play: async ({ mount, step }) => {
+    for (const disabledAction of ['previous', 'next'] as const) {
+      await step(`only the ${disabledAction} action is disabled`, async () => {
+        const onChange = fn();
+        const onPrevious = fn();
+        const onNext = fn();
+        const previousDisabled = disabledAction === 'previous';
+        const canvas = await mount(
+          <AiPager
+            currentItem={3}
+            itemsCount={5}
+            onChange={onChange}
+            previousAction={{ disabled: previousDisabled, onClick: onPrevious }}
+            nextAction={{ disabled: !previousDisabled, onClick: onNext }}
+          />,
+        );
+        const enabledAction = previousDisabled ? 'next' : 'previous';
+        const disabledButton = canvas.getByTestId(TEST_IDS[disabledAction]);
+        const enabledButton = canvas.getByTestId(TEST_IDS[enabledAction]);
+        const disabledClick = previousDisabled ? onPrevious : onNext;
+        const enabledClick = previousDisabled ? onNext : onPrevious;
+
+        await expect(disabledButton).toBeDisabled();
+        await userEvent.click(disabledButton);
+        await expect(onChange).not.toHaveBeenCalled();
+        await expect(disabledClick).not.toHaveBeenCalled();
+        await expect(enabledClick).not.toHaveBeenCalled();
+
+        await expect(enabledButton).toBeEnabled();
+        await userEvent.click(enabledButton);
+        await expect(onChange).toHaveBeenCalledTimes(1);
+        await expect(onChange).toHaveBeenCalledWith(previousDisabled ? 4 : 2);
+        await expect(enabledClick).toHaveBeenCalledTimes(1);
+        await expect(onChange.mock.invocationCallOrder[0]).toBeLessThan(enabledClick.mock.invocationCallOrder[0]);
+        await expect(disabledClick).not.toHaveBeenCalled();
+      });
+    }
+  },
+};
+
+export const DefaultLabels: Story = {
+  tags: ['dev', 'test'],
+  globals: { language: 'ru-RU' },
+  args: { currentItem: 2, itemsCount: 3, onChange: fn() },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId(TEST_IDS.label)).toHaveTextContent('2 из 3');
+    await expect(canvas.getByTestId(TEST_IDS.previous)).toHaveAccessibleName('Предыдущий элемент');
+    await expect(canvas.getByTestId(TEST_IDS.next)).toHaveAccessibleName('Следующий элемент');
+  },
+};
