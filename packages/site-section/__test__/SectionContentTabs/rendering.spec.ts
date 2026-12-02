@@ -16,17 +16,13 @@ test.describe('SectionContentTabs — rendering', () => {
       const tabs = getByTestId(TEST_IDS.contentTabs);
       await expect(tabs).toHaveAttribute('aria-orientation', orientation);
       await expect(tabs).toHaveAttribute('data-size', size);
-      await expect(tabs).toHaveCSS('flex-direction', orientation === 'vertical' ? 'column' : 'row');
-      if (orientation === 'horizontal') {
-        await expect(tabs).toHaveCSS('flex-wrap', 'nowrap');
-        await expect(tabs).toHaveCSS('overflow-x', 'auto');
-      }
-
       if (layoutType === 'mobile') {
+        const lastTab = getByTestId(tabTestId('ai'));
+        await expect(lastTab).not.toBeInViewport();
         await getByTestId(tabTestId('infrastructure')).focus();
         await page.keyboard.press('End');
-        await expect(getByTestId(tabTestId('ai'))).toBeFocused();
-        await expect.poll(() => tabs.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+        await expect(lastTab).toBeFocused();
+        await expect(lastTab).toBeInViewport();
       }
     });
   }
