@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.45 (2026-12-02)
+
+### Bug Fixes
+
+- **SITE-12458:** prevent navigation from disabled Card links ([a8db5db](https://github.com/cloud-ru-tech/snack-v2/commit/a8db5dba42a5ddc6384944bea483824b40fc3e96))
+
 ## 1.0.44 (2026-11-27)
 
 **Note:** Version bump only for package @ds/card

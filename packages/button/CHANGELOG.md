@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.1.0 (2026-12-02)
+
+### Features
+
+- **SITE-12458:** add end and middle label truncation to Button ([ed633a3](https://github.com/cloud-ru-tech/snack-v2/commit/ed633a32327152646b62ed9d9bd850b1b75017c6))
+
 ## 1.0.10 (2026-11-27)
 
 **Note:** Version bump only for package @ds/button

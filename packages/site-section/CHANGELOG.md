@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.6.0 (2026-12-02)
+
+### Features
+
+- **SITE-12458:** add SectionCatalogBlock with category filters and grouped product cards ([c08686c](https://github.com/cloud-ru-tech/snack-v2/commit/c08686c8cba04fe7a06411e31f89cf6d0575fee0))
+- **SITE-12459:** add SectionProducts with featured cards and tariff comparisons ([58ec765](https://github.com/cloud-ru-tech/snack-v2/commit/58ec765ef494fea18d1e5c111d9bbbe9020dc611))
+
 ## 1.5.1 (2026-12-02)
 
 **Note:** Version bump only for package @ds/site-section
