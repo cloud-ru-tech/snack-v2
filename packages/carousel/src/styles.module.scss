@@ -5,6 +5,11 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s;
+
+  &:focus-visible {
+    pointer-events: auto;
+    opacity: 1;
+  }
 }
 
 .carousel {

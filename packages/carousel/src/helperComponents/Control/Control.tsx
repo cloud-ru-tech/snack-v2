@@ -1,9 +1,10 @@
 import { Button } from '@ds/button';
 import { ChevronLeftSVG, ChevronRightSVG } from '@ds/icons/interface/system';
-import { extractSupportProps, WithSupportProps } from '@ds/utils';
+import { extractSupportProps, useLayoutEffect, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
-import { forwardRef } from 'react';
+import { useRef } from 'react';
 
+import { carouselLocale } from '../../locale';
 import styles from './styles.module.scss';
 
 type ControlProps = WithSupportProps<{
@@ -12,10 +13,34 @@ type ControlProps = WithSupportProps<{
   className?: string;
 }>;
 
-export const Control = forwardRef<HTMLButtonElement, ControlProps>(
-  ({ onClick, direction, className, ...rest }: ControlProps, ref) => (
+export function Control({ onClick, direction, className, ...rest }: ControlProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const { t } = carouselLocale.useTranslations();
+
+  useLayoutEffect(() => {
+    const button = ref.current;
+
+    return () => {
+      if (!button?.matches(':focus-visible')) return;
+      const group = button.parentElement;
+
+      // На границе страниц React убирает активную стрелку и может смонтировать встречную в том же обновлении.
+      queueMicrotask(() => {
+        if (
+          !button.isConnected &&
+          group?.isConnected &&
+          button.ownerDocument.activeElement === button.ownerDocument.body
+        ) {
+          group.querySelector<HTMLButtonElement>(':scope > button[data-direction]')?.focus({ preventScroll: true });
+        }
+      });
+    };
+  }, []);
+
+  return (
     <Button
       innerRef={ref}
+      aria-label={t(direction)}
       className={cn(styles.control, className)}
       onClick={onClick}
       size='m'
@@ -32,5 +57,5 @@ export const Control = forwardRef<HTMLButtonElement, ControlProps>(
       }
       {...extractSupportProps(rest)}
     />
-  ),
-);
+  );
+}

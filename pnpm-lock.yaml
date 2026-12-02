@@ -1466,6 +1466,9 @@ importers:
       '@ds/icons':
         specifier: workspace:^
         version: link:../icons
+      '@ds/locale':
+        specifier: workspace:^
+        version: link:../locale
       '@ds/pagination':
         specifier: workspace:^
         version: link:../pagination
@@ -2155,6 +2158,9 @@ importers:
       '@ds/icons':
         specifier: workspace:^
         version: link:../icons
+      '@ds/locale':
+        specifier: workspace:^
+        version: link:../locale
       '@ds/materials':
         specifier: workspace:^
         version: link:../materials

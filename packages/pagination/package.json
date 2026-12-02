@@ -20,6 +20,12 @@
       "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
+    },
+    "./locale": {
+      "source": "./src/locale/index.ts",
+      "types": "./dist/esm/locale/index.d.ts",
+      "import": "./dist/esm/locale/index.js",
+      "require": "./dist/cjs/locale/index.js"
     }
   },
   "files": [
@@ -34,6 +40,7 @@
   ],
   "dependencies": {
     "@ds/icons": "workspace:^",
+    "@ds/locale": "workspace:^",
     "@ds/materials": "workspace:^",
     "@ds/utils": "workspace:^"
   },

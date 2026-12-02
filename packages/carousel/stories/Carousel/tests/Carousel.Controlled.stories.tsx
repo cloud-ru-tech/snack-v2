@@ -1,4 +1,5 @@
 import { Carousel } from '@ds/carousel';
+import { getSliderItemTestId } from '@ds/pagination';
 import { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -16,18 +17,11 @@ function ControlledRender() {
     <DemoPage>
       <DemoPanel width='wide'>
         <DemoTitle>Controlled</DemoTitle>
-        <DemoHint>{'Внешний state контролирует страницу карусели; клики синхронизируются с родителем.'}</DemoHint>
+        <DemoHint>{'Стрелки и точки переключают страницу, выбранную родительским компонентом.'}</DemoHint>
         <DemoActions align='center'>
           <div className={styles.container}>
             <div data-test-id={PARENT_STATE_TEST_ID}>{page}</div>
-            <Carousel
-              data-test-id={TEST_IDS.root}
-              showItems={1}
-              arrows
-              pagination
-              controlsVisibility='always'
-              state={{ page, onChange: setPage }}
-            >
+            <Carousel data-test-id={TEST_IDS.root} showItems={1} arrows pagination state={{ page, onChange: setPage }}>
               <div className={`${styles.slide} ${styles.slideIndigo}`}>Slide 1</div>
               <div className={`${styles.slide} ${styles.slideSky}`}>Slide 2</div>
               <div className={`${styles.slide} ${styles.slideEmerald}`}>Slide 3</div>
@@ -60,14 +54,24 @@ export const Controlled: Story = {
       expect(parentState.textContent).toBe('0');
     });
 
-    await step('click: next arrow updates parent state to 1', async () => {
-      await userEvent.click(canvas.getByTestId(TEST_IDS.arrowNext));
-      await waitFor(() => expect(parentState.textContent).toBe('1'));
+    await step('Tab reveals and names the next arrow', async () => {
+      const next = canvas.getByTestId(TEST_IDS.arrowNext);
+      await userEvent.tab();
+      await expect(next).toHaveFocus();
+      await expect(next).toHaveAccessibleName();
+      await waitFor(() => expect(getComputedStyle(next).opacity).toBe('1'));
     });
 
-    await step('click: next arrow again updates parent state to 2', async () => {
-      await userEvent.click(canvas.getByTestId(TEST_IDS.arrowNext));
+    await step('Enter advances through both pages and keeps focus on a visible arrow', async () => {
+      await userEvent.keyboard('{Enter}');
+      await waitFor(() => expect(parentState.textContent).toBe('1'));
+      await userEvent.keyboard('{Enter}');
       await waitFor(() => expect(parentState.textContent).toBe('2'));
+      const prev = canvas.getByTestId(TEST_IDS.arrowPrev);
+      await expect(prev).toHaveFocus();
+      await expect(prev).toHaveAccessibleName();
+      await waitFor(() => expect(getComputedStyle(prev).opacity).toBe('1'));
+      await expect(canvas.getByTestId(getSliderItemTestId(3))).toHaveAccessibleName(/3/);
     });
   },
 };
