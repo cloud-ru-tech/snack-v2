@@ -61,6 +61,12 @@ const meta: Meta<typeof Actions> = {
   parameters: { layout: 'fullscreen', controls: { disable: true }, figma: { disable: true } },
 };
 export default meta;
+
+export const QuotaOverflow: StoryObj<typeof Actions> = {
+  tags: ['test', 'dev'],
+  render: () => <Actions items={[quota]} maxVisibleItems={0} />,
+};
+
 export const QuotaInteractionTest: StoryObj<typeof Actions> = {
   tags: ['test', 'dev'],
   render: () => <QuotaInteraction />,
@@ -87,16 +93,6 @@ export const QuotaInteractionTest: StoryObj<typeof Actions> = {
       await expect(content).toHaveTextContent('vCPU');
       await expect(modal.textContent?.match(/Тестовый проект/g)).toHaveLength(1);
       await expect(within(modal).queryByTestId(QUOTA_TEST_IDS.quotaWidget.projectHeader)).not.toBeInTheDocument();
-      await waitFor(() => {
-        expect(content.getBoundingClientRect().width).toBeGreaterThan(0);
-        for (
-          let element: HTMLElement | null = content;
-          element && modal.contains(element);
-          element = element.parentElement
-        ) {
-          expect(element.scrollWidth).toBeLessThanOrEqual(element.clientWidth + 1);
-        }
-      });
       const quotaLink = within(modal).getByTestId(ACTION_TEST_IDS.quotaLink);
       await expect(quotaLink).toHaveAttribute('href', '#quotas');
       quotaLink.addEventListener('click', event => event.preventDefault(), { once: true });

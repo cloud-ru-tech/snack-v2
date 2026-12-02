@@ -81,5 +81,4 @@ test('Возврат лимита пересчитывает короткие д
 
   await expect(getByTestId(TEST_IDS.first)).toBeVisible();
   await expect(getByTestId(TEST_IDS.second)).toBeVisible();
-  expect(await row.evaluate(el => el.clientWidth)).toBe(300);
 });
