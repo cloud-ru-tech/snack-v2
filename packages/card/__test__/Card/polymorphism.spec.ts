@@ -15,6 +15,21 @@ test.describe('Card — polymorphism', () => {
       const tag = await card.evaluate(el => el.tagName.toLowerCase());
       expect(tag).toBe('a');
       await expect(card).toHaveAttribute('href', 'test');
+      await expect(card).toHaveRole('link');
+    });
+
+    test('preserves an explicit role when the anchor is enabled or disabled', async ({
+      gotoStory,
+      getByTestId,
+      setStoryArgs,
+    }) => {
+      await gotoStory(buildStoryOptions({ as: 'a', href: 'test', role: 'button' }));
+      const card = getByTestId(CARD_TEST_ID);
+      await expect(card).toHaveRole('button');
+
+      await setStoryArgs({ disabled: true });
+      await expect(card).toHaveAttribute('aria-disabled', 'true');
+      await expect(card).toHaveRole('button');
     });
 
     test("target='_blank' injects rel='noopener noreferrer'", async ({ gotoStory, getByTestId }) => {
@@ -30,6 +45,8 @@ test.describe('Card — polymorphism', () => {
       await gotoStory(buildStoryOptions({ as: 'a', href: 'test', disabled: true }));
       const card = getByTestId(CARD_TEST_ID);
       await expect(card).toHaveAttribute('aria-disabled', 'true');
+      await expect(card).not.toHaveAttribute('href');
+      await expect(card).toHaveRole('link');
       const hasNativeDisabled = await card.evaluate(el => el.hasAttribute('disabled'));
       expect(hasNativeDisabled).toBe(false);
       // tabIndex=-1 на disabled anchor'е, чтобы клавиатура его не достигала.

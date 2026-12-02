@@ -34,14 +34,14 @@ export function Card<T extends ElementType = 'div'>({
   // Disabled по макету теряет уровень подложки — это уровень материала, а не фон поверх акрила.
   const acrylicLevel = disabled ? ACRYLIC_LEVEL.Default : level;
 
-  // `<a>` нативно не реагирует на `disabled` — на disabled-anchor вешаем preventDefault,
-  // и санитизируем `rel` под `target='_blank'`. Остальные элементы пробрасывают `...rest` без обвязки.
   let polymorphicProps: Record<string, unknown>;
   if (isAnchor) {
     const { href, target, onClick, ...anchorRest } = rest as ComponentPropsWithoutRef<'a'>;
     polymorphicProps = {
       ...anchorRest,
-      href: href ?? '#',
+      href: disabled ? undefined : (href ?? '#'),
+      // При удалении href браузер теряет роль ссылки. Сохраняем её для скринридера.
+      role: anchorRest.role ?? (disabled ? 'link' : undefined),
       target,
       rel: target === TARGET_BLANK ? 'noopener noreferrer' : undefined,
       onClick: disabled
