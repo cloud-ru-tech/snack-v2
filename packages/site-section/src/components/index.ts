@@ -6,3 +6,4 @@ export * from './SectionContentTabs';
 export * from './SectionMedia';
 export * from './SectionTable';
 export * from './SectionCatalogBlock';
+export * from './SectionProducts';

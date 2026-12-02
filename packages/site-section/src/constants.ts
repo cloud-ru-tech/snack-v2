@@ -85,3 +85,14 @@ export const CATALOG_TEST_IDS = {
   card: 'section-catalog-list__card',
   links: 'section-catalog-block__links',
 } as const;
+
+export const PRODUCTS_TEST_IDS = {
+  root: 'section-products',
+  tabs: 'section-products__tabs',
+  content: 'section-products__content',
+  card: 'section-products__card',
+  featured: 'section-products__featured',
+  promo: 'section-products__promo',
+  tariff: 'product-stats-column',
+  resources: 'product-stats-column__resources',
+} as const;

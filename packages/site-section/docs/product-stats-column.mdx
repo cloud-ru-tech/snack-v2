@@ -1,0 +1,53 @@
+---
+title: ProductStatsColumn
+package: '@ds/site-section'
+description: Самостоятельная растягиваемая тарифная карточка с ценой, нагрузкой и сегментированными шкалами ресурсов.
+order: 4
+---
+
+import { Tariff } from '../demos/examples/Tariff';
+import TariffSrc from '../demos/examples/Tariff.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# ProductStatsColumn
+
+Компонент из пакета `@ds/site-section`. Занимает доступную ширину контейнера и может растягиваться по высоте в flex/grid-раскладках. Наследует тему ближайшего провайдера; подходит для светлого и тёмного фона.
+
+<Example title='Тарифная карточка' code={TariffSrc}>
+  <Tariff client:visible />
+</Example>
+
+## Содержимое
+
+- `price` принимает `ReactNode`; формат цены и валюты задаёт потребитель.
+- `period` принимает текст подписи после цены.
+- `load` принимает текст уровня нагрузки, который отображается нейтральным тегом.
+- `resources` содержит подписи и заполнение шкал в процентах. `segments` задаёт количество сегментов: по умолчанию 5, допустимо от 1 до 20. Заполнение ограничивается диапазоном 0–100, нечисловое значение трактуется как 0.
+- `children` добавляет произвольное содержимое после ресурсов: кнопку, ссылку, подсказку.
+
+В `SectionProducts` готовые карточки передаются через `categories[].featured.content`. Также можно размещать `ProductStatsColumn` в любой собственной сетке.
+
+## Адаптивность и доступность
+
+Раскладка определяется `layoutType` из `AdaptiveProvider`: на tablet ресурсы расположены в одну колонку, на desktop и mobile — в две. Отступы также учитывают `layoutType`. Минимальная высота — 220px на desktop, 270px на tablet и 200px на mobile. Карточка растягивается по контейнеру и растёт по содержимому; длинные подписи переносятся.
+
+В плотности comfort цена использует 20/28px на desktop и 18/28px на tablet/mobile, период — 14/20px, подписи ресурсов — 16/24px. Типографика наследует платформу и плотность темы. Цена и длинные подписи переносятся при нехватке места.
+
+Шкалы имеют роль `meter`, подпись ресурса и числовое значение. Карточка не добавляется в последовательность Tab; интерактивные элементы можно передать через пропсы.
+
+## Props
+
+<PropsTable data={sectionDoc.ProductStatsColumn} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-productstatscolumn--playground' height={500} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'product-stats-column')} />

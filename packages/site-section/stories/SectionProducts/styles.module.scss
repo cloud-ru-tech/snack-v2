@@ -1,0 +1,19 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.tariffs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: base.$sn-primitive-dimension-2;
+  min-width: 0;
+
+  &[data-layout-type='mobile'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

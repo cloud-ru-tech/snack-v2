@@ -1,0 +1,123 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.title,
+.description,
+.caption {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  overflow-wrap: break-word;
+}
+
+.theme {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  flex: 1;
+  width: 100%;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-24;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 480px;
+  padding: base.$sn-primitive-dimension-24;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    min-height: 0;
+  }
+
+  &[data-layout-type='mobile'] {
+    padding: base.$sn-primitive-dimension-16;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-8;
+  min-width: 0;
+
+  &[data-layout-type='tablet'] {
+    gap: base.$sn-primitive-dimension-4;
+  }
+
+  &[data-layout-type='mobile'] {
+    gap: base.$sn-primitive-dimension-12;
+  }
+}
+
+.titleRow {
+  display: flex;
+  gap: base.$sn-primitive-dimension-8;
+  align-items: center;
+  min-width: 0;
+}
+
+.title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'headline', 's');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'title', 'l');
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid base.$sn-theme-color-primary-accent;
+    outline-offset: 2px;
+  }
+}
+
+.description {
+  color: base.$sn-theme-color-available-version-textSecondary;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'body', 'l');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'body', 'm');
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-8;
+  min-width: 0;
+}
+
+.caption {
+  color: base.$sn-theme-color-available-version-textTertiary;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'title', 's');
+}
+
+.content {
+  min-width: 0;
+}

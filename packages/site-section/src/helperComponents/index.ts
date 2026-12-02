@@ -9,3 +9,6 @@ export * from './CatalogAction';
 export * from './CatalogGroup';
 export * from './SectionCatalogFilter';
 export * from './SectionCatalogList';
+export * from './ProductCard';
+export * from './ProductFeaturedCard';
+export * from './ProductStatsColumn';

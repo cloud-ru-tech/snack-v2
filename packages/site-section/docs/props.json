@@ -168,6 +168,228 @@
     },
     "relatedTypes": {}
   },
+  "ProductCard": {
+    "displayName": "ProductCard",
+    "propsTypeName": null,
+    "props": {
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс карточки."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание продукта. На компьютере у кликабельной карточки раскрывается при наведении или фокусе."
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "description": "Запрещает переход по ссылке и вызов onClick."
+      },
+      "href": {
+        "type": "string",
+        "required": false,
+        "description": "Адрес страницы продукта."
+      },
+      "icon": {
+        "type": "SectionProductIcon",
+        "required": false,
+        "description": "Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size."
+      },
+      "id": {
+        "type": "string",
+        "required": true,
+        "description": "Уникальный идентификатор продукта."
+      },
+      "onClick": {
+        "type": "((event: MouseEvent<HTMLElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Вызывается при клике по карточке продукта."
+      },
+      "target": {
+        "type": "string",
+        "required": false,
+        "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Название продукта."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "ProductFeaturedCard": {
+    "displayName": "ProductFeaturedCard",
+    "propsTypeName": null,
+    "props": {
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс карточки."
+      },
+      "content": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Содержимое под описанием продукта: например, тарифы, форма или таблица."
+      },
+      "contentTitle": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Подпись над content, например «Доступные тарифы». Показывается только вместе с content."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание под названием продукта на большой карточке."
+      },
+      "href": {
+        "type": "string",
+        "required": false,
+        "description": "Адрес страницы продукта. Ссылкой становится только его название."
+      },
+      "icon": {
+        "type": "SectionProductIcon",
+        "required": false,
+        "description": "Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size."
+      },
+      "target": {
+        "type": "string",
+        "required": false,
+        "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Название продукта на большой карточке."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "defaultValue": "h3",
+        "description": "HTML-тег заголовка продукта. По умолчанию h3."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "ProductIcon": {
+    "displayName": "ProductIcon",
+    "propsTypeName": null,
+    "props": {
+      "icon": {
+        "type": "SectionProductIcon",
+        "required": true,
+        "description": "Иконка или изображение продукта. Компонент передаёт ей className и size."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "ProductResourceScale": {
+    "displayName": "ProductResourceScale",
+    "propsTypeName": null,
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true,
+        "description": "Название и объём ресурса над шкалой, например «4 GB RAM»."
+      },
+      "segments": {
+        "type": "number",
+        "required": false,
+        "defaultValue": "5",
+        "description": "Из скольких сегментов состоит шкала: от 1 до 20. По умолчанию 5. Дробное значение округляется вниз."
+      },
+      "value": {
+        "type": "number",
+        "required": true,
+        "description": "Заполнение шкалы в процентах, от 0 до 100. Значения вне диапазона ограничиваются."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "ProductStatsColumn": {
+    "displayName": "ProductStatsColumn",
+    "propsTypeName": "ProductStatsColumnProps",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Содержимое под ресурсами, например кнопка выбора тарифа или пояснение."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс карточки тарифа."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "load": {
+        "type": "string",
+        "required": false,
+        "description": "Уровень нагрузки, например «Средняя нагрузка». Показывается в нейтральном теге."
+      },
+      "period": {
+        "type": "string",
+        "required": false,
+        "description": "Подпись после цены, например «В месяц с НДС»."
+      },
+      "price": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Готовый текст цены или React-элемент. Например, «1 774,81 ₽»; компонент не форматирует значение."
+      },
+      "resources": {
+        "type": "ProductTariffResource[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Ресурсы с подписями и шкалами заполнения. Если список пуст, блок ресурсов не показывается.",
+        "typeRefs": [
+          "ProductTariffResource"
+        ]
+      }
+    },
+    "relatedTypes": {
+      "ProductTariffResource": {
+        "kind": "interface",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название и объём ресурса над шкалой, например «4 GB RAM»."
+          },
+          "segments": {
+            "type": "number | undefined",
+            "required": false,
+            "description": "Из скольких сегментов состоит шкала: от 1 до 20. По умолчанию 5. Дробное значение округляется вниз."
+          },
+          "value": {
+            "type": "number",
+            "required": true,
+            "description": "Заполнение шкалы в процентах, от 0 до 100. Значения вне диапазона ограничиваются."
+          }
+        },
+        "own": true
+      }
+    }
+  },
   "SectionAccordion": {
     "displayName": "SectionAccordion",
     "propsTypeName": "SectionAccordionProps",
@@ -3246,6 +3468,537 @@
         "own": false
       }
     }
+  },
+  "SectionProducts": {
+    "displayName": "SectionProducts",
+    "propsTypeName": "SectionProductsProps",
+    "props": {
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "categories": {
+        "type": "SectionProductsCategory[]",
+        "required": true,
+        "description": "Категории продуктов в порядке отображения вкладок. Каждая категория содержит обычные карточки и может содержать большую.",
+        "typeRefs": [
+          "SectionProductsCategory"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false,
+        "description": "Категория, выбранная при первом показе, если не задан value. По умолчанию выбирается первая доступная категория."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
+      "emptyState": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Содержимое вместо пустого списка продуктов. Если не задано, показывается текст «Ничего не найдено» на выбранном языке."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "onChange": {
+        "type": "((value: string) => void)",
+        "required": false,
+        "description": "Вызывается при выборе другой категории. Получает её value."
+      },
+      "promo": {
+        "type": "SectionProductsPromo",
+        "required": false,
+        "description": "Акцентная карточка: рядом с большой карточкой продукта на компьютере и под продуктами на планшете и телефоне.",
+        "typeRefs": [
+          "SectionProductsPromo"
+        ]
+      },
+      "showTabs": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показывает вкладки категорий. По умолчанию true."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "defaultValue": "h2",
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      },
+      "value": {
+        "type": "string",
+        "required": false,
+        "description": "Значение выбранной категории. Передавайте вместе с onChange, если выбором управляет родительский компонент."
+      }
+    },
+    "relatedTypes": {
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionProduct": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "description": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Описание продукта. На компьютере у кликабельной карточки раскрывается при наведении или фокусе."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Запрещает переход по ссылке и вызов onClick."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес страницы продукта."
+          },
+          "icon": {
+            "type": "SectionProductIcon | undefined",
+            "required": false,
+            "description": "Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size.",
+            "typeRefs": [
+              "SectionProductIcon"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "Уникальный идентификатор продукта."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Вызывается при клике по карточке продукта."
+          },
+          "target": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Название продукта."
+          }
+        },
+        "own": true
+      },
+      "SectionProductsCategory": {
+        "kind": "interface",
+        "props": {
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключает выбор категории."
+          },
+          "featured": {
+            "type": "SectionProductsFeatured | undefined",
+            "required": false,
+            "description": "Большая карточка продукта с дополнительным содержимым под описанием.",
+            "typeRefs": [
+              "SectionProductsFeatured"
+            ]
+          },
+          "items": {
+            "type": "SectionProduct[]",
+            "required": true,
+            "description": "Карточки продуктов в порядке отображения.",
+            "typeRefs": [
+              "SectionProduct"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название категории на вкладке."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Уникальное значение категории. Используется в value, defaultValue и onChange секции."
+          }
+        },
+        "own": true
+      },
+      "SectionProductsFeatured": {
+        "kind": "interface",
+        "props": {
+          "content": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Содержимое под описанием продукта: например, тарифы, форма или таблица."
+          },
+          "contentTitle": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Подпись над content, например «Доступные тарифы». Показывается только вместе с content."
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "description": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Описание под названием продукта на большой карточке."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес страницы продукта. Ссылкой становится только его название."
+          },
+          "icon": {
+            "type": "SectionProductIcon | undefined",
+            "required": false,
+            "description": "Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size.",
+            "typeRefs": [
+              "SectionProductIcon"
+            ]
+          },
+          "target": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Название продукта на большой карточке."
+          }
+        },
+        "own": true
+      },
+      "SectionProductsPromo": {
+        "kind": "interface",
+        "props": {
+          "caption": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Подпись над заголовком. Показывается на компьютере."
+          },
+          "compactTitle": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Короткий заголовок для планшета и телефона. Если не задан, используется title."
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Запрещает переход по ссылке и вызов onClick."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес страницы, на которую ведёт акцентная карточка."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Вызывается при клике по акцентной карточке."
+          },
+          "target": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "description": "Заголовок акцентной карточки."
+          },
+          "value": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Крупное число или другой React-элемент вверху карточки. Показывается на компьютере."
+          }
+        },
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "SectionProductsGrid": {
+    "displayName": "SectionProductsGrid",
+    "propsTypeName": null,
+    "props": {
+      "category": {
+        "type": "SectionProductsCategory",
+        "required": false,
+        "description": "Категория, карточки которой нужно показать."
+      },
+      "emptyState": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Содержимое вместо списка, если в категории нет продуктов."
+      },
+      "featuredTitleTag": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "description": "HTML-тег заголовка выделенного продукта, следующий за заголовком секции."
+      },
+      "hasTabs": {
+        "type": "boolean",
+        "required": true,
+        "description": "Связывает область карточек с вкладками через роль tabpanel и aria-label."
+      },
+      "panelId": {
+        "type": "string",
+        "required": true,
+        "description": "HTML-идентификатор области с карточками для связи с вкладками."
+      },
+      "promo": {
+        "type": "SectionProductsPromo",
+        "required": false,
+        "description": "Акцентная карточка рядом с продуктами."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "SectionProductsTabs": {
+    "displayName": "SectionProductsTabs",
+    "propsTypeName": null,
+    "props": {
+      "categories": {
+        "type": "SectionProductsCategory[]",
+        "required": true,
+        "description": "Категории в порядке отображения вкладок."
+      },
+      "onChange": {
+        "type": "(value: string) => void",
+        "required": true,
+        "description": "Вызывается при выборе другой категории. Получает её value."
+      },
+      "panelId": {
+        "type": "string",
+        "required": true,
+        "description": "HTML-идентификатор области с карточками, на которую ссылаются вкладки."
+      },
+      "showTabs": {
+        "type": "boolean",
+        "required": true,
+        "description": "Показывает вкладки. При пустом списке категорий вкладки скрыты."
+      },
+      "value": {
+        "type": "string",
+        "required": false,
+        "description": "Значение выбранной категории."
+      }
+    },
+    "relatedTypes": {}
   },
   "SectionTable": {
     "displayName": "SectionTable",

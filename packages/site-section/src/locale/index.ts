@@ -8,6 +8,7 @@ const SITE_SECTION_MESSAGES = defineMessages({
     catalogMore: 'More {{label}}',
     catalogEmpty: 'Nothing found',
     catalogSearchResults: 'Search results',
+    productsAvailableTariffs: 'Available plans:',
   },
   'ru-RU': {
     showMore: 'Показать еще',
@@ -16,6 +17,7 @@ const SITE_SECTION_MESSAGES = defineMessages({
     catalogMore: 'Ещё {{label}}',
     catalogEmpty: 'Ничего не найдено',
     catalogSearchResults: 'Результаты поиска',
+    productsAvailableTariffs: 'Доступные тарифы:',
   },
 });
 

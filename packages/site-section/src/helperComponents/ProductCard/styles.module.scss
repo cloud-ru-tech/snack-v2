@@ -1,0 +1,122 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+$transition-duration: 200ms;
+
+.title,
+.description {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  overflow-wrap: break-word;
+}
+
+.title {
+  @include base.composite-var(base.$sn-thin, 'headline', 's');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'title', 'l');
+  }
+}
+
+.theme {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  flex: 1;
+
+  width: 100%;
+  border: 0;
+
+  text-align: start;
+
+  transition: box-shadow $transition-duration ease-out;
+
+  &[data-description-collapsible] {
+    --product-description-rows: 0fr;
+    --product-description-spacing: 0px;
+    --product-description-opacity: 0;
+    --product-description-visibility: hidden;
+    --product-description-visibility-delay: #{$transition-duration};
+
+    &:hover,
+    &:focus-within {
+      --product-description-rows: 1fr;
+      --product-description-spacing: #{base.$sn-primitive-dimension-8};
+      --product-description-opacity: 1;
+      --product-description-visibility: visible;
+      --product-description-visibility-delay: 0s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-24;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 240px;
+  padding: base.$sn-primitive-dimension-24;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  &[data-layout-type='mobile'] {
+    min-height: 180px;
+    padding: base.$sn-primitive-dimension-16;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.descriptionWrapper {
+  display: grid;
+  grid-template-rows: var(--product-description-rows, 1fr);
+
+  min-width: 0;
+  margin-top: var(--product-description-spacing, #{base.$sn-primitive-dimension-8});
+
+  visibility: var(--product-description-visibility, visible);
+  opacity: var(--product-description-opacity, 1);
+
+  transition:
+    grid-template-rows $transition-duration ease-out,
+    margin-top $transition-duration ease-out,
+    opacity $transition-duration ease-out,
+    visibility 0s linear var(--product-description-visibility-delay, 0s);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.description {
+  overflow: hidden;
+  min-height: 0;
+  color: base.$sn-theme-color-available-version-textSecondary;
+
+  @include base.composite-var(base.$sn-thin, 'body', 'l');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'body', 'm');
+  }
+}

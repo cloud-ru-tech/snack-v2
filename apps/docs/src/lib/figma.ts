@@ -371,6 +371,8 @@ export const FIGMA_NODES = {
   'site-cta-accent-card': { ...SITE, nodeId: '2136-6230' },
   'site-section': {
     'section-catalog-block': { ...SITE, nodeId: '3492-72429' },
+    'section-products': { ...SITE, nodeId: '3652-13402' },
+    'product-stats-column': { ...SITE, nodeId: '3670-76228' },
     _: { ...SITE, nodeId: '229-10362' }, // sectionBasic
     'section-media': { ...SITE, nodeId: '4254-16240' }, // sectionMedia
     'section-accordion': { ...SITE, fileKey: 'MvHKasIHFlsoJywtl4ncLE', nodeId: '2473-656' },

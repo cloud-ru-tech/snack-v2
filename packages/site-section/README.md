@@ -1146,6 +1146,257 @@ export function ContentListRichText() {
 
 Между заголовком и описанием пункта — 12 px, описание не шире 480 px. Абзацы описания разделены отступом стиля текста: 8 px на desktop, 7 px на tablet и mobile.
 
+## SectionProducts
+
+Секция продуктов с категориями, выделенным продуктом, тарифами и акцентной карточкой.
+
+Секция на основе `SectionBasic`. Принимает категории продуктов, выделенную карточку с произвольным содержимым и акцентную карточку перехода.
+
+#### Продукты и тарифы
+
+```tsx
+import { EvolutionComputeSVG, ManagedPostgreSqlSVG } from '@ds/icons/services';
+import { ProductStatsColumn, SectionProducts, SectionProductsCategory } from '@ds/site-section';
+
+const CATEGORIES: SectionProductsCategory[] = [
+  {
+    value: 'popular',
+    label: 'Популярное',
+    items: [
+      {
+        id: 'postgresql',
+        title: 'Managed PostgreSQL',
+        description: 'Управляемая база данных',
+        icon: <ManagedPostgreSqlSVG />,
+        href: '/products/managed-postgresql',
+      },
+    ],
+    featured: {
+      title: 'Виртуальные машины',
+      description: 'Вычислительные ресурсы под вашу нагрузку',
+      icon: <EvolutionComputeSVG />,
+      href: '/products/evolution-compute',
+      contentTitle: 'Доступные тарифы:',
+      content: (
+        <ProductStatsColumn
+          price='1 774,81 ₽'
+          period='В месяц с НДС'
+          load='Средняя нагрузка'
+          resources={[
+            { label: '4 GB RAM', value: 60 },
+            { label: '2 vCPU', value: 20 },
+          ]}
+        />
+      ),
+    },
+  },
+];
+
+export function Products() {
+  return (
+    <SectionProducts
+      container='new'
+      title='Продукты Cloud.ru'
+      description='Облачные сервисы для ваших задач'
+      categories={CATEGORIES}
+      promo={{ title: 'Все продукты', compactTitle: 'Все продукты', href: '/products' }}
+    />
+  );
+}
+```
+
+### Props
+
+**SectionProductsProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `categories` | `SectionProductsCategory` | — | Категории продуктов в порядке отображения вкладок. Каждая категория содержит обычные карточки и может содержать большую. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `defaultValue` | `string` | — | Категория, выбранная при первом показе, если не задан value. По умолчанию выбирается первая доступная категория. |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `emptyState` | `ReactNode` | — | Содержимое вместо пустого списка продуктов. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `onChange` | `((value: string) => void)` | — | Вызывается при выборе другой категории. Получает её value. |
+| `promo` | `SectionProductsPromo` | — | Акцентная карточка: рядом с большой карточкой продукта на компьютере и под продуктами на планшете и телефоне. |
+| `showTabs` | `boolean` | `true` | Показывает вкладки категорий. По умолчанию true. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h2` | Тег заголовка. |
+| `value` | `string` | — | Значение выбранной категории. Передавайте вместе с onChange, если выбором управляет родительский компонент. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionProduct**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data-test-id` | `string \| undefined` | — |  |
+| `description` | `string \| undefined` | — | Описание продукта. На компьютере у кликабельной карточки раскрывается при наведении или фокусе. |
+| `disabled` | `boolean \| undefined` | — | Запрещает переход по ссылке и вызов onClick. |
+| `href` | `string \| undefined` | — | Адрес страницы продукта. |
+| `icon` | `SectionProductIcon` | — | Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size. |
+| `id` | `string` | — | Уникальный идентификатор продукта. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при клике по карточке продукта. |
+| `target` | `string \| undefined` | — | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | Название продукта. |
+
+**SectionProductsCategory**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `disabled` | `boolean \| undefined` | — | Отключает выбор категории. |
+| `featured` | `SectionProductsFeatured` | — | Большая карточка продукта с дополнительным содержимым под описанием. |
+| `items` | `SectionProduct` | — | Карточки продуктов в порядке отображения. |
+| `label` | `string` | — | Название категории на вкладке. |
+| `value` | `string` | — | Уникальное значение категории. Используется в value, defaultValue и onChange секции. |
+
+**SectionProductsFeatured**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `content` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Содержимое под описанием продукта: например, тарифы, форма или таблица. |
+| `contentTitle` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Подпись над content, например «Доступные тарифы». Показывается только вместе с content. |
+| `data-test-id` | `string \| undefined` | — |  |
+| `description` | `string \| undefined` | — | Описание под названием продукта на большой карточке. |
+| `href` | `string \| undefined` | — | Адрес страницы продукта. Ссылкой становится только его название. |
+| `icon` | `SectionProductIcon` | — | Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size. |
+| `target` | `string \| undefined` | — | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | Название продукта на большой карточке. |
+
+**SectionProductsPromo**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `caption` | `string \| undefined` | — | Подпись над заголовком. Показывается на компьютере. |
+| `compactTitle` | `string \| undefined` | — | Короткий заголовок для планшета и телефона. Если не задан, используется title. |
+| `data-test-id` | `string \| undefined` | — |  |
+| `disabled` | `boolean \| undefined` | — | Запрещает переход по ссылке и вызов onClick. |
+| `href` | `string \| undefined` | — | Адрес страницы, на которую ведёт акцентная карточка. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при клике по акцентной карточке. |
+| `target` | `string \| undefined` | — | Где открыть ссылку. Например, _blank — в новой вкладке. |
+| `title` | `string` | — | Заголовок акцентной карточки. |
+| `value` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Крупное число или другой React-элемент вверху карточки. Показывается на компьютере. |
+
+### Figma
+
+Названия и описания обычных карточек ограничены двумя строками. На desktop описание раскрывается при наведении или фокусе без изменения высоты карточки.
+### Данные и выбор категории
+
+`categories` — массив категорий с `value`, `label`, `items` и необязательным `featured`. Карточки продуктов получают название, описание, иконку, ссылку или обработчик нажатия. `disabled` отключает категорию или карточку.
+
+`value` / `onChange` управляют выбранной категорией снаружи. `defaultValue` задаёт начальную категорию без внешнего управления. Если категория недоступна или удалена, отображается первая доступная. Без внешнего управления этот выбор сохраняется и после обновления списка; автоматическая замена категории не вызывает `onChange`. `showTabs={false}` скрывает вкладки. Поиск, загрузка данных и маршрутизация остаются у потребителя.
+
+### Произвольное содержимое
+
+`featured.content` принимает `ReactNode`: тарифные карточки, форму, таблицу, кнопку конфигуратора или другой компонент. `featured.contentTitle` задаёт необязательную подпись. Внутри `ProductFeaturedCard` нет сетки тарифов и автоматической подписи «Доступные тарифы»: содержимое и его раскладку полностью задаёт потребитель.
+
+При смене категории содержимое выделенной карточки создаётся заново: введённые значения формы не переходят к другому продукту. Вложенный заголовок получает следующий уровень после `titleTag` секции. Панель продуктов доступна по Tab, включая категории со статическими карточками или пустым содержимым.
+
+`ProductStatsColumn` экспортируется из `@ds/site-section` для самостоятельного использования. Его пропсы и адаптивность описаны на отдельной странице.
+
+### Адаптивность
+
+| Раскладка              | Продукты     | Выделенный продукт                                            | Акцентная карточка            |
+| ---------------------- | ------------ | ------------------------------------------------------------- | ----------------------------- |
+| desktop / desktopSmall | Три колонки  | Две колонки рядом с акцентной карточкой; без неё — вся ширина | Слева от выделенного продукта |
+| tablet                 | Три колонки  | Вся ширина; содержимое занимает всю доступную ширину          | Внизу на всю ширину           |
+| mobile                 | Одна колонка | Содержимое занимает всю ширину                                | Внизу на всю ширину           |
+
+Вкладки переносятся на desktop и прокручиваются горизонтально на tablet/mobile. Описание обычной карточки на desktop раскрывается при наведении и фокусе, на tablet/mobile видно постоянно. У неинтерактивной карточки описание доступно во всех раскладках.
+
+Высоты карточек заданы как минимальные: длинный текст, дополнительные ресурсы и произвольные тарифы увеличивают секцию. Тема и типографика наследуются из системы оформления; продуктовые карточки используют тёмную тему макета.
+
+Акцентная карточка переиспользует `CtaAccentCard` из `@ds/site-cta-accent-card`. Её размеры, варианты и состояния доступны в отдельном разделе Storybook.
+
+## ProductStatsColumn
+
+Самостоятельная растягиваемая тарифная карточка с ценой, нагрузкой и сегментированными шкалами ресурсов.
+
+Компонент из пакета `@ds/site-section`. Занимает доступную ширину контейнера и может растягиваться по высоте в flex/grid-раскладках. Наследует тему ближайшего провайдера; подходит для светлого и тёмного фона.
+
+#### Тарифная карточка
+
+```tsx
+import { ProductStatsColumn } from '@ds/site-section';
+
+export function Tariff() {
+  return (
+    <div style={{ width: '100%', maxWidth: 400 }}>
+      <ProductStatsColumn
+        price='1 774,81 ₽'
+        period='В месяц с НДС'
+        load='Средняя нагрузка'
+        resources={[
+          { label: '4 GB RAM', value: 60 },
+          { label: 'До 10% vCPU', value: 20 },
+          { label: '2 vCPU', value: 20 },
+          { label: '30 GB NVMe', value: 80 },
+        ]}
+      />
+    </div>
+  );
+}
+```
+
+### Props
+
+**ProductStatsColumnProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | — | Содержимое под ресурсами, например кнопка выбора тарифа или пояснение. |
+| `className` | `string` | — | CSS-класс карточки тарифа. |
+| `data-test-id` | `string` | — |  |
+| `load` | `string` | — | Уровень нагрузки, например «Средняя нагрузка». Показывается в нейтральном теге. |
+| `period` | `string` | — | Подпись после цены, например «В месяц с НДС». |
+| `price` | `ReactNode` | — | Готовый текст цены или React-элемент. Например, «1 774,81 ₽»; компонент не форматирует значение. |
+| `resources` | `ProductTariffResource` | `[]` | Ресурсы с подписями и шкалами заполнения. Если список пуст, блок ресурсов не показывается. |
+
+##### Related types
+
+**ProductTariffResource**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | — | Название и объём ресурса над шкалой, например «4 GB RAM». |
+| `segments` | `number \| undefined` | — | Из скольких сегментов состоит шкала: от 1 до 20. По умолчанию 5. Дробное значение округляется вниз. |
+| `value` | `number` | — | Заполнение шкалы в процентах, от 0 до 100. Значения вне диапазона ограничиваются. |
+
+### Содержимое
+
+- `price` принимает `ReactNode`; формат цены и валюты задаёт потребитель.
+- `period` принимает текст подписи после цены.
+- `load` принимает текст уровня нагрузки, который отображается нейтральным тегом.
+- `resources` содержит подписи и заполнение шкал в процентах. `segments` задаёт количество сегментов: по умолчанию 5, допустимо от 1 до 20. Заполнение ограничивается диапазоном 0–100, нечисловое значение трактуется как 0.
+- `children` добавляет произвольное содержимое после ресурсов: кнопку, ссылку, подсказку.
+
+В `SectionProducts` готовые карточки передаются через `categories[].featured.content`. Также можно размещать `ProductStatsColumn` в любой собственной сетке.
+
+### Адаптивность и доступность
+
+Раскладка определяется `layoutType` из `AdaptiveProvider`: на tablet ресурсы расположены в одну колонку, на desktop и mobile — в две. Отступы также учитывают `layoutType`. Минимальная высота — 220px на desktop, 270px на tablet и 200px на mobile. Карточка растягивается по контейнеру и растёт по содержимому; длинные подписи переносятся.
+
+В плотности comfort цена использует 20/28px на desktop и 18/28px на tablet/mobile, период — 14/20px, подписи ресурсов — 16/24px. Типографика наследует платформу и плотность темы. Цена и длинные подписи переносятся при нехватке места.
+
+Шкалы имеют роль `meter`, подпись ресурса и числовое значение. Карточка не добавляется в последовательность Tab; интерактивные элементы можно передать через пропсы.
+
 ## SectionContentTabs
 
 Секция сайта со вкладками. У каждой вкладки своё изображение или видео.
