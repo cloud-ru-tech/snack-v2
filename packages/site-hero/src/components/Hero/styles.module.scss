@@ -1,0 +1,258 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.hero {
+  box-sizing: border-box;
+  width: 100%;
+  padding: base.$sn-primitive-dimension-16 base.$sn-primitive-dimension-16 0;
+  background: base.$sn-theme-color-neutral-background;
+}
+
+.hero[data-layout-type='mobile'] {
+  padding-inline: 0;
+}
+
+.surface {
+  isolation: isolate;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 1824px;
+  margin-inline: auto;
+  padding: base.$sn-primitive-dimension-32 base.$sn-primitive-dimension-32 0;
+  border-radius: base.$sn-primitive-dimension-4;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  background: base.$sn-theme-color-neutral-background1Level;
+}
+
+.narrow .surface {
+  padding: base.$sn-primitive-dimension-24 base.$sn-primitive-dimension-24 0;
+}
+
+.hero[data-layout-type='mobile'] .surface {
+  padding: base.$sn-primitive-dimension-16 base.$sn-primitive-dimension-16 0;
+}
+
+// Закреплённая панель должна оставаться поверх следующих секций страницы.
+.surface:has(> .navBar [data-pinned]) {
+  z-index: 1;
+}
+
+.row {
+  display: flex;
+  gap: base.$sn-primitive-dimension-32;
+  padding-bottom: base.$sn-primitive-dimension-40;
+}
+
+.narrow .row {
+  flex-direction: column;
+}
+
+.narrow:not(.centered) .row {
+  padding-bottom: base.$sn-primitive-dimension-32;
+}
+
+.body,
+.intro,
+.heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.body {
+  flex: 1;
+  gap: base.$sn-primitive-dimension-32;
+}
+
+.narrow .body {
+  gap: base.$sn-primitive-dimension-24;
+}
+
+.hero:not(.centered, .narrow) .body {
+  flex: 1 1 736px;
+}
+
+.intro {
+  flex: 1;
+  gap: base.$sn-primitive-dimension-24;
+}
+
+.narrow .intro {
+  gap: base.$sn-primitive-dimension-12;
+}
+
+.centered .intro {
+  align-items: center;
+  text-align: center;
+}
+
+.heading {
+  gap: base.$sn-primitive-dimension-12;
+  width: 100%;
+  max-width: 720px;
+  overflow-wrap: anywhere;
+}
+
+.centered .heading {
+  max-width: 800px;
+}
+
+.narrow .heading {
+  gap: base.$sn-primitive-dimension-8;
+}
+
+.hero[data-layout-type='mobile'] .heading {
+  gap: base.$sn-primitive-dimension-4;
+}
+
+.subtitle {
+  @include base.composite-var(base.$sn-thin, 'label', 'l');
+
+  color: base.$sn-theme-color-available-version-textTertiary;
+}
+
+.title {
+  @include base.composite-var(base.$sn-thin, 'display', 'm');
+}
+
+.narrow .title {
+  @include base.composite-var(base.$sn-thin, 'headline', 'l');
+}
+
+.hero[data-layout-type='mobile'] .title {
+  @include base.composite-var(base.$sn-thin, 'headline', 'm');
+}
+
+.description {
+  @include base.composite-var(base.$sn-thin, 'title', 'l');
+
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.tags,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tags {
+  gap: base.$sn-primitive-dimension-2;
+}
+
+.tags:empty {
+  display: none;
+}
+
+.actions {
+  gap: base.$sn-primitive-dimension-8;
+}
+
+.centered .tags,
+.centered .actions {
+  justify-content: center;
+}
+
+.narrow .actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.mediaFrame {
+  position: relative;
+
+  align-self: flex-start;
+
+  aspect-ratio: 16 / 10;
+  width: 576px;
+  min-width: 0;
+}
+
+.mediaFrame[data-aspect-ratio='square'] {
+  aspect-ratio: 1;
+  width: 364px;
+}
+
+.narrow .mediaFrame {
+  width: 100%;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  border-radius: base.$sn-primitive-dimension-4;
+
+  object-fit: cover;
+}
+
+.navBar {
+  max-width: 100%;
+}
+
+.hero:not(.centered) .navBar[data-configured] {
+  --site-navbar-background: transparent;
+}
+
+.navBar:empty {
+  display: none;
+}
+
+.centered:not([data-layout-type='mobile']) .navBar {
+  align-self: center;
+}
+
+.breadcrumbs {
+  position: relative;
+  min-width: 0;
+}
+
+.breadcrumbsScrim {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  overflow: clip;
+
+  padding: inherit;
+  border-radius: inherit;
+}
+
+// Отсчитываем смещение эллипса от крошек внутри отступов поверхности.
+.breadcrumbsScrim::before {
+  content: '';
+
+  position: relative;
+  top: -111px;
+  left: -185px;
+
+  display: block;
+
+  width: 993px;
+  height: 171px;
+  border-radius: 50%;
+
+  opacity: 0.7;
+  background: base.$sn-theme-color-neutral-background;
+  filter: blur(base.$sn-primitive-dimension-64);
+}
+
+.hero[data-layout-type='mobile'] .breadcrumbsScrim::before {
+  top: -107px;
+  left: -134px;
+  width: 723px;
+}
+
+.centered .surface[data-color-scheme='dark'] .crumbChain {
+  mix-blend-mode: plus-lighter;
+}

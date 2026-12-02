@@ -413,6 +413,9 @@
     },
     {
       "path": "./site-navbar/tsconfig.esm.json"
+    },
+    {
+      "path": "./site-hero/tsconfig.esm.json"
     }
   ]
 }

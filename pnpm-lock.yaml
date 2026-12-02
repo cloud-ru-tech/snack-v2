@@ -568,6 +568,9 @@ importers:
       '@ds/site-cta-accent-card':
         specifier: workspace:*
         version: link:../../packages/site-cta-accent-card
+      '@ds/site-hero':
+        specifier: workspace:*
+        version: link:../../packages/site-hero
       '@ds/site-media':
         specifier: workspace:*
         version: link:../../packages/site-media
@@ -2530,6 +2533,39 @@ importers:
       '@ds/materials':
         specifier: workspace:^
         version: link:../materials
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
+      classnames:
+        specifier: 'catalog:'
+        version: 2.5.1
+
+  packages/site-hero:
+    dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
+      '@ds/breadcrumbs':
+        specifier: workspace:^
+        version: link:../breadcrumbs
+      '@ds/button':
+        specifier: workspace:^
+        version: link:../button
+      '@ds/figma-variables':
+        specifier: workspace:^
+        version: link:../figma-variables
+      '@ds/site-media':
+        specifier: workspace:^
+        version: link:../site-media
+      '@ds/site-navbar':
+        specifier: workspace:^
+        version: link:../site-navbar
+      '@ds/site-rich-text':
+        specifier: workspace:^
+        version: link:../site-rich-text
+      '@ds/theme':
+        specifier: workspace:^
+        version: link:../theme
       '@ds/utils':
         specifier: workspace:^
         version: link:../utils

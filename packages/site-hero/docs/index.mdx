@@ -1,0 +1,99 @@
+---
+title: Hero
+package: '@ds/site-hero'
+description: Первый экран страницы с заголовком, действиями и навигацией.
+order: 1
+---
+
+import { HeroDemo } from '../demos/HeroDemo'
+import { Product } from '../demos/examples/Product'
+import productSrc from '../demos/examples/Product.tsx?raw'
+import { Support } from '../demos/examples/Support'
+import supportSrc from '../demos/examples/Support.tsx?raw'
+import { Catalog } from '../demos/examples/Catalog'
+import catalogSrc from '../demos/examples/Catalog.tsx?raw'
+import { Example } from '#docs/components/Example'
+import { PropsTable } from '#docs/components/PropsTable'
+import { StorybookEmbed } from '#docs/components/StorybookEmbed'
+import { FigmaEmbed } from '#docs/components/FigmaEmbed'
+import { figmaNode } from '#docs/lib/figma'
+import doc from './props.json'
+
+# Hero
+
+Первый экран продуктовой страницы, каталога или раздела поддержки. Для текстового первого экрана достаточно передать `title`.
+
+## Демо
+
+<HeroDemo client:visible />
+
+## Когда использовать
+
+На странице продукта Hero показывает название сервиса, иллюстрацию и действия. На обзорной странице он знакомит с разделом и может содержать ссылки на его части.
+
+## Анатомия
+
+### Раскладка
+
+| `layout` | Содержимое |
+| --- | --- |
+| `split` (по умолчанию) | Текст слева, изображение справа. На планшете и телефоне изображение переходит под действия. |
+| `centered` | Надзаголовок, заголовок, описание и действия выровнены по центру. Хлебные крошки у левого края. |
+
+На планшете и телефоне кнопки занимают всю доступную ширину. Раскладку устройства задаёт `AdaptiveProvider` из `@ds/adaptive`. Размеры шрифтов, крошек и кнопок зависят также от платформы и плотности ближайшего провайдера темы.
+
+### Изображение
+
+В `split` пропс `media` принимает `src`, `alt` и `aspectRatio`. По умолчанию изображение занимает рамку 16:10. Для квадрата указывается `aspectRatio: 'square'`. Для декоративной иллюстрации подходит пустой `alt`.
+
+### Заголовок, теги и действия
+
+`title` выводится как заголовок страницы `h1`. Над ним расположен `subtitle`, под ним — `description`. Строки с HTML проходят через `RichText`. Для заголовка подходит строчная разметка, например `strong`, `em` и `br`.
+
+В `tags` можно передать несколько компонентов `PromoTag` в одном фрагменте. При нехватке ширины теги переходят на следующую строку.
+
+В `primaryAction` и `secondaryAction` поле `href` создаёт ссылку, а `onClick` задаёт обработчик. Для недоступного действия используется `disabled`.
+
+Действия и хлебные крошки поддерживают относительные адреса, якоря и ссылки со схемами `https:`, `http:`, `mailto:` и `tel:`. При недопустимом адресе действие отключается, а крошка отображается обычным текстом.
+
+Передай в `navBar` настройки компонента `NavBar` из `@ds/site-navbar`. Каждый пункт в `items` содержит подпись `label` и `id` раздела страницы. Для начального выбора задай `defaultActiveId`, для управляемого — `activeId`. Чтобы панель оставалась видна при прокрутке, включи `sticky`. Если у страницы есть фиксированная шапка, укажи её высоту в пикселях через `topOffset`. Hero также принимает в `navBar` собственную панель как React-элемент.
+
+### Фон и тема
+
+`background` задаёт фон внешней секции, `contentBackground` — фон блока с содержимым. Оба принимают CSS-значение свойства `background`, в том числе цвет, градиент или изображение. В `centered` по умолчанию используется тёмная тема содержимого. На светлом фоне можно передать `colorScheme='light'`.
+
+## Установка
+
+```bash
+pnpm add @ds/site-hero
+```
+
+```ts
+import { Hero } from '@ds/site-hero'
+```
+
+## Примеры использования
+
+<Example title='Продукт с иллюстрацией' code={productSrc}>
+  <Product client:visible />
+</Example>
+
+<Example title='Страница поддержки' code={supportSrc}>
+  <Support client:visible />
+</Example>
+
+<Example title='Каталог с навигацией' code={catalogSrc}>
+  <Catalog client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={doc.Hero} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-hero--playground' height={560} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-hero')} />

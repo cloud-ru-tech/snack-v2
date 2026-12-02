@@ -408,6 +408,9 @@
     },
     {
       "path": "./site-navbar/tsconfig.cjs.json"
+    },
+    {
+      "path": "./site-hero/tsconfig.cjs.json"
     }
   ]
 }

@@ -1,0 +1,427 @@
+{
+  "Action": {
+    "displayName": "Action",
+    "propsTypeName": null,
+    "props": {
+      "action": {
+        "type": "HeroAction",
+        "required": true
+      },
+      "appearance": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "critical",
+          "neutral",
+          "primary",
+          "undefined"
+        ]
+      },
+      "testId": {
+        "type": "string",
+        "required": true
+      },
+      "view": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "elevated",
+          "filled",
+          "function",
+          "outline",
+          "simple",
+          "tonal",
+          "undefined"
+        ]
+      }
+    },
+    "relatedTypes": {}
+  },
+  "Hero": {
+    "displayName": "Hero",
+    "propsTypeName": "HeroProps",
+    "description": "Первый экран страницы с заголовком, действиями и навигацией.",
+    "props": {
+      "background": {
+        "type": "Background<string | number>",
+        "required": false,
+        "description": "CSS-фон секции на всю ширину страницы."
+      },
+      "breadcrumbs": {
+        "type": "Item[]",
+        "required": false,
+        "description": "Путь к текущей странице. Последний пункт обозначает текущую страницу.",
+        "typeRefs": [
+          "Item"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс секции."
+      },
+      "colorScheme": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "dark",
+          "light"
+        ],
+        "description": "Тема контента. По умолчанию centered использует тёмную тему, split наследует тему страницы.",
+        "typeRefs": [
+          "ColorScheme"
+        ]
+      },
+      "contentBackground": {
+        "type": "Background<string | number>",
+        "required": false,
+        "description": "CSS-фон внутри полей секции, например цвет или изображение с позицией и размером."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "defaultValue": "hero",
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание под заголовком. Поддерживает HTML-разметку."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-идентификатор секции."
+      },
+      "layout": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "centered",
+          "split"
+        ],
+        "defaultValue": "split",
+        "description": "Раскладка первого экрана. По умолчанию `split`."
+      },
+      "media": {
+        "type": "HeroMedia",
+        "required": false,
+        "description": "Иллюстрация рядом с текстом на desktop и под действиями на tablet и mobile.",
+        "typeRefs": [
+          "HeroMedia"
+        ]
+      },
+      "navBar": {
+        "type": "ReactNode | NavBarProps",
+        "required": false,
+        "description": "Настройки NavBar со ссылками на разделы страницы или собственная панель навигации.",
+        "typeRefs": [
+          "NavBarProps"
+        ]
+      },
+      "primaryAction": {
+        "type": "HeroAction",
+        "required": false,
+        "description": "Основное действие.",
+        "typeRefs": [
+          "HeroAction"
+        ]
+      },
+      "secondaryAction": {
+        "type": "HeroAction",
+        "required": false,
+        "description": "Вторичное действие. Может использоваться отдельно.",
+        "typeRefs": [
+          "HeroAction"
+        ]
+      },
+      "subtitle": {
+        "type": "string",
+        "required": false,
+        "description": "Надзаголовок со строчной HTML-разметкой."
+      },
+      "tags": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Теги перед заголовочным блоком, например несколько элементов PromoTag."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок страницы (h1). Поддерживает строчную HTML-разметку."
+      }
+    },
+    "relatedTypes": {
+      "ColorScheme": {
+        "kind": "union",
+        "values": [
+          "dark",
+          "light"
+        ],
+        "own": false
+      },
+      "HeroAction": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключить действие и исключить его из порядка обхода клавишей Tab."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес перехода. Без него действие отображается кнопкой."
+          },
+          "icon": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Иконка перед подписью."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Подпись действия."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Обработчик нажатия на кнопку или ссылку."
+          },
+          "target": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Цель ссылки, например `_blank`."
+          }
+        },
+        "own": true
+      },
+      "HeroAspectRatio": {
+        "kind": "union",
+        "values": [
+          "16/10",
+          "square"
+        ],
+        "own": true
+      },
+      "HeroMedia": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string",
+            "required": true,
+            "description": "Описание изображения. Для декоративной иллюстрации передайте пустую строку."
+          },
+          "aspectRatio": {
+            "type": "HeroAspectRatio | undefined",
+            "required": false,
+            "values": [
+              "16/10",
+              "square"
+            ],
+            "description": "Пропорции контейнера. По умолчанию `16/10`.",
+            "typeRefs": [
+              "HeroAspectRatio"
+            ]
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес изображения."
+          }
+        },
+        "own": true
+      },
+      "Item": {
+        "kind": "interface",
+        "props": {
+          "href": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "icon": {
+            "type": "JSXElementConstructor<{ size: number; }> | undefined",
+            "required": false
+          },
+          "id": {
+            "type": "string",
+            "required": true
+          },
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onClick": {
+            "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
+            "required": false
+          },
+          "shortLabel": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "own": false
+      },
+      "NavBarItem": {
+        "kind": "interface",
+        "props": {
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Запретить переход к разделу."
+          },
+          "icon": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Иконка после названия."
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "HTML-идентификатор раздела без символа #."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название раздела."
+          }
+        },
+        "own": false
+      },
+      "NavBarProps": {
+        "kind": "interface",
+        "props": {
+          "activeId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор текущего раздела в управляемом режиме."
+          },
+          "className": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс панели."
+          },
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "defaultActiveId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Начальный раздел. По умолчанию выбран первый доступный пункт."
+          },
+          "items": {
+            "type": "NavBarItem[]",
+            "required": true,
+            "description": "Разделы страницы в порядке отображения.",
+            "typeRefs": [
+              "NavBarItem"
+            ]
+          },
+          "onItemClick": {
+            "type": "((id: string, event: MouseEvent<HTMLAnchorElement>) => void) | undefined",
+            "required": false,
+            "description": "Обработчик выбора. Для собственной прокрутки вызови event.preventDefault()."
+          },
+          "sticky": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Закреплять панель после прокрутки мимо её исходного положения."
+          },
+          "topOffset": {
+            "type": "number | undefined",
+            "required": false,
+            "description": "Расстояние в пикселях от верхнего края окна до закреплённой панели."
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "HeroBody": {
+    "displayName": "HeroBody",
+    "propsTypeName": null,
+    "props": {
+      "breadcrumbs": {
+        "type": "Item[]",
+        "required": false,
+        "description": "Путь к текущей странице. Последний пункт обозначает текущую страницу."
+      },
+      "centered": {
+        "type": "boolean",
+        "required": true
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание под заголовком. Поддерживает HTML-разметку."
+      },
+      "primaryAction": {
+        "type": "HeroAction",
+        "required": false,
+        "description": "Основное действие."
+      },
+      "secondaryAction": {
+        "type": "HeroAction",
+        "required": false,
+        "description": "Вторичное действие. Может использоваться отдельно."
+      },
+      "subtitle": {
+        "type": "string",
+        "required": false,
+        "description": "Надзаголовок со строчной HTML-разметкой."
+      },
+      "tags": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Теги перед заголовочным блоком, например несколько элементов PromoTag."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок страницы (h1). Поддерживает строчную HTML-разметку."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroHeading": {
+    "displayName": "HeroHeading",
+    "propsTypeName": null,
+    "props": {
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание под заголовком. Поддерживает HTML-разметку."
+      },
+      "subtitle": {
+        "type": "string",
+        "required": false,
+        "description": "Надзаголовок со строчной HTML-разметкой."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок страницы (h1). Поддерживает строчную HTML-разметку."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroNavigation": {
+    "displayName": "HeroNavigation",
+    "propsTypeName": null,
+    "props": {
+      "navBar": {
+        "type": "ReactNode | NavBarProps",
+        "required": false,
+        "description": "Настройки NavBar со ссылками на разделы страницы или собственная панель навигации."
+      }
+    },
+    "relatedTypes": {}
+  }
+}
