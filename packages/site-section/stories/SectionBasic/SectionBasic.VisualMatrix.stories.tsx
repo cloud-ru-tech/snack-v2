@@ -5,10 +5,11 @@ import {
   SECTION_CONTAINER_BACKGROUND_TYPE,
   SectionBasic,
   SectionBasicProps,
-  SectionContainer,
 } from '@ds/site-section';
+import { SECTION_TITLE_TYPE } from '@ds/site-section-title';
 import { COLOR_SCHEME } from '@ds/theme';
 import { Meta, StoryObj } from '@storybook/react';
+import { useId } from 'react';
 import { fn } from 'storybook/test';
 
 import { LayoutScope, StoryTable } from '#storybook/components';
@@ -25,71 +26,52 @@ const meta: Meta<typeof SectionBasic> = {
 export default meta;
 type Story = StoryObj<typeof SectionBasic>;
 
-const LAYOUT_CELLS: { layoutType: LayoutType; className: string }[] = [
-  { layoutType: LAYOUT_TYPE.Desktop, className: styles.desktopCell },
-  { layoutType: LAYOUT_TYPE.Tablet, className: styles.tabletCell },
-  { layoutType: LAYOUT_TYPE.Mobile, className: styles.mobileCell },
+type Column = { layoutType: LayoutType; width: number };
+type Row = { label: string; props: Partial<SectionBasicProps> };
+
+const BASE_COLUMNS: Column[] = [
+  { layoutType: LAYOUT_TYPE.Desktop, width: 1440 },
+  { layoutType: LAYOUT_TYPE.Tablet, width: 768 },
+  { layoutType: LAYOUT_TYPE.Mobile, width: 360 },
+];
+const WIDE_COLUMN: Column[] = [{ layoutType: LAYOUT_TYPE.Desktop, width: 2000 }];
+
+const HEADING = { title: TITLE, description: DESCRIPTION };
+const FOOTER = { pagination: { total: 10, page: 1, onChange: fn() }, moreButton: { onClick: fn() } };
+const OUTER_BACKGROUND = { fill: SECTION_BACKGROUND_FILL.BlueBackground };
+const TRANSPARENT_CONTAINER = { type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg, fill: SECTION_BACKGROUND_FILL.Transparent };
+const DARK_CONTAINER = { type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg, theme: { colorScheme: COLOR_SCHEME.Dark } };
+const FULL_SECTION = {
+  ...HEADING,
+  tabBarItems: TABS,
+  filterItems: FILTERS,
+  ...FOOTER,
+  background: OUTER_BACKGROUND,
+};
+
+const CONTAINER_ROWS: Row[] = [
+  { label: 'new · все слоты', props: { ...FULL_SECTION, container: CONTAINER.New } },
+  { label: 'old · все слоты', props: { ...FULL_SECTION, container: CONTAINER.Old } },
 ];
 
-const COMPOSITIONS: { label: string; container: SectionContainer; props: Partial<SectionBasicProps> }[] = [
+const COMPOSITION_ROWS: Row[] = [
+  ...CONTAINER_ROWS,
+  { label: 'Без заголовочного блока', props: { ...FULL_SECTION, title: undefined, description: undefined } },
+  { label: 'Без вкладок', props: { ...FULL_SECTION, tabBarItems: undefined } },
+  { label: 'Без фильтров', props: { ...FULL_SECTION, filterItems: undefined } },
+  { label: 'Без футера', props: { ...FULL_SECTION, pagination: undefined, moreButton: undefined } },
   {
-    label: 'new / full',
-    container: CONTAINER.New,
-    props: {
-      title: TITLE,
-      description: DESCRIPTION,
-      tabBarItems: TABS,
-      filterItems: FILTERS,
-      pagination: { total: 10, page: 1, onChange: fn() },
-      moreButton: { onClick: fn() },
-    },
+    label: 'Без локальной подложки',
+    props: { ...FULL_SECTION, containerBackground: TRANSPARENT_CONTAINER },
   },
-  { label: 'new / title + content', container: CONTAINER.New, props: { title: TITLE, description: DESCRIPTION } },
-  {
-    label: 'new / content + more button',
-    container: CONTAINER.New,
-    props: { moreButton: { label: 'Все сервисы', href: '#' } },
-  },
-  {
-    label: 'old / title + tabs + content',
-    container: CONTAINER.Old,
-    props: { title: TITLE, description: DESCRIPTION, tabBarItems: TABS },
-  },
+  { label: 'Только контент', props: { background: OUTER_BACKGROUND, containerBackground: TRANSPARENT_CONTAINER } },
 ];
 
-type WideRow = { label: string; props: Omit<SectionBasicProps, 'children'> };
-
-// На ширине больше блока виден внешний фон: ширина блока зависит от container, тема у фонов своя.
-const WIDE_ROWS: WideRow[] = [
-  { label: 'new', props: { container: CONTAINER.New } },
-  { label: 'old', props: { container: CONTAINER.Old } },
+const LOCAL_BACKGROUNDS: Row[] = [
   {
-    label: 'new / containerBackground.theme dark',
+    label: 'bg / neutralBackground1Level',
     props: {
-      container: CONTAINER.New,
-      containerBackground: { type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg, theme: { colorScheme: COLOR_SCHEME.Dark } },
-    },
-  },
-];
-
-// Слои фона: заливка внешнего слоя (background.fill), заливка и тема блока (containerBackground, Figma bgLocal.type).
-const BACKGROUND_ROWS: WideRow[] = [
-  {
-    label: 'background.fill=blueBackground',
-    props: { container: CONTAINER.New, background: { fill: SECTION_BACKGROUND_FILL.BlueBackground } },
-  },
-  {
-    label: 'background.fill=blueBackground, containerBackground.theme dark',
-    props: {
-      container: CONTAINER.New,
-      background: { fill: SECTION_BACKGROUND_FILL.BlueBackground },
-      containerBackground: { type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg, theme: { colorScheme: COLOR_SCHEME.Dark } },
-    },
-  },
-  {
-    label: 'containerBackground=bg / neutralBackground1Level',
-    props: {
-      container: CONTAINER.New,
+      ...FULL_SECTION,
       containerBackground: {
         type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg,
         fill: SECTION_BACKGROUND_FILL.NeutralBackground1Level,
@@ -97,36 +79,79 @@ const BACKGROUND_ROWS: WideRow[] = [
     },
   },
   {
-    label: 'containerBackground=image',
+    label: 'image',
     props: {
-      container: CONTAINER.New,
+      ...FULL_SECTION,
       containerBackground: { type: SECTION_CONTAINER_BACKGROUND_TYPE.Image, src: SAMPLE_IMAGE },
     },
   },
   {
-    label: 'containerBackground=accent',
-    props: { container: CONTAINER.New, containerBackground: { type: SECTION_CONTAINER_BACKGROUND_TYPE.Accent } },
+    label: 'accent',
+    props: { ...FULL_SECTION, containerBackground: { type: SECTION_CONTAINER_BACKGROUND_TYPE.Accent } },
   },
 ];
 
-function renderWideTable(sectionTitle: string, rows: WideRow[]) {
+const TITLE_ROWS: Row[] = Object.values(SECTION_TITLE_TYPE).map(titleType => ({
+  label: titleType,
+  props: { ...HEADING, titleType },
+}));
+
+const SLOT_ROWS: Row[] = [
+  { label: 'Вкладки', props: { ...HEADING, tabBarItems: TABS } },
+  {
+    label: 'Вкладки в тёмном контейнере',
+    props: { ...HEADING, tabBarItems: TABS, containerBackground: DARK_CONTAINER },
+  },
+  { label: 'Три фильтра', props: { ...HEADING, filterItems: FILTERS } },
+  { label: 'Пагинация и кнопка', props: { ...HEADING, ...FOOTER } },
+  { label: 'Контент и кнопка-ссылка', props: { moreButton: { label: 'Все сервисы', href: '#' } } },
+  { label: 'old · заголовок и вкладки', props: { ...HEADING, container: CONTAINER.Old, tabBarItems: TABS } },
+];
+
+const WIDE_CONTENT = { ...HEADING, tabBarItems: TABS };
+const WIDE_CONTAINERS: Row[] = [
+  { label: 'new', props: WIDE_CONTENT },
+  { label: 'old', props: { ...WIDE_CONTENT, container: CONTAINER.Old } },
+  { label: 'new / containerBackground.theme dark', props: { ...WIDE_CONTENT, containerBackground: DARK_CONTAINER } },
+];
+const WIDE_BACKGROUNDS: Row[] = [
+  { label: 'background.fill=blueBackground', props: { ...WIDE_CONTENT, background: OUTER_BACKGROUND } },
+  {
+    label: 'background.fill=blueBackground, containerBackground.theme dark',
+    props: { ...WIDE_CONTENT, background: OUTER_BACKGROUND, containerBackground: DARK_CONTAINER },
+  },
+  ...LOCAL_BACKGROUNDS.map(({ label, props: { containerBackground } }) => ({
+    label: `containerBackground=${label}`,
+    props: { ...WIDE_CONTENT, containerBackground },
+  })),
+];
+
+function SectionCell({ layoutType, width, props }: Column & Pick<Row, 'props'>) {
+  const cellId = useId();
+  const filters = props.filterItems?.map(item => ({ ...item, id: `${cellId}-${item.id}` }));
+
+  return (
+    <LayoutScope layoutType={layoutType}>
+      <div className={styles.cell} data-width={width}>
+        <SectionBasic container={CONTAINER.New} {...props} filterItems={filters}>
+          <ContentPlaceholder />
+        </SectionBasic>
+      </div>
+    </LayoutScope>
+  );
+}
+
+function renderTable(title: string, rows: Row[], columns = BASE_COLUMNS) {
   return (
     <StoryTable
+      className={styles.matrixTable}
       cellAlign='start'
-      sectionTitle={sectionTitle}
-      firstColumnHeader='props'
-      columnHeaders={['desktop']}
+      sectionTitle={title}
+      firstColumnHeader='Вариант'
+      columnHeaders={columns.map(({ layoutType, width }) => `${layoutType} · ${width} px`)}
       rows={rows.map(({ label, props }) => ({
         variantLabel: label,
-        cells: [
-          <LayoutScope key={label} layoutType={LAYOUT_TYPE.Desktop}>
-            <div className={styles.wideCell}>
-              <SectionBasic {...props} title={TITLE} description={DESCRIPTION} tabBarItems={TABS}>
-                <ContentPlaceholder />
-              </SectionBasic>
-            </div>
-          </LayoutScope>,
-        ],
+        cells: columns.map(column => <SectionCell key={column.width} {...column} props={props} />),
       }))}
     />
   );
@@ -137,29 +162,21 @@ export const VisualMatrix: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className={styles.matrix}>
-      {LAYOUT_CELLS.map(({ layoutType, className }) => (
-        <StoryTable
-          key={layoutType}
-          cellAlign='start'
-          sectionTitle={`Composition × layoutType=${layoutType}`}
-          firstColumnHeader='composition'
-          columnHeaders={[layoutType]}
-          rows={COMPOSITIONS.map(({ label, container, props }) => ({
-            variantLabel: label,
-            cells: [
-              <LayoutScope key={layoutType} layoutType={layoutType}>
-                <div className={className}>
-                  <SectionBasic container={container} {...props}>
-                    <ContentPlaceholder />
-                  </SectionBasic>
-                </div>
-              </LayoutScope>,
-            ],
-          }))}
-        />
-      ))}
-      {renderWideTable('Container × theme, layoutType=desktop, width=2000', WIDE_ROWS)}
-      {renderWideTable('Background, layoutType=desktop, width=2000', BACKGROUND_ROWS)}
+      {renderTable('Контейнеры и состав секции', COMPOSITION_ROWS)}
+      {renderTable('Контейнеры на границах диапазонов', CONTAINER_ROWS, [
+        { layoutType: LAYOUT_TYPE.Desktop, width: 1024 },
+        { layoutType: LAYOUT_TYPE.Tablet, width: 1023 },
+        { layoutType: LAYOUT_TYPE.Mobile, width: 767 },
+      ])}
+      {renderTable('Контейнеры на широком экране', CONTAINER_ROWS, [{ layoutType: LAYOUT_TYPE.Desktop, width: 1920 }])}
+      {renderTable('Контейнеры на максимальной ширине', CONTAINER_ROWS, [
+        { layoutType: LAYOUT_TYPE.Desktop, width: 2560 },
+      ])}
+      {renderTable('Локальная подложка', LOCAL_BACKGROUNDS)}
+      {renderTable('Заголовок с описанием', TITLE_ROWS)}
+      {renderTable('Элементы внутри секции', SLOT_ROWS)}
+      {renderTable('Контейнер и тема на внешнем фоне', WIDE_CONTAINERS, WIDE_COLUMN)}
+      {renderTable('Внешний фон и локальная подложка', WIDE_BACKGROUNDS, WIDE_COLUMN)}
     </div>
   ),
 };

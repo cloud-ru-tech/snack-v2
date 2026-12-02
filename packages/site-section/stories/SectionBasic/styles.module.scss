@@ -5,22 +5,37 @@
   gap: base.$sn-primitive-dimension-24;
 }
 
+.matrixTable {
+  width: max-content;
+}
+
 // Ширины ячеек — ширины фреймов Figma (device=desktop/tablet/mobile), чтобы раскладка секции совпадала с макетом.
-.desktopCell {
+.desktopCell,
+.cell[data-width='1440'] {
   width: 1440px;
 }
 
-.tabletCell {
+.tabletCell,
+.cell[data-width='768'] {
   width: 768px;
 }
 
-.mobileCell {
+.mobileCell,
+.cell[data-width='360'] {
   width: 360px;
 }
 
 // Шире максимального блока (1824), чтобы был виден внешний фон по бокам.
-.wideCell {
+.wideCell,
+.cell[data-width='2000'] {
   width: 2000px;
+}
+
+// Дополнительные ширины для сравнения контейнеров SectionBasic.
+@each $width in 767, 1023, 1024, 1920, 2560 {
+  .cell[data-width='#{$width}'] {
+    width: $width * 1px;
+  }
 }
 
 // Заглушка контента — аналог `◆ContentPlaceholder` из Figma.
