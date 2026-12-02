@@ -87,6 +87,7 @@
     "@ds/site-card-vacancy": "workspace:*",
     "@ds/site-cta-accent-card": "workspace:*",
     "@ds/site-media": "workspace:*",
+    "@ds/site-navbar": "workspace:*",
     "@ds/site-reveal-section": "workspace:*",
     "@ds/site-rich-text": "workspace:*",
     "@ds/site-section": "workspace:*",

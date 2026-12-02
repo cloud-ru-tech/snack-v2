@@ -1,0 +1,70 @@
+---
+title: NavBar
+package: '@ds/site-navbar'
+description: Якорная навигация по разделам страницы.
+order: 1
+---
+
+import { NavBarDemo } from '../demos/NavBarDemo'
+import { ProductSections } from '../demos/examples/ProductSections'
+import productSectionsSrc from '../demos/examples/ProductSections.tsx?raw'
+import { Example } from '#docs/components/Example'
+import { PropsTable } from '#docs/components/PropsTable'
+import { StorybookEmbed } from '#docs/components/StorybookEmbed'
+import { FigmaEmbed } from '#docs/components/FigmaEmbed'
+import { figmaNode } from '#docs/lib/figma'
+import doc from './props.json'
+
+# NavBar
+
+Панель ссылок на разделы текущей страницы. На странице продукта она ведёт к возможностям сервиса, стоимости и ответам на вопросы.
+
+## Демо
+
+<NavBarDemo client:visible />
+
+## Анатомия
+
+Передайте в `items` список разделов. У каждого пункта есть подпись `label` и уникальный `id`, совпадающий с HTML-идентификатором целевого раздела. Браузер переходит к разделу по якорной ссылке. Необязательная иконка `icon` располагается справа от подписи. Пункт с `disabled: true` остаётся видимым и пропускается при переходе клавишей Tab.
+
+По умолчанию панель выделяет первый доступный пункт, затем — выбранный пользователем. Для другого начального выбора передайте `defaultActiveId`. Для управления выбором со страницы передайте `activeId` и обновляйте его в ответ на действия пользователя. `onItemClick` получает идентификатор раздела и событие ссылки.
+
+Включите `sticky`, чтобы панель оставалась в поле зрения при прокрутке страницы. Если сверху закреплена шапка, передайте её высоту в пикселях через `topOffset` и задайте целевым разделам `scroll-margin-top` с учётом высоты шапки и панели.
+
+Например, для закреплённой шапки высотой 64 px:
+
+```tsx
+<NavBar items={items} sticky topOffset={64} />
+```
+
+## Установка
+
+```bash
+pnpm add @ds/site-navbar
+```
+
+```ts
+import { NavBar } from '@ds/site-navbar'
+```
+
+## Примеры использования
+
+<Example title='Навигация по странице продукта' code={productSectionsSrc}>
+  <ProductSections client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={doc.NavBar} />
+
+## Адаптивность
+
+На компьютере, планшете и телефоне пункты остаются в одну строку. Если они занимают больше доступной ширины, ряд можно прокрутить горизонтально. Цвета зависят от темы страницы.
+
+## Storybook
+
+<StorybookEmbed storyId='site-navbar--playground' height={480} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-navbar')} />

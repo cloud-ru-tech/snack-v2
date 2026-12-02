@@ -410,6 +410,9 @@
     },
     {
       "path": "./uikit-product-widget/tsconfig.esm.json"
+    },
+    {
+      "path": "./site-navbar/tsconfig.esm.json"
     }
   ]
 }

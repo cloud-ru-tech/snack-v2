@@ -405,6 +405,9 @@
     },
     {
       "path": "./uikit-product-widget/tsconfig.cjs.json"
+    },
+    {
+      "path": "./site-navbar/tsconfig.cjs.json"
     }
   ]
 }

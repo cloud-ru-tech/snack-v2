@@ -1,0 +1,106 @@
+{
+  "NavBar": {
+    "displayName": "NavBar",
+    "propsTypeName": "NavBarProps",
+    "description": "Панель якорных ссылок на разделы страницы.",
+    "props": {
+      "activeId": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор текущего раздела в управляемом режиме."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс панели."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "defaultValue": "nav-bar",
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "defaultActiveId": {
+        "type": "string",
+        "required": false,
+        "description": "Начальный раздел. По умолчанию выбран первый доступный пункт."
+      },
+      "items": {
+        "type": "NavBarItem[]",
+        "required": true,
+        "description": "Разделы страницы в порядке отображения.",
+        "typeRefs": [
+          "NavBarItem"
+        ]
+      },
+      "onItemClick": {
+        "type": "((id: string, event: MouseEvent<HTMLAnchorElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Обработчик выбора. Для собственной прокрутки вызови event.preventDefault()."
+      },
+      "sticky": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Закреплять панель после прокрутки мимо её исходного положения."
+      },
+      "topOffset": {
+        "type": "number",
+        "required": false,
+        "defaultValue": "0",
+        "description": "Расстояние в пикселях от верхнего края окна до закреплённой панели."
+      }
+    },
+    "relatedTypes": {
+      "NavBarItem": {
+        "kind": "interface",
+        "props": {
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Запретить переход к разделу."
+          },
+          "icon": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Иконка после названия."
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "HTML-идентификатор раздела без символа #."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название раздела."
+          }
+        },
+        "own": true
+      }
+    }
+  },
+  "NavBarLink": {
+    "displayName": "NavBarLink",
+    "propsTypeName": null,
+    "props": {
+      "item": {
+        "type": "NavBarItem",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(id: string, event: MouseEvent<HTMLAnchorElement, MouseEvent>) => void",
+        "required": true
+      },
+      "selected": {
+        "type": "boolean",
+        "required": true
+      },
+      "testId": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  }
+}

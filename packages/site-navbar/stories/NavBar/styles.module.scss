@@ -1,0 +1,27 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.matrix {
+  width: max-content;
+}
+
+// Ширины автономной панели в мастере Figma.
+.desktop {
+  width: 1216px;
+}
+
+.tablet {
+  width: 688px;
+}
+
+.mobile {
+  width: 328px;
+}
+
+.surface {
+  background: base.$sn-theme-color-neutral-background;
+}
+
+.section {
+  scroll-margin-top: base.$sn-primitive-dimension-64;
+  min-height: 65vh;
+}

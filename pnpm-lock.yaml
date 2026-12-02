@@ -571,6 +571,9 @@ importers:
       '@ds/site-media':
         specifier: workspace:*
         version: link:../../packages/site-media
+      '@ds/site-navbar':
+        specifier: workspace:*
+        version: link:../../packages/site-navbar
       '@ds/site-reveal-section':
         specifier: workspace:*
         version: link:../../packages/site-reveal-section
@@ -2578,6 +2581,24 @@ importers:
       video.js:
         specifier: ^8.23.3
         version: 8.24.2
+
+  packages/site-navbar:
+    dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
+      '@ds/figma-variables':
+        specifier: workspace:^
+        version: link:../figma-variables
+      '@ds/materials':
+        specifier: workspace:^
+        version: link:../materials
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
+      classnames:
+        specifier: 'catalog:'
+        version: 2.5.1
 
   packages/site-reveal-section:
     dependencies:

@@ -19,6 +19,7 @@ export const SITE_FIGMA_NODES = {
   },
   'site-card-feature': { ...SITE, nodeId: '5565-924' },
   'site-cta-accent-card': { ...SITE, nodeId: '2136-6230' },
+  'site-navbar': { ...SITE, nodeId: '3552-1053' },
   'site-section': {
     'section-cards-benefits-promo': { ...SITE, nodeId: '4376-83982' },
     'section-catalog-block': { ...SITE, nodeId: '3492-72429' },
