@@ -49,5 +49,7 @@
 }
 
 .position {
+  --sn-thin-body-m-fontWeight: #{base.$sn-primitive-font-fontWeightValue-300};
+
   color: base.$sn-theme-color-available-version-textSecondary;
 }

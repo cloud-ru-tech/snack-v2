@@ -31,7 +31,7 @@ export function ExpertCard({ image, name, surname, position, 'data-test-id': tes
         <Typography as='p' weight='thin' variant='headline' size='s' className={styles.name}>
           {name} {surname}
         </Typography>
-        <Typography as='p' variant='body' size='m' className={styles.position}>
+        <Typography as='p' weight='thin' variant='body' size='m' className={styles.position}>
           {position}
         </Typography>
       </div>
