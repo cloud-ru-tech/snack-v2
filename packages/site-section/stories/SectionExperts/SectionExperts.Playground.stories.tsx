@@ -60,7 +60,8 @@ export const Playground: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId(TEST_IDS.root)).toBeVisible();
-    await expect(canvas.getByTestId(TEST_IDS.card0)).toBeVisible();
-    await expect(canvas.getByText(/Фамилия/)).toBeVisible();
+    const firstCard = canvas.getByTestId(TEST_IDS.card0);
+    await expect(firstCard).toBeVisible();
+    await expect(within(firstCard).getByText('Имя Фамилия')).toBeVisible();
   },
 };
