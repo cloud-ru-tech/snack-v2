@@ -234,9 +234,10 @@ export function DeployFailureCard() {
 | `icon` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Иконка |
 | `iconPosition` | `"after"` \| `"before"` | — | Позиция иконки относительно текста |
 | `innerRef` | `PolymorphicRef` | — | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
-| `label` | `string \| undefined` | — | Текст кнопки |
+| `label` | `string \| undefined` | — | Текст кнопки. |
 | `loading` | `boolean \| undefined` | — | Состояние загрузки |
-| `minWidth` | `boolean \| undefined` | — | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. |
+| `minWidth` | `boolean \| undefined` | — | Минимальная ширина контейнера (`min-width` из токена размера). По умолчанию `true`. <br/> `false` — кнопка сжимается по контенту вместо фиксированного минимума. <br/> При truncate минимальная ширина не применяется. |
+| `truncate` | `ButtonTruncate` | — | Сокращает длинную подпись до одной строки с многоточием в конце или середине. Без настройки подпись переносится. |
 
 ## NotificationPanel
 
