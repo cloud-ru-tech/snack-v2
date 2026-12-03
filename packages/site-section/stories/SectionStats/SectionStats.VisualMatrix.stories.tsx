@@ -38,7 +38,7 @@ export const VisualMatrix: Story = {
         cells: [ITEMS_3, ITEMS_4].map(items => (
           <AdaptiveProvider key={`${layoutType}-${items.length}`} layoutType={layoutType}>
             <ChildThemeProvider value={{ platform }} className={className}>
-              <SectionStats container={CONTAINER.New} title={TITLE} description={FOOTNOTE} items={items} />
+              <SectionStats container={CONTAINER.New} title={TITLE} footnote={FOOTNOTE} items={items} />
             </ChildThemeProvider>
           </AdaptiveProvider>
         )),

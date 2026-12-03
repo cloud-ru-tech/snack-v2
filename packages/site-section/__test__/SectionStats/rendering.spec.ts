@@ -31,25 +31,23 @@ test.describe('SectionStats — rendering', () => {
     await expect(getByTestId(TEST_IDS.item3)).toHaveCount(0);
   });
 
-  test('renders the CMS footnote below the card and removes it when empty', async ({
+  test('renders a single footnote below the card and removes it when blank', async ({
     gotoStory,
     getByTestId,
     setStoryArgs,
   }) => {
     await gotoStory(buildStoryOptions());
-    await setStoryArgs({ description: 'Источник: <a href="/report">годовой отчёт</a>' });
+    await setStoryArgs({ footnote: 'Источник: <a href="/report">годовой отчёт</a>' });
 
     const footnote = getByTestId(TEST_IDS.footnote);
     const cardTitle = getByTestId(TEST_IDS.root).getByRole('heading', { name: 'Заголовок' });
+    await expect(footnote).toHaveCount(1);
     await expect(footnote.getByRole('link', { name: 'годовой отчёт' })).toHaveAttribute('href', '/report');
     await expect(cardTitle.locator('..').locator('+ *')).toHaveText('Источник: годовой отчёт');
 
-    await setStoryArgs({ description: ['Первая строка', ' ', 'Вторая строка'] });
-    await expect(footnote.locator(':scope > *')).toHaveText(['Первая строка', 'Вторая строка']);
-
-    await setStoryArgs({ description: [] });
+    await setStoryArgs({ footnote: '   ' });
     await expect(footnote).toHaveCount(0);
-    await setStoryArgs({ description: '' });
+    await setStoryArgs({ footnote: '' });
     await expect(footnote).toHaveCount(0);
     await expect(cardTitle).toBeVisible();
   });

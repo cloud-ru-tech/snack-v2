@@ -34,12 +34,12 @@ const meta: Meta<StoryProps> = {
     containerType: SECTION_CONTAINER_BACKGROUND_TYPE.Bg,
     containerFill: SECTION_BACKGROUND_FILL.NeutralBackground,
     title: TITLE,
-    description: FOOTNOTE,
+    footnote: FOOTNOTE,
     items: ITEMS_4,
     'data-test-id': TEST_IDS.root,
   },
   argTypes: {
-    description: { control: 'text' },
+    footnote: { control: 'text' },
     container: { control: 'radio', options: Object.values(CONTAINER) },
     containerColorScheme: {
       name: '[Stories]: containerBackground.theme.colorScheme',

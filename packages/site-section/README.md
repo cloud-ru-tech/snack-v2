@@ -1066,7 +1066,7 @@ export function ContentVideoRight() {
 
 - `title` задаёт заголовок внутри карточки.
 - Каждый пункт `items[]` содержит число `title`, единицу измерения `subtitle` и подпись `description`.
-- `description` самой секции задаёт необязательную сноску под карточкой. Передай строку или массив строк для нескольких абзацев. Текст поддерживает ссылки и переносы строк.
+- `footnote` задаёт необязательную сноску под карточкой. Для блока CMS `BenefitsBanner` передай в `footnote` строку `data.description`. Ссылки и переносы можно задать HTML-разметкой.
 
 ### Примеры использования
 
@@ -1074,7 +1074,7 @@ export function ContentVideoRight() {
 <SectionStats
   container='new'
   title='Облако в цифрах'
-  description='По данным годового отчёта.'
+  footnote='По данным годового отчёта.'
   items={[
     { title: '99.95', subtitle: '%', description: 'Доступность сервисов' },
     { title: '150', subtitle: '+', description: 'Регионов присутствия' },
@@ -1093,7 +1093,7 @@ export function ContentVideoRight() {
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
 | `data-test-id` | `string` | — |  |
-| `description` | `string \| string[]` | — | Сноска под карточкой. Строки массива выводятся отдельными абзацами. Поддерживает HTML-разметку. |
+| `footnote` | `string` | — | Сноска под карточкой. Поддерживает HTML-разметку. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionStatsItem` | — | Пункты статистики. |
 | `title` | `string` | — | Заголовок секции на карточке. |

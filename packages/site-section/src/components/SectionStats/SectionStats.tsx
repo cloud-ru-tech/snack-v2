@@ -24,8 +24,8 @@ export type SectionStatsProps = WithSupportProps<
     id?: string;
     /** Заголовок секции на карточке. */
     title?: string;
-    /** Сноска под карточкой. Строки массива выводятся отдельными абзацами. Поддерживает HTML-разметку. */
-    description?: string | string[];
+    /** Сноска под карточкой. Поддерживает HTML-разметку. */
+    footnote?: string;
     /** Пункты статистики. */
     items: SectionStatsItem[];
     /** CSS-класс корня. */
@@ -43,7 +43,7 @@ const TITLE_PROPS: Record<string, Pick<TypographyProps, 'variant' | 'size'>> = {
 export function SectionStats({
   id,
   title,
-  description,
+  footnote,
   items,
   className,
   container,
@@ -54,7 +54,6 @@ export function SectionStats({
   const { layoutType } = useAdaptiveLayout();
   const visibleItems = items.slice(0, MAX_STAT_ITEMS);
   const titleProps = TITLE_PROPS[layoutType];
-  const footnotes = (Array.isArray(description) ? description : [description]).filter(line => line?.trim());
 
   return (
     <SectionBasic
@@ -85,12 +84,13 @@ export function SectionStats({
             ))}
           </div>
         </div>
-        {footnotes.length > 0 && (
-          <div className={styles.footnote} data-attribute='no_search_index' data-test-id={TEST_IDS.statFootnote}>
-            {footnotes.map((line, index) => (
-              <RichText key={index} content={line} />
-            ))}
-          </div>
+        {footnote?.trim() && (
+          <RichText
+            className={styles.footnote}
+            content={footnote}
+            data-attribute='no_search_index'
+            data-test-id={TEST_IDS.statFootnote}
+          />
         )}
       </div>
     </SectionBasic>

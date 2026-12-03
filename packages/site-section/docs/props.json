@@ -4312,10 +4312,10 @@
         "type": "string",
         "required": false
       },
-      "description": {
-        "type": "string | string[]",
+      "footnote": {
+        "type": "string",
         "required": false,
-        "description": "Сноска под карточкой. Строки массива выводятся отдельными абзацами. Поддерживает HTML-разметку."
+        "description": "Сноска под карточкой. Поддерживает HTML-разметку."
       },
       "id": {
         "type": "string",

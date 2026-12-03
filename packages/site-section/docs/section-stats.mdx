@@ -28,7 +28,7 @@ import siteSectionDoc from './props.json'
 
 - `title` задаёт заголовок внутри карточки.
 - Каждый пункт `items[]` содержит число `title`, единицу измерения `subtitle` и подпись `description`.
-- `description` самой секции задаёт необязательную сноску под карточкой. Передай строку или массив строк для нескольких абзацев. Текст поддерживает ссылки и переносы строк.
+- `footnote` задаёт необязательную сноску под карточкой. Для блока CMS `BenefitsBanner` передай в `footnote` строку `data.description`. Ссылки и переносы можно задать HTML-разметкой.
 
 ## Адаптивность
 
@@ -46,7 +46,7 @@ import { SectionStats } from '@ds/site-section';
 <SectionStats
   container='new'
   title='Облако в цифрах'
-  description='По данным годового отчёта.'
+  footnote='По данным годового отчёта.'
   items={[
     { title: '99.95', subtitle: '%', description: 'Доступность сервисов' },
     { title: '150', subtitle: '+', description: 'Регионов присутствия' },
