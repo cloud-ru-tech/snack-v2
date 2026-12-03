@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.5.3 (2026-12-03)
+
+### Bug Fixes
+
+- **FF-9369:** minor mobile version style fixes for header search slot and story ([3cad869](https://github.com/cloud-ru-tech/snack-v2/commit/3cad8696bfc2b39c864e42dd0065147ba53865cc))
+
 ## 2.5.2 (2026-12-02)
 
 **Note:** Version bump only for package @ds/uikit-product-header
