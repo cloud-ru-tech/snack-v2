@@ -43,6 +43,7 @@
     "@ds/icons": "workspace:^",
     "@ds/locale": "workspace:^",
     "@ds/materials": "workspace:^",
+    "@ds/site-utils": "workspace:^",
     "@ds/theme": "workspace:^",
     "@ds/utils": "workspace:^",
     "classnames": "catalog:"

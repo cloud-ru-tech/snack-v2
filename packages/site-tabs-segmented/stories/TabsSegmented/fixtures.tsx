@@ -10,8 +10,6 @@ function item(value: string, label: string, extra?: Partial<TabsSegmentedItem>):
   return { value, label, 'data-test-id': `${TEST_IDS.itemPrefix}-${value}`, ...extra };
 }
 
-// Иконка, описание и ссылка видны только у orientation=vertical; horizontal их не рендерит.
-const ICON = <PlaceholderSVG />;
 const DESCRIPTION = 'Виртуальные машины, сети и хранилища для запуска сервисов в облаке.';
 const LINK = { href: '#details' };
 
@@ -25,7 +23,7 @@ export const ITEMS: TabsSegmentedItem[] = [
 function withDetails(tab: TabsSegmentedItem): VerticalTabsSegmentedItem {
   return {
     ...tab,
-    icon: ICON,
+    icon: PlaceholderSVG,
     description: DESCRIPTION,
     link: LINK,
   };

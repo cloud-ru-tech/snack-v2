@@ -27,6 +27,11 @@
         "required": false,
         "description": "Вкладка недоступна для выбора."
       },
+      "icon": {
+        "type": "IconSource",
+        "required": false,
+        "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt."
+      },
       "label": {
         "type": "string",
         "required": true,
@@ -165,6 +170,27 @@
         ],
         "own": true
       },
+      "IconImage": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текстовое описание изображения для скринридера."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес изображения, которое заменяет иконку."
+          }
+        },
+        "own": false
+      },
+      "IconSource": {
+        "kind": "alias",
+        "type": "ReactNode | IconComponent | IconImage",
+        "own": false
+      },
       "Size": {
         "kind": "union",
         "values": [
@@ -190,6 +216,15 @@
             "type": "boolean | undefined",
             "required": false,
             "description": "Вкладка недоступна для выбора."
+          },
+          "icon": {
+            "type": "ReactNode | IconComponent | IconImage",
+            "required": false,
+            "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt.",
+            "typeRefs": [
+              "IconImage",
+              "IconSource"
+            ]
           },
           "label": {
             "type": "string",
@@ -244,9 +279,9 @@
         "description": "Вкладка недоступна для выбора."
       },
       "icon": {
-        "type": "ReactNode",
+        "type": "IconSource",
         "required": false,
-        "description": "Иконка перед подписью."
+        "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt."
       },
       "label": {
         "type": "string",

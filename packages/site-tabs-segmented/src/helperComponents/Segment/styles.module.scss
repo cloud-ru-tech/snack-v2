@@ -36,6 +36,18 @@ $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
   inset: 0;
 }
 
+.icon {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+
+  > :is(img, svg) {
+    width: base.$sn-primitive-dimension-24;
+    height: base.$sn-primitive-dimension-24;
+    object-fit: contain;
+  }
+}
+
 .label {
   position: relative;
   white-space: nowrap;
@@ -48,6 +60,7 @@ $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
 
   display: inline-flex;
   flex-shrink: 0;
+  gap: base.$sn-primitive-dimension-8;
   align-items: center;
 
   margin: 0;

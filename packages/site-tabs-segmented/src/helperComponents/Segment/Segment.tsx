@@ -1,9 +1,10 @@
+import { renderIcon } from '@ds/site-utils';
 import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, useCallback } from 'react';
 
 import { Appearance, Size, TabsSegmentedItem } from '../../types';
-import { STATE_LAYER } from '../constants';
+import { SEGMENT_ICON_SIZE, STATE_LAYER } from '../constants';
 import styles from './styles.module.scss';
 
 export type SegmentProps = TabsSegmentedItem & {
@@ -25,6 +26,7 @@ export type SegmentProps = TabsSegmentedItem & {
 export function Segment({
   value,
   label,
+  icon,
   disabled,
   className,
   size,
@@ -67,6 +69,11 @@ export function Segment({
         data-state={selected ? STATE_LAYER[appearance].selected : STATE_LAYER[appearance].default}
         aria-hidden
       />
+      {icon && (
+        <span className={styles.icon} aria-hidden>
+          {renderIcon(icon, SEGMENT_ICON_SIZE)}
+        </span>
+      )}
       <span className={styles.label}>{label}</span>
     </button>
   );

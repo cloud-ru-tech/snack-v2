@@ -1,5 +1,6 @@
+import { IconSource } from '@ds/site-utils';
 import { ValueOf, WithSupportProps } from '@ds/utils';
-import { MouseEvent, ReactNode } from 'react';
+import { MouseEvent } from 'react';
 
 import { APPEARANCE, ORIENTATION, SIZE } from './constants';
 
@@ -26,6 +27,8 @@ export type TabsSegmentedItem = WithSupportProps<{
   value: string;
   /** Текст вкладки. */
   label: string;
+  /** Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. */
+  icon?: IconSource;
   /** Вкладка недоступна для выбора. */
   disabled?: boolean;
   /** CSS-класс вкладки. */
@@ -35,8 +38,6 @@ export type TabsSegmentedItem = WithSupportProps<{
 }>;
 
 export type VerticalTabsSegmentedItem = TabsSegmentedItem & {
-  /** Иконка перед подписью. */
-  icon?: ReactNode;
   /** Описание под подписью, видно у выбранной вкладки. */
   description?: string;
   /** Ссылка «Подробнее» под описанием, видна у выбранной вкладки. */

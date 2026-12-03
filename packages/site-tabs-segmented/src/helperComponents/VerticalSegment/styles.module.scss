@@ -150,9 +150,10 @@ $over-lines: calc(#{$stroke} * -1) calc(#{$stroke} * -1) 0 calc(#{$stroke} * -1)
         padding-bottom: $inside-line;
       }
 
-      .icon > svg {
+      .icon > :is(img, svg) {
         width: base.simple-var($config, 'icon');
         height: base.simple-var($config, 'icon');
+        object-fit: contain;
       }
 
       .tab {

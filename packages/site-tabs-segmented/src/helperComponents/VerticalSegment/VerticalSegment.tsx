@@ -1,5 +1,6 @@
 import { Button } from '@ds/button';
 import { ChevronRightSVG } from '@ds/icons/interface/system';
+import { renderIcon } from '@ds/site-utils';
 import { ChildThemeProvider, COLOR_SCHEME, ThemeAppearance, useThemeAppearance } from '@ds/theme';
 import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
@@ -8,7 +9,7 @@ import { MouseEvent, useCallback, useId, useMemo } from 'react';
 import { SIZE, TEST_IDS } from '../../constants';
 import { siteTabsSegmentedLocale } from '../../locale';
 import { Appearance, Size, VerticalTabsSegmentedItem } from '../../types';
-import { STATE_LAYER } from '../constants';
+import { SEGMENT_ICON_SIZE, SMALL_ICON_SIZE, STATE_LAYER } from '../constants';
 import styles from './styles.module.scss';
 
 export type VerticalSegmentProps = VerticalTabsSegmentedItem & {
@@ -86,7 +87,7 @@ export function VerticalSegment({
       <ChildThemeProvider value={contentTheme} className={styles.themeScope}>
         {icon && (
           <span className={styles.icon} aria-hidden>
-            {icon}
+            {renderIcon(icon, size === SIZE.S ? SMALL_ICON_SIZE : SEGMENT_ICON_SIZE)}
           </span>
         )}
         <div className={styles.textWrapper}>

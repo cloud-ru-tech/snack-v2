@@ -43,6 +43,12 @@ test.describe('TabsSegmented — visual regression', () => {
     await gotoStory(buildStoryOptions(undefined, TABS_SEGMENTED_STORIES.visualMatrix));
     await waitForFonts();
 
+    for (const [size, iconSize] of Object.entries({ s: '16px', m: '24px', l: '24px' })) {
+      const group = page.locator(`[role="tablist"][aria-orientation="vertical"][data-size="${size}"]`);
+      const icon = group.getByTestId('icon-placeholder').first();
+      await expect(icon).toHaveCSS('width', iconSize);
+      await expect(icon).toHaveCSS('height', iconSize);
+    }
     await assertVisualMatrixSnapshot(page);
   });
 
