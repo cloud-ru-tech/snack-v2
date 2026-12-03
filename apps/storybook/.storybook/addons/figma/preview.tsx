@@ -64,6 +64,10 @@ function resolveByTitle(title: string): FigmaNodeRef | undefined {
     if (node) {
       return node;
     }
+    if (subKey?.endsWith('-visual-matrix')) {
+      const matrixNode = figmaNode(resolved.pkg, subKey.slice(0, -'-visual-matrix'.length));
+      if (matrixNode) return matrixNode;
+    }
   }
   return undefined;
 }

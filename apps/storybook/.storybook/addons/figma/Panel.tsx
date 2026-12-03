@@ -15,8 +15,7 @@ export function FigmaPanel() {
   if (!payload) {
     return (
       <div className='ds-figma-empty'>
-        Figma-узел для этого пакета не задан. Добавь ключ в <code>FIGMA_NODES</code> в{' '}
-        <code>apps/docs/src/lib/figma.ts</code> (используется через <code>figmaNode(pkg, sub?)</code>) либо проставь{' '}
+        Добавь узел пакета в соответствующую карту <code>apps/docs/src/lib/figma-*.ts</code> или укажи{' '}
         <code>parameters.design</code> в story.
       </div>
     );
