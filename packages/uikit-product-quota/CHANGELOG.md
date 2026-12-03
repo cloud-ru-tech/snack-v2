@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.1.12 (2026-12-03)
+
+### Bug Fixes
+
+- **FF-9490:** align quota bars and values when titles wrap ([cdc528d](https://github.com/cloud-ru-tech/snack-v2/commit/cdc528d6d1e7464293918f012c0045e8c64a4879))
+
 ## 2.1.11 (2026-12-02)
 
 **Note:** Version bump only for package @ds/uikit-product-quota
