@@ -370,6 +370,9 @@ importers:
       '@ds/ai-code-diff':
         specifier: workspace:*
         version: link:../../packages/ai-code-diff
+      '@ds/ai-feedback':
+        specifier: workspace:*
+        version: link:../../packages/ai-feedback
       '@ds/ai-field-banner':
         specifier: workspace:*
         version: link:../../packages/ai-field-banner
@@ -938,6 +941,51 @@ importers:
 
   packages/ai-code-diff:
     dependencies:
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
+      classnames:
+        specifier: 'catalog:'
+        version: 2.5.1
+
+  packages/ai-feedback:
+    dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
+      '@ds/alert':
+        specifier: workspace:^
+        version: link:../alert
+      '@ds/bottom-sheet':
+        specifier: workspace:^
+        version: link:../bottom-sheet
+      '@ds/button':
+        specifier: workspace:^
+        version: link:../button
+      '@ds/chips':
+        specifier: workspace:^
+        version: link:../chips
+      '@ds/fields':
+        specifier: workspace:^
+        version: link:../fields
+      '@ds/figma-variables':
+        specifier: workspace:^
+        version: link:../figma-variables
+      '@ds/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@ds/locale':
+        specifier: workspace:^
+        version: link:../locale
+      '@ds/popover':
+        specifier: workspace:^
+        version: link:../popover
+      '@ds/theme':
+        specifier: workspace:^
+        version: link:../theme
+      '@ds/tooltip':
+        specifier: workspace:^
+        version: link:../tooltip
       '@ds/utils':
         specifier: workspace:^
         version: link:../utils

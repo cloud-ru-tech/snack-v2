@@ -24,6 +24,7 @@
     "@ds/ai-field-input": "workspace:*",
     "@ds/ai-field-notice": "workspace:*",
     "@ds/ai-field-request": "workspace:*",
+    "@ds/ai-feedback": "workspace:*",
     "@ds/ai-history-line": "workspace:*",
     "@ds/ai-icon-giga": "workspace:*",
     "@ds/ai-pager": "workspace:*",

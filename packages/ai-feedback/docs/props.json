@@ -1,0 +1,246 @@
+{
+  "Dislike": {
+    "displayName": "Dislike",
+    "propsTypeName": "DislikeProps",
+    "props": {
+      "checked": {
+        "type": "boolean",
+        "required": false,
+        "description": "Ответ отмечен как плохой."
+      },
+      "comment": {
+        "type": "string",
+        "required": false,
+        "description": "Текст комментария."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "defaultValue": "ai-feedback-dislike",
+        "description": "Идентификатор для тестов."
+      },
+      "defaultChecked": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Начальная отметка."
+      },
+      "defaultComment": {
+        "type": "string",
+        "required": false,
+        "description": "Начальный текст комментария."
+      },
+      "defaultOpen": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Начальное состояние формы."
+      },
+      "defaultReason": {
+        "type": "string",
+        "required": false,
+        "description": "Начальный выбранный `id` из `reasons`."
+      },
+      "disclosure": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Раскрывать форму по нажатию.\nПри false нажатие меняет только отметку."
+      },
+      "onCheckedChange": {
+        "type": "((checked: boolean) => void)",
+        "required": false,
+        "description": "Вызывается при смене отметки."
+      },
+      "onCommentChange": {
+        "type": "((comment: string) => void)",
+        "required": false,
+        "description": "Вызывается при изменении комментария."
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "description": "Вызывается при открытии и закрытии формы."
+      },
+      "onReasonChange": {
+        "type": "((reason?: string) => void)",
+        "required": false,
+        "description": "Вызывается при смене выбранной причины."
+      },
+      "onSubmit": {
+        "type": "((value: DislikeSubmitValue) => void)",
+        "required": false,
+        "description": "Вызывается по нажатию «Отправить». В аргументе — комментарий и выбранный `id` из `reasons`."
+      },
+      "onSupport": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается по нажатию «В поддержку»."
+      },
+      "open": {
+        "type": "boolean",
+        "required": false,
+        "description": "Форма открыта."
+      },
+      "reason": {
+        "type": "string",
+        "required": false,
+        "description": "Выбранный `id` из `reasons`."
+      },
+      "reasons": {
+        "type": "DislikeReason[]",
+        "required": false,
+        "description": "Список причин `{ id, label }`. Рисуются чипами размера s. Без пропа блок не показывается.",
+        "typeRefs": [
+          "DislikeReason"
+        ]
+      },
+      "showComment": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показать поле комментария."
+      },
+      "showSupport": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показать кнопку «В поддержку» в состоянии error."
+      },
+      "state": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "default",
+          "error",
+          "loading",
+          "ready"
+        ],
+        "description": "Состояние формы: default, ready, loading или error.",
+        "typeRefs": [
+          "FormState"
+        ]
+      },
+      "submitted": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Отзыв уже отправлен.\nНа десктопе наведение на отмеченную кнопку не открывает форму."
+      }
+    },
+    "relatedTypes": {
+      "DislikeReason": {
+        "kind": "interface",
+        "props": {
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор причины."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Подпись причины."
+          }
+        },
+        "own": true
+      },
+      "FormState": {
+        "kind": "union",
+        "values": [
+          "default",
+          "error",
+          "loading",
+          "ready"
+        ],
+        "own": true
+      }
+    }
+  },
+  "DislikeForm": {
+    "displayName": "DislikeForm",
+    "propsTypeName": null,
+    "props": {
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "Дополнительный класс корня формы."
+      },
+      "comment": {
+        "type": "string",
+        "required": false,
+        "description": "Текст комментария."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "defaultValue": "ai-feedback-dislike-form",
+        "description": "Идентификатор для тестов."
+      },
+      "defaultComment": {
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Начальный текст комментария."
+      },
+      "defaultReason": {
+        "type": "string",
+        "required": false,
+        "description": "Начальный выбранный `id` из `reasons`."
+      },
+      "onCommentChange": {
+        "type": "((comment: string) => void)",
+        "required": false,
+        "description": "Вызывается при изменении комментария."
+      },
+      "onReasonChange": {
+        "type": "((reason?: string) => void)",
+        "required": false,
+        "description": "Вызывается при смене выбранной причины."
+      },
+      "onSubmit": {
+        "type": "((value: DislikeSubmitValue) => void)",
+        "required": false,
+        "description": "Вызывается по нажатию «Отправить». В аргументе — комментарий и выбранный `id` из `reasons`."
+      },
+      "onSupport": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается по нажатию «В поддержку»."
+      },
+      "reason": {
+        "type": "string",
+        "required": false,
+        "description": "Выбранный `id` из `reasons`."
+      },
+      "reasons": {
+        "type": "DislikeReason[]",
+        "required": false,
+        "description": "Список причин `{ id, label }`. Рисуются чипами размера s. Без пропа блок не показывается."
+      },
+      "showComment": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показать поле комментария."
+      },
+      "showSupport": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Показать кнопку «В поддержку» в состоянии error."
+      },
+      "state": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "default",
+          "error",
+          "loading",
+          "ready"
+        ],
+        "defaultValue": "default",
+        "description": "Состояние формы: default, ready, loading или error."
+      }
+    },
+    "relatedTypes": {}
+  }
+}

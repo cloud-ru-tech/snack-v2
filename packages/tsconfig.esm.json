@@ -82,6 +82,9 @@
       "path": "./ai-button-controls/tsconfig.esm.json"
     },
     {
+      "path": "./ai-feedback/tsconfig.esm.json"
+    },
+    {
       "path": "./ai-chain-of-thoughts/tsconfig.esm.json"
     },
     {

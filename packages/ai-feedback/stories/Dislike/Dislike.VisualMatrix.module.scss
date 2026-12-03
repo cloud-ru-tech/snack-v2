@@ -1,0 +1,18 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.grid {
+  display: grid;
+  gap: base.$sn-primitive-dimension-24;
+}
+
+.desktopCell {
+  width: calc(#{base.$sn-primitive-dimension-64} * 5);
+}
+
+.mobileCell {
+  width: calc(#{base.$sn-primitive-dimension-80} * 5);
+}
+
+.mobileTheme {
+  width: 100%;
+}

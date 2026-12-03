@@ -1,0 +1,103 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-12;
+  align-items: stretch;
+  // Ширина контента мастера dislikeForm. Отдельного токена на эту ширину нет.
+  width: 270px;
+  min-width: 270px;
+}
+
+.fill {
+  width: 100%;
+  min-width: 0;
+}
+
+.title {
+  @include base.composite-var(base.$base-styles, 'sn', 'regular', 'title', 's');
+
+  margin: 0;
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: base.$sn-primitive-dimension-4;
+
+  min-width: 0;
+  max-width: 100%;
+}
+
+.footer {
+  display: flex;
+  gap: base.$sn-primitive-dimension-4;
+  justify-content: flex-end;
+}
+
+// Мастер dislikeForm задаёт полю высоту dimension/72. Три строки size s дают 56 и ниже мастера.
+.commentBox {
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: base.$sn-primitive-dimension-72;
+}
+
+.commentControl {
+  width: 100%;
+  min-width: 0;
+}
+
+.commentShell {
+  width: 100%;
+  min-width: 0;
+
+  // fieldContainer — последний in-flow ребёнок оболочки. Текст прижат к верху, а не к центру 72px.
+  &[data-size] > div:last-child {
+    justify-content: flex-start;
+  }
+}
+
+.commentGrow {
+  max-height: var(--dislike-comment-max, 100dvh);
+
+  .commentShell[data-size],
+  .commentShell[data-size] > div:last-child {
+    height: auto;
+    min-height: base.$sn-primitive-dimension-72;
+  }
+
+  [data-test-id='field-textarea__scroll-area'] {
+    max-height: var(--dislike-comment-scroll-max, 100dvh);
+  }
+}
+
+.commentFixed {
+  overflow: hidden;
+  height: base.$sn-primitive-dimension-72;
+  max-height: base.$sn-primitive-dimension-72;
+
+  .commentControl,
+  .commentShell,
+  .commentShell[data-size] > div:last-child,
+  .commentShell[data-size] > div:last-child > div {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .commentShell[data-size] > div:last-child > div {
+    align-items: stretch;
+  }
+
+  [data-test-id='field-textarea__scroll-area'] {
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-height: 0;
+    max-height: none;
+  }
+}

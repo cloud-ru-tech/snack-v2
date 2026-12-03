@@ -36,6 +36,7 @@ const HISTORY_LINE = {
 } as const;
 const TOOL_ELEMENTS = { ...AI_COMPONENTS, nodeId: '7217-4865' } as const;
 const SUGGESTION = { fileKey: 'xyt50YombioBmxXoep8dCA', fileName: 'Suggestion' } as const;
+const FEEDBACK = { fileKey: 'Z25uBiFvsSdywrQC03H4vj', fileName: '-Feedback-' } as const;
 const INPUT_SPEC = {
   fileKey: 'UrThvQIUarqTZr59TD8ZF9',
   fileName: 'Input-Specification',
@@ -102,6 +103,7 @@ export const FIGMA_NODES = {
   }, // ai-button-giga → Button Giga в рабочей ветке Suggestion
 
   'ai-button-close': { ...INPUT_SPEC, nodeId: '11068-15848' }, // ai-button-close → Button Close
+  'ai-feedback': { ...FEEDBACK, nodeId: '17646-16763' }, // ai-feedback → dislike
   'ai-button-controls': { ...INPUT_SPEC, nodeId: '11073-21939' }, // ai-button-controls → ButtonControls
   'ai-pager': { ...AI_COMPONENTS, nodeId: '16689-32067' }, // ai-pager → Pager
   'ai-field-input': { ...INPUT_SPEC, nodeId: '11147-31864' }, // ai-field-input → Input

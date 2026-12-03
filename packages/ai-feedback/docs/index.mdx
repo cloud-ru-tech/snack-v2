@@ -1,0 +1,118 @@
+---
+title: AiFeedback
+package: '@ds/ai-feedback'
+description: Оценка плохого ответа с формой причины в поповере или нижнем листе.
+order: 3
+---
+
+import { Example } from '#docs/components/Example'
+import { PropsTable } from '#docs/components/PropsTable'
+import { StorybookEmbed } from '#docs/components/StorybookEmbed'
+import { FigmaEmbed } from '#docs/components/FigmaEmbed'
+import { figmaNode } from '#docs/lib/figma'
+import aiFeedbackDoc from './props.json'
+
+import { WithReasons } from '../demos/examples/WithReasons'
+import WithReasonsSrc from '../demos/examples/WithReasons.tsx?raw'
+import { MarkOnly } from '../demos/examples/MarkOnly'
+import MarkOnlySrc from '../demos/examples/MarkOnly.tsx?raw'
+import { SendError } from '../demos/examples/SendError'
+import SendErrorSrc from '../demos/examples/SendError.tsx?raw'
+
+# AiFeedback
+
+`Dislike` отмечает ответ как плохой. При включённом раскрытии нажатие открывает форму причины: на десктопе поповером, на мобильной раскладке — нижним листом.
+
+Компонент не отправляет запросы. Он сообщает о смене отметки, открытии, закрытии и отправке. По нажатию «Отправить» в `onSubmit` приходят комментарий и выбранная причина (`id` из `reasons`). Причины — массив `{ id, label }`. Без пропа чипы не рисуются.
+
+## Когда использовать
+
+- Оценка ответа в ряду действий под сообщением.
+- Отметка без формы причины (`disclosure={false}`).
+
+### Когда не нужен
+
+- Оценка по шкале:
+  - используйте `@ds/rating`.
+- Произвольное меню действий:
+  - используйте `@ds/dropdown`.
+
+## Анатомия
+
+Кнопка — `Button` вида `function`, размера `m`, только с иконкой. Подсказка «Плохой ответ» показывается при наведении на кнопку без отметки и на отмеченную кнопку после отправки. Пока форма открыта, подсказка скрыта. Причины из `reasons` рисуются чипами размера `s` и переносятся на следующую строку, если не помещаются в ширину формы. Длинная подпись остаётся в одну строку и обрезается многоточием.
+
+Форма сверху вниз:
+
+- заголовок «Расскажите, что не понравилось»;
+- причины из `reasons` — если массив передан;
+- поле комментария — если включено `showComment`;
+- `Alert` — только в состоянии `error`;
+- кнопка «Отправить».
+
+### Раскрытие (default `true`)
+
+- `true`:
+  - нажатие без отметки ставит `checked` и открывает форму;
+  - нажатие по отмеченной кнопке снимает `checked` и закрывает форму. Снятие отметки не отзывает уже отправленную причину и комментарий;
+  - нажатие вне формы закрывает её без отправки, отметка сохраняется;
+  - на десктопе наведение на отмеченную кнопку открывает форму, пока отзыв не отправлен. Форма закрывается нажатием вне неё или через `open`;
+  - при `submitted` наведение на отмеченную кнопку форму не открывает;
+  - закрытие в состоянии `loading` не отменяет отправку. Результат обрабатывает потребитель;
+  - после успешной отправки потребитель закрывает форму через `open` и передаёт `submitted`.
+- `false` — формы нет, нажатие меняет только `checked`.
+
+### State (default `default`)
+
+- `default` — причина не выбрана и комментарий пуст, «Отправить» недоступна.
+- `ready` — выбрана причина или введён комментарий, «Отправить» доступна.
+- `loading` — поле комментария и причины недоступны, на кнопке индикатор.
+- `error` — отправка не удалась. `Alert` показывает «Не удалось отправить отзыв» и «Попробуйте еще раз». `showSupport` добавляет кнопку «В поддержку».
+
+Готовность форма считает сама. «Отправить» доступна, если выбрана причина или в комментарии есть текст. Пропс `state="ready"` включает кнопку и без этого.
+
+## Установка
+
+```bash
+pnpm add @ds/ai-feedback
+```
+
+```ts
+import { Dislike } from '@ds/ai-feedback'
+```
+
+## Примеры использования
+
+<Example title='Выбор причины' description='Выбранная причина делает «Отправить» доступной' code={WithReasonsSrc}>
+  <WithReasons client:visible />
+</Example>
+
+<Example title='Только отметка' description='Нажатие меняет только отметку' code={MarkOnlySrc}>
+  <MarkOnly client:visible />
+</Example>
+
+<Example title='Ошибка отправки' description='Предупреждение и кнопка «В поддержку»' code={SendErrorSrc}>
+  <SendError client:visible />
+</Example>
+
+## Адаптивность
+
+Раскладка берётся из `AdaptiveProvider` (`@ds/adaptive`), пропа раскладки нет.
+
+| Часть | Desktop | Mobile |
+| --- | --- | --- |
+| Форма | поповер под кнопкой | нижний лист |
+| Наведение на отмеченную кнопку | открывает форму, пока отзыв не отправлен | наведения нет, нажатие снимает отметку |
+| Причины и «Отправить» | размер s, 24 px | плотность comfort, 40 px |
+| Поле комментария | фиксированные 72 px, прокрутка внутри | растёт по вводу до высоты экрана, затем прокрутка внутри |
+
+## Props
+
+<PropsTable data={aiFeedbackDoc.Dislike} />
+
+## Storybook
+
+<StorybookEmbed storyId='ai-aifeedback--playground' height={480} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('ai-feedback')} />

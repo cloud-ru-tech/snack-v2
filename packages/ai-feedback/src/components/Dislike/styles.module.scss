@@ -1,0 +1,8 @@
+.sheetTheme {
+  width: 100%;
+}
+
+// Поповер не достаёт до кнопки сквозь тултип и ставит span. inline-flex убирает лишний line-height.
+.trigger {
+  display: inline-flex;
+}

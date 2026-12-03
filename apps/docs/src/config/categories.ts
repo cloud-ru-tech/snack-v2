@@ -200,6 +200,7 @@ export const CATEGORIES_BY_DOMAIN: Readonly<Record<string, readonly Category[]>>
         'ai-field-notice',
         'ai-field-input',
         'ai-field-request',
+        'ai-feedback',
         'ai-history-line',
         'ai-queue',
       ],
