@@ -24,6 +24,8 @@ const FOLDER_MASK = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14"><path fill-rule="evenodd" clip-rule="evenodd" d="${FOLDER_PATH}"/></svg>`,
 )}")`;
 
+export const FOLDER_COLOR_PROPERTY = '--ds-storybook-folder-color';
+
 let style: HTMLStyleElement | undefined;
 let applied = '';
 
@@ -59,7 +61,7 @@ ${node('::after')} {
   flex: 0 0 auto;
   width: 14px;
   height: 14px;
-  background-color: ${groupIconColor()};
+  background-color: var(${FOLDER_COLOR_PROPERTY}, ${groupIconColor()});
   mask: ${FOLDER_MASK} center / 14px 14px no-repeat;
 }`;
 }

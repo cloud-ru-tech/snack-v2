@@ -1,4 +1,4 @@
-import { createRoot } from 'react-dom/client';
+import { createRoot, type Root } from 'react-dom/client';
 import { addons, API } from 'storybook/manager-api';
 import { ensure, ThemeProvider } from 'storybook/theming';
 import { create } from 'storybook/theming/create';
@@ -12,20 +12,7 @@ import {
 import { ModeButton } from './ModeButton';
 import { placementStore } from './state';
 
-/**
- * Встраивает переключатель в строку поиска сайдбара — на место штатной кнопки «+».
- *
- * Штатного слота рядом с поиском в Storybook 10.5 нет (`searchBarContent` задаёт сам
- * `Sidebar`), поэтому кнопка рендерится в собственный React-корень внутри узла-хоста,
- * а хост вставляется в DOM строки поиска сразу после поля. Сайдбар перерисовывается
- * (сворачивание навигации, мобильная раскладка) и может пересоздать строку поиска —
- * MutationObserver находит её заново и переносит тот же хост; корень не пересоздаётся.
- *
- * Деградация: если поле поиска не найдено, хост удаляется, а `placementStore` переключается
- * в `toolbar` — кнопку рисует запасной TOOL в тулбаре. Если при этом дерево сайдбара на месте
- * (значит, поменялась разметка Storybook, а не скрыт сайдбар) — одно предупреждение в консоль.
- */
-
+/** Размещает переключатель рядом с поиском. При скрытии строки поиска кнопка переходит в тулбар. */
 let mounted = false;
 
 export function mountSidebarSlot(api: API): void {
@@ -44,12 +31,7 @@ export function mountSidebarSlot(api: API): void {
   // и получает тот же отступ, что штатная «+».
   host.style.display = 'contents';
 
-  createRoot(host).render(
-    <ThemeProvider theme={ensure(addons.getConfig().theme ?? create())}>
-      <ModeButton api={api} placement='sidebar' />
-    </ThemeProvider>,
-  );
-
+  let root: Root | undefined;
   let warned = false;
   const place = () => {
     const field = document.querySelector(SEARCH_INPUT_SELECTOR)?.closest(SEARCH_FIELD_SELECTOR);
@@ -57,9 +39,19 @@ export function mountSidebarSlot(api: API): void {
     if (field && bar) {
       if (host.parentElement !== bar || host.previousElementSibling !== field)
         bar.insertBefore(host, field.nextSibling);
+      if (!root) {
+        root = createRoot(host);
+        root.render(
+          <ThemeProvider theme={ensure(addons.getConfig().theme ?? create())}>
+            <ModeButton api={api} placement='sidebar' />
+          </ThemeProvider>,
+        );
+      }
       placementStore.set('sidebar');
       return;
     }
+    root?.unmount();
+    root = undefined;
     host.remove();
     placementStore.set('toolbar');
     if (!warned && document.querySelector(SIDEBAR_TREE_SELECTOR)) {
