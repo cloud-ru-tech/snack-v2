@@ -16,7 +16,7 @@ import { DemoPage, DemoPanel } from '#storybook/components';
 
 import { MAX_STAT_ITEMS } from '../../src/components/SectionStats/constants';
 import { SAMPLE_IMAGE } from '../SectionBasic/fixtures';
-import { ITEMS_4, TITLE } from './fixtures';
+import { FOOTNOTE, ITEMS_4, TITLE } from './fixtures';
 import { TEST_IDS } from './testIds';
 
 type StoryProps = SectionStatsProps & {
@@ -34,10 +34,12 @@ const meta: Meta<StoryProps> = {
     containerType: SECTION_CONTAINER_BACKGROUND_TYPE.Bg,
     containerFill: SECTION_BACKGROUND_FILL.NeutralBackground,
     title: TITLE,
+    description: FOOTNOTE,
     items: ITEMS_4,
     'data-test-id': TEST_IDS.root,
   },
   argTypes: {
+    description: { control: 'text' },
     container: { control: 'radio', options: Object.values(CONTAINER) },
     containerColorScheme: {
       name: '[Stories]: containerBackground.theme.colorScheme',

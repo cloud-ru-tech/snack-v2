@@ -1,4 +1,5 @@
 import { LAYOUT_TYPE, useAdaptiveLayout } from '@ds/adaptive';
+import { RichText } from '@ds/site-rich-text';
 import { SIZE, Typography, TypographyProps, WEIGHT } from '@ds/typography';
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 
@@ -23,6 +24,8 @@ export type SectionStatsProps = WithSupportProps<
     id?: string;
     /** Заголовок секции на карточке. */
     title?: string;
+    /** Сноска под карточкой. Строки массива выводятся отдельными абзацами. Поддерживает HTML-разметку. */
+    description?: string | string[];
     /** Пункты статистики. */
     items: SectionStatsItem[];
     /** CSS-класс корня. */
@@ -40,6 +43,7 @@ const TITLE_PROPS: Record<string, Pick<TypographyProps, 'variant' | 'size'>> = {
 export function SectionStats({
   id,
   title,
+  description,
   items,
   className,
   container,
@@ -50,6 +54,7 @@ export function SectionStats({
   const { layoutType } = useAdaptiveLayout();
   const visibleItems = items.slice(0, MAX_STAT_ITEMS);
   const titleProps = TITLE_PROPS[layoutType];
+  const footnotes = (Array.isArray(description) ? description : [description]).filter(line => line?.trim());
 
   return (
     <SectionBasic
@@ -60,24 +65,33 @@ export function SectionStats({
       containerBackground={containerBackground}
       {...extractSupportProps(rest)}
     >
-      <div className={styles.card} data-layout-type={layoutType} data-count={visibleItems.length}>
-        {title && (
-          <Typography as='h2' weight={WEIGHT.thin} className={styles.title} {...titleProps}>
-            {title}
-          </Typography>
-        )}
-        <div className={styles.items}>
-          {visibleItems.map((item, index) => (
-            <StatItem
-              key={index}
-              title={item.title}
-              subtitle={item.subtitle}
-              description={item.description}
-              layoutType={layoutType}
-              data-test-id={`${TEST_IDS.statItem}-${index}`}
-            />
-          ))}
+      <div className={styles.content} data-layout-type={layoutType}>
+        <div className={styles.card} data-layout-type={layoutType} data-count={visibleItems.length}>
+          {title && (
+            <Typography as='h2' weight={WEIGHT.thin} className={styles.title} {...titleProps}>
+              {title}
+            </Typography>
+          )}
+          <div className={styles.items}>
+            {visibleItems.map((item, index) => (
+              <StatItem
+                key={index}
+                title={item.title}
+                subtitle={item.subtitle}
+                description={item.description}
+                layoutType={layoutType}
+                data-test-id={`${TEST_IDS.statItem}-${index}`}
+              />
+            ))}
+          </div>
         </div>
+        {footnotes.length > 0 && (
+          <div className={styles.footnote} data-attribute='no_search_index' data-test-id={TEST_IDS.statFootnote}>
+            {footnotes.map((line, index) => (
+              <RichText key={index} content={line} />
+            ))}
+          </div>
+        )}
       </div>
     </SectionBasic>
   );

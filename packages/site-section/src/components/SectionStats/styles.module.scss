@@ -1,5 +1,25 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-24;
+
+  &[data-layout-type='desktop'],
+  &[data-layout-type='desktopSmall'] {
+    gap: base.$sn-primitive-dimension-32;
+  }
+}
+
+.footnote {
+  @include base.composite-var(base.$sn-thin, 'body', 's');
+
+  // В макете сноска набрана SB Sans Text Light.
+  font-weight: base.$sn-primitive-font-fontWeightValue-300;
+  color: base.$sn-theme-color-available-version-textTertiary;
+  overflow-wrap: anywhere;
+}
+
 // Figma sectionStatsContent: акцентный фон, скругление 4.
 .card {
   position: relative;

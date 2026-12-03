@@ -1,6 +1,7 @@
 import { SectionStatsItem } from '@ds/site-section';
 
 export const TITLE = 'Заголовок';
+export const FOOTNOTE = 'Сноска';
 
 const ITEM: SectionStatsItem = {
   title: '9999',

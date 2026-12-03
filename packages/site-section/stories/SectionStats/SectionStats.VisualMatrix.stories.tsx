@@ -6,7 +6,7 @@ import { Meta, StoryObj } from '@storybook/react';
 import { StoryTable } from '#storybook/components';
 
 import layoutStyles from '../SectionBasic/styles.module.scss';
-import { ITEMS_3, ITEMS_4, TITLE } from './fixtures';
+import { FOOTNOTE, ITEMS_3, ITEMS_4, TITLE } from './fixtures';
 
 const meta: Meta<typeof SectionStats> = {
   title: 'Site/Section/SectionStats',
@@ -38,7 +38,7 @@ export const VisualMatrix: Story = {
         cells: [ITEMS_3, ITEMS_4].map(items => (
           <AdaptiveProvider key={`${layoutType}-${items.length}`} layoutType={layoutType}>
             <ChildThemeProvider value={{ platform }} className={className}>
-              <SectionStats container={CONTAINER.New} title={TITLE} items={items} />
+              <SectionStats container={CONTAINER.New} title={TITLE} description={FOOTNOTE} items={items} />
             </ChildThemeProvider>
           </AdaptiveProvider>
         )),
