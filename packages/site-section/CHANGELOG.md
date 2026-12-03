@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.8.0 (2026-12-03)
+
+### Bug Fixes
+
+- **SITE-12377:** align stats stories and visual baseline with the layout ([986dfe9](https://github.com/cloud-ru-tech/snack-v2/commit/986dfe9bfd0ded91fe353ba266a6537a2bcb35ab))
+- **SITE-12377:** preserve metric line breaks and filter section props ([3211490](https://github.com/cloud-ru-tech/snack-v2/commit/32114903203cda7f9791516ec7b6ed7d51621bae))
+- **SITE-12377:** use a single footnote prop in section stats ([2b66b33](https://github.com/cloud-ru-tech/snack-v2/commit/2b66b3330d59c65ea1cb70517457fb74b77a5f0b))
+
+### Features
+
+- **SITE-12377:** add a footnote to section stats ([e9daba3](https://github.com/cloud-ru-tech/snack-v2/commit/e9daba3be4a7359034ec1f6bd46d4a78f033a27e))
+- **SITE-12377:** add section stats ([feaa878](https://github.com/cloud-ru-tech/snack-v2/commit/feaa878ae7e0b5da560c99004903c436a3797b79))
+
 # 1.7.0 (2026-12-03)
 
 ### Bug Fixes
