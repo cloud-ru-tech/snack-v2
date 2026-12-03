@@ -1,1 +1,22 @@
-* @anbelov @gaahremenko @apkozlova @svhlupin @iabelyavskiy @niershov
+[Base] @anbelov @gaahremenko @apkozlova @svhlupin @iabelyavskiy @niershov
+*
+!/packages/site-*/
+!/packages/ai-*/
+!/apps/docs/src/lib/figma-site.ts
+!/apps/docs/src/lib/figma-ai.ts
+
+!/pnpm-lock.yaml
+!/package.json
+!/tsconfig.json
+!/packages/tsconfig.esm.json
+!/packages/tsconfig.cjs.json
+!/apps/storybook/package.json
+!/apps/docs/src/config/categories.ts
+
+[SITE] @anbelov @gaahremenko @apkozlova @svhlupin @iabelyavskiy @niershov @aaryabkov @daparfirov @vastepanenko @vaveschev @gabezobrazov
+/packages/site-*/
+/apps/docs/src/lib/figma-site.ts
+
+[AI] @anbelov @gaahremenko @apkozlova @svhlupin @iabelyavskiy @niershov @avsaulyak @dvkrivyakov
+/packages/ai-*/
+/apps/docs/src/lib/figma-ai.ts
