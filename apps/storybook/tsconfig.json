@@ -21,7 +21,7 @@
     "stories/**/*.ts",
     "stories/**/*.tsx",
     "../../types/**/*.d.ts",
-    "../docs/src/lib/figma.ts",
+    "../docs/src/lib/figma*.ts",
     "../docs/src/config/categories.ts",
     "../docs/src/config/external-links.ts",
     "../docs/src/config/domains.ts",

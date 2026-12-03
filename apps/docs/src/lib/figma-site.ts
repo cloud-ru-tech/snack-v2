@@ -1,0 +1,33 @@
+const SITE = { fileKey: 'pPmEDn55ttzYFGxTUBDNh7', fileName: '-LIB--SITE--Product-UI-Kit-Snack-v2' } as const;
+const HR_PORTAL = {
+  fileKey: 'OWs2qGFYto945j5TEJmQgV',
+  fileName: 'HR-Portal-Renovate',
+} as const;
+
+export const SITE_FIGMA_NODES = {
+  'site-card-vacancy': { ...HR_PORTAL, nodeId: '766-17256' }, // site-card-vacancy → cardVacancy
+  'site-media': {
+    _: { fileKey: 'MvHKasIHFlsoJywtl4ncLE', fileName: 'upd-brand-mode', nodeId: '4254-16240' },
+    'site-video': { fileKey: 'MvHKasIHFlsoJywtl4ncLE', fileName: 'upd-brand-mode', nodeId: '4254-16167' },
+  },
+  'site-card-feature': { ...SITE, nodeId: '5565-924' },
+  'site-cta-accent-card': { ...SITE, nodeId: '2136-6230' },
+  'site-section': {
+    'section-catalog-block': { ...SITE, nodeId: '3492-72429' },
+    'section-products': { ...SITE, nodeId: '3652-13402' },
+    'product-stats-column': { ...SITE, nodeId: '3670-76228' },
+    _: { ...SITE, nodeId: '229-10362' }, // sectionBasic
+    'section-media': { ...SITE, nodeId: '4254-16240' }, // sectionMedia
+    'section-accordion': { ...SITE, fileKey: 'MvHKasIHFlsoJywtl4ncLE', nodeId: '2473-656' },
+    'section-stats': { ...SITE, nodeId: '4295-45235' },
+    'section-table': { ...SITE, nodeId: '4116-3192' }, // sectionTable, device=desktop
+    // Секция `sectionContent` (сет `sectionContent` по `device`): вид секции задаёт вложенный `sectionContentType.type`
+    // (titleDescription / list / tabs), поэтому у трёх компонентов узел общий.
+    'section-content': { ...SITE, nodeId: '2807-4732' },
+    'section-content-list': { ...SITE, nodeId: '2807-4732' },
+    'section-content-tabs': { ...SITE, nodeId: '2807-4732' },
+    'section-experts': { ...SITE, nodeId: '4128-81451' },
+  },
+  'site-section-title': { ...SITE, nodeId: '2874-3271' }, // sectionTitle
+  'site-tabs-segmented': { ...SITE, nodeId: '4625-6531' }, // tabsSegmentedV2
+} as const;
