@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.7.0 (2026-12-03)
+
+### Bug Fixes
+
+- **SITE-12462:** keep the carousel on an available page ([5004710](https://github.com/cloud-ru-tech/snack-v2/commit/50047103bd605d16785478d278f13ca9b7111fa0))
+- **SITE-12462:** theme the expert photo placeholder ([3de7ab7](https://github.com/cloud-ru-tech/snack-v2/commit/3de7ab78cd2fb003dcf82b238a29e25d03817f51))
+- **SITE-12462:** use light typography for expert positions ([7965afd](https://github.com/cloud-ru-tech/snack-v2/commit/7965afd64984f854c598a6c5a3bcaf1d8785ad66))
+
+### Features
+
+- **SITE-12462:** add section experts ([362c58b](https://github.com/cloud-ru-tech/snack-v2/commit/362c58b2050c15531eb930f0c2a0bbe9834ba46c))
+
 # 1.6.0 (2026-12-02)
 
 ### Features

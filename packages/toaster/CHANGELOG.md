@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.1.17 (2026-12-03)
+
+### Bug Fixes
+
+- **FF-8817:** toast autoclose animation ([1aefa70](https://github.com/cloud-ru-tech/snack-v2/commit/1aefa70c570691c7b9f90932148c61707acd1d87))
+
 ## 1.1.16 (2026-12-02)
 
 **Note:** Version bump only for package @ds/toaster

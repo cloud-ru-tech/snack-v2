@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.1.15 (2026-12-03)
+
+### Bug Fixes
+
+- **SITE-12462:** make carousel navigation accessible ([9a5f52b](https://github.com/cloud-ru-tech/snack-v2/commit/9a5f52bacfdfbb3fee3cf2c75b6b6ff4cb3a3436))
+
 ## 1.1.14 (2026-11-27)
 
 **Note:** Version bump only for package @ds/pagination

@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.1.17 (2026-12-03)
+
+### Bug Fixes
+
+- **SITE-12462:** keep the carousel on an available page ([5004710](https://github.com/cloud-ru-tech/snack-v2/commit/50047103bd605d16785478d278f13ca9b7111fa0))
+- **SITE-12462:** make carousel navigation accessible ([9a5f52b](https://github.com/cloud-ru-tech/snack-v2/commit/9a5f52bacfdfbb3fee3cf2c75b6b6ff4cb3a3436))
+
 ## 1.1.16 (2026-12-02)
 
 **Note:** Version bump only for package @ds/carousel
