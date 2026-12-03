@@ -1,0 +1,71 @@
+{
+  "ButtonFilledAi": {
+    "displayName": "ButtonFilledAi",
+    "propsTypeName": "ButtonFilledAiProps",
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "gradient",
+          "neutral"
+        ],
+        "defaultValue": "gradient",
+        "description": "Градиентная заливка или нейтральная с градиентной иконкой. По умолчанию gradient."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корневого элемента."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Запрещает взаимодействие с кнопкой или ссылкой."
+      },
+      "fullWidth": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Растягивает кнопку на ширину родителя."
+      },
+      "href": {
+        "type": "string",
+        "required": false,
+        "description": "Ссылка на помощника. Без ссылки используется button."
+      },
+      "label": {
+        "type": "string",
+        "required": false,
+        "description": "Текст кнопки. По умолчанию «Рассчитать в консоли», для neutral — «Гига»."
+      },
+      "onClick": {
+        "type": "((event: MouseEvent<HTMLElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Вызывается при нажатии. Аналитика и переходы задаются потребителем."
+      },
+      "size": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "l",
+          "m",
+          "s"
+        ],
+        "defaultValue": "m",
+        "description": "Размер кнопки. По умолчанию m."
+      },
+      "target": {
+        "type": "string",
+        "required": false,
+        "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+      }
+    },
+    "relatedTypes": {}
+  }
+}

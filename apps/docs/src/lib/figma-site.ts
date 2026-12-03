@@ -5,6 +5,7 @@ const HR_PORTAL = {
 } as const;
 
 export const SITE_FIGMA_NODES = {
+  'site-button': { ...SITE, nodeId: '4003-5732' },
   'site-card-vacancy': { ...HR_PORTAL, nodeId: '766-17256' }, // site-card-vacancy → cardVacancy
   'site-media': {
     _: { fileKey: 'MvHKasIHFlsoJywtl4ncLE', fileName: 'upd-brand-mode', nodeId: '4254-16240' },

@@ -142,6 +142,9 @@
       "path": "./ai-tool/tsconfig.esm.json"
     },
     {
+      "path": "./site-button/tsconfig.esm.json"
+    },
+    {
       "path": "./site-card-vacancy/tsconfig.esm.json"
     },
     {

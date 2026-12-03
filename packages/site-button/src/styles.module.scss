@@ -1,0 +1,109 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+@use '@ds/figma-variables/build/scss/components/button.module' as button;
+@use '@ds/materials' as m;
+
+$ai-gradient: radial-gradient(
+  ellipse 92.53% 92.53% at 65.87% 21.69%,
+  #7cb5f2 15%,
+  #5fd7c2 45%,
+  #43d49f 55%,
+  base.$sn-theme-color-primary-accent 65%
+);
+
+.root {
+  cursor: pointer;
+
+  position: relative;
+
+  display: inline-flex;
+  gap: base.$sn-primitive-dimension-4;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  max-width: 100%;
+  border: none;
+
+  color: base.$sn-theme-color-primary-onAccent;
+  text-decoration: none;
+
+  background: $ai-gradient;
+
+  @each $size in ('s', 'm', 'l') {
+    &[data-size='#{$size}'] {
+      @include base.composite-var(button.$button, 'anatomy', 'size', $size, 'container');
+      @include base.composite-var(base.$sn-regular, 'label', $size);
+
+      &[data-appearance='gradient'] {
+        @include base.composite-var(button.$button, 'anatomy', 'size', $size, 'container', 'iconBefore');
+      }
+
+      &[data-appearance='neutral'] {
+        @include base.composite-var(button.$button, 'anatomy', 'size', $size, 'container', 'labelOnly');
+      }
+    }
+  }
+
+  &[data-full-width] {
+    width: 100%;
+  }
+
+  &[data-appearance='neutral'] {
+    gap: base.$sn-primitive-dimension-4;
+    color: base.$sn-theme-color-neutral-onAccent;
+    background: base.$sn-theme-color-neutral-accent;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: base.$sn-theme-effect-opacity-disabled;
+  }
+
+  &:focus-visible {
+    @include m.focus-frame-styles('regular', 'outsideOffset');
+  }
+}
+
+.stateLayer {
+  pointer-events: none;
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: base.$sn-theme-color-material-stateLayer-darkOnAccent-defaultEmpty-filled;
+
+  .root[data-loading] &,
+  .root:active:not([data-disabled], [data-loading]) &,
+  .root[data-pressed='true']:not([data-disabled], [data-loading]) & {
+    background: base.$sn-theme-color-material-stateLayer-darkOnAccent-pressed-filled;
+  }
+
+  @media (hover: hover) {
+    .root:hover:not(:active, [data-disabled], [data-loading], [data-pressed='true']) & {
+      background: base.$sn-theme-color-material-stateLayer-darkOnAccent-hovered-filled;
+    }
+  }
+}
+
+.actionLabel {
+  display: inline-flex;
+  gap: inherit;
+  align-items: center;
+  min-width: 0;
+
+  .root[data-appearance='neutral'] & {
+    gap: base.$sn-primitive-dimension-2;
+  }
+}
+
+.label {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.root .icon {
+  color: inherit;
+}

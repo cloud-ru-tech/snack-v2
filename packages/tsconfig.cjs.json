@@ -137,6 +137,9 @@
       "path": "./ai-tool/tsconfig.cjs.json"
     },
     {
+      "path": "./site-button/tsconfig.cjs.json"
+    },
+    {
       "path": "./site-card-vacancy/tsconfig.cjs.json"
     },
     {

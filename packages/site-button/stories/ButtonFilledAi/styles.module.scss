@@ -1,0 +1,6 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.surface {
+  padding: base.$sn-primitive-dimension-16;
+  background-color: base.$sn-theme-color-neutral-background;
+}

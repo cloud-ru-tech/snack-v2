@@ -1,0 +1,61 @@
+---
+title: ButtonFilledAi
+package: '@ds/site-button'
+description: Кнопка перехода к ИИ-помощнику.
+order: 1
+---
+
+import { ButtonFilledAiDemo } from '../demos/ButtonFilledAiDemo';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import doc from './props.json';
+
+# ButtonFilledAi
+
+Кнопка перехода к ИИ-помощнику.
+
+## Демо
+
+<ButtonFilledAiDemo client:visible />
+
+## Когда использовать
+
+Два оформления по макету: `gradient` с надписью «Рассчитать в консоли» и `neutral` с градиентным глифом и надписью «Рассчитать с Гига». Поддерживаются размеры s, m и l.
+
+Без href рендерится нативный button, с href — ссылка. Адрес, обработчик нажатия и аналитика задаются снаружи. Disabled запрещает переход и вызов обработчика.
+
+## Адаптивность
+
+Размеры и типографика следуют токенам Button и теме страницы. FullWidth растягивает кнопку по родителю.
+
+## Рекомендации
+
+| Используйте                     | Избегайте                                                  |
+| ------------------------------- | ---------------------------------------------------------- |
+| href для перехода к помощнику   | Встроенных в UI адресов консоли                            |
+| onClick для событий потребителя | Собственной обработки Enter и Space вместо нативной кнопки |
+| Согласованный бренд страницы    | Принудительного переключения темы всей страницы            |
+
+## Установка
+
+```bash
+pnpm add @ds/site-button
+```
+
+```ts
+import { ButtonFilledAi } from '@ds/site-button';
+```
+
+## Props
+
+<PropsTable data={doc.ButtonFilledAi} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-button-buttonfilledai--playground' />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-button')} />
