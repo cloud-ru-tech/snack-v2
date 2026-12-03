@@ -37,6 +37,7 @@
 /* figma-selected-block: title row */
 .header {
   display: flex;
+  flex-grow: 1;
   gap: base.$sn-primitive-dimension-8;
   align-items: flex-end;
   justify-content: space-between;
@@ -46,6 +47,7 @@
 
 .title {
   flex: 1 1 0;
+  align-self: flex-start;
   min-width: 0;
   color: base.$sn-theme-color-available-version-textMain;
 }
