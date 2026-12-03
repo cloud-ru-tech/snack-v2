@@ -24,7 +24,7 @@
    - `get_design_context` (если нужна точная структура DOM) — даёт raw CSS каждого вложенного слоя; пригодится на имплементации.
    - Составь таблицу `Figma variant → React prop` (колонки: Figma axis, значения, prop, default, data-attribute). Колонку `default` **не** выводи из дефолтного варианта Figma: это просто верхний левый вариант в сете. Дефолт берётся из легаси; если он расходится с Figma — строка в «Зафиксированные решения».
    - Проверь имена слоёв на `stateLayer/...`, `material/acrylic/...`, `focusedFrame/...` — это триггеры для `@ds/materials`-миксинов и `:focus-visible` (см. `.agents/skills/figma-to-code/references/figma-to-code.md` и `packages/materials/docs/index.mdx`). Список найденных материальных слоёв → в план.
-   - Зафиксируй `fileKey` / `nodeId` как ключ в `FIGMA_NODES` для `apps/docs/src/lib/figma.ts`.
+   - Зафиксируй `fileKey` / `nodeId` как ключ в карте Figma пакета.
 
 2. **Источник прежнего API.** Локальные пакеты оформляй как примеры реализации и указывай их отдельно от `--ref`.  Источники задаются пользователем через флаги `--ref <pkg>` (один или несколько npm-пакетов старой ДС — `@snack-uikit/*`, `@cloud-ru/uikit-product-mobile-*` и т.п.). Для каждого `--ref`:
    - Сначала найди пакет в `node_modules` этого монорепо (может уже быть установлен как транзитивная зависимость): `find node_modules -maxdepth 4 -type d -name '<pkg>'` либо `pnpm why <pkg>`. Если нашёлся — бери `src/` (если опубликован) или разобранные `dist/*.js` + `.d.ts` оттуда.
@@ -63,7 +63,7 @@
 5. **Структура `src/`** — дерево (flat или nested по `.agents/skills/component-development/references/package-src-structure.md`).
 6. **Stories** — дерево `stories/<Name>/` (кол-во файлов по tier'у, обязательно Playground + VisualMatrix + *Test).
 7. **Тесты** — список spec-файлов в `__test__/<ComponentName>/` по `.agents/skills/component-e2e-tests/references/e2e-testing-standard.md` (блоки по tier'у).
-8. **Docs** — `docs/*.mdx` + `demos/` + `demos/examples/` + ключ в `FIGMA_NODES` для `apps/docs/src/lib/figma.ts`.
+8. **Docs** — `docs/*.mdx` + `demos/` + `demos/examples/` + ключ в карте Figma пакета.
 9. **Wire-точки** — чеклист (tsconfig references, storybook/docs aliases, package.json deps).
 10. **Фазы** — пронумерованные Phase 1…N. **Явно разделяй логику и стили**:
     - _Логика_ — порт из референса 1:1, меняются только импорты (`@snack-uikit/*` / `@cloud-ru/*` → `@ds/*`) и (если нужно) замена сторонних утилит на внутренние аналоги из «Маппинга зависимостей». Без «улучшений» и рефакторингов сверх паритета.
@@ -81,7 +81,7 @@
     - **Все значения spacing/color/typography/radius в `*.module.scss` — через `base.$sn-*` или `base.composite-var(...)`.** Захардкоженных `px`/`rem`/`#hex`/`rgba()` нет (кроме явно обоснованных в комментарии).
     - Каждый Figma-слой `stateLayer/...` / `material/...` реализован через соответствующий миксин `@ds/materials`, а не через raw CSS.
     - Оси React API ↔ Figma variant metadata взаимно-однозначны (кроме осей из [figma-integration](../../figma-inspection/references/figma-integration.md) §«Оси Figma без пропса») (или расхождения задокументированы в «Зафиксированных решениях»).
-    - Figma-embed в `docs/index.mdx` работает (ключ для пакета добавлен в `FIGMA_NODES` в `apps/docs/src/lib/figma.ts`).
+    - Figma-embed в `docs/index.mdx` работает (ключ для пакета добавлен в карту Figma пакета).
 13. **Связанные правила** — ссылки на релевантные `.agents/skills/*/references/*.md` и `.agents/skills/*/SKILL.md`. Обязательно: `figma-integration.md`, `figma-to-code.md`, `.agents/skills/figma-inspection/references/layer-scss.md`, `packages/materials/docs/index.mdx`.
 14. **Legacy источники** — пути к распакованному коду / ссылки в соседнем репо, чтобы агент-имплементатор знал, откуда портировать **только логику** (не копировать константы цветов/размеров 1:1).
 

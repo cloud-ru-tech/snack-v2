@@ -29,7 +29,7 @@
 
 5. **Проверить typos.** В Figma встречаются опечатки в именах variant'ов. Отметить в отчёте и предложить комментарий в `constants.ts` рядом со значением: `// Figma variant: <axis>=<typo> (typo, корректное — <fixed>)`.
 
-6. **Предложить запись в `FIGMA_NODES`** в `apps/docs/src/lib/figma.ts`. Для single-component пакета:
+6. **Предложить запись в карте Figma пакета**. Для single-component пакета:
    ```ts
    '<pkg>': { ...SNACK, nodeId: '<node-id>' }
    ```

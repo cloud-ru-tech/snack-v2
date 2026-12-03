@@ -21,7 +21,7 @@
 
 3. **Figma**
    - Если `figmaNodeId` дан — запустить skill [Оси и варианты Figma](../../figma-inspection/references/component-axes.md) → карта axes → `constants.ts`/`types.ts`.
-   - Добавить ключ пакета в `FIGMA_NODES` в `apps/docs/src/lib/figma.ts` (см. [figma-integration.md](../../figma-inspection/references/figma-integration.md)).
+   - Если указан Figma-узел, добавь ключ в карту по префиксу пакета (см. [figma-integration.md](../../figma-inspection/references/figma-integration.md)).
    - Если узла нет / приватный пакет — на meta stories поставить `parameters: { figma: { disable: true } }`, чтобы скрыть Figma-таб в Storybook bottom-panel.
 
 4. **Stories.** Подготовь Playground и VisualMatrix по [component-story-set](../../component-story-set/SKILL.md).

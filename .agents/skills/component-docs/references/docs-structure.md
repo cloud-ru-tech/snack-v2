@@ -255,7 +255,7 @@ packages/<pkg>/demos/examples/
 
 ### `<FigmaEmbed>`
 - Встраивает `embed.figma.com/design/<fileKey>/<fileName>?node-id=<id>&embed-host=ds-docs`.
-- Узлы пакетов живут в `apps/docs/src/lib/figma.ts` в map'е `FIGMA_NODES` по имени пакета — см. [figma-integration.md](../../figma-inspection/references/figma-integration.md).
+- Узлы пакетов живут в карте Figma по имени пакета — см. [figma-integration.md](../../figma-inspection/references/figma-integration.md).
 - Достаются через хелпер `figmaNode(pkg, sub?)`. Пропс называется `node` (тип `FigmaNodeRef | undefined`), **не** `fileKey` / `nodeId` / отдельная константа `FIGMA_<PKG>` (таких нет — все узлы в map'е `FIGMA_NODES`). Использование:
   ```mdx
   <FigmaEmbed node={figmaNode('button')} />
@@ -308,5 +308,5 @@ packages/<pkg>/demos/examples/
 ## Связанные правила
 
 - [reference-package-anatomy.md](../../new-component-package/references/reference-package-anatomy.md) — откуда берутся `demos/`, `docs/`, `README.md`.
-- [figma-integration.md](../../figma-inspection/references/figma-integration.md) — как добавить пакет в `figma.ts`.
+- [figma-integration.md](../../figma-inspection/references/figma-integration.md) — как выбрать карту Figma для пакета.
 - [complexity-tiers.md](../../new-component-package/references/complexity-tiers.md) — какие MDX-файлы нужны для L/XL.

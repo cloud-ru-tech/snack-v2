@@ -20,7 +20,7 @@
 
 - Путь к пакету `packages/<pkg>` и его tier (XS/S/M/L/XL — см. [complexity-tiers.md](../../new-component-package/references/complexity-tiers.md)).
 - Локальный план из [component-planning](../../component-planning/SKILL.md), если он есть. Для ревью MR используй согласованные решения из описания MR.
-- Figma nodeId'ы (master + ключевые variants + mobile, если есть) и ключ `'<pkg>'` в map'е `FIGMA_NODES` в `apps/docs/src/lib/figma.ts` (отдельных констант `FIGMA_<PKG>` нет).
+- Figma nodeId'ы (master + ключевые variants + mobile, если есть) и ключ `'<pkg>'` в карте Figma пакета (отдельных констант `FIGMA_<PKG>` нет).
 - При миграции используй указанный в плане источник прежней реализации, если он доступен.
 
 ## 5 стадий
@@ -58,7 +58,7 @@
 - [ ] Все variant-оси узла → есть в `constants.ts` (`as const`) + тип в `types.ts` (`ValueOf<typeof …>`). См. [component-api-surface.md](../../component-development/references/component-api-surface.md).
 - [ ] Все оси покрыты в `VisualMatrix.stories.tsx` как строки/колонки `StoryTable`. См. [stories-standard.md](../../component-story-set/references/stories-standard.md).
 - [ ] Figma-typos (`iconAfrer`, …) → каноническое имя в `constants.ts` + сноска `// Figma variant: <typo>`.
-- [ ] Ключ `'<pkg>'` добавлен в map `FIGMA_NODES` в `apps/docs/src/lib/figma.ts` (для нескольких публичных компонентов — объект `{ _: <root>, '<sub>': <ref> }`); достаётся хелпером `figmaNode('<pkg>', sub?)`. Отдельных `FIGMA_<PKG>` констант не заводим (см. [figma-integration.md](../../figma-inspection/references/figma-integration.md)).
+- [ ] Ключ `'<pkg>'` добавлен в карту Figma пакета (для нескольких публичных компонентов — объект `{ _: <root>, '<sub>': <ref> }`); достаётся хелпером `figmaNode('<pkg>', sub?)`. Отдельных `FIGMA_<PKG>` констант не заводим (см. [figma-integration.md](../../figma-inspection/references/figma-integration.md)).
 
 Если критических расхождений >3 — остановиться, отправить в [Оси и варианты Figma](../../figma-inspection/references/component-axes.md) или [figma-to-code](../../figma-to-code/SKILL.md), повторить стадию.
 
@@ -114,7 +114,7 @@
 - [ ] `packages/tsconfig.esm.json` + `packages/tsconfig.cjs.json` — `references` на пакет.
 - [ ] `apps/storybook/.storybook/main.ts` — alias `@ds/<pkg>` подхватывается автоматически (`collectDsAliases()` сканирует `packages/*/src/index.ts`). Ручной правки не требуется.
 - [ ] `apps/storybook/package.json` — dep `"@ds/<pkg>": "workspace:*"`.
-- [ ] `apps/docs/src/lib/figma.ts` — ключ `'<pkg>'` в map'е `FIGMA_NODES` (для субкомпонентов — объект `{ _: <root>, '<sub>': <ref> }`), не отдельные `FIGMA_<PKG>` константы.
+- [ ] Карта Figma пакета — ключ `'<pkg>'` в map'е `FIGMA_NODES` (для субкомпонентов — объект `{ _: <root>, '<sub>': <ref> }`), не отдельные `FIGMA_<PKG>` константы.
 - [ ] `packages/<pkg>/package.json` — версии по [packages-deps.md](../../new-component-package/references/packages-deps.md) (consumer-facing — `^`, dev — пин), без `react` / `react-dom` / `@types/react*`, повторяемые deps — через `catalog:` (см. [packages-deps.md](../../new-component-package/references/packages-deps.md)). `@ds/materials` — добавлена, если используется state-layer / material / focused.
 - [ ] Корневой `tsconfig.json` — noEmit-профиль, пакеты не перечисляет; typecheck идёт через `include`.
 

@@ -131,7 +131,7 @@ grep -rnE "on[A-Z][A-Za-z]*\??:\s*\(.*\)\s*=>" packages/$PKG/src --include="*.ts
 
 ```bash
 OLD='<OldNameOrProp>'
-grep -rn "$OLD" packages/$PKG/{src,stories,demos,docs,__test__} apps/docs/src/lib/figma.ts
+grep -rn "$OLD" packages/$PKG/{src,stories,demos,docs,__test__} apps/docs/src/lib/figma*.ts
 ```
 
 Чек-лист мест, где обычно остаётся ссылка (проверь каждое):
@@ -139,7 +139,7 @@ grep -rn "$OLD" packages/$PKG/{src,stories,demos,docs,__test__} apps/docs/src/li
 - `demos/examples/*.tsx` — удалённый пропс в примере (`error={...}` после удаления `error`).
 - `docs/*.mdx` — текст Анатомии, `### <Component>` + `<PropsTable data={…Doc.<Component>}>` (краш билда, см. [docs-structure.md](../../component-docs/references/docs-structure.md)), `figmaNode(pkg, '<sub>')` (молча пустой эмбед при рассинхроне ключа), `storyId='…'` в `<StorybookEmbed>`.
 - `README.md` — перегенерить `pnpm gen:readme` (не править руками).
-- `apps/docs/src/lib/figma.ts` — sub-ключ должен совпадать со строкой в `figmaNode(...)` MDX.
+- Карта Figma пакета — sub-ключ должен совпадать со строкой в `figmaNode(...)` MDX.
 - `stories/testIds.ts` — стейл-строки test-id (`…-drawer__trigger` после rename в popover).
 - `src/constants.ts` — мёртвые ключи в `TEST_IDS` для удалённых слотов.
 - `__test__/**/rendering.spec.ts` — тест на удалённый пропс/слот или селектор по съехавшему `data-test-id`/`aria-*`.

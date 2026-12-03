@@ -49,7 +49,7 @@ DOM-структура компонента практически повтор�
 - [ ] Варианты Figma (`size`, `disabled`, `load`, `checked`) переданы как `data-*` атрибуты на корне; `composition` развёрнут в slot-пропсы
 - [ ] Нет `React.FC` / `React.ReactNode` / `any` / `@ts-ignore`; типы импортируются напрямую из `'react'`
 - [ ] В `packages/<pkg>/package.json` нет `react`/`react-dom`, версии по [packages-deps.md](../../new-component-package/references/packages-deps.md)
-- [ ] Узел компонента добавлен в `FIGMA_NODES` (`apps/docs/src/lib/figma.ts`) — Figma-панель Storybook берёт его оттуда, `parameters.design` в story не нужен
+- [ ] Узел компонента добавлен в карту Figma пакета — Figma-панель Storybook берёт его оттуда, `parameters.design` в story не нужен
 - [ ] `pnpm exec eslint packages/<pkg>` и `pnpm exec stylelint "packages/<pkg>/**/*.scss"` проходят (селективные команды — см. [fast-build-commands.md](../../component-validation/references/fast-build-commands.md))
 
 Реализации миксинов — `packages/materials/src/`.

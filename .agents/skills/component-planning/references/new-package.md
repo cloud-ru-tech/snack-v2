@@ -24,7 +24,7 @@
    - `get_variable_defs` на 1–2 ключевых variant'ах (default + самый «тяжёлый») → таблица токенов (`sn/theme/color/…`, `sn/density/typography/…`, `sn/primitive/dimension/…`).
    - `get_design_context` — raw CSS / структура слоёв (нужно для понимания DOM и slot'ов: иконки, label, counter, описание, тултип…).
    - `get_screenshot` — для визуальной сверки в плане (опционально: вставь ссылку, если pre-render возможен).
-   - Зафиксируй `fileKey` / `nodeId` как ключ в `FIGMA_NODES` для `apps/docs/src/lib/figma.ts`.
+   - Зафиксируй `fileKey` / `nodeId` как ключ в карте Figma пакета.
 
 2. **Декодинг имён слоёв** (см. `.agents/skills/figma-to-code/references/figma-to-code.md`):
    - `stateLayer/<group>/<role>` → `<span className={styles.stateLayer} data-state="..." aria-hidden />` + `m.has-state-layer-as-child(...)`.
@@ -60,7 +60,7 @@
 5. **Структура `src/`** — дерево (по составу публичных компонентов — по `.agents/skills/component-development/references/package-src-structure.md`).
 6. **Stories** — дерево `stories/<Name>/` (Playground + VisualMatrix обязательны; *Test/Polymorphic/Composition по tier'у — см. `.agents/skills/component-story-set/references/stories-standard.md`).
 7. **Тесты** — список spec-файлов в `__test__/<Name>/` по tier'у (см. `.agents/skills/component-e2e-tests/references/e2e-testing-standard.md`).
-8. **Docs** — `docs/index.mdx` (frontmatter + плоские H2 по `apps/docs/src/config/docSections.mjs`), `demos/`, `demos/examples/`, плюс ключ пакета в `FIGMA_NODES` (`apps/docs/src/lib/figma.ts`). Решение про секцию `## Демо` (Canvas) — по правилу из `docs-structure.md`: только для props-driven компонентов без центральных коллбэков и state.
+8. **Docs** — `docs/index.mdx` (frontmatter + плоские H2 по `apps/docs/src/config/docSections.mjs`), `demos/`, `demos/examples/`, плюс ключ пакета в карте Figma пакета. Решение про секцию `## Демо` (Canvas) — по правилу из `docs-structure.md`: только для props-driven компонентов без центральных коллбэков и state.
 9. **Wire-точки** — чеклист: корневой `tsconfig.json::include`, `packages/tsconfig.esm.json` / `.cjs.json::references`, `apps/storybook/package.json::deps`. (Aliases `@ds/<pkg>` для Storybook и docs подхватываются автоматически — Storybook сканирует `packages/*/src/index.ts`, docs читает `package.json`.) Интерактивный `pnpm add-package` обновляет эти точки подключения. См. [создание пакета](../../new-component-package/references/workflow.md#шаги).
 10. **Фазы** — пронумерованные Phase 1…N. **Явно разделяй API/логику и стили**:
     - _Scaffold_ — пакет по [сценарию создания](../../new-component-package/references/workflow.md#шаги) и базовый `src/<Name>.tsx` со всеми пропсами из утверждённого API + JSDoc + dummy DOM.
@@ -81,7 +81,7 @@
     - **Все значения spacing/color/typography/radius в `*.module.scss` — через `base.$sn-*` или `base.composite-var(...)`.** Захардкоженных `px`/`rem`/`#hex`/`rgba()` нет (кроме явно обоснованных в комментарии).
     - Каждый Figma-слой `stateLayer/...` / `material/...` реализован через миксин `@ds/materials`, не через raw CSS.
     - Оси React API ↔ Figma variant metadata взаимно-однозначны (кроме осей из [figma-integration](../../figma-inspection/references/figma-integration.md) §«Оси Figma без пропса») (или расхождения зафиксированы в «Зафиксированных решениях»).
-    - Ключ пакета добавлен в `FIGMA_NODES` (`apps/docs/src/lib/figma.ts`), `<FigmaEmbed node={figmaNode('<pkg>')} />` в `docs/index.mdx` работает.
+    - Ключ пакета добавлен в карту Figma пакета, `<FigmaEmbed node={figmaNode('<pkg>')} />` в `docs/index.mdx` работает.
     - В `package.json` нет `react`/`react-dom`/`@types/react*`, версии по `.agents/skills/new-component-package/references/packages-deps.md` (consumer-facing — `^`, dev — пин).
 13. **Связанные правила** — обязательно сошлись на: `component-api-surface.md`, `package-src-structure.md`, `figma-integration.md`, `figma-to-code.md`, `.agents/skills/figma-inspection/references/layer-scss.md`, `packages/materials/docs/index.mdx`, `complexity-tiers.md`, `stories-standard.md`, `e2e-testing-standard.md`, `docs-structure.md`.
 

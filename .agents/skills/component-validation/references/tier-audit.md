@@ -48,7 +48,7 @@
 6. **Проверить docs**:
    - Все обязательные секции в `index.mdx` (см. [docs-structure.md](../../component-docs/references/docs-structure.md)).
    - `<StorybookEmbed>` и `<FigmaEmbed>` (если tier > XS) присутствуют.
-   - Ключ пакета в `FIGMA_NODES` в `apps/docs/src/lib/figma.ts` (если применимо).
+   - Ключ пакета в [карте Figma пакета](../../figma-inspection/references/figma-integration.md) (если применимо).
 
 7. **Проверить API**:
    - `constants.ts` — `as const` объекты без TypeScript `enum`.
@@ -85,7 +85,7 @@ Markdown-отчёт. Порядок секций фиксированный: с�
 - `<pkg>.dimensions.spec.ts` — удалить; parity по высоте ловится VisualMatrix baseline
 
 ## ❌ Отсутствует
-- Ключ пакета в `FIGMA_NODES` в `apps/docs/src/lib/figma.ts`
+- Ключ пакета в карте Figma пакета
 
 ## ✅ Нарушений по проверенным пунктам нет
 - Проверено: структура `src/` (5 файлов), Playground + VisualMatrix (2 файла), E2E `rendering` / `interaction` / `keyboard` (3 spec'а)

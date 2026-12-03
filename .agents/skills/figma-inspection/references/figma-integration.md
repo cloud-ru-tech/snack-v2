@@ -8,10 +8,22 @@
 
 ## Карта `FIGMA_NODES`
 
-Все узлы централизованы в одной map'е в `apps/docs/src/lib/figma.ts`, ключевание по имени пакета (`packages/<pkg>`):
+Выбирай файл в `apps/docs/src/lib/` по имени пакета из `packages/<pkg>`.
+
+| Пакет | Файл | Карта |
+| --- | --- | --- |
+| `site-*` | `figma-site.ts` | `SITE_FIGMA_NODES` |
+| `ai-*` | `figma-ai.ts` | `AI_FIGMA_NODES` |
+| `uikit-product-*` | `figma-uikit-product.ts` | `UIKIT_PRODUCT_FIGMA_NODES` |
+| `icons` | `figma-icons.ts` | `ICONS_FIGMA_NODES` |
+| Остальные | `figma-snack.ts` | `SNACK_FIGMA_NODES` |
+
+Добавляй ключ пакета и его субкомпоненты в выбранную карту. `figma.ts` объединяет карты при экспорте `FIGMA_NODES`, поэтому запись в профильном файле сразу доступна через `figmaNode(pkg, sub?)`.
+
+Пример записей в карте Snack
 
 ```ts
-export const FIGMA_NODES = {
+export const SNACK_FIGMA_NODES = {
   // single-component package: leaf-узел
   '<pkg>': { ...SNACK, nodeId: '<root-node-id>' },
 
@@ -21,7 +33,7 @@ export const FIGMA_NODES = {
     '<sub-component>': { ...SNACK, nodeId: '<id>' },  // отдельный субкомпонент
     // ...
   },
-} as const satisfies Record<string, NodeOrSub>
+} as const;
 ```
 
 Значение — либо `FigmaNodeRef` (один узел на пакет), либо объект `{ _: <root>, '<sub>': <ref>, ... }` для пакетов с несколькими публичными компонентами. Ключ `_` — узел по умолчанию, когда story title содержит только имя пакета.
@@ -52,7 +64,7 @@ figmaNode('<multi-pkg>', '<sub>')   // sub-узел субкомпонента
 
 Возвращает `FigmaNodeRef | undefined`. `<FigmaEmbed>` корректно обрабатывает `undefined` — рендерит `null`.
 
-Новый компонент → новый ключ в `FIGMA_NODES`. Никаких отдельно объявленных `FIGMA_<NAME>` констант — всё в одной map'е.
+Для нового пакета добавь ключ с его именем.
 
 ## Figma MCP
 
@@ -155,7 +167,7 @@ security add-generic-password -U -a "$USER" -s figma-token -w "<TOKEN>"
 
 1. Взять ссылку на Frame/page компонента.
 2. Получить `fileKey` и `nodeId` из URL (параметр `?node-id=<id>`).
-3. Предложи запись в `FIGMA_NODES` в `apps/docs/src/lib/figma.ts`. Для multi-component пакета — объект с `_` (root) и sub-ключами.
+3. Предложи запись в карте соответствующего пакета. Для multi-component пакета — объект с `_` (root) и sub-ключами.
 4. Вызвать `get_metadata` для узла → построить карту axes.
 5. Если нужны padding/gap/цвета — вызвать `get_variable_defs` и `get_design_context` по тому же `nodeId`.
 6. Укажи расхождения токенов. Если задача включает реализацию, используй [figma-to-code](../../figma-to-code/SKILL.md).
