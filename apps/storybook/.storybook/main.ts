@@ -197,6 +197,7 @@ const config: StorybookConfig = {
     join(__dirname, 'addons/theme-controls/preset.ts'),
     join(__dirname, 'addons/readme/preset.ts'),
     join(__dirname, 'addons/figma/preset.ts'),
+    join(__dirname, 'addons/sidebar-mode/preset.ts'),
     '@storybook/addon-vitest',
   ],
   framework: {
