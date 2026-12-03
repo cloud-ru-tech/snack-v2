@@ -1,0 +1,65 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.content {
+  display: grid;
+  gap: base.$sn-primitive-dimension-40;
+  width: 100%;
+  min-width: 0;
+
+  &[data-vertical] {
+    grid-template-columns: 280px minmax(0, 1fr); // Ширина меню sectionTariffs из Figma; токена нет.
+    gap: base.$sn-primitive-dimension-32;
+  }
+
+  &[data-layout-type='tablet'] {
+    gap: base.$sn-primitive-dimension-32;
+  }
+
+  &[data-layout-type='mobile'] {
+    gap: base.$sn-primitive-dimension-24;
+  }
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-16;
+  min-width: 0;
+}
+
+.tariffs {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-40;
+  min-width: 0;
+
+  &[data-layout-type='tablet'] {
+    gap: base.$sn-primitive-dimension-32;
+  }
+
+  &[data-layout-type='mobile'] {
+    gap: base.$sn-primitive-dimension-24;
+  }
+}
+
+.cards {
+  $spacing: base.$sn-primitive-dimension-4;
+  $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
+
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: calc(#{$spacing} - #{$stroke});
+
+  .tariffs[data-layout-type='desktop'] &,
+  .tariffs[data-layout-type='desktopSmall'] & {
+    // Ширина ряда включает видимые карточки, зазоры и два внешних отступа.
+    max-width: calc(var(--tariff-visible-cards) * (480px + #{$spacing}) + #{$spacing});
+  }
+}
+
+.disclaimer {
+  color: base.$sn-theme-color-available-version-textDisabled;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-regular, 'body', 's');
+}

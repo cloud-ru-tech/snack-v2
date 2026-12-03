@@ -3,6 +3,8 @@ import { defineLocale, defineMessages } from '@ds/locale';
 const SITE_SECTION_MESSAGES = defineMessages({
   'en-GB': {
     showMore: 'Show more',
+    tariffProducts: 'Products',
+    tariffPlans: 'Plans',
     contentTabsLabel: 'Section content',
     catalogCategories: 'Catalog categories',
     benefitsCategories: 'Benefit categories',
@@ -13,6 +15,8 @@ const SITE_SECTION_MESSAGES = defineMessages({
   },
   'ru-RU': {
     showMore: 'Показать еще',
+    tariffProducts: 'Продукты',
+    tariffPlans: 'Тарифы',
     contentTabsLabel: 'Содержимое секции',
     catalogCategories: 'Категории каталога',
     benefitsCategories: 'Категории преимуществ',

@@ -1721,6 +1721,166 @@ export function ContentTabsControlled() {
 - На tablet и mobile вкладки размера `m` образуют горизонтальный ряд. Если вкладки занимают больше доступной ширины, ряд прокручивается. Стрелки влево и вправо перемещают фокус.
 - Ширина кнопки определяется её содержимым.
 
+## SectionTariffs
+
+Адаптивная секция тарифов с управляемым выбором продукта и каруселью карточек.
+
+Секция создаёт карточки выбранного продукта из массива данных. Она отвечает за карточки, раскладку, вкладки и карусель. Запросы, расчёты, аналитика и переходы остаются у потребителя.
+
+### Когда использовать
+
+Для тарифов продукта или сравнения конфигураций нескольких продуктов. Внутренняя CardPredefined собирает карточку CardTariff с промо-тегом, подсказкой и действиями.
+
+### Анатомия
+
+Заголовок, вкладки продуктов, необязательный блок filters, карусель cards и disclaimer. Horizontal размещает вкладки над карточками. Vertical на desktop показывает боковое меню шириной 280 px; на остальных раскладках вкладки остаются горизонтальными. Карточки вертикальной композиции тёмные, как в макете.
+
+### Props
+
+**SectionTariffsProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `cards` | `SectionTariffsCard` | — | Данные карточек выбранного продукта. Для каждого объекта секция создаёт CardPredefined; цены и параметры готовятся снаружи. |
+| `carouselState` | `{ page: number; onChange(page: number): void; }` | — | Управление страницей карусели снаружи. При смене продукта потребитель может сбросить page в 0. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | — |  |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `disclaimer` | `ReactNode` | — | Пояснение под тарифами, а при боковой навигации — под вкладками. |
+| `emptyState` | `ReactNode` | — | Содержимое вместо карусели, если cards пуст. |
+| `filters` | `ReactNode` | — | Элементы над тарифами при горизонтальной навигации, например выбор периода расчёта. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `navigation` | `"horizontal"` \| `"vertical"` | `horizontal` | Расположение вкладок. vertical — боковое меню на desktop; на остальных раскладках используется горизонтальный ряд. |
+| `onTabBarChange` | `((value: string) => void)` | — | Вызывается при выборе продукта. Обновление cards выполняется снаружи. |
+| `tabBarItems` | `VerticalTabsSegmentedItem` | `[]` | Вкладки продуктов с иконками. В боковом меню можно добавить описание и ссылку через link. |
+| `tabBarValue` | `string` | — | Значение выбранного продукта. Карточки этого продукта передаются в cards. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h2` | Тег заголовка. |
+
+##### Related types
+
+**CardPredefinedButton**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data-test-id` | `string \| undefined` | — |  |
+| `disabled` | `boolean \| undefined` | — | Отключена |
+| `label` | `string` | — | Текст основной кнопки. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при нажатии кнопки или ссылки. Переходы и аналитика остаются у потребителя. |
+
+**CardPredefinedPromoTag**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Внешний вид |
+| `label` | `string` | — | Текст промо-тега, например «4 000 бонусных рублей». |
+| `tooltip` | `QuestionTooltipProps` | — | Содержимое подсказки и доступное имя кнопки «?». Без значения подсказка не выводится. |
+
+**CardTariffOption**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `checked` | `boolean` | — | Включена ли опция в выбранную конфигурацию. |
+| `disabled` | `boolean \| undefined` | — | Блокирует переключение опции. |
+| `label` | `string` | — | Подпись флажка, например «Добавить IP-адрес». |
+| `onChange` | `((checked: boolean) => void) \| undefined` | — | Передаёт новое состояние опции при переключении. |
+
+**CardTariffParameter**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | — | Название характеристики, например «Объём RAM». |
+| `value` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Значение характеристики с единицей измерения, если она нужна. |
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionTariffsCard**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `aiButton` | `ButtonFilledAiProps` | — | Кнопка ИИ-помощника под основной. Текст по умолчанию берётся из локали ButtonFilledAi. |
+| `backgroundImage` | `string \| undefined` | — | Адрес декоративной фоновой картинки для promo. Без картинки выводится подложка из макета. |
+| `button` | `CardPredefinedButton` | — | Основная кнопка. Для promo залитая, для остальных вариантов — контурная. С href выводится ссылка. |
+| `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Содержимое после параметров, например пояснение или дополнительные поля. |
+| `className` | `string \| undefined` | — | CSS-класс карточки. Ширина определяется родительским контейнером. |
+| `data-test-id` | `string \| undefined` | — |  |
+| `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Описание продукта или нагрузки. |
+| `id` | `string` | — | Уникальный идентификатор карточки. Сохраняйте его при обновлении цены и опций. |
+| `loading` | `boolean \| undefined` | — | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
+| `oldPrice` | `string \| undefined` | — | Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены. |
+| `option` | `CardTariffOption` | — | Дополнительная опция тарифа. Состояние хранится у потребителя. |
+| `parameters` | `CardTariffParameter` | — | Массив характеристик тарифа в порядке отображения. |
+| `period` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Подпись под ценой, например «в месяц с НДС». |
+| `price` | `string \| undefined` | — | Готовая цена с валютой. Форматирование и расчёты выполняются снаружи. |
+| `promoTag` | `CardPredefinedPromoTag` \| `PromoTagOwnProps` | — | Настройки промо-тега. По умолчанию используется синее декоративное оформление. |
+| `title` | `string \| undefined` | — | Название продукта или текст промопредложения. |
+| `type` | `"basic"` \| `"detailed"` \| `"promo"` | — | Содержимое карточки: basic — описание продукта, detailed — тариф, promo — предложение собрать конфигурацию. |
+
+### Данные и логика
+
+Сохраняйте объекты прежнего TariffPlans в интеграционном слое. Ключи planId, productType, data, planStatus и price с priceHourNds/priceDayNds/priceMonthNds не зависят от UI.
+
+Пример в demos/tariffs разделён на конфигурации configs/ по продуктам, типы types.ts, чистые адаптеры adapters.ts, реестр продуктов products.ts и композицию TariffsDemo.tsx. Это демонстрационные данные. Они не подменяют действующие тарифы frontend и не обращаются к серверу.
+
+Для интеграции передавайте tabBarValue и onTabBarChange, а в cards — массив объектов SectionTariffsCard. У каждого объекта должен быть уникальный id; остальные поля задают содержимое карточки. Секция создаёт CardPredefined внутри, готовые React-элементы в cards не принимаются.
+
+```tsx
+import { SectionTariffs, SectionTariffsCard } from '@ds/site-section';
+
+const cards: SectionTariffsCard[] = [
+  {
+    id: 'compute-small',
+    type: 'detailed',
+    price: '641,23 ₽',
+    period: 'в месяц с НДС',
+    parameters: [{ label: 'Объём RAM', value: '1 ГБ' }],
+    promoTag: {
+      label: '4 000 бонусных рублей',
+      tooltip: { tip: 'Бонусы для тестирования облачных сервисов' },
+    },
+    button: { label: 'Подключить', href: '/console' },
+  },
+];
+
+<SectionTariffs container='new' cards={cards} />;
+```
+
+Варианты карточки: basic — название и описание продукта, detailed — цена и параметры, promo — промопредложение. Для фоновой картинки promo передайте backgroundImage.
+
+Промо-тег задаётся объектом promoTag с текстом label и необязательной подсказкой tooltip. Основная кнопка настраивается через button, кнопка ИИ-помощника — через aiButton. В них можно передать label, href, target, disabled и onClick. С href основная кнопка становится ссылкой. Без объекта соответствующий элемент не выводится. Карточка сама задаёт оформление, размеры и расположение этих элементов; во время loading кнопки недоступны.
+
+При горизонтальной навигации в `filters` можно передать переключатель периода. Период и опции контролируйте снаружи. При обновлении цены или опций сохраняйте `id` карточки. В примере Compute опция «Добавить IP-адрес» обновляет `plan.data.networkIsNeeded` и цену. Обработчик `onConnect(plan)` получает выбранную конфигурацию. Адаптер S3 выводит тип хранилища, объём и квоты PUT/POST. При нулевой цене тарифа `free-tier` он показывает подпись «Free tier» без периода.
+
+#### Лендинг Kubernetes
+
+У промотарифа Kubernetes своя конфигурация. Передайте цену со скидкой в `price`, а прежнюю цену в `oldPrice`. В примере рядом с ценой 297,60 ₽ показаны зачёркнутые 744 ₽. Кнопка «Подключить» открывает форму консультации, в том числе при ошибке загрузки цены.
+
+### Загрузка
+
+`loading` задаётся у отдельной карточки в `cards`. При `true` скелетоны заменяют цену и значения всех параметров, даже если данные уже заполнены. Подписи параметров, период, описание и бонусная метка остаются видимыми. Кнопки и дополнительная опция недоступны до завершения загрузки.
+
+У карточки `type='detailed'` скелетон цены показывается и до получения `price`. Пока значения параметров неизвестны, можно передать их подписи с `value: undefined`. После ответа достаточно обновить данные и установить `loading: false`; запросы и выбор момента загрузки остаются снаружи.
+
+Вкладки необязательны: без `tabBarItems` секция показывает только карточки, переданные через `cards`. В горизонтальном ряду видны названия продуктов. В боковом меню у выбранного продукта дополнительно видны описание и ссылка из `tabBarItems[].link`.
+
+### Адаптивность
+
+Источник раскладки — AdaptiveProvider. Одновременно отображаются 4 карточки на desktop, 3 на desktopSmall, 2 на tablet и 1 на mobile. При боковом меню desktop отображаются 3 карточки. Остальные доступны через карусель. Тема секции наследуется и может быть задана через стандартные background/containerBackground.
+
 ## SectionBenefits
 
 Секция преимуществ с адаптивной сеткой карточек и необязательными вкладками.

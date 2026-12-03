@@ -146,6 +146,213 @@
     },
     "relatedTypes": {}
   },
+  "CardPredefined": {
+    "displayName": "CardPredefined",
+    "propsTypeName": null,
+    "props": {
+      "aiButton": {
+        "type": "Pick<ButtonFilledAiProps, \"data-test-id\" | \"onClick\" | \"label\" | \"disabled\" | \"target\" | \"href\">",
+        "required": false,
+        "description": "Кнопка ИИ-помощника под основной. Текст по умолчанию берётся из локали ButtonFilledAi."
+      },
+      "backgroundImage": {
+        "type": "string",
+        "required": false,
+        "description": "Адрес декоративной фоновой картинки для promo. Без картинки выводится подложка из макета."
+      },
+      "button": {
+        "type": "CardPredefinedButton",
+        "required": false,
+        "description": "Основная кнопка. Для promo залитая, для остальных вариантов — контурная. С href выводится ссылка."
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Содержимое после параметров, например пояснение или дополнительные поля."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс карточки. Ширина определяется родительским контейнером."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Описание продукта или нагрузки."
+      },
+      "loading": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+      },
+      "oldPrice": {
+        "type": "string",
+        "required": false,
+        "description": "Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены."
+      },
+      "option": {
+        "type": "CardTariffOption",
+        "required": false,
+        "description": "Дополнительная опция тарифа. Состояние хранится у потребителя."
+      },
+      "parameters": {
+        "type": "CardTariffParameter[]",
+        "required": false,
+        "description": "Массив характеристик тарифа в порядке отображения."
+      },
+      "period": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Подпись под ценой, например «в месяц с НДС»."
+      },
+      "price": {
+        "type": "string",
+        "required": false,
+        "description": "Готовая цена с валютой. Форматирование и расчёты выполняются снаружи."
+      },
+      "promoTag": {
+        "type": "CardPredefinedPromoTag",
+        "required": false,
+        "description": "Настройки промо-тега. По умолчанию используется синее декоративное оформление."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Название продукта или текст промопредложения."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "description": "Уровень заголовка карточки в секции."
+      },
+      "type": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "basic",
+          "detailed",
+          "promo"
+        ],
+        "description": "Содержимое карточки: basic — описание продукта, detailed — тариф, promo — предложение собрать конфигурацию."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "CardTariff": {
+    "displayName": "CardTariff",
+    "propsTypeName": null,
+    "props": {
+      "backgroundImage": {
+        "type": "string",
+        "required": false,
+        "description": "Адрес декоративной фоновой картинки для promo. Без картинки выводится подложка из макета."
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Содержимое после параметров, например пояснение или дополнительные поля."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс карточки. Ширина определяется родительским контейнером."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Описание продукта или нагрузки."
+      },
+      "footer": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Кнопки и ссылки внизу карточки."
+      },
+      "loading": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+      },
+      "oldPrice": {
+        "type": "string",
+        "required": false,
+        "description": "Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены."
+      },
+      "option": {
+        "type": "CardTariffOption",
+        "required": false,
+        "description": "Дополнительная опция тарифа. Состояние хранится у потребителя."
+      },
+      "parameters": {
+        "type": "CardTariffParameter[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Массив характеристик тарифа в порядке отображения."
+      },
+      "period": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Подпись под ценой, например «в месяц с НДС»."
+      },
+      "price": {
+        "type": "string",
+        "required": false,
+        "description": "Готовая цена с валютой. Форматирование и расчёты выполняются снаружи."
+      },
+      "tag": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Тег над содержимым, например PromoTag с подсказкой о бонусах."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Название продукта или текст промопредложения."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "description": "Уровень заголовка карточки в секции."
+      },
+      "type": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "basic",
+          "detailed",
+          "promo"
+        ],
+        "defaultValue": "basic",
+        "description": "Содержимое карточки: basic — описание продукта, detailed — тариф, promo — предложение собрать конфигурацию."
+      }
+    },
+    "relatedTypes": {}
+  },
   "CatalogAction": {
     "displayName": "CatalogAction",
     "propsTypeName": null,
@@ -1315,6 +1522,15 @@
             "required": false,
             "description": "Вкладка недоступна для выбора."
           },
+          "icon": {
+            "type": "ReactNode | IconComponent | IconImage",
+            "required": false,
+            "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt.",
+            "typeRefs": [
+              "IconImage",
+              "IconSource"
+            ]
+          },
           "label": {
             "type": "string",
             "required": true,
@@ -1567,6 +1783,27 @@
         ],
         "own": false
       },
+      "IconImage": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текстовое описание изображения для скринридера."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес изображения, которое заменяет иконку."
+          }
+        },
+        "own": false
+      },
+      "IconSource": {
+        "kind": "alias",
+        "type": "ReactNode | IconComponent | IconImage",
+        "own": false
+      },
       "SectionBackground": {
         "kind": "interface",
         "props": {
@@ -1734,6 +1971,15 @@
             "type": "boolean | undefined",
             "required": false,
             "description": "Вкладка недоступна для выбора."
+          },
+          "icon": {
+            "type": "ReactNode | IconComponent | IconImage",
+            "required": false,
+            "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt.",
+            "typeRefs": [
+              "IconImage",
+              "IconSource"
+            ]
           },
           "label": {
             "type": "string",
@@ -7187,6 +7433,755 @@
       }
     }
   },
+  "SectionTariffs": {
+    "displayName": "SectionTariffs",
+    "propsTypeName": "SectionTariffsProps",
+    "props": {
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "cards": {
+        "type": "SectionTariffsCard[]",
+        "required": true,
+        "description": "Данные карточек выбранного продукта. Для каждого объекта секция создаёт CardPredefined; цены и параметры готовятся снаружи.",
+        "typeRefs": [
+          "SectionTariffsCard"
+        ]
+      },
+      "carouselState": {
+        "type": "{ page: number; onChange(page: number): void; }",
+        "required": false,
+        "description": "Управление страницей карусели снаружи. При смене продукта потребитель может сбросить page в 0."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
+      "disclaimer": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Пояснение под тарифами, а при боковой навигации — под вкладками."
+      },
+      "emptyState": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Содержимое вместо карусели, если cards пуст."
+      },
+      "filters": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Элементы над тарифами при горизонтальной навигации, например выбор периода расчёта."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "navigation": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "horizontal",
+          "vertical"
+        ],
+        "defaultValue": "horizontal",
+        "description": "Расположение вкладок. vertical — боковое меню на desktop; на остальных раскладках используется горизонтальный ряд."
+      },
+      "onTabBarChange": {
+        "type": "((value: string) => void)",
+        "required": false,
+        "description": "Вызывается при выборе продукта. Обновление cards выполняется снаружи."
+      },
+      "tabBarItems": {
+        "type": "VerticalTabsSegmentedItem[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Вкладки продуктов с иконками. В боковом меню можно добавить описание и ссылку через link.",
+        "typeRefs": [
+          "VerticalTabsSegmentedItem"
+        ]
+      },
+      "tabBarValue": {
+        "type": "string",
+        "required": false,
+        "description": "Значение выбранного продукта. Карточки этого продукта передаются в cards."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "defaultValue": "h2",
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      }
+    },
+    "relatedTypes": {
+      "ButtonFilledAiProps": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "\"neutral\" | \"gradient\" | undefined",
+            "required": false,
+            "values": [
+              "gradient",
+              "neutral"
+            ],
+            "description": "Градиентная заливка или нейтральная с градиентной иконкой. По умолчанию gradient."
+          },
+          "className": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс корневого элемента."
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Запрещает взаимодействие с кнопкой или ссылкой."
+          },
+          "fullWidth": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Растягивает кнопку на ширину родителя."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Ссылка на помощника. Без ссылки используется button."
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст кнопки. По умолчанию «Рассчитать в консоли», для neutral — «Гига»."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Вызывается при нажатии. Аналитика и переходы задаются потребителем."
+          },
+          "size": {
+            "type": "\"s\" | \"m\" | \"l\" | undefined",
+            "required": false,
+            "values": [
+              "l",
+              "m",
+              "s"
+            ],
+            "description": "Размер кнопки. По умолчанию m."
+          },
+          "target": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Например, _blank — в новой вкладке."
+          }
+        },
+        "own": false
+      },
+      "CardPredefinedButton": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключена"
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст основной кнопки."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Вызывается при нажатии кнопки или ссылки. Переходы и аналитика остаются у потребителя."
+          }
+        },
+        "own": true
+      },
+      "CardPredefinedPromoTag": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "Appearance | undefined",
+            "required": false,
+            "values": [
+              "blue",
+              "green",
+              "neutral",
+              "orange",
+              "pink",
+              "primary",
+              "red",
+              "violet",
+              "yellow"
+            ],
+            "description": "Внешний вид",
+            "typeRefs": [
+              "Appearance"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст промо-тега, например «4 000 бонусных рублей»."
+          },
+          "tooltip": {
+            "type": "Pick<QuestionTooltipProps, \"tip\" | \"triggerLabel\"> | undefined",
+            "required": false,
+            "description": "Содержимое подсказки и доступное имя кнопки «?». Без значения подсказка не выводится.",
+            "typeRefs": [
+              "QuestionTooltipProps"
+            ]
+          }
+        },
+        "own": true
+      },
+      "CardTariffOption": {
+        "kind": "interface",
+        "props": {
+          "checked": {
+            "type": "boolean",
+            "required": true,
+            "description": "Включена ли опция в выбранную конфигурацию."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Блокирует переключение опции."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Подпись флажка, например «Добавить IP-адрес»."
+          },
+          "onChange": {
+            "type": "((checked: boolean) => void) | undefined",
+            "required": false,
+            "description": "Передаёт новое состояние опции при переключении."
+          }
+        },
+        "own": true
+      },
+      "CardTariffParameter": {
+        "kind": "interface",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название характеристики, например «Объём RAM»."
+          },
+          "value": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": true,
+            "description": "Значение характеристики с единицей измерения, если она нужна."
+          }
+        },
+        "own": true
+      },
+      "IconImage": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текстовое описание изображения для скринридера."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес изображения, которое заменяет иконку."
+          }
+        },
+        "own": false
+      },
+      "IconSource": {
+        "kind": "alias",
+        "type": "ReactNode | IconComponent | IconImage",
+        "own": false
+      },
+      "PromoTagOwnProps": {
+        "kind": "interface",
+        "props": {
+          "afterContent": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Контент после текста"
+          },
+          "appearance": {
+            "type": "Appearance | undefined",
+            "required": false,
+            "values": [
+              "blue",
+              "green",
+              "neutral",
+              "orange",
+              "pink",
+              "primary",
+              "red",
+              "violet",
+              "yellow"
+            ],
+            "description": "Внешний вид",
+            "typeRefs": [
+              "Appearance"
+            ]
+          },
+          "beforeContent": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Контент перед текстом"
+          },
+          "className": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс"
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст компонента"
+          },
+          "onClick": {
+            "type": "MouseEventHandler<HTMLElement> | undefined",
+            "required": false,
+            "description": "Колбэк для обработки клика на тег"
+          },
+          "roleAppearance": {
+            "type": "RoleAppearance | undefined",
+            "required": false,
+            "values": [
+              "accent",
+              "decor"
+            ],
+            "description": "Роль, в которой применяется `appearance`: акцентная заливка или декоративная",
+            "typeRefs": [
+              "RoleAppearance"
+            ]
+          },
+          "size": {
+            "type": "Size | undefined",
+            "required": false,
+            "values": [
+              "m",
+              "s",
+              "xs"
+            ],
+            "description": "Размер",
+            "typeRefs": [
+              "Size"
+            ]
+          },
+          "truncate": {
+            "type": "PromoTagTruncate | undefined",
+            "required": false,
+            "description": "Сокращает подпись до одной строки при нехватке места",
+            "typeRefs": [
+              "PromoTagTruncate"
+            ]
+          }
+        },
+        "own": false
+      },
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionTariffsCard": {
+        "kind": "interface",
+        "props": {
+          "aiButton": {
+            "type": "Pick<ButtonFilledAiProps, \"data-test-id\" | \"onClick\" | \"label\" | \"disabled\" | \"target\" | \"href\"> | undefined",
+            "required": false,
+            "description": "Кнопка ИИ-помощника под основной. Текст по умолчанию берётся из локали ButtonFilledAi.",
+            "typeRefs": [
+              "ButtonFilledAiProps"
+            ]
+          },
+          "backgroundImage": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес декоративной фоновой картинки для promo. Без картинки выводится подложка из макета."
+          },
+          "button": {
+            "type": "CardPredefinedButton | undefined",
+            "required": false,
+            "description": "Основная кнопка. Для promo залитая, для остальных вариантов — контурная. С href выводится ссылка.",
+            "typeRefs": [
+              "CardPredefinedButton"
+            ]
+          },
+          "children": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Содержимое после параметров, например пояснение или дополнительные поля."
+          },
+          "className": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс карточки. Ширина определяется родительским контейнером."
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "description": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Описание продукта или нагрузки."
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "Уникальный идентификатор карточки. Сохраняйте его при обновлении цены и опций."
+          },
+          "loading": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+          },
+          "oldPrice": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены."
+          },
+          "option": {
+            "type": "CardTariffOption | undefined",
+            "required": false,
+            "description": "Дополнительная опция тарифа. Состояние хранится у потребителя.",
+            "typeRefs": [
+              "CardTariffOption"
+            ]
+          },
+          "parameters": {
+            "type": "CardTariffParameter[] | undefined",
+            "required": false,
+            "description": "Массив характеристик тарифа в порядке отображения.",
+            "typeRefs": [
+              "CardTariffParameter"
+            ]
+          },
+          "period": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Подпись под ценой, например «в месяц с НДС»."
+          },
+          "price": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Готовая цена с валютой. Форматирование и расчёты выполняются снаружи."
+          },
+          "promoTag": {
+            "type": "CardPredefinedPromoTag | undefined",
+            "required": false,
+            "description": "Настройки промо-тега. По умолчанию используется синее декоративное оформление.",
+            "typeRefs": [
+              "CardPredefinedPromoTag",
+              "PromoTagOwnProps"
+            ]
+          },
+          "title": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Название продукта или текст промопредложения."
+          },
+          "type": {
+            "type": "\"promo\" | \"basic\" | \"detailed\" | undefined",
+            "required": false,
+            "values": [
+              "basic",
+              "detailed",
+              "promo"
+            ],
+            "description": "Содержимое карточки: basic — описание продукта, detailed — тариф, promo — предложение собрать конфигурацию."
+          }
+        },
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      },
+      "TabsSegmentedItemLink": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Тестовый id ссылки. По умолчанию — `TEST_IDS.itemLink`."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес. Если задан, ссылка рендерится как `<a>`, иначе как кнопка."
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст ссылки. По умолчанию — «Подробнее» из локали пакета."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика."
+          }
+        },
+        "own": false
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
+          }
+        },
+        "own": false
+      },
+      "VerticalTabsSegmentedItem": {
+        "kind": "interface",
+        "props": {
+          "className": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс вкладки."
+          },
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "description": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Описание под подписью, видно у выбранной вкладки."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Вкладка недоступна для выбора."
+          },
+          "icon": {
+            "type": "ReactNode | IconComponent | IconImage",
+            "required": false,
+            "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt.",
+            "typeRefs": [
+              "IconImage",
+              "IconSource"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст вкладки."
+          },
+          "link": {
+            "type": "TabsSegmentedItemLink | undefined",
+            "required": false,
+            "description": "Ссылка «Подробнее» под описанием, видна у выбранной вкладки.",
+            "typeRefs": [
+              "TabsSegmentedItemLink"
+            ]
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика по вкладке."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Значение вкладки."
+          }
+        },
+        "own": false
+      }
+    }
+  },
   "SectionWrapper": {
     "displayName": "SectionWrapper",
     "propsTypeName": null,
@@ -7262,6 +8257,84 @@
         "type": "string",
         "required": true,
         "description": "Заголовок пункта — отображаемое число."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "TariffParameter": {
+    "displayName": "TariffParameter",
+    "propsTypeName": null,
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true,
+        "description": "Название характеристики, например «Объём RAM»."
+      },
+      "loading": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false"
+      },
+      "value": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Значение характеристики с единицей измерения, если она нужна."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "TariffTitle": {
+    "displayName": "TariffTitle",
+    "propsTypeName": null,
+    "props": {
+      "description": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Описание продукта или нагрузки."
+      },
+      "loading": {
+        "type": "boolean",
+        "required": false,
+        "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+      },
+      "oldPrice": {
+        "type": "string",
+        "required": false,
+        "description": "Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены."
+      },
+      "period": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Подпись под ценой, например «в месяц с НДС»."
+      },
+      "price": {
+        "type": "string",
+        "required": false,
+        "description": "Готовая цена с валютой. Форматирование и расчёты выполняются снаружи."
+      },
+      "showPrice": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "price !== undefined",
+        "description": "Выводит область цены, в том числе до получения её значения."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Название продукта или текст промопредложения."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "description": "Уровень заголовка карточки в секции."
       }
     },
     "relatedTypes": {}

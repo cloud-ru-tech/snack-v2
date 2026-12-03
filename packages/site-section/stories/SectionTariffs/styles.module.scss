@@ -1,0 +1,27 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.fullscreen {
+  width: calc(100% + #{base.$sn-primitive-dimension-32});
+  margin: calc(-1 * #{base.$sn-primitive-dimension-16});
+}
+
+.matrix {
+  width: max-content;
+}
+
+// Ширина desktop-фрейма секции в Figma.
+.desktop {
+  width: 1440px;
+}
+
+.desktopSmall {
+  width: 1024px;
+}
+
+.tablet {
+  width: 768px;
+}
+
+.mobile {
+  width: 360px;
+}

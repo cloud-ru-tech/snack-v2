@@ -1,0 +1,6 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.question[data-size='xs'] {
+  width: base.$sn-primitive-dimension-16;
+  height: base.$sn-primitive-dimension-16;
+}
