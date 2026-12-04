@@ -1,16 +1,14 @@
 import { Counter } from '@ds/counter';
 import { Sun } from '@ds/loader';
 import { TruncateString } from '@ds/truncate-string';
-import { withInnerRefSupport } from '@ds/utils';
+import { getPolymorphicButtonProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
-import { ComponentPropsWithoutRef, ElementType, MouseEvent, ReactElement } from 'react';
+import { ElementType, ReactElement } from 'react';
 
 import { ICON_POSITION } from './constants';
 import styles from './styles.module.scss';
 import { ButtonProps } from './types';
 import { getStateLayer, getVariant } from './utils';
-
-const TARGET_BLANK = '_blank';
 
 export function Button<T extends ElementType = 'button'>({
   className,
@@ -35,32 +33,6 @@ export function Button<T extends ElementType = 'button'>({
   const isDisabled = disabled && !loading;
   const hasTruncate = truncate?.variant !== undefined;
 
-  let spreadProps: Record<string, unknown>;
-  if (Component === 'a') {
-    const { href, target, download, onClick, ...anchorRest } = rest as ComponentPropsWithoutRef<'a'>;
-    spreadProps = {
-      ...anchorRest,
-      href: href ?? '#',
-      target,
-      download,
-      rel: target === TARGET_BLANK ? 'noopener noreferrer' : undefined,
-      onClick: isDisabled
-        ? (e: MouseEvent<HTMLAnchorElement>) => {
-            e.preventDefault();
-          }
-        : onClick,
-    };
-  } else if (Component === 'button') {
-    const { type = 'button', onClick, ...buttonRest } = rest as ComponentPropsWithoutRef<'button'>;
-    spreadProps = {
-      type,
-      disabled: isDisabled,
-      onClick: isDisabled ? undefined : onClick,
-      ...buttonRest,
-    };
-  } else {
-    spreadProps = rest as Record<string, unknown>;
-  }
   // Бейджем счётчик становится там же, где в макете: у iconAfter и у iconOnly.
   // У icon-only лейбла нет, поэтому iconPosition ни на что не влияет и требовать его нельзя.
   const showCounterAsBadge =
@@ -96,9 +68,8 @@ export function Button<T extends ElementType = 'button'>({
       data-min-width={(minWidth && !hasTruncate) || undefined}
       data-truncate={hasTruncate ? truncate.variant : undefined}
       data-counter={counter != null || undefined}
-      aria-disabled={Component === 'a' && isDisabled ? true : undefined}
       aria-busy={loading ?? undefined}
-      {...spreadProps}
+      {...getPolymorphicButtonProps(Component, rest, { disabled, loading })}
     >
       {view === 'outline' && <span data-border-layer aria-hidden />}
       {view !== 'function' && <span className={styles.stateLayer} aria-hidden data-state={getStateLayer(view)} />}

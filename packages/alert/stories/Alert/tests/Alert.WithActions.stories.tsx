@@ -1,6 +1,6 @@
-import { Alert } from '@ds/alert';
+import { Alert, AlertButton } from '@ds/alert';
 import { Meta, StoryObj } from '@storybook/react';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
@@ -42,5 +42,24 @@ export const WithActions: Story = {
       primary: { label: 'Primary', onClick: fn() },
       secondary: { label: 'Secondary', onClick: fn() },
     },
+  },
+};
+
+export const InactiveActions: StoryObj<{ onAction(): void }> = {
+  tags: ['test', 'dev'],
+  args: { onAction: fn() },
+  render: ({ onAction }) => (
+    <>
+      <AlertButton label='Retry' aria-label='Retry' loading onClick={onAction} />
+      <AlertButton as='a' label='Details' href='#details' disabled onClick={onAction} />
+    </>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Retry' }));
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    canvas.getByRole('link', { name: 'Details' }).dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(args.onAction).not.toHaveBeenCalled();
   },
 };

@@ -68,3 +68,35 @@ export const InteractionTest: Story = {
     });
   },
 };
+
+export const Loading: Story = {
+  tags: ['test', 'dev'],
+  args: { loading: true, onOpenChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByTestId(TEST_IDS.option));
+    const trigger = canvas.getByTestId(TEST_IDS.dropdownTrigger);
+    await userEvent.click(trigger);
+    trigger.focus();
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    expect(args.items[0].onClick).not.toHaveBeenCalled();
+    expect(args.onOpenChange).not.toHaveBeenCalled();
+    expect(within(document.body).queryByTestId(ITEM_TEST_IDS.duplicate)).not.toBeInTheDocument();
+  },
+};
+
+export const DisabledSelectedAction: Story = {
+  tags: ['test', 'dev'],
+  args: { items: [{ ...items[0], disabled: true }, items[1]] },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const option = canvas.getByTestId(TEST_IDS.option);
+    await expect(option).toBeDisabled();
+    await userEvent.click(option);
+    expect(args.items[0].onClick).not.toHaveBeenCalled();
+
+    await userEvent.click(canvas.getByTestId(TEST_IDS.dropdownTrigger));
+    await userEvent.click(await within(document.body).findByTestId(ITEM_TEST_IDS.duplicate));
+    await expect(option).toBeEnabled();
+  },
+};

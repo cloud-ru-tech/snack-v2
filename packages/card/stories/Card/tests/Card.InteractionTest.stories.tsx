@@ -2,7 +2,7 @@ import { Button } from '@ds/button';
 import { Card, CardProps, useCardContext } from '@ds/card';
 import { Meta, StoryObj } from '@storybook/react';
 import { ComponentProps, forwardRef, MouseEvent } from 'react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, fn, userEvent, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
@@ -73,6 +73,15 @@ export const InteractionTest: Story = {
 
 type AnchorStoryArgs = CardProps<'a'> & { 'data-test-id'?: string };
 
+async function expectDisabledLink(card: HTMLElement, onClick: AnchorStoryArgs['onClick']) {
+  await expect(card).toHaveAttribute('aria-disabled', 'true');
+  await expect(card).toHaveAttribute('tabindex', '-1');
+  await expect(fireEvent.click(card)).toBe(false);
+  card.focus();
+  await userEvent.keyboard('{Enter}');
+  await expect(onClick).not.toHaveBeenCalled();
+}
+
 export const AsAnchorDisabled: StoryObj<AnchorStoryArgs> = {
   tags: ['test', 'dev'],
   args: {
@@ -87,10 +96,7 @@ export const AsAnchorDisabled: StoryObj<AnchorStoryArgs> = {
     <DemoPage>
       <DemoPanel>
         <DemoTitle>AsAnchorDisabled</DemoTitle>
-        <DemoHint>
-          Card как `&lt;a&gt;` в disabled-state: клик не переходит по href (preventDefault), но onClick всё равно
-          вызывается — решение «глотать или нет» оставляем потребителю.
-        </DemoHint>
+        <DemoHint>При disabled карточка-ссылка блокирует переход и вызов onClick.</DemoHint>
         <DemoActions align='center'>
           <Card {...args}>Disabled link</Card>
         </DemoActions>
@@ -100,32 +106,13 @@ export const AsAnchorDisabled: StoryObj<AnchorStoryArgs> = {
   play: async ({ args, canvasElement, step }) => {
     const card = within(canvasElement).getByTestId(ANCHOR_CARD_TEST_ID);
 
-    await step('anchor renders with aria-disabled and tabindex=-1', async () => {
-      await expect(card).toHaveAttribute('aria-disabled', 'true');
-      await expect(card).toHaveAttribute('tabindex', '-1');
-    });
-
     await step("target='_blank' injects rel='noopener noreferrer'", async () => {
       await expect(card).toHaveAttribute('rel', 'noopener noreferrer');
     });
 
-    await step('click on disabled anchor: preventDefault fired (no navigation), onClick still called', async () => {
-      let defaultPrevented = false;
-      // Слушаем на `document`: делегированный React-обработчик на корневом контейнере
-      // вызовет preventDefault раньше bubble до document. Listener на самой `card`
-      // прочитал бы defaultPrevented до React и увидел false.
-      document.addEventListener(
-        'click',
-        e => {
-          defaultPrevented = e.defaultPrevented;
-        },
-        { once: true },
-      );
-      // pointer-events на disabled-anchor отключены через CSS — обходим проверку,
-      // чтобы прицельно достучаться до onClick-обработчика компонента.
-      await userEvent.click(card, { pointerEventsCheck: 0 });
-      expect(defaultPrevented).toBe(true);
-      expect(args.onClick).toHaveBeenCalledTimes(1);
+    await step('disabled anchor ignores click and Enter', async () => {
+      await expect(card).not.toHaveAttribute('href');
+      await expectDisabledLink(card, args.onClick);
     });
   },
 };
@@ -185,5 +172,13 @@ export const AsCustomLink: StoryObj<CustomLinkStoryArgs> = {
         document.removeEventListener('click', preventNavigation, { capture: true });
       }
     });
+  },
+};
+
+export const AsCustomLinkDisabled: StoryObj<CustomLinkStoryArgs> = {
+  ...AsCustomLink,
+  args: { ...AsCustomLink.args, to: '#profile', disabled: true },
+  play: async ({ args, canvasElement }) => {
+    await expectDisabledLink(within(canvasElement).getByTestId(CUSTOM_LINK_TEST_ID), args.onClick);
   },
 };

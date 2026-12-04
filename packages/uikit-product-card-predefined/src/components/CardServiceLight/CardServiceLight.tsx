@@ -3,26 +3,15 @@ import { useThemeClassnames } from '@ds/theme';
 import { TooltipProps } from '@ds/tooltip';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { useValueControl, withInnerRefSupport } from '@ds/utils';
+import { getLinkElementProps, useValueControl, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import mergeRefs from 'merge-refs';
-import {
-  ComponentPropsWithoutRef,
-  ElementType,
-  KeyboardEventHandler,
-  MouseEvent,
-  MouseEventHandler,
-  ReactElement,
-  useRef,
-  useState,
-} from 'react';
+import { ComponentPropsWithoutRef, ElementType, KeyboardEventHandler, ReactElement, useRef, useState } from 'react';
 
 import { TEST_IDS, VISIBILITY_STRATEGY } from '../../constants';
 import { CardActionsSurface, CardPromoTag, createCardActionsKeyDownHandler } from '../../helperComponents';
 import { CardPromoTagProps, FavoriteProps, VisibilityStrategy } from '../../types';
 import styles from './styles.module.scss';
-
-const TARGET_BLANK = '_blank';
 
 type BaseCardServiceLightProps = {
   /** Иконка сервиса */
@@ -127,21 +116,7 @@ export function CardServiceLight<T extends ElementType = 'button'>({
   });
 
   let polymorphicProps: Record<string, unknown>;
-  if (Component === 'a') {
-    const { href, target, onClick, ...anchorRest } = restWithoutKeyDown as ComponentPropsWithoutRef<'a'>;
-    polymorphicProps = {
-      ...anchorRest,
-      href: href ?? '#',
-      target,
-      rel: target === TARGET_BLANK ? 'noopener noreferrer' : undefined,
-      onClick: disabled
-        ? (e: MouseEvent<HTMLAnchorElement>) => {
-            e.preventDefault();
-            onClick?.(e);
-          }
-        : onClick,
-    };
-  } else if (Component === 'button') {
+  if (Component === 'button') {
     const { type = 'button', onClick, ...buttonRest } = restWithoutKeyDown as ComponentPropsWithoutRef<'button'>;
     polymorphicProps = {
       type,
@@ -150,17 +125,7 @@ export function CardServiceLight<T extends ElementType = 'button'>({
       ...buttonRest,
     };
   } else {
-    // Кастомный компонент (роутерный Link и т.п.) нативный `disabled` не понимает: гасим переход
-    // тем же preventDefault, что и на анкоре — иначе disabled-карточка остаётся кликабельной.
-    const { onClick, ...componentRest } = restWithoutKeyDown as { onClick?: MouseEventHandler<HTMLElement> };
-    polymorphicProps = {
-      ...componentRest,
-      onClick: disabled
-        ? (e: MouseEvent<HTMLElement>) => {
-            e.preventDefault();
-          }
-        : onClick,
-    };
+    polymorphicProps = getLinkElementProps(Component, restWithoutKeyDown, disabled);
   }
 
   return (
@@ -169,8 +134,6 @@ export function CardServiceLight<T extends ElementType = 'button'>({
       className={cn(styles.root, className)}
       data-test-id={dataTestId ?? TEST_IDS.cardServiceLight}
       data-disabled={disabled || undefined}
-      aria-disabled={Component !== 'button' && disabled ? true : undefined}
-      tabIndex={Component !== 'button' && disabled ? -1 : undefined}
       onKeyDown={handleKeyDown}
       data-tooltip-open={isTooltipOpen || undefined}
       {...polymorphicProps}

@@ -41,7 +41,11 @@ test.describe('Card — polymorphism', () => {
       expect(rel).toContain('noreferrer');
     });
 
-    test('disabled anchor uses aria-disabled instead of native disabled', async ({ gotoStory, getByTestId }) => {
+    test('disabling and re-enabling an anchor updates navigation and focus', async ({
+      gotoStory,
+      getByTestId,
+      setStoryArgs,
+    }) => {
       await gotoStory(buildStoryOptions({ as: 'a', href: 'test', disabled: true }));
       const card = getByTestId(CARD_TEST_ID);
       await expect(card).toHaveAttribute('aria-disabled', 'true');
@@ -51,6 +55,11 @@ test.describe('Card — polymorphism', () => {
       expect(hasNativeDisabled).toBe(false);
       // tabIndex=-1 на disabled anchor'е, чтобы клавиатура его не достигала.
       await expect(card).toHaveAttribute('tabindex', '-1');
+
+      await setStoryArgs({ disabled: false });
+      await expect(card).not.toHaveAttribute('aria-disabled');
+      await expect(card).toHaveAttribute('href', 'test');
+      await expect(card).toHaveAttribute('tabindex', '0');
     });
   });
 });

@@ -31,5 +31,17 @@ test.describe('Button — polymorphism', () => {
       const hasNativeDisabled = await button.evaluate(el => el.hasAttribute('disabled'));
       expect(hasNativeDisabled).toBe(false);
     });
+
+    test('restores the link destination after loading finishes', async ({ gotoStory, getByTestId, setStoryArgs }) => {
+      await gotoStory(buildStoryOptions({ as: 'a', href: 'test', loading: true }));
+      const link = getByTestId(TEST_IDS.button.root);
+      await expect(link).toHaveRole('link');
+      await expect(link).toHaveAttribute('aria-disabled', 'true');
+      await expect(link).not.toHaveAttribute('href');
+
+      await setStoryArgs({ loading: false });
+      await expect(link).toHaveAttribute('href', 'test');
+      await expect(link).toBeEnabled();
+    });
   });
 });

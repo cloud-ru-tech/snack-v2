@@ -32,7 +32,12 @@ export function ButtonCombo({
   innerRef,
   ...rest
 }: ButtonComboProps) {
-  const [open, setOpen] = useValueControl<boolean>({ value: openProp, onChange: onOpenChange });
+  const inactive = disabled || loading;
+  const [open, setOpen] = useValueControl<boolean>({
+    value: inactive ? false : openProp,
+    defaultValue: false,
+    onChange: onOpenChange,
+  });
   const [value, setValue] = useValueControl<ItemId>({ value: valueProp, defaultValue, onChange });
 
   const droplistItems = useMemo(
@@ -72,7 +77,7 @@ export function ButtonCombo({
         onClick={activeOption?.onClick}
         className={cn(styles.optionButton, optionClassName)}
         fullWidth={fullWidth}
-        disabled={disabled}
+        disabled={disabled || activeOption?.disabled}
         loading={loading}
         data-test-id={TEST_IDS.option}
       />
@@ -80,7 +85,7 @@ export function ButtonCombo({
       <Droplist
         items={droplistItems}
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={inactive ? undefined : setOpen}
         selection={{ value, defaultValue, mode: 'single', onChange: handleSelectionChange }}
         className={dropdownClassName}
         triggerClassName={styles.trigger}

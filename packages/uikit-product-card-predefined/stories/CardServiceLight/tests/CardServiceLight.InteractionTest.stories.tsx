@@ -1,9 +1,12 @@
 import { PlaceholderSVG } from '@ds/icons/interface/system';
-import { CardServiceLight, VISIBILITY_STRATEGY } from '@ds/uikit-product-card-predefined';
+import { CardNavigation, CardServiceLight, VISIBILITY_STRATEGY } from '@ds/uikit-product-card-predefined';
+import { preventEventDefault } from '@ds/utils';
 import { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, fn, userEvent, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
+
+import { TEST_IDS } from '../../testIds';
 
 const meta: Meta<typeof CardServiceLight> = {
   title: 'Uikit Product/CardPredefined/CardServiceLight/Tests/Interaction',
@@ -53,5 +56,41 @@ export const InteractionTest: Story = {
       await userEvent.keyboard('{ArrowLeft}');
       await expect(card).toHaveFocus();
     });
+  },
+};
+
+export const DisabledLinks: Story = {
+  tags: ['test', 'dev'],
+  play: async ({ mount, step }) => {
+    for (const [Component, testId] of [
+      [CardServiceLight, TEST_IDS.cardServiceLight],
+      [CardNavigation, TEST_IDS.cardNavigation],
+    ] as const) {
+      await step(testId, async () => {
+        const onClick = fn(preventEventDefault);
+        const onClickCapture = fn();
+        const props = { title: 'Сервис', href: '#service', onClick, onClickCapture, 'data-test-id': testId };
+        const canvas = await mount(<Component as='a' {...props} disabled />);
+        const link = canvas.getByTestId(testId);
+        await expect(link).toHaveRole('link');
+        await expect(link).toHaveAttribute('aria-disabled', 'true');
+        await expect(link).toHaveAttribute('tabindex', '-1');
+        await expect(link).not.toHaveAttribute('href');
+        await expect(fireEvent.click(link)).toBe(false);
+        link.focus();
+        await userEvent.keyboard('{Enter}');
+        await expect(onClick).not.toHaveBeenCalled();
+        await expect(onClickCapture).not.toHaveBeenCalled();
+
+        const enabledCanvas = await mount(<Component as='a' {...props} />);
+        const enabledLink = enabledCanvas.getByTestId(testId);
+        await expect(enabledLink).toHaveAttribute('href', props.href);
+        await expect(enabledLink).not.toHaveAttribute('aria-disabled');
+        await userEvent.click(enabledLink);
+        await userEvent.keyboard('{Enter}');
+        await expect(onClick).toHaveBeenCalledTimes(2);
+        await expect(onClickCapture).toHaveBeenCalledTimes(2);
+      });
+    }
   },
 };

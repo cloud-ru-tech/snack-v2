@@ -1,16 +1,14 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { ACRYLIC_LEVEL, BACKGROUND_PREDEFINED_FILL, backgroundPredefinedFillToAcrylic } from '@ds/materials';
 import { Checkbox, SIZE as CHECKBOX_SIZE } from '@ds/toggles';
-import { extractSupportProps, withInnerRefSupport } from '@ds/utils';
+import { extractSupportProps, getLinkElementProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
-import { ComponentPropsWithoutRef, ElementType, MouseEvent, ReactElement } from 'react';
+import { ElementType, ReactElement } from 'react';
 
 import { RADIUS, TEST_IDS, VIEW } from '../../constants';
 import { CardContext } from '../../context';
 import { CardProps } from '../../types';
 import styles from './styles.module.scss';
-
-const TARGET_BLANK = '_blank';
 
 export function Card<T extends ElementType = 'div'>({
   radius = RADIUS.M,
@@ -30,30 +28,11 @@ export function Card<T extends ElementType = 'div'>({
   const Component: ElementType = as ?? 'div';
   const supportProps = extractSupportProps(rest);
   const { appearance, level } = backgroundPredefinedFillToAcrylic(backgroundPredefined);
-  const isAnchor = Component === 'a';
   // Disabled по макету теряет уровень подложки — это уровень материала, а не фон поверх акрила.
   const acrylicLevel = disabled ? ACRYLIC_LEVEL.Default : level;
 
-  let polymorphicProps: Record<string, unknown>;
-  if (isAnchor) {
-    const { href, target, onClick, ...anchorRest } = rest as ComponentPropsWithoutRef<'a'>;
-    polymorphicProps = {
-      ...anchorRest,
-      href: disabled ? undefined : (href ?? '#'),
-      // При удалении href браузер теряет роль ссылки. Сохраняем её для скринридера.
-      role: anchorRest.role ?? (disabled ? 'link' : undefined),
-      target,
-      rel: target === TARGET_BLANK ? 'noopener noreferrer' : undefined,
-      onClick: disabled
-        ? (e: MouseEvent<HTMLAnchorElement>) => {
-            e.preventDefault();
-            onClick?.(e);
-          }
-        : onClick,
-    };
-  } else {
-    polymorphicProps = rest as Record<string, unknown>;
-  }
+  const polymorphicProps =
+    Component === 'a' || typeof Component !== 'string' ? getLinkElementProps(Component, rest, disabled) : rest;
 
   return (
     <CardContext.Provider value={{ radius, disabled }}>
@@ -69,7 +48,6 @@ export function Card<T extends ElementType = 'div'>({
         data-acrylic-appearance={appearance}
         data-acrylic-level={acrylicLevel}
         tabIndex={interactive && !disabled ? 0 : -1}
-        aria-disabled={isAnchor && disabled ? true : undefined}
         {...supportProps}
         {...polymorphicProps}
       >

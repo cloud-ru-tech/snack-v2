@@ -1,15 +1,13 @@
 import { Sun } from '@ds/loader';
-import { withInnerRefSupport } from '@ds/utils';
+import { getPolymorphicButtonProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
-import { ComponentPropsWithoutRef, ElementType, MouseEvent, ReactElement } from 'react';
+import { ElementType, ReactElement } from 'react';
 
 import { BUTTON_SIZE, BUTTON_VARIANT } from '../../constants';
 import { ICON_POSITION } from './constants';
 import styles from './styles.module.scss';
 import { AlertButtonProps } from './types';
 import { getVariant } from './utils';
-
-const TARGET_BLANK = '_blank';
 
 export function AlertButton<T extends ElementType = 'button'>({
   className,
@@ -29,34 +27,6 @@ export function AlertButton<T extends ElementType = 'button'>({
   const variant = getVariant({ label, icon, iconPosition });
   const isDisabled = disabled && !loading;
 
-  let spreadProps: Record<string, unknown>;
-  if (Component === 'a') {
-    const { href, target, download, onClick, ...anchorRest } = rest as ComponentPropsWithoutRef<'a'>;
-    spreadProps = {
-      ...anchorRest,
-      href: href ?? '#',
-      target,
-      download,
-      rel: target === TARGET_BLANK ? 'noopener noreferrer' : undefined,
-      onClick: isDisabled
-        ? (e: MouseEvent<HTMLAnchorElement>) => {
-            e.preventDefault();
-            onClick?.(e);
-          }
-        : onClick,
-    };
-  } else if (Component === 'button') {
-    const { type = 'button', onClick, ...buttonRest } = rest as ComponentPropsWithoutRef<'button'>;
-    spreadProps = {
-      type,
-      disabled: isDisabled,
-      onClick: isDisabled ? undefined : onClick,
-      ...buttonRest,
-    };
-  } else {
-    spreadProps = rest as Record<string, unknown>;
-  }
-
   const iconNode = loading ? <Sun /> : icon;
 
   return (
@@ -69,9 +39,8 @@ export function AlertButton<T extends ElementType = 'button'>({
       data-disabled={isDisabled || undefined}
       data-loading={loading || undefined}
       data-invert-focus-outline-color={invertFocusOutlineColor || undefined}
-      aria-disabled={Component === 'a' && isDisabled ? true : undefined}
       aria-busy={loading ?? undefined}
-      {...spreadProps}
+      {...getPolymorphicButtonProps(Component, rest, { disabled, loading })}
     >
       <span
         className={styles.stateLayer}

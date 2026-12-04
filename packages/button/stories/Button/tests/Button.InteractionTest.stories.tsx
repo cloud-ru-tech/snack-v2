@@ -1,5 +1,6 @@
 import { Button, ButtonProps } from '@ds/button';
 import { Meta, StoryObj } from '@storybook/react';
+import { ComponentPropsWithoutRef, FormEventHandler } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
@@ -32,7 +33,7 @@ export const InteractionTest: Story = {
   args: {
     onClickDisabled: fn(),
   },
-  render: args => (
+  render: ({ onClickDisabled, ...args }) => (
     <DemoPage>
       <DemoPanel>
         <DemoTitle>InteractionTest</DemoTitle>
@@ -43,7 +44,7 @@ export const InteractionTest: Story = {
             {...args}
             label='Disabled'
             disabled
-            onClick={args.onClickDisabled}
+            onClick={onClickDisabled}
             data-test-id={DISABLED_BUTTON_TEST_ID}
           />
         </DemoActions>
@@ -143,5 +144,57 @@ export const DisabledAnchor: StoryObj<AnchorStoryArgs> = {
 
     expect(event.defaultPrevented).toBe(true);
     expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+function CustomLink({ children, ...props }: ComponentPropsWithoutRef<'a'>) {
+  return <a {...props}>{children}</a>;
+}
+
+export const LoadingActions: StoryObj<{
+  loading: boolean;
+  onAction(): void;
+  onFormSubmit: FormEventHandler<HTMLFormElement>;
+}> = {
+  tags: ['test', 'dev'],
+  args: {
+    loading: true,
+    onAction: fn(),
+    onFormSubmit: fn(event => event.preventDefault()),
+  },
+  render: ({ loading, onAction, onFormSubmit }) => (
+    <form onSubmit={onFormSubmit}>
+      <Button
+        type='submit'
+        label='Submit'
+        aria-label='Submit'
+        loading={loading}
+        onClick={onAction}
+        onKeyDown={onAction}
+      />
+      <Button as='a' href='#anchor' label='Anchor' aria-label='Anchor' loading={loading} onClick={onAction} />
+      <Button as={CustomLink} href='#custom' label='Custom' aria-label='Custom' loading={loading} onClick={onAction} />
+    </form>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const submit = canvas.getByRole('button', { name: 'Submit' });
+    await userEvent.click(submit);
+    await expect(submit).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}{Enter} ');
+    expect(args.onAction).not.toHaveBeenCalled();
+    expect(args.onFormSubmit).not.toHaveBeenCalled();
+
+    const links = canvas.getAllByRole('link');
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      const arrow = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true });
+      expect(link.dispatchEvent(arrow)).toBe(true);
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+      link.dispatchEvent(click);
+      expect(click.defaultPrevented).toBe(true);
+      await expect(link).toHaveAttribute('aria-disabled', 'true');
+    }
+    expect(args.onAction).not.toHaveBeenCalled();
   },
 };
