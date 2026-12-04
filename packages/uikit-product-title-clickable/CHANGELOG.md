@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.12 (2026-12-04)
+
+### Bug Fixes
+
+- **PDS-4788:** reduce TitleClickable chevron radius ([33d51e6](https://github.com/cloud-ru-tech/snack-v2/commit/33d51e60965f96f8c8141b5bd20618f58cb24530))
+
 ## 2.0.11 (2026-11-27)
 
 **Note:** Version bump only for package @ds/uikit-product-title-clickable

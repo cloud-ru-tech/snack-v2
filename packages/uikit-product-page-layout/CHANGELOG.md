@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.4.8 (2026-12-04)
+
+**Note:** Version bump only for package @ds/uikit-product-page-layout
+
 ## 2.4.7 (2026-12-03)
 
 **Note:** Version bump only for package @ds/uikit-product-page-layout
