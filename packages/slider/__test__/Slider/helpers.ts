@@ -6,6 +6,7 @@ export { TEST_IDS };
 
 export const SLIDER_STORIES = {
   playground: { name: 'slider', story: 'playground' },
+  diskSize: { name: 'slider-examples-disksize', story: 'disk-size' },
   visualMatrix: { name: 'slider', story: 'visual-matrix' },
   interactionTest: { name: 'slider-tests-interaction', story: 'interaction-test' },
 } as const satisfies Record<string, StoryRef>;

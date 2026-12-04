@@ -10,6 +10,7 @@ import { ReactNode, useCallback, useMemo } from 'react';
 import { THEME_CLASS } from './constants';
 import {
   buildMarksByIndex,
+  constrainMarkLabels,
   createTipHandleRender,
   getSortedMarkValues,
   internalToDomain,
@@ -70,7 +71,11 @@ export function Slider({
   const rcMin = useEqual ? 0 : min;
   const rcMax = useEqual ? lastIndex : max;
   const rcStep = useEqual ? 1 : step;
-  const rcMarks = useEqual && marks ? buildMarksByIndex(markValues, marks) : marks;
+  const rcMarks = useMemo(() => {
+    if (!marks) return undefined;
+    const scaleMarks = useEqual ? buildMarksByIndex(markValues, marks) : marks;
+    return constrainMarkLabels(scaleMarks, rcMin, rcMax, rest.reverse);
+  }, [marks, markValues, useEqual, rcMin, rcMax, rest.reverse]);
 
   const toInternal = useCallback((d: number) => snapToMarkIndex(d, markValues), [markValues]);
 

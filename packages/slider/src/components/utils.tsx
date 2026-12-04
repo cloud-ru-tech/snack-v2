@@ -1,7 +1,7 @@
 import { Tooltip, TRIGGER } from '@ds/tooltip';
 import { DATA_SWIPE_DIRECTIONS_ATTRIBUTE } from '@ds/utils';
 import { SliderProps as RCSliderProps } from 'rc-slider';
-import { cloneElement, HTMLAttributes, ReactElement } from 'react';
+import { cloneElement, CSSProperties, HTMLAttributes, ReactElement, ReactNode } from 'react';
 
 import { TEST_IDS } from './constants';
 import styles from './styles.module.scss';
@@ -64,6 +64,57 @@ export function buildMarksByIndex(
     out[i] = original === undefined ? String(mv) : original;
   });
   return out;
+}
+
+type SliderMarks = NonNullable<RCSliderProps['marks']>;
+
+function spaceToNeighbor(position: number, neighbor: number) {
+  // В промежуток между делениями попадает вся крайняя подпись и только половина внутренней.
+  const weight = position === 0 || position === 100 ? 1 : 0.5;
+  const neighborWeight = neighbor === 0 || neighbor === 100 ? 1 : 0.5;
+  const space = (Math.abs(neighbor - position) * weight) / (weight + neighborWeight);
+  return `max(0px, calc(${space}cqw - var(--mark-gap) / 2))`;
+}
+
+export function constrainMarkLabels(marks: SliderMarks, min = 0, max = 100, reverse = false): SliderMarks {
+  const positions = getSortedMarkValues(marks)
+    .map(value => {
+      const mark = marks[value];
+      const { label, style } =
+        mark && typeof mark === 'object' && ('label' in mark || 'style' in mark)
+          ? mark
+          : { label: mark as ReactNode, style: undefined };
+      const offset = max === min ? 0 : ((value - min) / (max - min)) * 100;
+      return { value, label, style, position: reverse ? 100 - offset : offset };
+    })
+    .filter(({ label }) => label || typeof label === 'number');
+
+  if (reverse) positions.reverse();
+
+  const result: SliderMarks = {};
+  positions.forEach(({ value, label, style, position }, index) => {
+    const previous = positions[index - 1];
+    const next = positions[index + 1];
+    result[value] = {
+      style: {
+        left: `${position}%`,
+        right: 'auto',
+        transform: 'translateX(var(--mark-shift))',
+        '--mark-left': previous ? spaceToNeighbor(position, previous.position) : `${position}cqw`,
+        '--mark-right': next ? spaceToNeighbor(position, next.position) : `${100 - position}cqw`,
+        ...style,
+      } as CSSProperties,
+      label: (
+        <span
+          className={styles.markLabel}
+          title={typeof label === 'string' || typeof label === 'number' ? String(label) : undefined}
+        >
+          {label}
+        </span>
+      ),
+    };
+  });
+  return result;
 }
 
 export function mapDomainValueToEqualInternal(

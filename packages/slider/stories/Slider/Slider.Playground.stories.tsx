@@ -1,4 +1,4 @@
-import { Slider } from '@ds/slider';
+import { Slider, SliderProps } from '@ds/slider';
 import { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
 
@@ -7,7 +7,9 @@ import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storyboo
 import styles from './styles.module.scss';
 import { TEST_IDS } from './testIds';
 
-const meta: Meta<typeof Slider> = {
+type PlaygroundProps = SliderProps & { showMarks: boolean };
+
+const meta: Meta<PlaygroundProps> = {
   title: 'Components/Slider',
   component: Slider,
   parameters: { layout: 'fullscreen' },
@@ -17,6 +19,8 @@ const meta: Meta<typeof Slider> = {
     step: 1,
     defaultValue: 40,
     handleTip: false,
+    showMarks: false,
+    marks: { 0: '0', 10: '10', 40: '40', 100: '100' },
     marksEqualSpacing: false,
     disabled: false,
     reverse: false,
@@ -27,7 +31,10 @@ const meta: Meta<typeof Slider> = {
     max: { control: 'number', description: 'Максимальное значение' },
     step: { control: 'number', description: 'Шаг' },
     handleTip: { control: 'boolean', description: 'Показывать tooltip со значением на ручке' },
+    showMarks: { name: '[Stories]: showMarks', control: 'boolean' },
+    marks: { control: 'object', if: { arg: 'showMarks' } },
     marksEqualSpacing: {
+      if: { arg: 'showMarks' },
       control: 'boolean',
       description: 'Равномерное распределение меток при нелинейных значениях',
     },
@@ -38,18 +45,18 @@ const meta: Meta<typeof Slider> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof Slider>;
+type Story = StoryObj<PlaygroundProps>;
 
 export const Playground: Story = {
   tags: ['dev', 'test'],
-  render: args => (
+  render: ({ showMarks, marks, ...args }) => (
     <DemoPage>
       <DemoPanel width='wide'>
         <DemoTitle>Playground</DemoTitle>
         <DemoHint>Ползунок для выбора значения из диапазона.</DemoHint>
         <DemoActions block>
           <div className={styles.item}>
-            <Slider {...args} />
+            <Slider {...args} marks={showMarks ? marks : undefined} />
           </div>
         </DemoActions>
       </DemoPanel>

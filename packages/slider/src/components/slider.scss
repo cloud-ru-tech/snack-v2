@@ -57,8 +57,6 @@ $scale-height: sl.$sn-slider-anatomy-size-container-scaleWrapper-height;
   cursor: grab;
 
   position: absolute;
-  /* stylelint-disable-next-line declaration-property-value-allowed-list */
-  z-index: 0 !important;
 
   width: $handle-size;
   height: $handle-size;
@@ -127,6 +125,8 @@ $scale-height: sl.$sn-slider-anatomy-size-container-scaleWrapper-height;
 }
 
 .#{$theme-class}.rc-slider .rc-slider-mark {
+  --mark-gap: #{$scale-gap};
+
   position: absolute;
   top: calc($track-line-height + $scale-gap + $scale-step-height);
   left: 0;
@@ -139,11 +139,16 @@ $scale-height: sl.$sn-slider-anatomy-size-container-scaleWrapper-height;
 .#{$theme-class}.rc-slider .rc-slider-mark-text {
   @include base.composite-var(base.$base-styles, 'sn', 'regular', 'body', 's');
 
+  --mark-shift: clamp(calc(0px - var(--mark-left)), -50%, calc(var(--mark-right) - 100%));
+
   cursor: pointer;
 
   position: absolute;
 
   display: inline-block;
+
+  width: max-content;
+  max-width: calc(var(--mark-left) + var(--mark-right));
 
   color: base.$sn-theme-color-available-version-textTertiary;
   text-align: center;
@@ -156,33 +161,12 @@ $scale-height: sl.$sn-slider-anatomy-size-container-scaleWrapper-height;
 
     position: absolute;
     top: calc(0px - (#{$scale-step-height}));
-    left: 50%;
-    transform: translateX(-50%);
+    left: calc(0px - var(--mark-shift));
+    transform: translateX(var(--mark-shift));
 
     height: sl.$sn-slider-anatomy-size-scaleStep-maxHeight;
 
     background-color: base.$sn-theme-color-neutral-decor;
-  }
-}
-
-.#{$theme-class}.rc-slider .rc-slider-mark-text:nth-child(1) {
-  /* stylelint-disable-next-line declaration-no-important */
-  transform: none !important;
-
-  &::before {
-    left: 0;
-    transform: none;
-  }
-}
-
-.#{$theme-class}.rc-slider .rc-slider-mark-text:last-child {
-  /* stylelint-disable-next-line declaration-no-important */
-  transform: translateX(-100%) !important;
-
-  &::before {
-    right: 0;
-    left: auto;
-    transform: none;
   }
 }
 
@@ -236,23 +220,7 @@ $scale-height: sl.$sn-slider-anatomy-size-container-scaleWrapper-height;
   height: calc($track-line-height + $scale-gap + $scale-height);
 }
 
-.#{$theme-class}.rc-slider.reverse .rc-slider-mark-text:nth-child(1) {
-  /* stylelint-disable-next-line declaration-no-important */
-  transform: none !important;
-
-  &::before {
-    right: 0;
-    left: auto;
-    transform: none;
-  }
-}
-
-.#{$theme-class}.rc-slider.reverse .rc-slider-mark-text:last-child {
-  /* stylelint-disable-next-line declaration-no-important */
-  transform: translateX(100%) !important;
-
-  &::before {
-    left: 0;
-    transform: none;
-  }
+.#{$theme-class}.rc-slider.reverse .rc-slider-handle {
+  // При min = max rc-slider не задаёт допустимую координату ручки.
+  right: 0;
 }
