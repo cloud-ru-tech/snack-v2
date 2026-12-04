@@ -1,9 +1,10 @@
+import { AiPager } from '@ds/ai-pager';
 import { Button } from '@ds/button';
+import { CloseSVG } from '@ds/icons/interface/product';
 import { ChevronDownSVG } from '@ds/icons/interface/system';
-import { TruncateString } from '@ds/truncate-string';
 import { isString, useLayoutEffect, useUncontrolledProp } from '@ds/utils';
 import cn from 'classnames';
-import { CSSProperties, MouseEvent, ReactElement, ReactNode, useCallback, useId, useRef, useState } from 'react';
+import { CSSProperties, MouseEvent, ReactElement, useCallback, useId, useRef, useState } from 'react';
 
 import {
   APPEARANCE,
@@ -12,42 +13,25 @@ import {
   TEST_IDS,
   TITLE_MAX_LINES,
 } from './constants';
+import { TruncateIfString } from './helperComponents/TruncateIfString';
 import { aiFieldRequestLocale } from './locale';
 import styles from './styles.module.scss';
 import { AiFieldRequestProps } from './types';
+import { isEllipsisOverflow } from './utils/isEllipsisOverflow';
 import { resolveCollapsedContentMetrics } from './utils/resolveCollapsedContentMetrics';
-
-function isEllipsisOverflow(element: HTMLElement | null): boolean {
-  if (!element) {
-    return false;
-  }
-
-  return element.offsetHeight < element.scrollHeight || element.offsetWidth < element.scrollWidth;
-}
-
-function renderTitle(title: ReactNode): ReactNode {
-  if (isString(title)) {
-    return <TruncateString text={title} maxLines={TITLE_MAX_LINES} hideTooltip />;
-  }
-
-  return title;
-}
-
-function renderContent(content: ReactNode, open: boolean, collapsedMaxLines: number): ReactNode {
-  if (open || !isString(content)) {
-    return content;
-  }
-
-  return <TruncateString text={content} maxLines={collapsedMaxLines} hideTooltip />;
-}
+import { syncClippedControls } from './utils/syncClippedControls';
 
 export function AiFieldRequest({
   title,
+  icon,
+  pager,
+  onClose,
   content,
   hint,
   appearance = APPEARANCE.Primary,
   open: openProp,
   onOpenChange,
+  showMore,
   maxHeight = COLLAPSED_CONTENT_MAX_HEIGHT_PX,
   primaryAction,
   secondaryAction,
@@ -61,11 +45,13 @@ export function AiFieldRequest({
   const titleId = useId();
   const contentId = useId();
   const contentRef = useRef<HTMLDivElement>(null);
-  const hasContent = content != null && content !== '';
+  const hasContent = content != null && typeof content !== 'boolean' && content !== '';
   const contentIsString = isString(content);
   const [canExpand, setCanExpand] = useState(false);
-  const [collapsedMaxHeightPx, setCollapsedMaxHeightPx] = useState(maxHeight);
-  const [collapsedMaxLines, setCollapsedMaxLines] = useState(COLLAPSED_CONTENT_DEFAULT_MAX_LINES);
+  const [collapsedText, setCollapsedText] = useState({
+    maxHeightPx: maxHeight,
+    maxLines: COLLAPSED_CONTENT_DEFAULT_MAX_LINES,
+  });
 
   const measureOverflow = useCallback(() => {
     const node = contentRef.current;
@@ -74,9 +60,12 @@ export function AiFieldRequest({
       return;
     }
 
-    const { maxHeightPx, maxLines } = resolveCollapsedContentMetrics(node, maxHeight);
-    setCollapsedMaxHeightPx(current => (current === maxHeightPx ? current : maxHeightPx));
-    setCollapsedMaxLines(current => (current === maxLines ? current : maxLines));
+    if (contentIsString) {
+      const metrics = resolveCollapsedContentMetrics(node, maxHeight);
+      setCollapsedText(current =>
+        current.maxHeightPx === metrics.maxHeightPx && current.maxLines === metrics.maxLines ? current : metrics,
+      );
+    }
 
     // В раскрытом состоянии переполнения нет по определению — вердикт свёрнутого состояния
     // не трогаем, иначе кнопка «Скрыть» на кадр пропадёт при сворачивании и уронит фокус.
@@ -85,49 +74,62 @@ export function AiFieldRequest({
     }
 
     setCanExpand(
-      contentIsString
-        ? isEllipsisOverflow(node.firstElementChild as HTMLElement | null)
-        : node.scrollHeight > node.clientHeight + 1,
+      node.scrollHeight > node.clientHeight + 1 || (contentIsString && isEllipsisOverflow(node.firstElementChild)),
     );
   }, [contentIsString, open, maxHeight]);
 
   useLayoutEffect(() => {
+    const node = contentRef.current;
+    const collapsedSlot = open || contentIsString ? null : node;
+    const managedControls = new Set<HTMLElement>();
     let cancelled = false;
 
-    const run = () => {
-      if (!cancelled) {
-        measureOverflow();
+    const syncContentLayout = () => {
+      if (cancelled) {
+        return;
+      }
+
+      measureOverflow();
+
+      if (collapsedSlot) {
+        syncClippedControls(collapsedSlot, managedControls);
       }
     };
 
-    run();
+    syncContentLayout();
 
     const fontsReady = typeof document !== 'undefined' ? document.fonts?.ready : undefined;
     if (fontsReady) {
-      fontsReady.then(run).catch(() => undefined);
+      fontsReady.then(syncContentLayout).catch(() => undefined);
     }
 
-    const node = contentRef.current;
-    if (!node || typeof ResizeObserver === 'undefined') {
-      return () => {
-        cancelled = true;
-      };
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(syncContentLayout);
+    if (node && resizeObserver) {
+      resizeObserver.observe(node);
+      for (const child of node.children) {
+        resizeObserver.observe(child);
+      }
     }
 
-    const observer = new ResizeObserver(run);
-    observer.observe(node);
-    const truncateRoot = node.firstElementChild;
-    if (truncateRoot instanceof HTMLElement) {
-      observer.observe(truncateRoot);
+    const contentObserver =
+      collapsedSlot && typeof MutationObserver !== 'undefined' ? new MutationObserver(syncContentLayout) : null;
+    if (collapsedSlot && contentObserver) {
+      contentObserver.observe(collapsedSlot, { childList: true, subtree: true });
     }
 
     return () => {
       cancelled = true;
-      observer.disconnect();
+      resizeObserver?.disconnect();
+      contentObserver?.disconnect();
+      for (const control of managedControls) {
+        control.inert = false;
+      }
     };
   }, [measureOverflow, content, contentIsString, open]);
 
-  const showExpandControl = open || canExpand;
+  const expandOverride = contentIsString ? undefined : showMore;
+  const hasExpandControl = hasContent && expandOverride !== false;
+  const showExpandControl = expandOverride ?? (open || canExpand);
   const primaryAppearance = appearance === APPEARANCE.Destructive ? 'critical' : 'primary';
 
   const handleToggleOpen = () => {
@@ -150,7 +152,9 @@ export function AiFieldRequest({
     secondaryAction.onClick?.(event);
   };
 
-  const contentStyle: CSSProperties | undefined = open ? undefined : { maxHeight: `${collapsedMaxHeightPx}px` };
+  const contentStyle: CSSProperties | undefined = open
+    ? undefined
+    : { maxHeight: contentIsString ? collapsedText.maxHeightPx : maxHeight };
 
   return (
     <div
@@ -163,34 +167,54 @@ export function AiFieldRequest({
     >
       <div className={styles.card} role='region' aria-labelledby={titleId} data-test-id={TEST_IDS.card}>
         <div className={styles.headline}>
+          {icon != null && icon !== false && icon !== '' && (
+            <span className={styles.icon} aria-hidden>
+              {icon}
+            </span>
+          )}
           <div className={styles.labelContainer}>
             <div
               id={titleId}
               className={cn(styles.title, !isString(title) && styles.titleClamp)}
               data-test-id={TEST_IDS.title}
             >
-              {renderTitle(title)}
+              <TruncateIfString maxLines={TITLE_MAX_LINES}>{title}</TruncateIfString>
             </div>
+          </div>
+          {pager && <AiPager {...pager} />}
+          {onClose && (
+            <Button
+              view='simple'
+              appearance='neutral'
+              size='s'
+              icon={<CloseSVG />}
+              className={styles.close}
+              aria-label={t('close')}
+              data-test-id={TEST_IDS.close}
+              onClick={onClose}
+            />
+          )}
+        </div>
+
+        <div className={styles.body}>
+          <div
+            ref={contentRef}
+            id={contentId}
+            className={styles.content}
+            style={contentStyle}
+            data-open={open || undefined}
+            data-test-id={TEST_IDS.content}
+          >
+            <TruncateIfString maxLines={open ? undefined : collapsedText.maxLines}>{content}</TruncateIfString>
           </div>
         </div>
 
-        <div
-          ref={contentRef}
-          id={contentId}
-          className={styles.content}
-          style={contentStyle}
-          data-open={open || undefined}
-          data-test-id={TEST_IDS.content}
-        >
-          {renderContent(content, open, collapsedMaxLines)}
-        </div>
-
         <div className={styles.footer}>
-          {hasContent ? (
+          {hasExpandControl && (
             <Button
               view='function'
               appearance='primary'
-              size='s'
+              size='m'
               label={open ? t('showLess') : t('showMore')}
               icon={<ChevronDownSVG className={styles.expandIcon} data-open={open || undefined} />}
               iconPosition='after'
@@ -203,13 +227,13 @@ export function AiFieldRequest({
               tabIndex={showExpandControl ? 0 : -1}
               onClick={handleToggleOpen}
             />
-          ) : null}
+          )}
 
           <div className={styles.actions}>
             <Button
               view='outline'
               appearance='neutral'
-              size='s'
+              size='m'
               label={secondaryAction.label}
               disabled={primaryActionLoading}
               data-test-id={TEST_IDS.secondaryAction}
@@ -218,7 +242,7 @@ export function AiFieldRequest({
             <Button
               view='filled'
               appearance={primaryAppearance}
-              size='s'
+              size='m'
               label={primaryAction.label}
               loading={primaryActionLoading}
               data-test-id={TEST_IDS.primaryAction}
@@ -228,7 +252,7 @@ export function AiFieldRequest({
         </div>
       </div>
 
-      {hint != null && hint !== '' ? (
+      {hint != null && hint !== false && hint !== '' ? (
         <div className={styles.hint} data-test-id={TEST_IDS.hint}>
           {hint}
         </div>

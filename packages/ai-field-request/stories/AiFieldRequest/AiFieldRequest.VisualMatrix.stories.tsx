@@ -1,9 +1,11 @@
 import { AiFieldRequest, APPEARANCE } from '@ds/ai-field-request';
+import { PlaceholderSVG } from '@ds/icons/interface/system';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement, useState } from 'react';
 
 import { StoryTable } from '#storybook/components';
 
+import { CONTENT_TEXT, LONG_CONTENT, QUESTION_PAGER_ACTIONS } from './fixtures';
 import styles from './stories.module.scss';
 import { TEST_IDS } from './testIds';
 
@@ -17,14 +19,20 @@ export default meta;
 type Story = StoryObj<typeof AiFieldRequest>;
 
 const SHORT_CONTENT = 'Диски будут удалены вместе с машиной.';
-const LONG_CONTENT =
-  'Виртуальная машина будет остановлена и удалена вместе с дисками. Дополнительное описание действия занимает несколько строк и используется для проверки раскрытия длинного текста в свёрнутом и развёрнутом состояниях. Ещё один абзац с нейтральным содержимым без привязки к предметной области. Третий абзац нужен, чтобы содержимое переполняло предел по высоте и на широком экране: тогда кнопка «Показать» появляется в любой ширине карточки, а не только в узкой.';
-
 const baseProps = {
   title: 'Удалить виртуальную машину?',
   primaryAction: { label: 'Подтвердить' },
   secondaryAction: { label: 'Отмена' },
   hint: 'Подсказка под панелью',
+} as const;
+
+const masterProps = {
+  title: 'Action [object type]',
+  icon: <PlaceholderSVG />,
+  content: <span>{CONTENT_TEXT}</span>,
+  hint: 'Disclaimer',
+  primaryAction: { label: 'Label text' },
+  secondaryAction: { label: 'Label text' },
 } as const;
 
 type CellProps = Parameters<typeof AiFieldRequest>[0] & { testId: string };
@@ -35,6 +43,21 @@ function Cell({ open: initialOpen = false, testId, ...props }: CellProps): React
 
   return (
     <AiFieldRequest {...props} open={open} onOpenChange={setOpen} className={styles.matrixCell} data-test-id={testId} />
+  );
+}
+
+function MasterCell({ open, showMore, testId }: Pick<CellProps, 'open' | 'showMore' | 'testId'>) {
+  const [currentItem, setCurrentItem] = useState(2);
+
+  return (
+    <Cell
+      {...masterProps}
+      open={open}
+      testId={testId}
+      showMore={showMore}
+      onClose={() => undefined}
+      pager={{ ...QUESTION_PAGER_ACTIONS, currentItem, itemsCount: 3, onChange: setCurrentItem }}
+    />
   );
 }
 
@@ -51,7 +74,7 @@ export const VisualMatrix: Story = {
         className={styles.matrixSection}
         sectionTitle='Appearance × Expanded'
         firstColumnHeader='Appearance'
-        columnHeaders={['Collapsed', 'Expanded', 'Loading']}
+        columnHeaders={['Collapsed', 'Expanded']}
         rows={Object.values(APPEARANCE).map(appearance => ({
           variantLabel: appearance,
           cells: [
@@ -60,6 +83,17 @@ export const VisualMatrix: Story = {
               { ...baseProps, appearance, content: LONG_CONTENT, open: true },
               `${TEST_IDS.root}-${appearance}-expanded`,
             ),
+          ],
+        }))}
+      />
+      <StoryTable
+        className={styles.matrixSection}
+        sectionTitle='Loading'
+        firstColumnHeader='Appearance'
+        columnHeaders={['Loading']}
+        rows={Object.values(APPEARANCE).map(appearance => ({
+          variantLabel: appearance,
+          cells: [
             renderCell(
               {
                 ...baseProps,
@@ -74,15 +108,44 @@ export const VisualMatrix: Story = {
       />
       <StoryTable
         className={styles.matrixSection}
+        sectionTitle='Master'
+        firstColumnHeader='showMore'
+        columnHeaders={['Collapsed', 'Expanded']}
+        rows={[
+          {
+            variantLabel: 'true',
+            cells: [
+              <MasterCell key='collapsed' showMore testId={`${TEST_IDS.root}-master-collapsed`} />,
+              <MasterCell key='expanded' open showMore testId={`${TEST_IDS.root}-master-expanded`} />,
+            ],
+          },
+          {
+            variantLabel: 'false',
+            cells: [
+              <MasterCell
+                key='collapsed'
+                showMore={false}
+                testId={`${TEST_IDS.root}-master-collapsed-without-toggle`}
+              />,
+              <MasterCell
+                key='expanded'
+                open
+                showMore={false}
+                testId={`${TEST_IDS.root}-master-expanded-without-toggle`}
+              />,
+            ],
+          },
+        ]}
+      />
+      <StoryTable
+        className={styles.matrixSection}
         sectionTitle='Collapsed maxHeight'
         firstColumnHeader='maxHeight'
         columnHeaders={['Collapsed']}
         rows={[
           {
-            variantLabel: '88',
-            cells: [
-              renderCell({ ...baseProps, content: LONG_CONTENT, maxHeight: 88 }, `${TEST_IDS.root}-max-height-88`),
-            ],
+            variantLabel: '120',
+            cells: [renderCell({ ...baseProps, content: LONG_CONTENT }, `${TEST_IDS.root}-max-height-120`)],
           },
           {
             variantLabel: '44',

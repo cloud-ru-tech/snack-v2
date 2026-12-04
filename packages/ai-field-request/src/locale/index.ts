@@ -4,10 +4,12 @@ const AI_FIELD_REQUEST_MESSAGES = defineMessages({
   'en-GB': {
     showMore: 'Show',
     showLess: 'Hide',
+    close: 'Close',
   },
   'ru-RU': {
     showMore: 'Показать',
     showLess: 'Скрыть',
+    close: 'Закрыть',
   },
 });
 

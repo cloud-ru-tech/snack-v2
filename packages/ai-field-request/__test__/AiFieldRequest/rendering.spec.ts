@@ -22,6 +22,49 @@ test.describe('AiFieldRequest — rendering', () => {
     await expect(getByTestId(TEST_IDS.expand)).toHaveAttribute('aria-hidden', 'true');
   });
 
+  test('omits the disclaimer and its gap when the slot is omitted', async ({ gotoStory, getByTestId }) => {
+    await gotoStory(buildStoryOptions({ showDisclaimer: false }));
+
+    const root = getByTestId(TEST_IDS.root);
+    await expect(root).toBeVisible();
+    await expect(getByTestId(TEST_IDS.hint)).toHaveCount(0);
+    const cardHeight = await getByTestId(TEST_IDS.card).evaluate(card => card.getBoundingClientRect().height);
+    expect(await root.evaluate(el => el.getBoundingClientRect().height)).toBeCloseTo(cardHeight);
+  });
+
+  test('showMore forces disclosure for a short JSX slot', async ({ gotoStory, getByTestId }) => {
+    await gotoStory(buildStoryOptions({ content: 'Короткое описание', showMore: true }));
+
+    const expand = getByTestId(TEST_IDS.expand);
+    await expect(expand).toBeVisible();
+    await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('showMore can hide disclosure without closing the JSX slot', async ({ gotoStory, getByTestId }) => {
+    await gotoStory(buildStoryOptions({ open: true, showMore: false }));
+
+    await expect(getByTestId(TEST_IDS.root)).toHaveAttribute('data-open', 'true');
+    await expect(getByTestId(TEST_IDS.expand)).toHaveCount(0);
+  });
+
+  test('overflowing text still gets automatic disclosure', async ({ gotoStory, getByTestId }) => {
+    await gotoStory(buildStoryOptions({ showMore: false }, AI_FIELD_REQUEST_STORIES.loading));
+
+    await expect(getByTestId(TEST_IDS.expand)).toBeVisible();
+  });
+
+  test('disclosure requires rendered content and accepts zero', async ({ gotoStory, getByTestId }) => {
+    await gotoStory(buildStoryOptions({ content: false, showMore: true }));
+
+    await expect(getByTestId(TEST_IDS.root)).toBeVisible();
+    await expect(getByTestId(TEST_IDS.expand)).toHaveCount(0);
+
+    await gotoStory(buildStoryOptions({ content: 0, showMore: true }));
+
+    await expect(getByTestId(TEST_IDS.content)).toHaveText('0');
+    await expect(getByTestId(TEST_IDS.expand)).toBeVisible();
+  });
+
   test('loading sets data-loading', async ({ gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions(undefined, AI_FIELD_REQUEST_STORIES.loading));
     await expect(getByTestId(TEST_IDS.root)).toHaveAttribute('data-loading', 'true');
@@ -54,5 +97,6 @@ test.describe('AiFieldRequest — rendering', () => {
     }
 
     expect(rootBox.height).toBeLessThanOrEqual(parentBox.height + 1);
+    expect(await getByTestId(TEST_IDS.content).evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
   });
 });

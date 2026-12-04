@@ -1,18 +1,8 @@
 import { StorybookUrlOptions, StoryRef } from '#playwright-tooling/utils';
 
-import { TEST_IDS as COMPONENT_TEST_IDS } from '../../src/constants';
+import { TEST_IDS } from '../../stories/AiFieldRequest/testIds';
 
-export const TEST_IDS = {
-  root: COMPONENT_TEST_IDS.root,
-  title: COMPONENT_TEST_IDS.title,
-  content: COMPONENT_TEST_IDS.content,
-  expand: COMPONENT_TEST_IDS.expand,
-  primaryAction: COMPONENT_TEST_IDS.primaryAction,
-  secondaryAction: COMPONENT_TEST_IDS.secondaryAction,
-  hint: COMPONENT_TEST_IDS.hint,
-  card: COMPONENT_TEST_IDS.card,
-  constrainedParent: 'ai-field-request-constrained-parent',
-} as const;
+export { TEST_IDS };
 
 export const AI_FIELD_REQUEST_STORIES = {
   playground: { name: 'aifieldrequest', story: 'playground' },
@@ -22,6 +12,7 @@ export const AI_FIELD_REQUEST_STORIES = {
   loading: { name: 'aifieldrequest-tests-interaction', story: 'loading' },
   controlledOpen: { name: 'aifieldrequest-tests-interaction', story: 'controlled-open' },
   constrainedHeight: { name: 'aifieldrequest-tests-interaction', story: 'constrained-height' },
+  questionnaire: { name: 'aifieldrequest-examples-questionnaire', story: 'questionnaire' },
 } as const satisfies Record<string, StoryRef>;
 
 export type AiFieldRequestStoryProps = Record<string, unknown>;

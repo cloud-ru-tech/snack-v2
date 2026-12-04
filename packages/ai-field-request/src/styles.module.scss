@@ -1,16 +1,21 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 
+// Предельные ширины из FR-9.6.
+$min-width: 320px;
+$card-max-width: 720px;
+$actions-min-width: 300px;
+
 .root {
   display: flex;
   flex-direction: column;
-  gap: base.$sn-primitive-dimension-8;
+  gap: base.$sn-primitive-dimension-4;
   align-items: center;
 
   box-sizing: border-box;
   width: 100%;
+  min-width: $min-width;
   min-height: 0;
   max-height: 100%;
-  padding: base.$sn-primitive-dimension-8;
 }
 
 .card {
@@ -21,6 +26,7 @@
 
   box-sizing: border-box;
   width: 100%;
+  max-width: $card-max-width;
   min-height: 0;
   max-height: 100%;
   border: base.$sn-primitive-strokeWeight-strokeRegular solid base.$sn-theme-color-available-borderColor;
@@ -32,14 +38,35 @@
 .headline {
   display: flex;
   flex-shrink: 0;
-  gap: base.$sn-primitive-dimension-8;
-  align-items: flex-start;
+  gap: base.$sn-primitive-dimension-4;
+  align-items: center;
 
   box-sizing: border-box;
   padding: base.$sn-primitive-dimension-8;
 
   box-shadow: inset 0 calc(-1 * #{base.$sn-primitive-strokeWeight-strokeRegular}) 0 0
     base.$sn-theme-color-available-borderColor;
+}
+
+.icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+
+  width: base.$sn-density-icon-xs;
+  height: base.$sn-density-icon-xs;
+
+  color: base.$sn-theme-color-available-version-textTertiary;
+
+  > svg {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+.close {
+  flex-shrink: 0;
 }
 
 .labelContainer {
@@ -62,21 +89,32 @@
   overflow-wrap: break-word;
 }
 
-.content {
-  overflow: hidden;
+.body {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   flex-direction: column;
-  gap: base.$sn-primitive-dimension-8;
 
   box-sizing: border-box;
   min-height: 0;
-  padding: base.$sn-primitive-dimension-4 base.$sn-primitive-dimension-8;
+  padding: base.$sn-primitive-dimension-8;
+}
+
+.content {
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-4;
+
+  min-height: 0;
 
   color: base.$sn-theme-color-available-version-textSecondary;
   overflow-wrap: break-word;
 
   @include base.composite-var(base.$base-styles, 'sn', 'regular', 'body', 'm');
+
+  > * {
+    flex-shrink: 0;
+  }
 
   &[data-open] {
     overflow: auto;
@@ -123,20 +161,22 @@
 
 .actions {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 0 $actions-min-width;
   flex-wrap: wrap;
-  gap: base.$sn-primitive-dimension-4;
+  gap: base.$sn-primitive-dimension-8;
   align-items: center;
   justify-content: flex-end;
+
+  min-width: min(100%, $actions-min-width);
 }
 
 .hint {
   width: 100%;
-  max-width: 100%;
+  max-width: $card-max-width;
 
-  @include base.composite-var(base.$base-styles, 'sn', 'thin', 'label', 's');
+  @include base.composite-var(base.$base-styles, 'sn', 'regular', 'body', 's');
 
-  color: base.$sn-theme-color-available-version-textSecondary;
+  color: base.$sn-theme-color-available-version-textTertiary;
   text-align: center;
   overflow-wrap: anywhere;
 }

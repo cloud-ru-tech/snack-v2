@@ -36,11 +36,21 @@
         "required": false,
         "description": "Подпись под карточкой. Не рендерится, если не задана."
       },
+      "icon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Декоративная иконка перед заголовком."
+      },
       "maxHeight": {
         "type": "number",
         "required": false,
-        "defaultValue": "88",
-        "description": "Максимальная высота свёрнутого содержимого в px. По умолчанию `88`.\nСлот принимает любой ReactNode, поэтому предел задаётся высотой, а не числом строк.\nДля строкового `content` высота округляется вниз до целого числа строк, чтобы не резать глифы;\nдля любого другого содержимого это обычный предел по высоте."
+        "defaultValue": "120",
+        "description": "Максимальная высота свёрнутого слота без внешних отступов в px. По умолчанию `120`.\nСлот принимает любой ReactNode, поэтому предел задаётся высотой, а не числом строк.\nДля строкового `content` высота округляется вниз до целого числа строк, чтобы не резать глифы;\nдля любого другого содержимого это обычный предел по высоте."
+      },
+      "onClose": {
+        "type": "((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)",
+        "required": false,
+        "description": "Нажатие кнопки закрытия. Кнопка появляется, когда передан обработчик."
       },
       "onOpenChange": {
         "type": "((open: boolean) => void)",
@@ -51,6 +61,14 @@
         "type": "boolean",
         "required": false,
         "description": "Controlled — раскрыто содержимое. Без `open` компонент uncontrolled, стартует свёрнутым."
+      },
+      "pager": {
+        "type": "AiFieldRequestPager",
+        "required": false,
+        "description": "Навигация между вопросами. Номер и содержимое текущего вопроса обновляет потребитель.",
+        "typeRefs": [
+          "AiFieldRequestPager"
+        ]
       },
       "primaryAction": {
         "type": "AiFieldRequestPrimaryAction",
@@ -68,6 +86,11 @@
         "typeRefs": [
           "AiFieldRequestAction"
         ]
+      },
+      "showMore": {
+        "type": "boolean",
+        "required": false,
+        "description": "Видимость кнопки раскрытия для нетекстового содержимого.\nБез значения видимость определяется автоматически. Строковый контент всегда использует автозамер."
       },
       "title": {
         "type": "ReactNode",
@@ -88,6 +111,43 @@
             "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
             "required": false,
             "description": "Клик по кнопке."
+          }
+        },
+        "own": true
+      },
+      "AiFieldRequestPager": {
+        "kind": "interface",
+        "props": {
+          "currentItem": {
+            "type": "number",
+            "required": true,
+            "description": "Текущий элемент, начиная с 1. Значение хранит и обновляет потребитель."
+          },
+          "itemsCount": {
+            "type": "number",
+            "required": true,
+            "description": "Количество элементов. Целое число не меньше 1."
+          },
+          "nextAction": {
+            "type": "AiPagerAction | undefined",
+            "required": false,
+            "description": "Настройки кнопки перехода вперёд.",
+            "typeRefs": [
+              "AiPagerAction"
+            ]
+          },
+          "onChange": {
+            "type": "(currentItem: number) => void",
+            "required": true,
+            "description": "Вызывается с номером соседнего элемента при нажатии доступной стрелки."
+          },
+          "previousAction": {
+            "type": "AiPagerAction | undefined",
+            "required": false,
+            "description": "Настройки кнопки перехода назад.",
+            "typeRefs": [
+              "AiPagerAction"
+            ]
           }
         },
         "own": true
@@ -113,6 +173,32 @@
         },
         "own": true
       },
+      "AiPagerAction": {
+        "kind": "interface",
+        "props": {
+          "aria-label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Доступное имя кнопки. По умолчанию — локализованное направление перехода."
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Дополнительно блокирует переход независимо от текущего номера."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
+            "required": false,
+            "description": "Сообщает о нажатии доступной стрелки после onChange."
+          },
+          "tooltip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Подсказка при наведении и фокусе. Без значения подсказки нет."
+          }
+        },
+        "own": false
+      },
       "Appearance": {
         "kind": "union",
         "values": [
@@ -122,5 +208,16 @@
         "own": true
       }
     }
+  },
+  "TruncateIfString": {
+    "displayName": "TruncateIfString",
+    "propsTypeName": null,
+    "props": {
+      "maxLines": {
+        "type": "number",
+        "required": false
+      }
+    },
+    "relatedTypes": {}
   }
 }

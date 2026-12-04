@@ -1,16 +1,26 @@
 import { AiFieldRequest, AiFieldRequestProps, APPEARANCE } from '@ds/ai-field-request';
+import { PlaceholderSVG } from '@ds/icons/interface/system';
 import { Meta, StoryObj } from '@storybook/react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { useArgs } from 'storybook/preview-api';
+import { expect, fn, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
+import { LONG_CONTENT, QUESTION_PAGER_ACTIONS } from './fixtures';
 import styles from './stories.module.scss';
 import { TEST_IDS } from './testIds';
 
-const LONG_CONTENT =
-  'Виртуальная машина будет остановлена и удалена вместе с дисками. Дополнительное описание действия занимает несколько строк и используется для проверки раскрытия длинного текста в свёрнутом и развёрнутом состояниях. Ещё один абзац с нейтральным содержимым без привязки к предметной области. Третий абзац нужен, чтобы содержимое переполняло предел по высоте и на широком экране: тогда кнопка «Показать» появляется в любой ширине карточки, а не только в узкой.';
+const QUESTION_COUNT = 3;
 
-const meta: Meta<typeof AiFieldRequest> = {
+type PlaygroundArgs = AiFieldRequestProps & {
+  showIcon: boolean;
+  showClose: boolean;
+  showPagination: boolean;
+  showDisclaimer: boolean;
+  currentItem: number;
+};
+
+const meta: Meta<PlaygroundArgs> = {
   title: 'Ai/AiFieldRequest',
   component: AiFieldRequest,
   parameters: { layout: 'fullscreen' },
@@ -19,16 +29,24 @@ const meta: Meta<typeof AiFieldRequest> = {
     content: LONG_CONTENT,
     hint: 'Подсказка под панелью',
     appearance: APPEARANCE.Primary,
-    maxHeight: 88,
+    maxHeight: 120,
+    open: false,
+    showMore: true,
+    showIcon: false,
+    showClose: false,
+    showPagination: false,
+    showDisclaimer: true,
+    currentItem: 2,
     primaryAction: { label: 'Подтвердить', onClick: fn() },
     secondaryAction: { label: 'Отмена', onClick: fn() },
+    onClose: fn(),
     onOpenChange: fn(),
     'data-test-id': TEST_IDS.root,
   },
   argTypes: {
     title: { control: 'text' },
     content: { control: 'text' },
-    hint: { control: 'text' },
+    hint: { control: 'text', if: { arg: 'showDisclaimer', eq: true } },
     primaryAction: { control: 'object' },
     secondaryAction: { control: 'object' },
     appearance: {
@@ -36,41 +54,78 @@ const meta: Meta<typeof AiFieldRequest> = {
       options: Object.values(APPEARANCE),
     },
     maxHeight: {
-      control: { type: 'number', min: 44, step: 22 },
+      control: { type: 'number', min: 20, step: 20 },
     },
-    open: { table: { disable: true } },
+    showMore: { control: 'boolean' },
+    open: { control: 'boolean' },
+    showIcon: { control: 'boolean' },
+    showClose: { control: 'boolean' },
+    showPagination: { control: 'boolean' },
+    showDisclaimer: { control: 'boolean' },
+    currentItem: {
+      control: { type: 'number', min: 1, max: QUESTION_COUNT, step: 1 },
+      if: { arg: 'showPagination', eq: true },
+    },
     onOpenChange: { table: { disable: true } },
+    onClose: { table: { disable: true } },
+    icon: { table: { disable: true } },
+    pager: { table: { disable: true } },
   },
-  render: (args: AiFieldRequestProps) => (
-    <DemoPage>
-      <DemoPanel>
-        <DemoTitle>Playground</DemoTitle>
-        <DemoHint>Панель Field Request: заголовок, контент, раскрытие и кнопки действий.</DemoHint>
-        <DemoActions align='start'>
-          <AiFieldRequest {...args} className={styles.root} />
-        </DemoActions>
-      </DemoPanel>
-    </DemoPage>
-  ),
+  render: function Render({
+    content,
+    hint,
+    showIcon,
+    showClose,
+    showPagination,
+    showDisclaimer,
+    currentItem,
+    ...args
+  }) {
+    const [, updateArgs] = useArgs<PlaygroundArgs>();
+    const handleOpenChange = (open: boolean) => {
+      updateArgs({ open });
+      args.onOpenChange?.(open);
+    };
+
+    const pager = showPagination
+      ? {
+          ...QUESTION_PAGER_ACTIONS,
+          currentItem,
+          itemsCount: QUESTION_COUNT,
+          onChange: (nextItem: number) => updateArgs({ currentItem: nextItem }),
+        }
+      : undefined;
+
+    return (
+      <DemoPage>
+        <DemoPanel>
+          <DemoTitle>Playground</DemoTitle>
+          <DemoHint>Панель Field Request: заголовок, контент, раскрытие и кнопки действий.</DemoHint>
+          <DemoActions align='start'>
+            <AiFieldRequest
+              {...args}
+              content={typeof content === 'string' && content !== '' ? <span>{content}</span> : content}
+              hint={showDisclaimer && hint}
+              icon={showIcon ? <PlaceholderSVG /> : undefined}
+              onClose={showClose ? args.onClose : undefined}
+              pager={pager}
+              onOpenChange={handleOpenChange}
+              className={styles.root}
+            />
+          </DemoActions>
+        </DemoPanel>
+      </DemoPage>
+    );
+  },
 };
 
 export default meta;
-type Story = StoryObj<typeof AiFieldRequest>;
+type Story = StoryObj<PlaygroundArgs>;
 
 export const Playground: Story = {
   tags: ['dev', 'test'],
 
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByTestId(TEST_IDS.root)).toBeVisible();
-    await expect(canvas.getByTestId(TEST_IDS.title)).toHaveTextContent('Удалить виртуальную машину?');
-    await userEvent.click(await canvas.findByTestId(TEST_IDS.expand));
-    await expect(canvas.getByTestId(TEST_IDS.root)).toHaveAttribute('data-open', 'true');
-    expect(args.onOpenChange).toHaveBeenCalledTimes(1);
-    expect(args.onOpenChange).toHaveBeenLastCalledWith(true);
-    await userEvent.click(canvas.getByTestId(TEST_IDS.primaryAction));
-    expect(args.primaryAction.onClick).toHaveBeenCalledTimes(1);
-    await userEvent.click(canvas.getByTestId(TEST_IDS.secondaryAction));
-    expect(args.secondaryAction.onClick).toHaveBeenCalledTimes(1);
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByTestId(TEST_IDS.root)).toBeVisible();
   },
 };

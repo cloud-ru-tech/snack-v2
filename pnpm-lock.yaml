@@ -1082,6 +1082,9 @@ importers:
 
   packages/ai-field-request:
     dependencies:
+      '@ds/ai-pager':
+        specifier: workspace:^
+        version: link:../ai-pager
       '@ds/button':
         specifier: workspace:^
         version: link:../button

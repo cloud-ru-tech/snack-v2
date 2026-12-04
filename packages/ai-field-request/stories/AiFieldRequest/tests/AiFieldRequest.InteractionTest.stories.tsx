@@ -1,15 +1,13 @@
 import { AiFieldRequest, APPEARANCE } from '@ds/ai-field-request';
 import { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { DemoActions, DemoPage, DemoPanel } from '#storybook/components';
 
+import { LONG_CONTENT } from '../fixtures';
 import styles from '../stories.module.scss';
 import { TEST_IDS } from '../testIds';
-
-const LONG_CONTENT =
-  'Виртуальная машина будет остановлена и удалена вместе с дисками. Дополнительное описание действия занимает несколько строк и используется для проверки раскрытия длинного текста в свёрнутом и развёрнутом состояниях. Ещё один абзац с нейтральным содержимым без привязки к предметной области. Третий абзац нужен, чтобы содержимое переполняло предел по высоте и на широком экране: тогда кнопка «Показать» появляется в любой ширине карточки, а не только в узкой.';
 
 const meta: Meta<typeof AiFieldRequest> = {
   title: 'Ai/AiFieldRequest/Tests/Interaction',
@@ -26,6 +24,7 @@ type Story = StoryObj<typeof AiFieldRequest>;
 
 export const InteractionTest: Story = {
   tags: ['test', 'dev'],
+  args: { onClose: fn(), onOpenChange: fn() },
   render: args => (
     <DemoPage>
       <DemoPanel>
@@ -48,17 +47,24 @@ export const InteractionTest: Story = {
     const root = canvas.getByTestId(TEST_IDS.root);
     await expect(root).toBeVisible();
 
+    await canvasElement.ownerDocument.fonts.ready;
     const expand = await canvas.findByTestId(TEST_IDS.expand);
+    await waitFor(() => expect(expand).toBeVisible());
     await userEvent.click(expand);
     await expect(root).toHaveAttribute('data-open', 'true');
+    expect(args.onOpenChange).toHaveBeenCalledTimes(1);
+    expect(args.onOpenChange).toHaveBeenLastCalledWith(true);
     await userEvent.click(expand);
     await expect(root).not.toHaveAttribute('data-open');
+    expect(args.onOpenChange).toHaveBeenLastCalledWith(false);
     await expect(expand).toHaveFocus();
 
     await userEvent.click(canvas.getByTestId(TEST_IDS.primaryAction));
     expect(args.primaryAction.onClick).toHaveBeenCalledTimes(1);
     await userEvent.click(canvas.getByTestId(TEST_IDS.secondaryAction));
     expect(args.secondaryAction.onClick).toHaveBeenCalledTimes(1);
+    await userEvent.click(canvas.getByTestId(TEST_IDS.close));
+    expect(args.onClose).toHaveBeenCalledTimes(1);
   },
 };
 
@@ -93,7 +99,10 @@ export const ControlledOpen: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const root = canvas.getByTestId(TEST_IDS.root);
-    await userEvent.click(await canvas.findByTestId(TEST_IDS.expand));
+    await canvasElement.ownerDocument.fonts.ready;
+    const expand = await canvas.findByTestId(TEST_IDS.expand);
+    await waitFor(() => expect(expand).toBeVisible());
+    await userEvent.click(expand);
     await expect(root).toHaveAttribute('data-open', 'true');
   },
 };

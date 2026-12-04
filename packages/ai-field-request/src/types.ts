@@ -1,3 +1,4 @@
+import { AiPagerProps } from '@ds/ai-pager';
 import { ValueOf, WithSupportProps } from '@ds/utils';
 import { ComponentPropsWithoutRef, MouseEvent, ReactNode } from 'react';
 
@@ -20,9 +21,20 @@ export type AiFieldRequestPrimaryAction = AiFieldRequestAction & {
   loading?: boolean;
 };
 
+export type AiFieldRequestPager = Pick<
+  AiPagerProps,
+  'currentItem' | 'itemsCount' | 'onChange' | 'previousAction' | 'nextAction'
+>;
+
 export type AiFieldRequestOwnProps = {
   /** Заголовок панели. Максимум две строки с обрезкой. Обязательный пропс. */
   title: ReactNode;
+  /** Декоративная иконка перед заголовком. */
+  icon?: ReactNode;
+  /** Навигация между вопросами. Номер и содержимое текущего вопроса обновляет потребитель. */
+  pager?: AiFieldRequestPager;
+  /** Нажатие кнопки закрытия. Кнопка появляется, когда передан обработчик. */
+  onClose?(event: MouseEvent<HTMLButtonElement>): void;
   /** Слот тела панели (текст, форма, опросник). */
   content?: ReactNode;
   /** Подпись под карточкой. Не рендерится, если не задана. */
@@ -34,7 +46,12 @@ export type AiFieldRequestOwnProps = {
   /** Колбэк смены раскрытия. */
   onOpenChange?(open: boolean): void;
   /**
-   * Максимальная высота свёрнутого содержимого в px. По умолчанию `88`.
+   * Видимость кнопки раскрытия для нетекстового содержимого.
+   * Без значения видимость определяется автоматически. Строковый контент всегда использует автозамер.
+   */
+  showMore?: boolean;
+  /**
+   * Максимальная высота свёрнутого слота без внешних отступов в px. По умолчанию `120`.
    * Слот принимает любой ReactNode, поэтому предел задаётся высотой, а не числом строк.
    * Для строкового `content` высота округляется вниз до целого числа строк, чтобы не резать глифы;
    * для любого другого содержимого это обычный предел по высоте.

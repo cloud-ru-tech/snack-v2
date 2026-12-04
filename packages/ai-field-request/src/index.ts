@@ -4,6 +4,7 @@ export * from './locale';
 export type {
   AiFieldRequestAction,
   AiFieldRequestOwnProps,
+  AiFieldRequestPager,
   AiFieldRequestPrimaryAction,
   AiFieldRequestProps,
   Appearance,

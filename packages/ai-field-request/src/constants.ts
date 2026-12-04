@@ -3,9 +3,9 @@ export const APPEARANCE = {
   Destructive: 'destructive',
 } as const;
 
-export const COLLAPSED_CONTENT_MAX_HEIGHT_PX = 88;
+export const COLLAPSED_CONTENT_MAX_HEIGHT_PX = 120;
 
-export const COLLAPSED_CONTENT_DEFAULT_MAX_LINES = 4;
+export const COLLAPSED_CONTENT_DEFAULT_MAX_LINES = 6;
 
 export const TITLE_MAX_LINES = 2;
 
@@ -13,6 +13,7 @@ export const TEST_IDS = {
   root: 'ai-field-request',
   card: 'ai-field-request__card',
   title: 'ai-field-request__title',
+  close: 'ai-field-request__close',
   content: 'ai-field-request__content',
   expand: 'ai-field-request__expand',
   secondaryAction: 'ai-field-request__secondary-action',

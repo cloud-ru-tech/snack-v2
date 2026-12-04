@@ -1,3 +1,5 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
 .root {
   width: 100%;
   max-width: 720px;
@@ -18,10 +20,73 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 720px;
-  height: 300px;
+  height: 160px;
 }
 
 .constrainedRoot {
   height: 100%;
   min-height: 0;
+}
+
+.questionnairePage {
+  padding-inline: 0;
+  background-color: base.$sn-theme-color-neutral-background1Level;
+}
+
+.questionnairePanel {
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.questionnaire {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-4;
+}
+
+.questionnaireHint {
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.questionOption {
+  display: flex;
+  gap: base.$sn-primitive-dimension-8;
+  align-items: flex-start;
+
+  padding: base.$sn-primitive-dimension-8;
+  border-radius: base.$sn-density-radius-2xs;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  background-color: base.$sn-theme-color-neutral-background2Level;
+}
+
+.questionControl {
+  display: flex;
+  flex: 0 0 auto;
+  padding-top: base.$sn-primitive-dimension-4;
+}
+
+.questionIcon {
+  max-width: base.$sn-density-icon-xs;
+  max-height: base.$sn-density-icon-xs;
+  color: base.$sn-theme-color-neutral-text;
+}
+
+.questionText,
+.questionTextAnswer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.questionText {
+  padding-block: base.$sn-primitive-dimension-2;
+}
+
+.questionTextAnswer {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-4;
 }
