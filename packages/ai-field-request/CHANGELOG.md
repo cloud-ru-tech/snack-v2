@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.5 (2026-12-04)
+
+### Bug Fixes
+
+- **AIX-632:** update AiFieldRequest for questionnaires ([2b89116](https://github.com/cloud-ru-tech/snack-v2/commit/2b891165c888ff1df558daea83f89469c3d0f1e2))
+
 ## 1.0.4 (2026-12-02)
 
 **Note:** Version bump only for package @ds/ai-field-request
