@@ -2661,6 +2661,19 @@
       "CopyLineProps": {
         "kind": "interface",
         "props": {
+          "buttonSize": {
+            "type": "Size | undefined",
+            "required": false,
+            "values": [
+              "l",
+              "m",
+              "s"
+            ],
+            "description": "Размер встроенной кнопки копирования. По умолчанию s.",
+            "typeRefs": [
+              "Size"
+            ]
+          },
           "className": {
             "type": "string | undefined",
             "required": false,
@@ -2698,6 +2711,15 @@
             "description": "Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number."
           }
         },
+        "own": false
+      },
+      "Size": {
+        "kind": "union",
+        "values": [
+          "l",
+          "m",
+          "s"
+        ],
         "own": false
       }
     }

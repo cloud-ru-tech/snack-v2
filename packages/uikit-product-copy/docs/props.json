@@ -63,6 +63,20 @@
     "displayName": "CopyLine",
     "propsTypeName": "CopyLineProps",
     "props": {
+      "buttonSize": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "l",
+          "m",
+          "s"
+        ],
+        "defaultValue": "s",
+        "description": "Размер встроенной кнопки копирования. По умолчанию s.",
+        "typeRefs": [
+          "Size"
+        ]
+      },
       "className": {
         "type": "string",
         "required": false,
@@ -109,6 +123,15 @@
           "never"
         ],
         "own": true
+      },
+      "Size": {
+        "kind": "union",
+        "values": [
+          "l",
+          "m",
+          "s"
+        ],
+        "own": false
       }
     }
   }

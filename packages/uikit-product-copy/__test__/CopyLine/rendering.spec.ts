@@ -8,6 +8,7 @@ test.describe('CopyLine — rendering', () => {
       await gotoStory(buildStoryOptions());
 
       await expect(getByTestId(TEST_IDS.copyLine.root)).toBeVisible();
+      await expect(getByTestId(TEST_IDS.copyLine.copyButton)).toHaveAttribute('data-size', 's');
     });
 
     test('renders content text', async ({ gotoStory, getByTestId }) => {
@@ -29,6 +30,23 @@ test.describe('CopyLine — rendering', () => {
     });
   });
 
+  test('updates the copy button size', async ({ gotoStory, getByTestId, setStoryArgs }) => {
+    const content = 'button-size-test';
+    await gotoStory(buildStoryOptions({ content, copyButtonHideStrategy: 'never' }));
+    const button = getByTestId(TEST_IDS.copyLine.copyButton);
+    const text = getByTestId(TEST_IDS.copyLine.root).getByText(content, { exact: true });
+    const typography = await text.evaluate(element => {
+      const { fontSize, lineHeight } = getComputedStyle(element);
+      return { fontSize, lineHeight };
+    });
+    for (const buttonSize of ['m', 'l', 's']) {
+      await setStoryArgs({ buttonSize });
+      await expect(button).toHaveAttribute('data-size', buttonSize);
+      await expect(text).toHaveCSS('font-size', typography.fontSize);
+      await expect(text).toHaveCSS('line-height', typography.lineHeight);
+    }
+  });
+
   test('props propagation', async ({ gotoStory, getByTestId }) => {
     for (const { copyButtonHideStrategy } of COPY_LINE_KEY_COMBOS) {
       await gotoStory(buildStoryOptions({ copyButtonHideStrategy }));
@@ -41,22 +59,29 @@ test.describe('CopyLine — rendering', () => {
   });
 
   test.describe('states', () => {
-    test('hover strategy hides button until hover', async ({ page, gotoStory, getByTestId }) => {
-      await gotoStory(buildStoryOptions({ copyButtonHideStrategy: 'hover' }));
+    for (const buttonSize of ['s', 'm', 'l']) {
+      test(`keeps the line height when hovering a ${buttonSize} copy button`, async ({
+        page,
+        gotoStory,
+        getByTestId,
+      }) => {
+        await gotoStory(buildStoryOptions({ copyButtonHideStrategy: 'hover', buttonSize }));
+        const root = getByTestId(TEST_IDS.copyLine.root);
+        const button = getByTestId(TEST_IDS.copyLine.copyButton);
 
-      const root = getByTestId(TEST_IDS.copyLine.root);
-      const copyBtn = getByTestId(TEST_IDS.copyLine.copyButton);
+        await expect(button).toBeHidden();
+        const initialHeight = await root.evaluate(element => getComputedStyle(element).height);
 
-      // Перед hover кнопка не видима пользователю (CSS-скрыта).
-      await expect(copyBtn).toBeHidden();
+        await root.hover();
+        await expect(button).toBeVisible();
+        await expect(button).toHaveCSS('height', initialHeight);
+        await expect(root).toHaveCSS('height', initialHeight);
 
-      await root.hover();
-      await expect(copyBtn).toBeVisible();
-
-      // Возвращаем мышь за пределы — кнопка должна снова скрыться.
-      await page.mouse.move(0, 0);
-      await expect(copyBtn).toBeHidden();
-    });
+        await page.mouse.move(0, 0);
+        await expect(button).toBeHidden();
+        await expect(root).toHaveCSS('height', initialHeight);
+      });
+    }
 
     test('never strategy keeps button always visible', async ({ gotoStory, getByTestId }) => {
       await gotoStory(buildStoryOptions({ copyButtonHideStrategy: 'never' }));

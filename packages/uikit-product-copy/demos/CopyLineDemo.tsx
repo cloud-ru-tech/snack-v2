@@ -12,11 +12,13 @@ export function CopyLineDemo() {
       componentDoc={componentDoc.CopyLine}
       defaultProps={{
         content: 'example-copy-value-12345',
+        buttonSize: 's',
         valueToCopy: 'example-value',
         copyButtonHideStrategy: 'hover',
       }}
       controls={{
         content: { type: 'text' },
+        buttonSize: { type: 'select', options: ['s', 'm', 'l'] },
         valueToCopy: { type: 'text' },
         copyButtonHideStrategy: { type: 'select', options: ['hover', 'never'] },
       }}

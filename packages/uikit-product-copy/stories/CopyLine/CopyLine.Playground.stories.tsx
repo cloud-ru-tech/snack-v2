@@ -1,3 +1,4 @@
+import { SIZE } from '@ds/button';
 import { COPY_BUTTON_HIDE_STRATEGY, CopyLine } from '@ds/uikit-product-copy';
 import { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
@@ -17,6 +18,7 @@ const meta: Meta<typeof CopyLine> = {
     'data-test-id': TEST_IDS.copyLine.root,
   },
   argTypes: {
+    buttonSize: { control: 'radio', options: Object.values(SIZE) },
     content: { control: 'text', description: 'Отображаемое содержимое' },
     valueToCopy: { control: 'text', description: 'Значение для копирования (по-умолчанию = content)' },
     copyButtonHideStrategy: {
