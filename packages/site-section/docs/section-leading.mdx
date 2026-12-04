@@ -1,0 +1,65 @@
+---
+title: SectionLeading
+package: '@ds/site-section'
+description: Секция достижений с иллюстрациями, заголовками карточек и сноской.
+order: 10
+---
+
+import { SectionLeadingDemo } from '../demos/examples/SectionLeading';
+import DemoSrc from '../demos/examples/SectionLeading.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# SectionLeading
+
+Секция достижений по макету `sectionLeading`: иллюстрации, заголовки карточек и сноска. На desktop и tablet карточки расположены в три колонки, на mobile — последовательно.
+
+<Example title='Достижения компании' code={DemoSrc}>
+  <SectionLeadingDemo client:visible />
+</Example>
+
+## Замена прежнего компонента
+
+Меняется импорт: `SectionLeading` и `SectionLeadingProps` доступны из `@ds/site-section` вместо `@cloud-ru/uikit-product-site-section`. Обязательным остаётся только `items`; формат элементов сохраняется. Проп `layoutType` убран: секция читает раскладку из общего `AdaptiveProvider`. Новый обязательный `container` не добавляется.
+
+`items` принимает массив `CardLeadingItem[]`. Поля карточки — `value`, `label`, `description`, `image`, `data-test-id` и ARIA-атрибуты. `value` и `label` объединяются в заголовок карточки, `description` выводится под ним; `image` — URL иллюстрации. Для заголовка без значения можно передать `value: ''`.
+
+При переносе добавьте нужный текст из `subtitle` в `description` и уберите `titleSectionSize`. Размер заголовка зависит от раскладки. Проп `titleTag` принимает значения от `h1` до `h4`. По умолчанию `SectionBasic` выводит заголовок уровня `h2`.
+
+`backgroundColor` поддерживает `neutral-background1-level`, `neutral-background` и `graphite-accent-default`. По умолчанию используется `neutral-background1-level`, как в прежнем компоненте. В примере Figma выбран `neutral-background`. `graphite-accent-default` задаёт тёмную тему секции.
+
+## Тема
+
+Фон секции, заголовочный блок и сноска наследуют `colorScheme` из общего `RootThemeProvider` или ближайшего `ChildThemeProvider`. Ряд карточек всегда использует `dark`, как в Figma: переключение темы страницы не меняет фон и текст карточек. Значение `backgroundColor='graphite-accent-default'` задаёт тёмную тему всей секции.
+
+## Адаптивность
+
+Раскладка определяется общим `AdaptiveProvider` через `useAdaptiveLayout()`. При изменении контекста секция и её содержимое обновляются вместе. Для принудительной раскладки поддерево можно обернуть в `AdaptiveProvider`; платформа темы задаётся согласованно через провайдер темы. Подробнее — [модель адаптивности](/snack-v2/patterns/adaptive/).
+
+Секция показывает первые три элемента `items`: на desktop и tablet — в ряд, на mobile — вертикально. Карусели и автоматического переключения нет; пропс `autoSwipe` прежнего компонента не поддерживается. В VisualMatrix для tablet задана плотность `compact`, для desktop и mobile — `comfort`.
+
+Высоты карточек минимальные, длинные заголовки и описания увеличивают их. Изображения сохраняют пропорции. Данные доступны при серверном рендеринге без ожидания измерения контейнера.
+
+## Типографика и компоненты
+
+Заголовок и описание выводит `SectionBasic`. На десктопе описание расположено справа от заголовка, на планшете и телефоне — под ним. Оба поля поддерживают HTML через `RichText`.
+
+Заголовки карточек по умолчанию используют `h3`. Для вложенной секции укажите уровень через `itemTitleTag`. Иллюстрации выводит `SiteImage`.
+
+В макете основной заголовок использует `thin/display/m` на desktop, `thin/headline/l` на tablet и `thin/headline/m` на mobile. Заголовки карточек — `thin/headline/l` на desktop и `thin/title/l` на tablet/mobile. Подпись карточки — `thin/body/l`, сноска — `thin/body/s`. Численные размеры зависят от платформы и плотности темы.
+
+## Props
+
+<PropsTable data={sectionDoc.SectionLeading} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectionleading--playground' height={950} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-leading')} />

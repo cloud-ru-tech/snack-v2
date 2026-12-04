@@ -32,6 +32,22 @@ test.describe('CardFeature — rendering', () => {
     }
   });
 
+  test('shows the example number when only the leading control changes', async ({
+    gotoStory,
+    getByTestId,
+    setStoryArgs,
+  }) => {
+    await gotoStory(buildStoryOptions());
+    const card = getByTestId(TEST_IDS.root);
+    await setStoryArgs({ leading: 'number' });
+    await expect(card.getByText('99', { exact: true })).toBeVisible();
+
+    await setStoryArgs({ number: 0 });
+    await expect(card.getByText('0', { exact: true })).toBeVisible();
+    await setStoryArgs({ leading: 'none' });
+    await expect(card.getByText('0', { exact: true })).toHaveCount(0);
+  });
+
   test('link attributes propagate to the card', async ({ gotoStory, getByTestId, setStoryArgs }) => {
     await gotoStory(buildStoryOptions());
     // URL-args Storybook фильтруют адреса со слешем; канал args сохраняет значение без изменений.

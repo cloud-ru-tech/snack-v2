@@ -84,6 +84,7 @@ $layouts: (
   &[data-type='descriptionRight'][data-layout-type='desktop'],
   &[data-type='descriptionRight'][data-layout-type='desktopSmall'] {
     flex-direction: row;
+    justify-content: space-between;
   }
 
   @each $type, $byLayout in $types {
@@ -128,6 +129,10 @@ $layouts: (
   .description {
     flex: 1 1 0;
     min-width: 0;
+  }
+
+  .title {
+    max-width: var(--section-title-max-width, none);
   }
 
   .description {

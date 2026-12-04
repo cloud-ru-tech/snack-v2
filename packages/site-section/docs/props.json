@@ -43,6 +43,47 @@
     },
     "relatedTypes": {}
   },
+  "CardLeading": {
+    "displayName": "CardLeading",
+    "propsTypeName": null,
+    "props": {
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": true,
+        "description": "Пояснение под заголовком карточки, например название исследования."
+      },
+      "image": {
+        "type": "string",
+        "required": true,
+        "description": "Адрес иллюстрации достижения. Изображение сохраняет пропорции и считается декоративным."
+      },
+      "label": {
+        "type": "string",
+        "required": true,
+        "description": "Подпись после значения, например «на рынке AI»."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ]
+      },
+      "value": {
+        "type": "string",
+        "required": true,
+        "description": "Значение достижения, например «№1» или «15». Выводится перед label; пустая строка оставляет в заголовке только label."
+      }
+    },
+    "relatedTypes": {}
+  },
   "CatalogAction": {
     "displayName": "CatalogAction",
     "propsTypeName": null,
@@ -3046,6 +3087,161 @@
         "type": "PaginationProps",
         "required": false,
         "description": "Настройки пагинации."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "SectionLeading": {
+    "displayName": "SectionLeading",
+    "propsTypeName": "SectionLeadingProps",
+    "props": {
+      "backgroundColor": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "graphite-accent-default",
+          "neutral-background",
+          "neutral-background1-level"
+        ],
+        "defaultValue": "neutral-background1-level",
+        "description": "Фон секции. Нейтральные варианты следуют теме страницы, graphite-accent-default задаёт тёмную тему. По умолчанию neutral-background1-level.",
+        "typeRefs": [
+          "SectionColor"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
+      "footerDescription": {
+        "type": "string",
+        "required": false,
+        "description": "Сноска под карточками, например название источника исследования."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "itemTitleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "defaultValue": "h3",
+        "description": "HTML-тег заголовков карточек. По умолчанию h3."
+      },
+      "items": {
+        "type": "CardLeadingItem[]",
+        "required": true,
+        "description": "Массив `CardLeadingItem[]` в порядке отображения. Секция показывает первые три карточки. При пустом массиве карточки скрыты.",
+        "typeRefs": [
+          "CardLeadingItem"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      }
+    },
+    "relatedTypes": {
+      "CardLeadingItem": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "description": {
+            "type": "string",
+            "required": true,
+            "description": "Пояснение под заголовком карточки, например название исследования."
+          },
+          "image": {
+            "type": "string",
+            "required": true,
+            "description": "Адрес иллюстрации достижения. Изображение сохраняет пропорции и считается декоративным."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Подпись после значения, например «на рынке AI»."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Значение достижения, например «№1» или «15». Выводится перед label; пустая строка оставляет в заголовке только label."
+          }
+        },
+        "own": true
+      },
+      "SectionColor": {
+        "kind": "union",
+        "values": [
+          "graphite-accent-default",
+          "neutral-background",
+          "neutral-background1-level"
+        ],
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      }
+    }
+  },
+  "SectionLeadingContent": {
+    "displayName": "SectionLeadingContent",
+    "propsTypeName": null,
+    "props": {
+      "items": {
+        "type": "CardLeadingItem[]",
+        "required": true
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ]
       }
     },
     "relatedTypes": {}

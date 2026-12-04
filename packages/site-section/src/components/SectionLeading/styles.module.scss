@@ -1,0 +1,31 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.root {
+  --section-title-max-width: 840px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-32;
+  min-width: 0;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    gap: base.$sn-primitive-dimension-24;
+  }
+}
+
+.footnote {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  color: base.$sn-theme-color-available-version-textTertiary;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'body', 's');
+}

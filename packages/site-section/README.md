@@ -1717,3 +1717,97 @@ export function ContentTabsControlled() {
 - На desktop и desktopSmall вкладки размера `l` образуют вертикальную колонку шириной 320 px. Стрелки вверх и вниз перемещают фокус.
 - На tablet и mobile вкладки размера `m` образуют горизонтальный ряд. Если вкладки занимают больше доступной ширины, ряд прокручивается. Стрелки влево и вправо перемещают фокус.
 - Ширина кнопки определяется её содержимым.
+
+## SectionLeading
+
+Секция достижений с иллюстрациями, заголовками карточек и сноской.
+
+Секция достижений по макету `sectionLeading`: иллюстрации, заголовки карточек и сноска. На desktop и tablet карточки расположены в три колонки, на mobile — последовательно.
+
+#### Достижения компании
+
+```tsx
+import { SECTION_COLORS, SectionLeading } from '@ds/site-section';
+
+import ai from '../assets/leading/ai.png?url';
+import iaas from '../assets/leading/iaas.png?url';
+import paas from '../assets/leading/paas.png?url';
+
+const ITEMS = [
+  { value: '№1', label: 'на рынке AI', description: 'CNews Analytics, 2023', image: ai },
+  { value: '№1', label: 'по темпам роста IaaS', description: 'iKS-Consulting, 2024', image: iaas },
+  { value: '№1', label: 'в сегменте PaaS', description: 'iKS-Consulting, 2024', image: paas },
+];
+
+export function SectionLeadingDemo() {
+  return (
+    <SectionLeading
+      title='Cloud.ru — ведущий провайдер облачных и AI-технологий'
+      backgroundColor={SECTION_COLORS.NeutralBackground}
+      items={ITEMS}
+      footerDescription='По данным исследований рынка облачных и AI-сервисов.'
+    />
+  );
+}
+```
+
+### Props
+
+**SectionLeadingProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `backgroundColor` | `"graphite-accent-default"` \| `"neutral-background"` \| `"neutral-background1-level"` | `neutral-background1-level` | Фон секции. Нейтральные варианты следуют теме страницы, graphite-accent-default задаёт тёмную тему. По умолчанию neutral-background1-level. |
+| `className` | `string` | — | CSS-класс корня. |
+| `data-test-id` | `string` | — |  |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `footerDescription` | `string` | — | Сноска под карточками, например название источника исследования. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `itemTitleTag` | `"h3"` \| `"h4"` \| `"h5"` \| `"h6"` | `h3` | HTML-тег заголовков карточек. По умолчанию h3. |
+| `items` | `CardLeadingItem` | — | Массив `CardLeadingItem[]` в порядке отображения. Секция показывает первые три карточки. При пустом массиве карточки скрыты. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+
+##### Related types
+
+**CardLeadingItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data-test-id` | `string \| undefined` | — |  |
+| `description` | `string` | — | Пояснение под заголовком карточки, например название исследования. |
+| `image` | `string` | — | Адрес иллюстрации достижения. Изображение сохраняет пропорции и считается декоративным. |
+| `label` | `string` | — | Подпись после значения, например «на рынке AI». |
+| `value` | `string` | — | Значение достижения, например «№1» или «15». Выводится перед label; пустая строка оставляет в заголовке только label. |
+
+- `SectionColor` = `"graphite-accent-default"` \| `"neutral-background"` \| `"neutral-background1-level"`
+
+### Замена прежнего компонента
+
+Меняется импорт: `SectionLeading` и `SectionLeadingProps` доступны из `@ds/site-section` вместо `@cloud-ru/uikit-product-site-section`. Обязательным остаётся только `items`; формат элементов сохраняется. Проп `layoutType` убран: секция читает раскладку из общего `AdaptiveProvider`. Новый обязательный `container` не добавляется.
+
+`items` принимает массив `CardLeadingItem[]`. Поля карточки — `value`, `label`, `description`, `image`, `data-test-id` и ARIA-атрибуты. `value` и `label` объединяются в заголовок карточки, `description` выводится под ним; `image` — URL иллюстрации. Для заголовка без значения можно передать `value: ''`.
+
+При переносе добавьте нужный текст из `subtitle` в `description` и уберите `titleSectionSize`. Размер заголовка зависит от раскладки. Проп `titleTag` принимает значения от `h1` до `h4`. По умолчанию `SectionBasic` выводит заголовок уровня `h2`.
+
+`backgroundColor` поддерживает `neutral-background1-level`, `neutral-background` и `graphite-accent-default`. По умолчанию используется `neutral-background1-level`, как в прежнем компоненте. В примере Figma выбран `neutral-background`. `graphite-accent-default` задаёт тёмную тему секции.
+
+### Тема
+
+Фон секции, заголовочный блок и сноска наследуют `colorScheme` из общего `RootThemeProvider` или ближайшего `ChildThemeProvider`. Ряд карточек всегда использует `dark`, как в Figma: переключение темы страницы не меняет фон и текст карточек. Значение `backgroundColor='graphite-accent-default'` задаёт тёмную тему всей секции.
+
+### Адаптивность
+
+Раскладка определяется общим `AdaptiveProvider` через `useAdaptiveLayout()`. При изменении контекста секция и её содержимое обновляются вместе. Для принудительной раскладки поддерево можно обернуть в `AdaptiveProvider`; платформа темы задаётся согласованно через провайдер темы. Подробнее — [модель адаптивности](/snack-v2/patterns/adaptive/).
+
+Секция показывает первые три элемента `items`: на desktop и tablet — в ряд, на mobile — вертикально. Карусели и автоматического переключения нет; пропс `autoSwipe` прежнего компонента не поддерживается. В VisualMatrix для tablet задана плотность `compact`, для desktop и mobile — `comfort`.
+
+Высоты карточек минимальные, длинные заголовки и описания увеличивают их. Изображения сохраняют пропорции. Данные доступны при серверном рендеринге без ожидания измерения контейнера.
+
+### Типографика и компоненты
+
+Заголовок и описание выводит `SectionBasic`. На десктопе описание расположено справа от заголовка, на планшете и телефоне — под ним. Оба поля поддерживают HTML через `RichText`.
+
+Заголовки карточек по умолчанию используют `h3`. Для вложенной секции укажите уровень через `itemTitleTag`. Иллюстрации выводит `SiteImage`.
+
+В макете основной заголовок использует `thin/display/m` на desktop, `thin/headline/l` на tablet и `thin/headline/m` на mobile. Заголовки карточек — `thin/headline/l` на desktop и `thin/title/l` на tablet/mobile. Подпись карточки — `thin/body/l`, сноска — `thin/body/s`. Численные размеры зависят от платформы и плотности темы.

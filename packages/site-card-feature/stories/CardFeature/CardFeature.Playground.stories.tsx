@@ -1,7 +1,7 @@
 import { APPEARANCE, CardFeature, LEADING } from '@ds/site-card-feature';
 import { Meta, StoryObj } from '@storybook/react';
 
-import { CARD_PROPS } from './fixtures';
+import { CARD_PROPS, EXAMPLE_NUMBER } from './fixtures';
 import styles from './styles.module.scss';
 
 const meta: Meta<typeof CardFeature> = {
@@ -29,4 +29,7 @@ const meta: Meta<typeof CardFeature> = {
 export default meta;
 type Story = StoryObj<typeof CardFeature>;
 
-export const Playground: Story = { tags: ['dev', 'test'] };
+export const Playground: Story = {
+  tags: ['dev', 'test'],
+  args: { number: EXAMPLE_NUMBER },
+};

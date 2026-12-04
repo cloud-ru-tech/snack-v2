@@ -77,9 +77,6 @@
       "path": "./ai-button-controls/tsconfig.cjs.json"
     },
     {
-      "path": "./ai-feedback/tsconfig.cjs.json"
-    },
-    {
       "path": "./ai-chain-of-thoughts/tsconfig.cjs.json"
     },
     {
@@ -104,22 +101,13 @@
       "path": "./block/tsconfig.cjs.json"
     },
     {
-      "path": "./button/tsconfig.cjs.json"
-    },
-    {
       "path": "./drag-and-drop/tsconfig.cjs.json"
     },
     {
       "path": "./dropzone/tsconfig.cjs.json"
     },
     {
-      "path": "./input-private/tsconfig.cjs.json"
-    },
-    {
       "path": "./pagination/tsconfig.cjs.json"
-    },
-    {
-      "path": "./carousel/tsconfig.cjs.json"
     },
     {
       "path": "./portal-context/tsconfig.cjs.json"
@@ -134,9 +122,6 @@
       "path": "./progress-bar/tsconfig.cjs.json"
     },
     {
-      "path": "./promo-tag/tsconfig.cjs.json"
-    },
-    {
       "path": "./rating/tsconfig.cjs.json"
     },
     {
@@ -149,12 +134,6 @@
       "path": "./ai-tool/tsconfig.cjs.json"
     },
     {
-      "path": "./search-private/tsconfig.cjs.json"
-    },
-    {
-      "path": "./search/tsconfig.cjs.json"
-    },
-    {
       "path": "./site-card-vacancy/tsconfig.cjs.json"
     },
     {
@@ -162,9 +141,6 @@
     },
     {
       "path": "./site-section-title/tsconfig.cjs.json"
-    },
-    {
-      "path": "./site-tabs-segmented/tsconfig.cjs.json"
     },
     {
       "path": "./skeleton/tsconfig.cjs.json"
@@ -179,6 +155,9 @@
       "path": "./tooltip/tsconfig.cjs.json"
     },
     {
+      "path": "./ai-pager/tsconfig.cjs.json"
+    },
+    {
       "path": "./slider/tsconfig.cjs.json"
     },
     {
@@ -186,12 +165,6 @@
     },
     {
       "path": "./accordion/tsconfig.cjs.json"
-    },
-    {
-      "path": "./ai-attachment/tsconfig.cjs.json"
-    },
-    {
-      "path": "./ai-field-request/tsconfig.cjs.json"
     },
     {
       "path": "./ai-history-line/tsconfig.cjs.json"
@@ -206,7 +179,22 @@
       "path": "./ai-field-notice/tsconfig.cjs.json"
     },
     {
+      "path": "./button/tsconfig.cjs.json"
+    },
+    {
+      "path": "./ai-attachment/tsconfig.cjs.json"
+    },
+    {
+      "path": "./ai-field-request/tsconfig.cjs.json"
+    },
+    {
+      "path": "./carousel/tsconfig.cjs.json"
+    },
+    {
       "path": "./field-decorator/tsconfig.cjs.json"
+    },
+    {
+      "path": "./input-private/tsconfig.cjs.json"
     },
     {
       "path": "./link/tsconfig.cjs.json"
@@ -222,6 +210,15 @@
     },
     {
       "path": "./dropdown/tsconfig.cjs.json"
+    },
+    {
+      "path": "./modal/tsconfig.cjs.json"
+    },
+    {
+      "path": "./promo-tag/tsconfig.cjs.json"
+    },
+    {
+      "path": "./search-private/tsconfig.cjs.json"
     },
     {
       "path": "./list/tsconfig.cjs.json"
@@ -242,7 +239,7 @@
       "path": "./chips/tsconfig.cjs.json"
     },
     {
-      "path": "./modal/tsconfig.cjs.json"
+      "path": "./search/tsconfig.cjs.json"
     },
     {
       "path": "./segment-control/tsconfig.cjs.json"
@@ -252,6 +249,9 @@
     },
     {
       "path": "./site-media/tsconfig.cjs.json"
+    },
+    {
+      "path": "./site-tabs-segmented/tsconfig.cjs.json"
     },
     {
       "path": "./status/tsconfig.cjs.json"
@@ -281,6 +281,9 @@
       "path": "./fields/tsconfig.cjs.json"
     },
     {
+      "path": "./ai-feedback/tsconfig.cjs.json"
+    },
+    {
       "path": "./markdown/tsconfig.cjs.json"
     },
     {
@@ -290,9 +293,6 @@
       "path": "./site-cta-accent-card/tsconfig.cjs.json"
     },
     {
-      "path": "./site-section/tsconfig.cjs.json"
-    },
-    {
       "path": "./toaster/tsconfig.cjs.json"
     },
     {
@@ -300,6 +300,9 @@
     },
     {
       "path": "./table/tsconfig.cjs.json"
+    },
+    {
+      "path": "./site-section/tsconfig.cjs.json"
     },
     {
       "path": "./tree/tsconfig.cjs.json"
@@ -393,9 +396,6 @@
     },
     {
       "path": "./uikit-product-widget/tsconfig.cjs.json"
-    },
-    {
-      "path": "./ai-pager/tsconfig.cjs.json"
     }
   ]
 }

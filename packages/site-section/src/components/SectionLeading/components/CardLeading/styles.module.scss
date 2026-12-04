@@ -1,0 +1,83 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.title,
+.description {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+}
+
+.card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-96;
+
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 620px;
+  padding: base.$sn-primitive-dimension-56 base.$sn-primitive-dimension-32 base.$sn-primitive-dimension-32;
+  border-radius: base.$sn-primitive-dimension-4;
+
+  background-color: base.$sn-theme-color-neutral-background1Level;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    gap: base.$sn-primitive-dimension-32;
+    min-height: 343px;
+    padding: base.$sn-primitive-dimension-24 base.$sn-primitive-dimension-16 base.$sn-primitive-dimension-16;
+  }
+}
+
+.media {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.image {
+  pointer-events: none;
+
+  display: block;
+
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 356px;
+  height: auto;
+
+  object-fit: contain;
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    max-width: 203px;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-12;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: base.$sn-theme-color-available-version-textMain;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'headline', 'l');
+
+  &[data-layout-type='tablet'],
+  &[data-layout-type='mobile'] {
+    @include base.composite-var(base.$sn-thin, 'title', 'l');
+  }
+}
+
+.description {
+  margin: 0;
+  color: base.$sn-theme-color-available-version-textSecondary;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'body', 'l');
+}
