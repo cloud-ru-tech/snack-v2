@@ -7,9 +7,8 @@ import { MasterSelectionOptions, renderMasterSelectionToggle } from '../../../he
 import { ColumnDefinition } from '../../../types';
 import styles from './styles.module.scss';
 
-// Ширина колонки выбора по Figma (cellToggles width=32). Совпадает с токеном
-// table.content.tableLine.pinnedWrapper.elementWrapper.cellToggles.width в styles.module.scss.
-const SELECTION_COLUMN_WIDTH = 32;
+// В Figma колонка включает отступ elementWrapper (8 px) и cellToggles (32 px).
+const SELECTION_COLUMN_WIDTH = 40;
 
 function getRowsToToggle<TData>(rows: Row<TData>[], clickedRowId: string, previousClickedRowId: string) {
   const rowsToToggle: Row<TData>[] = [];
@@ -51,7 +50,7 @@ export function getSelectionCellColumnDef<TData>(
     id: DefaultColumns.Selection,
     pinned: COLUMN_PIN_POSITION.Left,
     noBodyCellPadding: true,
-    noHeaderCellPadding: false,
+    noHeaderCellPadding: true,
     size: SELECTION_COLUMN_WIDTH,
     headerClassName: styles.selectionCellHeader,
     enableResizing: false,

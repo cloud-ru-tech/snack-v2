@@ -1,6 +1,7 @@
-// Ячейка выбора строки: квадрат по высоте строки с чек-боксом/радио по центру.
-@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 @use '@ds/figma-variables/build/scss/components/table.module' as table;
+
+$pinned-padding: table.$sn-table-anatomy-content-tableLine-pinnedWrapper-elementWrapper-paddingLeft;
+$toggles-width: table.$sn-table-anatomy-content-tableLine-pinnedWrapper-elementWrapper-cellToggles-width;
 
 .selectionCell {
   cursor: pointer;
@@ -10,30 +11,10 @@
   justify-content: center;
 
   box-sizing: border-box;
-  width: base.simple-var(
-    table.$table,
-    'anatomy',
-    'content',
-    'tableLine',
-    'pinnedWrapper',
-    'elementWrapper',
-    'cellToggles',
-    'width'
-  );
+  width: calc($pinned-padding + $toggles-width);
   height: 100%;
-  padding-left: base.simple-var(
-    table.$table,
-    'anatomy',
-    'content',
-    'tableLine',
-    'pinnedWrapper',
-    'elementWrapper',
-    'cellToggles',
-    'padding-left'
-  );
 }
 
-.selectionCellHeader {
-  padding-right: 0;
-  padding-left: 0;
+.selectionCellHeader > * {
+  align-self: center;
 }

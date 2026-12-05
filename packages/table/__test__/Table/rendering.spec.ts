@@ -6,6 +6,7 @@ import {
   DEFAULT_PAGE_SIZE,
   DefaultColumns,
   getPageNumberTestId,
+  headerCellById,
   TABLE_KEY_COMBOS,
   TABLE_STORIES,
   TEST_IDS,
@@ -119,6 +120,32 @@ test.describe('Table — rendering', () => {
       await expect(getByTestId(COMPONENT.selectAll)).toBeVisible();
       await expect(getByTestId(COMPONENT.bodyRow)).toHaveCount(5);
     });
+
+    for (const { density, rowAutoHeight } of [
+      { density: 'compact', rowAutoHeight: false },
+      { density: 'compact', rowAutoHeight: true },
+      { density: 'comfort', rowAutoHeight: true },
+    ]) {
+      test(`selection checkboxes are centered (density=${density}, rowAutoHeight=${rowAutoHeight})`, async ({
+        page,
+        gotoStory,
+      }) => {
+        await gotoStory({ ...buildStoryOptions({ showSelection: true, rowAutoHeight }), globals: { density } });
+        const header = headerCellById(page, DefaultColumns.Selection);
+        const rowCell = bodyCellsByColumnId(page, DefaultColumns.Selection).first();
+        const measure = (el: Element) => {
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return { width, centerX: x + width / 2, centerY: y + height / 2 };
+        };
+        for (const cell of [header, rowCell]) {
+          const cellBox = await cell.evaluate(measure);
+          const checkbox = await cell.locator('[role="checkbox"]').evaluate(measure);
+          expect(cellBox.width).toBe(40);
+          expect(checkbox.centerX).toBeCloseTo(cellBox.centerX, 0);
+          expect(checkbox.centerY).toBeCloseTo(cellBox.centerY, 0);
+        }
+      });
+    }
 
     test('row actions: droplist trigger renders on rows that have actions', async ({ gotoStory, getByTestId }) => {
       await gotoStory(buildStoryOptions(undefined, TABLE_STORIES.rowActions));
