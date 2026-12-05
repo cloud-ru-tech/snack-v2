@@ -1,5 +1,6 @@
 export { default as AccidentsSVG } from './Accidents';
 export { default as AgentBackupSVG } from './AgentBackup';
+export { default as AgentsSpaceSVG } from './AgentsSpace';
 export { default as AirflowSVG } from './Airflow';
 export { default as AlertsSVG } from './Alerts';
 export { default as ArenadataDbSVG } from './ArenadataDb';
