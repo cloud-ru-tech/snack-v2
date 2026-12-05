@@ -203,7 +203,7 @@ export function BottomSheetCustom(props: BottomSheetCustomProps) {
             role='dialog'
             // aria-modal только для модального sheet'а: non-modal оставляет фон доступным AT.
             aria-modal={isModal ? 'true' : undefined}
-            data-test-id={TEST_IDS.root}
+
             data-safe-area-top={(safeAreaTop && isFullHeight) || undefined}
             data-safe-area-bottom={safeAreaBottom || undefined}
             data-snap-index={activeSnapIndex}
@@ -213,6 +213,7 @@ export function BottomSheetCustom(props: BottomSheetCustomProps) {
             data-dragging={isDragging || undefined}
             data-full-height={isFullHeight || undefined}
             {...supportProps}
+            data-test-id={supportProps['data-test-id'] ?? TEST_IDS.root}
             {...(isSwipeEnabled ? dragHandlers : {})}
           >
             {isSwipeEnabled && <Handle />}

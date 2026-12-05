@@ -159,7 +159,7 @@ export function AutoscrollBottom() {
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
 | `clickScrolling` | `boolean` | `true` | Скролить ли по клику в скроллбар. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onInitialized` | `(() => void)` | — | Коллбэк вызывающийся на инициализацию скролла |
 | `onScroll` | `((event?: Event) => void)` | — | Колбек события скрола. |
 | `overflow` | `{ x?: "hidden" \| "scroll" \| "visible" \| "visible-hidden" \| "visible-scroll"; y?: "hidden" \| "scroll" \| "visible" \| "visible-hidden" \| "visible-scroll"; } \| undefined` | — | Поведение overflow по осям. По умолчанию OverlayScrollbars выставляет `scroll` <br/> на обе оси; если контента по оси быть не должно — передавай `'hidden'`. |

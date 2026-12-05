@@ -582,7 +582,7 @@ export function ListItemWrap() {
 | `className` | `string` | — | CSS-класс |
 | `collapse` | `CollapseState` | `{}` | Настройки раскрытия элементов |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `errorDataState` | `EmptyStateProps` | — | Экран при ошибке запроса |
@@ -950,7 +950,7 @@ export function DroplistWithHeader() {
 | `collapse` | `CollapseState` | — | Настройки раскрытия элементов |
 | `container` | `RefObject<HTMLElement \| null>` | — | Контейнер портала (ref). Переопределяет `PortalContext` для этого дроплиста <br/> (по аналогии с `container` у Modal/Drawer). По умолчанию — из `PortalContextProvider`. |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `disableSpanWrapper` | `boolean` | — | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты <br/> и компоненты, помеченные `withInnerRefSupport` из `@ds/utils`. Остальные всё равно получают `<span>` — <br/> без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
@@ -962,7 +962,7 @@ export function DroplistWithHeader() {
 | `header` | `ReactNode ;` | — | Кастомизируемый элемент в начале списка — Figma `dropdownContainer.topBar`. <br/> Подходит для заголовка / справочного блока над поиском. |
 | `headerDivider` | `boolean` | — | Показывать divider между header и body (Figma `dropdownContainer.dividerWrapper` сверху) |
 | `itemRender` | `((props: ItemRenderProps) => ReactNode)` | — | Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`. <br/> Не задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат. |
-| `items` | `BaseItemWithoutNonGroup` \| `CommonGroupItem` \| `Item` \| `ScrollProps` | — | Основные элементы списка |
+| `items` | `BaseItemWithoutNonGroup` \| `Item` \| `ScrollProps` | — | Основные элементы списка |
 | `label` | `string` | — | Только mobile (`BottomSheet`): заголовок шапки. |
 | `layoutPresets` | `DroplistLayoutDefaults` \| `LayoutPresets` | — | Переопределение размера списка и видимости поиска по раскладке. На mobile по умолчанию `l`. |
 | `limitedScrollHeight` | `boolean` | — | Ограничить максимальную высоту скролл-контейнера в зависимости от `size` |
@@ -975,8 +975,8 @@ export function DroplistWithHeader() {
 | `onOpenChange` | `((isOpen: boolean) => void)` | — | Колбек отображения компонента. Срабатывает при изменении состояния open. |
 | `onScroll` | `((event?: Event) => void)` | — | Колбек на скролл прокручиваемого списка |
 | `open` | `boolean` | — | Управляет состоянием показан/не показан. |
-| `pinBottom` | `BaseItemWithoutNonGroup` \| `CommonGroupItem` \| `Item` \| `ScrollProps` | — | Элементы списка, закрепленные снизу |
-| `pinTop` | `BaseItemWithoutNonGroup` \| `CommonGroupItem` \| `Item` \| `ScrollProps` | — | Элементы списка, закрепленные сверху |
+| `pinBottom` | `BaseItemWithoutNonGroup` \| `Item` \| `ScrollProps` | — | Элементы списка, закрепленные снизу |
+| `pinTop` | `BaseItemWithoutNonGroup` \| `Item` \| `ScrollProps` | — | Элементы списка, закрепленные сверху |
 | `placement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | `top` | Положение поповера относительно своего триггера (children). |
 | `scroll` | `boolean` | — | Включить ли скролл для основной части списка |
 | `scrollContainerClassName` | `string` | — | CSS-класс для scroll обертки основного списка айтемов |
@@ -1007,7 +1007,7 @@ export function DroplistWithHeader() {
 | `checked` | `boolean \| undefined` | — | Управляемое состояние выбранности айтема |
 | `className` | `string \| undefined` | — | CSS-класс |
 | `content` | `ItemContent` | — | Основной контент айтема |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Флаг неактивности элемента |
 | `hidden` | `boolean \| undefined` | — | Скрыть элемент из списка (не рендерится и исключается из навигации) |
 | `id` | `ItemId` | — | Уникальный идентификатор |
@@ -1031,17 +1031,6 @@ export function DroplistWithHeader() {
 
 - `CollapseToggleOn` = `"expandIcon"` \| `"item"`
 
-**CommonGroupItem**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `beforeContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Слот иконки слева от label. |
-| `divider` | `boolean \| undefined` | — | Показать разделитель над группой |
-| `groupVariant` | `"subtitle"` \| `"subtitleTertiary"` | — | Визуальный стиль заголовка группы |
-| `hidden` | `boolean \| undefined` | — | Скрыть группу из списка |
-| `label` | `string \| undefined` | — | Заголовок группы |
-| `truncate` | `{ variant?: TruncateStringProps["variant"]; } \| undefined` | — | Настройки усечения длинного заголовка группы |
-
 **DroplistLayoutDefaults**
 
 | Prop | Type | Default | Description |
@@ -1055,7 +1044,7 @@ export function DroplistWithHeader() {
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | Дополнительный класс |
 | `content` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Подзаголовок |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Вложенный контент (например ButtonGroup) |
 | `icon` | `IconPredefinedProps` | — | Иконка |
 
@@ -1067,13 +1056,15 @@ export function DroplistWithHeader() {
 |------|------|---------|-------------|
 | `caption` | `string \| undefined` | — |  |
 | `className` | `string \| undefined` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string \| undefined` | — |  |
 | `disabled` | `boolean \| undefined` | — |  |
 | `label` | `string \| number` | — |  |
 | `truncate` | `TruncateProps` | — |  |
 
 - `ItemId` = `string | number`
+
+- `OnChangeHandler` = `(value: T) => void`
 
 **ScrollProps**
 
@@ -1437,7 +1428,7 @@ export function ItemContentTruncate() {
 |------|------|---------|-------------|
 | `caption` | `string` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — |  |
 | `disabled` | `boolean` | — |  |
 | `label` | `string \| number` | — |  |
@@ -1498,7 +1489,7 @@ export function ListReorder() {
 | `className` | `string` | — | CSS-класс |
 | `collapse` | `CollapseState` | `{}` | Настройки раскрытия элементов |
 | `contentRender` | `((props: ContentRenderProps) => ReactNode)` | — | Рендер функция основного контента айтема |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `errorDataState` | `EmptyStateProps` | — | Экран при ошибке запроса |

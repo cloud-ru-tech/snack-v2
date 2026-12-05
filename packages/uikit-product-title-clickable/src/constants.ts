@@ -1,6 +1,9 @@
 const PREFIX = 'title-clickable';
 
 export const TEST_IDS = {
+  simpleTitleTruncateString: 'simple-title-truncate-string',
+  userTitleNameTruncateString: 'user-title-name-truncate-string',
+  userTitleSubtitleTruncateString: 'user-title-subtitle-truncate-string',
   root: PREFIX,
   content: `${PREFIX}__content`,
   chevron: `${PREFIX}__chevron`,

@@ -1,7 +1,7 @@
 import { FieldDecoratorProps, ValidationState } from '@ds/field-decorator';
 import { DroplistProps, ItemId, ItemProps } from '@ds/list';
 import { Appearance as TagAppearance } from '@ds/tag';
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 import { FocusEvent, KeyboardEvent, ReactNode } from 'react';
 
 import { FieldLayoutPresets } from '../../hooks';
@@ -78,7 +78,8 @@ type DroplistPassthrough = Pick<
 };
 
 type CommonSelectProps = FieldSelectDecoratorProps &
-  DroplistPassthrough & {
+  DroplistPassthrough &
+  DataTestIdProps & {
     /** Размер */
     size?: FieldDecoratorProps['size'];
     /** Состояние валидации */
@@ -192,8 +193,6 @@ type CommonSelectProps = FieldSelectDecoratorProps &
      * элементу (single — значение в поле, multiple — лейбл чипа или элемент в comma-joined).
      */
     selectedOptionFormatter?(selected: { id: ItemId; label: string }): string;
-    /** Тестовый id корня */
-    'data-test-id'?: string;
   };
 
 export type FieldSelectSingleProps = CommonSelectProps &

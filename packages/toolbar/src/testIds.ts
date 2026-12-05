@@ -1,4 +1,13 @@
 export const TEST_IDS = {
+  bulkActionsControlsDroplist: 'bulk-actions-controls-droplist',
+  utilsOptionContent: (id: string | number) => `utils-option-content-${id}`,
+  useFiltersFilterButton: 'use-filters-filter-button',
+  buildMobileOverflowActionsItem: 'build-mobile-overflow-actions-item',
+  buildMobileOverflowActionsContent: 'build-mobile-overflow-actions-content',
+  filterButtonCounter: 'filter-button-counter',
+  toolbarBulkActions: 'toolbar-bulk-actions',
+  filterButtonTooltip: 'filter-button-tooltip',
+  moreActionsTagLabelTag: 'more-actions-tag-label-tag',
   main: 'toolbar',
   checkbox: 'toolbar__checkbox',
   confirmAction: 'toolbar__confirm-action',

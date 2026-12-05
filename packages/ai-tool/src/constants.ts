@@ -42,6 +42,7 @@ export const AI_TOOL_DETAILS_HEIGHT = {
 } as const;
 
 export const TEST_IDS = {
+  aiToolDetailsScroll: 'ai-tool-details-scroll',
   tool: 'ai-tool',
   toolStatus: 'ai-tool__status',
   toolConnector: 'ai-tool__connector',

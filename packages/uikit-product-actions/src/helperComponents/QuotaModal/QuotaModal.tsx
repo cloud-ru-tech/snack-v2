@@ -20,10 +20,16 @@ export function QuotaModal({ quota, onClose }: QuotaModalProps) {
 
   return (
     <ModalCustom open onClose={onClose} data-test-id={TEST_IDS.quotaModal}>
-      <ModalCustom.Header title={t('quotas')} subtitle={quota.projectName} />
+      <ModalCustom.Header
+        data-test-id={TEST_IDS.quotaModalModalCustomHeader}
+        title={t('quotas')}
+        subtitle={quota.projectName}
+      />
       <ModalCustom.Body
+        data-test-id={TEST_IDS.quotaModalModalCustomBody}
         content={
           <CompactQuotaContent
+            data-test-id={TEST_IDS.quotaWidgetContent}
             quotas={quota.quotas}
             quotasUrl={quota.quotasUrl}
             projectName={quota.projectName}
@@ -39,7 +45,7 @@ export function QuotaModal({ quota, onClose }: QuotaModalProps) {
           />
         }
       />
-      <ModalCustom.Footer>
+      <ModalCustom.Footer data-test-id={TEST_IDS.quotaModalModalCustomFooter}>
         <Button
           as='a'
           href={quota.quotasUrl}

@@ -83,7 +83,7 @@ export function VerticalInRow() {
 |------|------|---------|-------------|
 | `appearance` | `"invertNeutral"` \| `"neutral"` | `neutral` | Цвет линии: neutral — на обычном фоне, invertNeutral — на инвертированном. По умолчанию: neutral |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `orientation` | `"horizontal"` \| `"vertical"` | `horizontal` | Ориентация: горизонтальная или вертикальная. По умолчанию: horizontal |
 | `variant` | `"regular"` \| `"thin"` | `regular` | Вариант толщины линии (regular: 1px, thin: 0.5px). По умолчанию: regular |
 

@@ -1,6 +1,6 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { ArrowDownSVG, ArrowUpSVG, UpdateSVG } from '@ds/icons/interface/system';
-import { DroplistProps, ITEM_TYPE, SelectionSingleState } from '@ds/list';
+import { DroplistProps, getBaseItemTestId, ITEM_TYPE, SelectionSingleState } from '@ds/list';
 import { Header, SortingState, Table } from '@tanstack/react-table';
 import { ReactNode, useCallback, useMemo } from 'react';
 
@@ -171,9 +171,7 @@ export function useTableSorting<TData extends object>({
 
       return {
         id: `sort-${columnId}`,
-        content: {
-          label: headerLabel,
-        },
+        content: { 'data-test-id': TEST_IDS.sortColumnContent(columnId), label: headerLabel },
         afterContent: sortIcon,
         onClick: () => handleColumnSortToggle(columnId),
         'data-test-id': TEST_IDS.viewSort.option,
@@ -217,10 +215,9 @@ export function useTableSorting<TData extends object>({
 
     const clearItem: DroplistItems = [
       {
+        'data-test-id': getBaseItemTestId('snack-internal-clear-id'),
         id: 'snack-internal-clear-id',
-        content: {
-          label: t('clearSort'),
-        },
+        content: { 'data-test-id': TEST_IDS.useTableSortingClearSortContent, label: t('clearSort') },
         afterContent: <UpdateSVG />,
         onClick: handleClearSort,
         disabled: sorting.length === 0,

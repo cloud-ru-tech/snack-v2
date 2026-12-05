@@ -1,6 +1,6 @@
 import { CardFeatureProps } from '@ds/site-card-feature';
 import { TagProps } from '@ds/tag';
-import { WithSupportProps } from '@ds/utils';
+import { DataTestIdProps, WithSupportProps } from '@ds/utils';
 import { MouseEvent, ReactNode } from 'react';
 
 export type SectionCatalogAction = WithSupportProps<{
@@ -18,7 +18,7 @@ export type SectionCatalogAction = WithSupportProps<{
   onClick?(event: MouseEvent<HTMLElement>): void;
 }>;
 
-export type CategoryElementTag = {
+export type CategoryElementTag = DataTestIdProps & {
   /** Текст тега. Имеет приоритет над label. */
   text?: string;
   /** Подпись тега. Используется, если не задан text. */

@@ -95,7 +95,7 @@ export function Red() {
 |------|------|---------|-------------|
 | `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | `primary` | Внешний вид |
 | `className` | `string` | — | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ref на корневой DOM-элемент. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `plusLimit` | `number` | `10` | Порог сокращения значения для варианта `count-plus` |
 | `roleAppearance` | `"accent"` \| `"decor"` | `accent` | Роль, в которой применяется `appearance`: акцентная заливка или декоративная |

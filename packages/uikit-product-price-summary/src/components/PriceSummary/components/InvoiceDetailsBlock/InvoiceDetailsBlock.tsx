@@ -1,5 +1,6 @@
 import { SIZE, Typography, VARIANT } from '@ds/typography';
 
+import { TEST_IDS } from '../../../../constants';
 import { formatCurrency, formatQuantity } from '../../../../helpers';
 import { priceSummaryLocale } from '../../../../locale';
 import { InvoiceDetails } from '../../../../types';
@@ -29,11 +30,11 @@ export function InvoiceDetailsBlock({ invoice }: InvoiceDetailsBlockProps) {
       {invoice.title && (
         <div className={styles.head}>
           <div className={styles.header}>
-            <Typography variant={VARIANT.label} size={SIZE.s}>
+            <Typography data-test-id={TEST_IDS.invoiceTitle} variant={VARIANT.label} size={SIZE.s}>
               {invoice.title}
             </Typography>
             {invoice.quantity && (
-              <Typography variant={VARIANT.label} size={SIZE.s}>
+              <Typography data-test-id={TEST_IDS.invoiceQuantity} variant={VARIANT.label} size={SIZE.s}>
                 {formatQuantity(invoice.quantity)}
               </Typography>
             )}
@@ -52,7 +53,7 @@ export function InvoiceDetailsBlock({ invoice }: InvoiceDetailsBlockProps) {
           <Divider />
 
           <div className={styles.footer}>
-            <Typography variant={VARIANT.label} size={SIZE.m}>
+            <Typography data-test-id={TEST_IDS.invoicePrice} variant={VARIANT.label} size={SIZE.m}>
               {t('price')}: {formatCurrency(invoice.price)}
             </Typography>
           </div>

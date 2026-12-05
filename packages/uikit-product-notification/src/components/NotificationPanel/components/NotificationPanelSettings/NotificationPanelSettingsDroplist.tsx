@@ -30,7 +30,7 @@ export function NotificationPanelSettingsDroplist({
       size='m'
       data-test-id={TEST_IDS.panel.settings.droplist}
       triggerClassName={styles.inlineFlex}
-      items={actions.map(({ icon, content, tagLabel, disabled, onClick }, index) => ({
+      items={actions.map(({ icon, content, tagLabel, 'data-test-id': actionId, disabled, onClick }, index) => ({
         onClick: e => {
           setDroplistOpen(false);
           onClick?.(e);
@@ -38,8 +38,8 @@ export function NotificationPanelSettingsDroplist({
         disabled,
         content,
         beforeContent: icon,
-        afterContent: tagLabel ? <Tag label={tagLabel} /> : undefined,
-        'data-test-id': `${TEST_IDS.panel.settings.droplistAction}-${index}`,
+        afterContent: tagLabel ? <Tag data-test-id={TEST_IDS.actionTag(actionId)} label={tagLabel} /> : undefined,
+        'data-test-id': actionId ?? `${TEST_IDS.panel.settings.droplistAction}-${index}`,
       }))}
       itemRender={itemRender}
       groupItemRender={groupItemRender}

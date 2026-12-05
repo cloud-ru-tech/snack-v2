@@ -106,6 +106,6 @@ export function Full() {
 | `avatar` | `AvatarProps` | — | Аватар пропсы |
 | `className` | `string` | — | CSS-класс |
 | `contactData` | `string` | — | Контактные данные для отображения и копирования |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Дополнительное описание под основной строкой |
 | `name` | `string` | — | Имя пользователя |

@@ -3,6 +3,7 @@ import { ChevronLeftSVG } from '@ds/icons/interface/system';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { headerLocale } from '../../../../locale';
 import { HeaderButton } from '../../../HeaderButton';
 import styles from './styles.module.scss';
@@ -23,9 +24,15 @@ export function MenuHeaderBrand({ logo, onClose, className, isMobile }: MenuHead
   return (
     <div className={cn(styles.container, className)} data-mobile={isMobile || undefined}>
       {logo}
-      <Divider orientation='vertical' />
+      <Divider data-test-id={TEST_IDS.menuHeaderBrandDivider} orientation='vertical' />
 
-      <HeaderButton className={styles.closeButton} onClick={onClose} icon={<ChevronLeftSVG />} label={t('close')} />
+      <HeaderButton
+        data-test-id={TEST_IDS.menuHeaderBrandCloseButtonHeaderButton}
+        className={styles.closeButton}
+        onClick={onClose}
+        icon={<ChevronLeftSVG />}
+        label={t('close')}
+      />
     </div>
   );
 }

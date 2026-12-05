@@ -119,7 +119,7 @@ export function CopyButtonWithHandler() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный класс. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Отключённое состояние: копирование не выполняется, `onClick` не вызывается. |
 | `label` | `string` | — | Текст рядом с иконкой. Если не задан — кнопка отображается только с иконкой. |
 | `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | Доп. обработчик клика. |
@@ -242,7 +242,7 @@ export function CopyLineRichContent() {
 | `className` | `string` | — | Дополнительный класс корневого элемента. |
 | `content` | `ReactNode` | — | Отображаемое содержимое. Если это строка/число — автоматически truncated и используется как значение для копирования по-умолчанию. |
 | `copyButtonHideStrategy` | `"hover"` \| `"never"` | — | В режиме hover кнопка видна при наведении или клавиатурном фокусе внутри строки. В режиме never кнопка видна всегда. <br/> По умолчанию на мобильной раскладке действует never, на остальных — hover. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `layoutPresets` | `CopyLineLayoutDefaults` \| `LayoutPresets` | — | Переопределяет режим показа кнопки для выбранной раскладки. |
 | `onClick` | `MouseEventHandler<HTMLDivElement>` | — | Обработчик клика по строке. |
 | `valueToCopy` | `string \| number` | — | Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number. |

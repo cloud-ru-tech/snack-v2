@@ -2,6 +2,7 @@ import { Button } from '@ds/button';
 import { ChevronDownSVG, ChevronLeftSVG, ChevronRightSVG, ChevronUpSVG } from '@ds/icons/interface/system';
 import { ReactElement } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { Direction, Orientation, Variant } from '../../types';
 import styles from './styles.module.scss';
 
@@ -29,6 +30,7 @@ export function ScrollButton({ variant, onClick, direction, orientation }: Scrol
       data-test-id={`tabs__scroll-button-${direction}`}
     >
       <Button
+        data-test-id={TEST_IDS.scrollButton}
         tabIndex={-1}
         icon={MAP_DIRECTION_TO_ICON[direction]}
         size='s'

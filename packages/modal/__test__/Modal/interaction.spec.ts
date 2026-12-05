@@ -1,6 +1,5 @@
 import { expect, test } from '#playwright-tooling/fixtures';
 
-import { TEST_IDS as SHEET_TEST_IDS } from '../../../popup-private/src/constants';
 import { MODE } from '../../src/constants';
 import { buildStoryOptions, MODAL_TRIGGER_TEST_ID, TEST_IDS } from './helpers';
 
@@ -156,12 +155,12 @@ for (const component of ['modal', 'modalCustom'] as const) {
       });
       await getByTestId(TEST_IDS[component].triggerOpen).click();
       const root = getByTestId(TEST_IDS[component].root);
-      const backdrop = getByTestId(SHEET_TEST_IDS.backdrop);
+      const backdrop = getByTestId(TEST_IDS.sheet.backdrop);
       await expect(root).toBeVisible();
       await expect(backdrop).toHaveCSS('backdrop-filter', /blur\(/);
       await backdrop.click({ position: { x: 10, y: 10 } });
       await expect(root).toBeVisible();
-      await expect(getByTestId(SHEET_TEST_IDS.handle)).toHaveCount(mode === MODE.Forced ? 0 : 1);
+      await expect(getByTestId(TEST_IDS.sheet.handle)).toHaveCount(mode === MODE.Forced ? 0 : 1);
       if (mode === MODE.Forced) {
         await page.keyboard.press('Escape');
         await page.waitForTimeout(300);

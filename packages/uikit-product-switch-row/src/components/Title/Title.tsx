@@ -21,7 +21,7 @@ export function Title({ title, tip, disableTitleTruncate }: TitleProps) {
         {tip && (
           // eslint-disable-next-line jsx-a11y/no-static-element-interactions
           <span className={styles.tipWrapperInline} onClick={stopPropagation} data-test-id={TEST_IDS.titleTooltip}>
-            <QuestionTooltip tip={tip} tabIndex={-1} />
+            <QuestionTooltip data-test-id={TEST_IDS.titleTipQuestionTooltip} tip={tip} tabIndex={-1} />
           </span>
         )}
       </span>
@@ -30,11 +30,11 @@ export function Title({ title, tip, disableTitleTruncate }: TitleProps) {
 
   return (
     <>
-      <TruncateString text={title} />
+      <TruncateString data-test-id={TEST_IDS.titleTruncateString} text={title} />
       {tip && (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions
         <span className={styles.tipWrapper} onClick={stopPropagation} data-test-id={TEST_IDS.titleTooltip}>
-          <QuestionTooltip tip={tip} tabIndex={-1} />
+          <QuestionTooltip data-test-id={TEST_IDS.titleTipQuestionTooltip} tip={tip} tabIndex={-1} />
         </span>
       )}
     </>

@@ -27,7 +27,7 @@ export function SpeedSelect({ player, rate }: SpeedSelectProps) {
       <Droplist
         items={PLAYBACK_RATES.map(value => ({
           id: String(value),
-          content: { label: formatRate(value) },
+          content: { 'data-test-id': TEST_IDS.speedSelectOptionContent(value), label: formatRate(value) },
           'data-test-id': `${TEST_IDS.speedOption}-${value}`,
         }))}
         selection={{ mode: 'single', value: String(rate), onChange: handleChange }}

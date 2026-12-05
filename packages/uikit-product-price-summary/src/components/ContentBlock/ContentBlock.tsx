@@ -20,7 +20,7 @@ export function ContentBlock({ loading, dataError, onRetry, children }: PropsWit
   if (loading) {
     return (
       <div className={styles.loadingBlock} data-test-id={TEST_IDS.loadingBlock}>
-        <Sun size='m' />
+        <Sun data-test-id={TEST_IDS.contentBlockSun} size='m' />
       </div>
     );
   }
@@ -30,7 +30,7 @@ export function ContentBlock({ loading, dataError, onRetry, children }: PropsWit
       <div className={styles.dataErrorBlock}>
         <Button view='function' icon={<UpdateSVG />} onClick={onRetry} data-test-id={TEST_IDS.contentBlockRetry} />
 
-        <Typography variant={VARIANT.body} size={SIZE.s}>
+        <Typography data-test-id={TEST_IDS.contentBlockTypography} variant={VARIANT.body} size={SIZE.s}>
           {t('dataError')}
         </Typography>
       </div>

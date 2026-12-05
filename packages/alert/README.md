@@ -119,7 +119,7 @@ export function Collapsible() {
 | `className` | `string` | — | CSS-класс |
 | `collapsible` | `boolean` | — | Режим сворачивания: длинный текст, ссылка и кнопки скрыты до раскрытия (inline; как MobileAlertTop). <br/> При `true` не используйте `TruncateString` на том же узле, что и измерение — см. документацию. |
 | `content` | `ReactNode` | — | Описание |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `boolean` | — | Отображать иконку |
 | `layoutPresets` | `AlertLayoutDefaults` \| `LayoutPresets` | — | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `ALERT_LAYOUT_PRESETS`). <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `onClose` | `(() => void)` | — | Колбек закрытия |
@@ -296,7 +296,7 @@ export function SystemNotice() {
 | `className` | `string` | — | CSS-класс |
 | `collapsible` | `boolean` | — | Режим сворачивания: длинный текст, ссылка и кнопки скрыты до раскрытия (inline; как MobileAlertTop). <br/> При `true` не используйте `TruncateString` на том же узле, что и измерение — см. документацию. |
 | `content` | `ReactNode` | — | Описание |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `boolean` | — | Отображать иконку |
 | `layoutPresets` | `AlertTopLayoutDefaults` \| `LayoutPresets` | — | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `ALERT_TOP_LAYOUT_PRESETS`). <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `onClose` | `(() => void)` | — | Колбек закрытия |

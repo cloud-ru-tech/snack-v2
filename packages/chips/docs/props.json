@@ -33,7 +33,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onClick": {
         "type": "MouseEventHandler<HTMLButtonElement>",
@@ -71,7 +72,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -240,7 +242,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -377,7 +380,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "Date",
@@ -535,7 +539,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "Range",
@@ -682,7 +687,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -940,7 +946,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "Partial<TState>",
@@ -1338,8 +1345,9 @@
             "description": "Подзаголовок"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -1592,7 +1600,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -1850,7 +1859,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "TimeValue",
@@ -1996,7 +2006,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -2097,7 +2108,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",

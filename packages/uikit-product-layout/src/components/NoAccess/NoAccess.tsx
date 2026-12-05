@@ -36,10 +36,16 @@ export function NoAccess({ serviceName, className, ...rest }: NoAccessProps) {
         </div>
       )}
 
-      <Block size={BLOCK_SIZE.L} className={styles.block} contentClassName={styles.blockContent}>
+      <Block
+        data-test-id={TEST_IDS.noAccessBlock}
+        size={BLOCK_SIZE.L}
+        className={styles.block}
+        contentClassName={styles.blockContent}
+      >
         <InfoBlock
+          data-test-id={TEST_IDS.noAccessInfoBlock}
           size={INFO_SIZE.M}
-          icon={{ icon: LockSVG }}
+          icon={{ 'data-test-id': TEST_IDS.noAccessLockIcon, icon: LockSVG }}
           title={t('noAccessTitle')}
           content={t('noAccessDescription')}
         />

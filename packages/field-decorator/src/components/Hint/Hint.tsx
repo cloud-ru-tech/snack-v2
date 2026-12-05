@@ -61,7 +61,11 @@ export function Hint({
         {showHintIcon && hintText && hintIcon && <div className={styles.hintIcon}>{hintIcon}</div>}
         {hintText && (
           <div className={styles.hintText} data-test-id={TEST_IDS.hint} data-clamp={maxLines ? '' : undefined}>
-            {maxLines ? <TruncateString text={hintText} maxLines={maxLines} /> : hintText}
+            {maxLines ? (
+              <TruncateString data-test-id={TEST_IDS.hintTextTruncateString} text={hintText} maxLines={maxLines} />
+            ) : (
+              hintText
+            )}
           </div>
         )}
       </div>

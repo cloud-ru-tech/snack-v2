@@ -371,7 +371,7 @@ export const FieldStepper = forwardRef<HTMLInputElement, FieldStepperProps>(func
       <div className={fieldStyles.elementWrapperBefore}>
         {renderStepButton('minus')}
         <div className={fieldStyles.lineWrapper} data-outline={background || undefined}>
-          <Divider orientation='vertical' variant='regular' />
+          <Divider data-test-id={TEST_IDS.fieldStepperDivider} orientation='vertical' variant='regular' />
         </div>
       </div>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
@@ -440,7 +440,7 @@ export const FieldStepper = forwardRef<HTMLInputElement, FieldStepperProps>(func
       </div>
       <div className={fieldStyles.elementWrapperAfter}>
         <div className={fieldStyles.lineWrapper} data-outline={background || undefined}>
-          <Divider orientation='vertical' variant='regular' />
+          <Divider data-test-id={TEST_IDS.fieldStepperDivider} orientation='vertical' variant='regular' />
         </div>
         {renderStepButton('plus')}
       </div>

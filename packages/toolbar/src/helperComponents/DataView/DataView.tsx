@@ -8,9 +8,11 @@ export function DataView({
   defaultValue = DATA_VIEW_VALUE.List,
   onChange,
   items = DEFAULT_ITEMS,
+  'data-test-id': testId,
 }: DataViewProps) {
   return (
     <SegmentControl
+      data-test-id={testId}
       outline={false}
       size={SIZE.M}
       value={value}

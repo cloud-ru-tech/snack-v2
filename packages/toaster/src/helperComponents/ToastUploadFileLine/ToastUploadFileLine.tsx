@@ -49,7 +49,13 @@ export function ToastUploadFileLine({ item: initItem }: ToastUploadFileLineProps
   return (
     <div className={styles.fileLine} data-test-id={TEST_IDS.uploadFileItem}>
       <div className={styles.fileHeadLine}>
-        <TruncateString text={item.title} className={styles.fileTitle} maxLines={1} tooltipClassName={styles.tooltip} />
+        <TruncateString
+          data-test-id={TEST_IDS.toastUploadFileLineFileTitleTruncateString}
+          text={item.title}
+          className={styles.fileTitle}
+          maxLines={1}
+          tooltipClassName={styles.tooltip}
+        />
 
         {linkInfo && (
           <Link
@@ -86,6 +92,7 @@ export function ToastUploadFileLine({ item: initItem }: ToastUploadFileLineProps
           <LoadingStatus status={item.status} actions={item.actions} />
 
           <TruncateString
+            data-test-id={TEST_IDS.toastUploadFileLineFileStatusDescriptionTruncateString}
             className={styles.fileStatusDescription}
             data-status={item.status}
             tooltipClassName={styles.tooltip}

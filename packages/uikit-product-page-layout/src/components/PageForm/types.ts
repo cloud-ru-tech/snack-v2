@@ -1,7 +1,7 @@
 import { ButtonProps } from '@ds/button';
 import { ModalCustomProps } from '@ds/modal';
 import { TooltipProps } from '@ds/tooltip';
-import { WithSupportProps } from '@ds/utils';
+import { DataTestIdProps, WithSupportProps } from '@ds/utils';
 import { PropsWithChildren, ReactNode } from 'react';
 
 import { ButtonPrimaryVariant, ButtonSecondaryVariant } from '../../types';
@@ -22,7 +22,7 @@ export type DesktopPageFormProps = WithSupportProps<
         content?: ReactNode;
       };
 
-      sideBlock?: {
+      sideBlock?: (DataTestIdProps & {
         label: string;
         content: ReactNode;
         /**
@@ -30,7 +30,7 @@ export type DesktopPageFormProps = WithSupportProps<
          * По умолчанию — по высоте контента (fit-content).
          */
         snapPoints?: ModalCustomProps['snapPoints'];
-      }[];
+      })[];
 
       footer?: {
         buttonPrimary: (

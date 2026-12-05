@@ -80,7 +80,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "date": {
         "type": "string",
@@ -169,6 +170,11 @@
               "ItemContent"
             ]
           },
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
           "disabled": {
             "type": "boolean | undefined",
             "required": false,
@@ -248,8 +254,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -326,8 +333,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -460,7 +468,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       }
     },
     "relatedTypes": {}
@@ -484,7 +493,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultOpen": {
         "type": "boolean",
@@ -529,6 +539,11 @@
               "ItemContent"
             ]
           },
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
           "disabled": {
             "type": "boolean | undefined",
             "required": false,
@@ -564,8 +579,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -623,7 +639,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "loading": {
         "type": "boolean",
@@ -775,8 +792,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -992,8 +1010,9 @@
             "description": "Подзаголовок"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -1181,8 +1200,9 @@
             "description": "CSS-класс контейнера."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "defaultValue": {
             "type": "Value | undefined",
@@ -1362,8 +1382,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -1492,7 +1513,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "icon": {
         "type": "IconPredefinedProps",
@@ -1523,7 +1545,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "title": {
         "type": "string",
@@ -1549,7 +1572,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultOpen": {
         "type": "boolean",
@@ -1601,7 +1625,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "icon": {
         "type": "IconPredefinedProps",
@@ -1666,8 +1691,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "icon": {
             "type": "((props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => ReactNode) | (new (props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => Component<any, any>)",
@@ -1736,7 +1762,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "title": {
         "type": "string",
@@ -1799,6 +1826,11 @@
             "typeRefs": [
               "ItemContent"
             ]
+          },
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -1867,8 +1899,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -2011,8 +2044,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -2089,8 +2123,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -2167,8 +2202,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",

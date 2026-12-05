@@ -19,7 +19,7 @@ export function SectionFooter({ pagination, moreButton }: SectionFooterProps) {
 
   return (
     <div className={styles.sectionFooter} data-test-id={TEST_IDS.footer}>
-      {pagination && <Pagination data-test-id={TEST_IDS.pagination} {...pagination} />}
+      {pagination && <Pagination {...pagination} data-test-id={pagination['data-test-id'] ?? TEST_IDS.pagination} />}
       {moreButton && (
         <Button
           {...(moreButton.href ? { as: 'a', href: moreButton.href } : { type: 'button' })}

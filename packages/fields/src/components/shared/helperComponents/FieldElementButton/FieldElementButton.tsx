@@ -1,13 +1,15 @@
 import { ChevronDownSVG, ChevronUpSVG } from '@ds/icons/interface/system';
 import { Sun, SUN_SIZE } from '@ds/loader';
+import { DataTestIdProps } from '@ds/utils';
 import cn from 'classnames';
 import { forwardRef, KeyboardEvent, ReactNode, useCallback, useState } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { BUTTON_SIZE } from './constants';
 import styles from './styles.module.scss';
 import { ButtonSize, Variant } from './types';
 
-export type FieldElementButtonProps = {
+export type FieldElementButtonProps = DataTestIdProps & {
   /** Положение относительно поля */
   variant: Variant;
   /**
@@ -36,8 +38,6 @@ export type FieldElementButtonProps = {
   tabIndex?: number;
   /** CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер) */
   className?: string;
-  /** data-test-id кнопки-слота */
-  'data-test-id'?: string;
 };
 
 const SUN_SIZE_MAP = {
@@ -119,7 +119,11 @@ export const FieldElementButton = forwardRef<HTMLButtonElement, FieldElementButt
       <div className={styles.backgroundStateLayer} data-state='emptyNeutralOnBackground' />
       <div className={styles.focusLayer} aria-hidden />
       <div className={styles.elementWrapper}>
-        {loading && !disabled ? <Sun size={SUN_SIZE_MAP[size]} /> : action}
+        {loading && !disabled ? (
+          <Sun data-test-id={TEST_IDS.fieldElementButtonSun} size={SUN_SIZE_MAP[size]} />
+        ) : (
+          action
+        )}
         {withDropdownList && <div className={styles.chevron}>{listOpen ? <ChevronUpSVG /> : <ChevronDownSVG />}</div>}
       </div>
     </button>

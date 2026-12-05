@@ -20,6 +20,7 @@ export function SidebarSearchToggle() {
 
   return (
     <Tooltip
+      data-test-id={TEST_IDS.sidebarSearchToggleTooltip}
       tip={searchOpened ? t('PageSidebar.closeSearch') : t('PageSidebar.openSearch')}
       triggerClassName={styles.trigger}
     >

@@ -3,6 +3,7 @@ import { SIZE, Typography, VARIANT } from '@ds/typography';
 
 import { formatNumber } from '@cloud-ru/ft-formatters';
 
+import { TEST_IDS } from '../../../../constants';
 import { priceSummaryLocale } from '../../../../locale';
 import { DiscountItem } from '../../../../types';
 import styles from './styles.module.scss';
@@ -18,11 +19,17 @@ export function DiscountPercentCell({ discount }: DiscountPercentCellProps) {
     <div className={styles.percentCell}>
       {discount.percent && (
         <>
-          <Typography variant={VARIANT.body} size={SIZE.s}>
+          <Typography
+            data-test-id={TEST_IDS.discountPercent(discount['data-test-id'])}
+            variant={VARIANT.body}
+            size={SIZE.s}
+          >
             {t('discount')} {formatNumber(-Math.abs(discount.percent))}%
           </Typography>
 
-          {discount.tooltip && <QuestionTooltip tip={discount.tooltip} />}
+          {discount.tooltip && (
+            <QuestionTooltip data-test-id={TEST_IDS.discountTooltip(discount['data-test-id'])} tip={discount.tooltip} />
+          )}
         </>
       )}
     </div>

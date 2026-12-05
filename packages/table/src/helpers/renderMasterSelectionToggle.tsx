@@ -32,7 +32,13 @@ export function renderMasterSelectionToggle<TData>({
 
   return (
     <div role='presentation' onClick={handleMasterToggle} className={className} data-test-id={TEST_IDS.selectAll}>
-      <Checkbox size='xs' checked={checked} indeterminate={indeterminate} tabIndex={-1} />
+      <Checkbox
+        data-test-id={TEST_IDS.renderMasterSelectionToggleCheckbox}
+        size='xs'
+        checked={checked}
+        indeterminate={indeterminate}
+        tabIndex={-1}
+      />
     </div>
   );
 }

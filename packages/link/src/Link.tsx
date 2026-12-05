@@ -4,6 +4,7 @@ import cn from 'classnames';
 import { ElementType } from 'react';
 
 import { APPEARANCE, ROLE_APPEARANCE, TARGET } from './constants';
+import { TEST_IDS } from './constants/testIds';
 import styles from './styles.module.scss';
 import { LinkProps } from './types';
 
@@ -55,7 +56,16 @@ export function Link<T extends ElementType = 'a'>({
     >
       <div className={styles.content}>
         <span className={styles.opacityLayer} data-text-opacity>
-          {insideText ? label : <TruncateString text={label} maxLines={1} variant={truncateVariant} />}
+          {insideText ? (
+            label
+          ) : (
+            <TruncateString
+              data-test-id={TEST_IDS.linkTruncateString}
+              text={label}
+              maxLines={1}
+              variant={truncateVariant}
+            />
+          )}
         </span>
       </div>
     </Component>

@@ -62,6 +62,15 @@ export const ACTION_LIST_ITEM_TYPE = {
 } as const;
 
 export const TEST_IDS = {
+  utilsOptionContent: (id: string | number) => `utils-option-content-${id}`,
+  actionListPanelContent: (id: string | number) => `action-list-panel-content-${id}`,
+  actionListPanelList: 'action-list-panel-list',
+  actionListPanelShortcutTag: (id: string) => `action-list-panel-shortcut-tag-${id}`,
+  actionListPanelTooltip: (id: string) => `action-list-panel-tooltip-${id}`,
+  attachmentsScroll: 'attachments-scroll',
+  chipViewTooltip: 'chip-view-tooltip',
+  editorScroll: 'editor-scroll',
+  footerTooltipContentTooltip: 'footer-tooltip-content-tooltip',
   root: 'ai-field-input',
   scrollButton: 'ai-field-input__scroll-button',
   scrollButtonIndicator: 'ai-field-input__scroll-button-indicator',

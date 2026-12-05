@@ -1,4 +1,4 @@
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 import { ComponentPropsWithoutRef, ComponentPropsWithRef, CSSProperties, ElementType, ReactNode } from 'react';
 
 import { ELEMENT_SIZE, GAP_SIZE } from './constants';
@@ -32,7 +32,7 @@ export type Size = ElementSize | number | (string & {});
 /** Токен модульной шкалы отступов (см. `GAP_SIZE`). Единственно допустимое значение `gap`. */
 export type GapToken = ValueOf<typeof GAP_SIZE>;
 
-export type BaseFlexProps = {
+export type BaseFlexProps = DataTestIdProps & {
   /** Содержимое контейнера. */
   children?: ReactNode;
   /** Направление главной оси (`flex-direction`). По умолчанию `row`. */
@@ -92,8 +92,6 @@ export type BaseFlexProps = {
   className?: string;
   /** Инлайн-стили, домешиваются последними и перекрывают `width`/`height`/`flex`. */
   style?: CSSProperties;
-  /** Стабильный идентификатор для e2e/tests. */
-  'data-test-id'?: string;
 };
 
 export type PolymorphicRef<T extends ElementType> = ComponentPropsWithRef<T>['ref'];

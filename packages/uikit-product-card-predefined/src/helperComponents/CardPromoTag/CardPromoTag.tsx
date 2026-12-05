@@ -1,13 +1,13 @@
 import { TooltipProps } from '@ds/tooltip';
 import { PromoTagPredefined, PromoTagPredefinedProps } from '@ds/uikit-product-promo-tag-predefined';
-import { withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { createElement, ReactElement, RefObject } from 'react';
 
 import { CardPromoTagProps } from '../../types';
 import styles from './styles.module.scss';
 
-export type CardPromoTagRenderProps = {
+export type CardPromoTagRenderProps = DataTestIdProps & {
   /** Настройки promo tag, пришедшие в карточку */
   promoTag: CardPromoTagProps;
   /** Триггер тултипа: карточка выбирает его по своему `actionsVisibility` */
@@ -16,8 +16,6 @@ export type CardPromoTagRenderProps = {
   innerRef?: RefObject<HTMLElement>;
   /** CSS-класс промо-тега */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
 };
 
 export function CardPromoTag({

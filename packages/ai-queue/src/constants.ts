@@ -15,6 +15,8 @@ export const DEFAULT_LABELS: AiQueueLabels = {
 };
 
 export const TEST_IDS = {
+  aiQueueChevronAiButtonChevron: 'ai-queue-chevron-ai-button-chevron',
+  aiQueueStepStatusSun: 'ai-queue-step-status-sun',
   root: 'ai-queue',
   trigger: 'ai-queue__trigger',
   summary: 'ai-queue__summary',

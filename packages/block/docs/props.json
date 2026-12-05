@@ -28,7 +28,7 @@
       },
       "children": {
         "type": "ReactNode",
-        "required": false,
+        "required": true,
         "description": "Содержимое"
       },
       "contentClassName": {
@@ -38,8 +38,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Стабильный идентификатор для e2e/tests"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "header": {
         "type": "ReactNode",

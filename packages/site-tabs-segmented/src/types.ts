@@ -1,5 +1,5 @@
 import { IconSource } from '@ds/site-utils';
-import { ValueOf, WithSupportProps } from '@ds/utils';
+import { DataTestIdProps,ValueOf, WithSupportProps } from '@ds/utils';
 import { MouseEvent } from 'react';
 
 import { APPEARANCE, ORIENTATION, SIZE } from './constants';
@@ -10,16 +10,17 @@ export type Appearance = ValueOf<typeof APPEARANCE>;
 
 export type Orientation = ValueOf<typeof ORIENTATION>;
 
-/** Ссылка «Подробнее» под описанием выбранной вертикальной вкладки. */
-export type TabsSegmentedItemLink = {
+/**
+ * Ссылка «Подробнее» под описанием выбранной вертикальной вкладки.
+ * По умолчанию получает `data-test-id` из `TEST_IDS.itemLink`.
+ */
+export type TabsSegmentedItemLink = DataTestIdProps & {
   /** Текст ссылки. По умолчанию — «Подробнее» из локали пакета. */
   label?: string;
   /** Адрес. Если задан, ссылка рендерится как `<a>`, иначе как кнопка. */
   href?: string;
   /** Колбэк клика. */
   onClick?(event: MouseEvent<HTMLElement>): void;
-  /** Тестовый id ссылки. По умолчанию — `TEST_IDS.itemLink`. */
-  'data-test-id'?: string;
 };
 
 export type TabsSegmentedItem = WithSupportProps<{

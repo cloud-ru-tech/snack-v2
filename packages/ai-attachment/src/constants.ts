@@ -12,6 +12,9 @@ export const ATTACHMENT_STATE = {
 } as const;
 
 export const TEST_IDS = {
+  aiAttachmentFileNameTruncateString: 'ai-attachment-file-name-truncate-string',
+  aiAttachmentSpinner: 'ai-attachment-spinner',
+  aiAttachmentTooltip: 'ai-attachment-tooltip',
   root: 'ai-attachment',
   remove: 'ai-attachment__remove',
   retry: 'ai-attachment__retry',

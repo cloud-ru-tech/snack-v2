@@ -65,12 +65,12 @@ export function ChipAssist({
 
       {loading && (
         <span className={styles.spinner} data-test-id={CHIP_ASSIST_TEST_IDS.spinner}>
-          <Sun size={spinnerSize} />
+          <Sun data-test-id={CHIP_ASSIST_TEST_IDS.loader} size={spinnerSize} />
         </span>
       )}
 
       <span className={styles.label} data-test-id={CHIP_ASSIST_TEST_IDS.label}>
-        <TruncateString text={label} variant={truncateVariant} />
+        <TruncateString data-test-id={CHIP_ASSIST_TEST_IDS.truncatedLabel} text={label} variant={truncateVariant} />
       </span>
     </button>
   );

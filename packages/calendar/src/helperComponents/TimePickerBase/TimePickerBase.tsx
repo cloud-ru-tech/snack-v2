@@ -3,7 +3,7 @@ import { getDefaultItemId } from '@ds/list';
 import cn from 'classnames';
 import { useCallback, useMemo } from 'react';
 
-import { AUTOFOCUS, HOURS, MINUTES, SECONDS } from '../../constants';
+import { AUTOFOCUS, HOURS, MINUTES, SECONDS, TEST_IDS } from '../../constants';
 import { useCalendarContext } from '../../hooks';
 import { OnKeyDownGetter } from '../../types';
 import { TimeList } from '../TimeList';
@@ -177,7 +177,7 @@ export function TimePickerBase({ className, fixedWidth }: TimePickerBaseProps) {
         </div>
       </div>
 
-      <Divider className={styles.divider} orientation='horizontal' />
+      <Divider data-test-id={TEST_IDS.timePickerBaseDivider} className={styles.divider} orientation='horizontal' />
 
       <div
         className={styles.listTimeDesktop}
@@ -189,7 +189,7 @@ export function TimePickerBase({ className, fixedWidth }: TimePickerBaseProps) {
           className={styles.timeListColumn}
           value={hours}
           onChange={onHoursChange}
-          data-test-id={getTestId('hours')}
+          data-test-id={getTestId('hours') ?? TEST_IDS.calendarHours}
           numberOfItems={HOURS}
           onKeyDownGetter={onHourKeyDownGetter}
           keyboardNavigationRef={hoursKeyboardNavigationRef}
@@ -200,7 +200,7 @@ export function TimePickerBase({ className, fixedWidth }: TimePickerBaseProps) {
           className={styles.timeListColumn}
           value={minutes}
           onChange={onMinutesChange}
-          data-test-id={getTestId('minutes')}
+          data-test-id={getTestId('minutes') ?? TEST_IDS.calendarMinutes}
           numberOfItems={MINUTES}
           onKeyDownGetter={onMinuteKeyDownGetter}
           keyboardNavigationRef={minutesKeyboardNavigationRef}
@@ -211,7 +211,7 @@ export function TimePickerBase({ className, fixedWidth }: TimePickerBaseProps) {
             className={styles.timeListColumn}
             value={seconds}
             onChange={onSecondsChange}
-            data-test-id={getTestId('seconds')}
+            data-test-id={getTestId('seconds') ?? TEST_IDS.calendarSeconds}
             numberOfItems={SECONDS}
             onKeyDownGetter={onSecondKeyDownGetter}
             keyboardNavigationRef={secondsKeyboardNavigationRef}

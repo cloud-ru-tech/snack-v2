@@ -1,11 +1,13 @@
 import { APPEARANCE, Button, VIEW } from '@ds/button';
 import { ArrowUpSVG } from '@ds/icons/interface/system';
 import { Tooltip } from '@ds/tooltip';
+import { DataTestIdProps } from '@ds/utils';
 
+import { TEST_IDS } from '../../../../constants';
 import { fieldsPredefinedLocale } from '../../../../locale';
 import styles from './styles.module.scss';
 
-export type FieldSubmitButtonProps = {
+export type FieldSubmitButtonProps = DataTestIdProps & {
   /** Активна ли отправка (есть валидное значение или прикреплённые файлы) */
   active: boolean;
   /** Колбек клика по кнопке отправки */
@@ -16,8 +18,6 @@ export type FieldSubmitButtonProps = {
   fullWidth?: boolean;
   /** Показывать тултип над активной кнопкой */
   showTooltip?: boolean;
-  /** Идентификатор для тестов */
-  'data-test-id'?: string;
 };
 
 /**
@@ -36,6 +36,7 @@ export function FieldSubmitButton({
   if (active) {
     return (
       <Tooltip
+        data-test-id={TEST_IDS.fieldSubmitButtonTooltip}
         tip={t('FieldAi.submit.tooltip')}
         hoverDelayOpen={600}
         open={showTooltip ? undefined : false}

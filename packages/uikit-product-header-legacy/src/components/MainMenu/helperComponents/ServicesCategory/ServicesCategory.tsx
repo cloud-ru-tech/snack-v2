@@ -3,6 +3,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEventHandler, ReactElement, ReactNode } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../constants/testIds';
 import { useMobileLayout } from '../../../../hooks/useMobileLayout';
 import { TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
@@ -38,7 +39,12 @@ function CategoryTitle({
   if (href) {
     return (
       <TitleClickable
-        content={<TitleClickable.SimpleTitle title={title} />}
+        content={
+          <TitleClickable.SimpleTitle
+            data-test-id={COMPONENT_TEST_IDS.servicesCategoryTitleClickableSimpleTitle}
+            title={title}
+          />
+        }
         href={href}
         showArrow={showArrow}
         fullWidth={fullWidth}
@@ -53,7 +59,12 @@ function CategoryTitle({
       <TitleClickable
         as='button'
         type='button'
-        content={<TitleClickable.SimpleTitle title={title} />}
+        content={
+          <TitleClickable.SimpleTitle
+            data-test-id={COMPONENT_TEST_IDS.servicesCategoryTitleClickableSimpleTitle}
+            title={title}
+          />
+        }
         showArrow={showArrow}
         fullWidth={fullWidth}
         onClick={onTitleClick as MouseEventHandler<HTMLButtonElement>}
@@ -91,9 +102,10 @@ export function ServicesCategory({
   return (
     <section
       className={cn(styles.root, className)}
-      data-test-id={SERVICES_CATEGORY_TEST_IDS.root}
+
       data-highlight={highlight || undefined}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? SERVICES_CATEGORY_TEST_IDS.root}
     >
       <CategoryTitle
         title={title}

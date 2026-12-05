@@ -24,7 +24,12 @@ export function InvoiceBlock({ invoice, invoiceExpandedDefault }: InvoiceBlockPr
         <Accordion.CollapseBlockTertiary
           id={invoiceBlockId}
           afterTitle={
-            <Typography variant={VARIANT.body} size={SIZE.m} className={styles.title}>
+            <Typography
+              data-test-id={TEST_IDS.invoiceBlockTitleTypography}
+              variant={VARIANT.body}
+              size={SIZE.m}
+              className={styles.title}
+            >
               {t('orderDetails')}
             </Typography>
           }

@@ -29,7 +29,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "progress": {
         "type": "number",
@@ -108,7 +109,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "progress": {
         "type": "number",
@@ -191,7 +193,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "inProgress": {
         "type": "boolean",
@@ -263,7 +266,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "progress": {
         "type": "number",

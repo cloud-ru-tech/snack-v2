@@ -2,7 +2,7 @@ import { Scroll, ScrollProps } from '@ds/scroll';
 import cn from 'classnames';
 import { CSSProperties, ReactNode, Ref, RefObject } from 'react';
 
-import { View } from '../../../../constants';
+import { TEST_IDS, View } from '../../../../constants';
 import styles from '../../styles.module.scss';
 
 type TableScrollHostProps = {
@@ -60,6 +60,7 @@ export function TableScrollHost({
           </div>
         ) : null}
         <Scroll
+          data-test-id={TEST_IDS.tableScrollHostScroll}
           size='s'
           className={cn(styles.table, styles.tableBodyScrollHost)}
           ref={internalScrollRef as RefObject<HTMLElement>}
@@ -78,6 +79,7 @@ export function TableScrollHost({
 
   return (
     <Scroll
+      data-test-id={TEST_IDS.tableScrollHostTableScroll}
       size='s'
       className={styles.table}
       ref={internalScrollRef as RefObject<HTMLElement>}

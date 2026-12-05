@@ -12,6 +12,10 @@ export const STATUS_INDICATOR_SIZE = {
 } as const;
 
 export const TEST_IDS = {
+  statusSpinner: 'status-spinner',
+  statusProgressBarCircle: 'status-progress-bar-circle',
+  statusIndicatorStatusIndicator: 'status-indicator-status-indicator',
+  statusTruncateString: 'status-truncate-string',
   status: {
     root: 'status',
     label: 'status__label',

@@ -7,12 +7,7 @@ import { VISUAL_BASELINE_PROJECT } from '#playwright-tooling/constants/projects'
 import { expect, test } from '#playwright-tooling/fixtures';
 import { waitForSettledInViewport } from '#playwright-tooling/utils';
 
-import {
-  BOTTOM_SHEET_HANDLE_TEST_ID,
-  buildStoryOptions,
-  MODAL_CUSTOM_TEST_ID,
-  MODAL_CUSTOM_TRIGGER_TEST_ID,
-} from './helpers';
+import { buildStoryOptions, MODAL_CUSTOM_TEST_ID, MODAL_CUSTOM_TRIGGER_TEST_ID, TEST_IDS } from './helpers';
 
 test.describe('ModalCustom — visual regression', () => {
   // eslint-disable-next-line no-empty-pattern
@@ -43,7 +38,7 @@ test.describe('ModalCustom — visual regression', () => {
     await getByTestId(MODAL_CUSTOM_TRIGGER_TEST_ID).click();
     const root = getByTestId(MODAL_CUSTOM_TEST_ID);
     await expect(root).toBeVisible();
-    await expect(getByTestId(BOTTOM_SHEET_HANDLE_TEST_ID)).toBeVisible();
+    await expect(getByTestId(TEST_IDS.sheet.handle)).toBeVisible();
     await waitForSettledInViewport(root);
     expect(await page.screenshot(SCREENSHOT_DEFAULT_OPTS)).toMatchSnapshot(
       'open-mobile.png',

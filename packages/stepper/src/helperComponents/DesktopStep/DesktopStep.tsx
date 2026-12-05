@@ -1,5 +1,6 @@
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
+import { DataTestIdProps } from '@ds/utils';
 import cn from 'classnames';
 
 import { STEP_STATE, TEST_IDS } from '../../constants';
@@ -8,21 +9,17 @@ import { getTestIdBuilder } from '../../utils';
 import { StepIcon } from '../StepIcon';
 import styles from './styles.module.scss';
 
-export type DesktopStepProps = {
+export type DesktopStepProps = DataTestIdProps & {
   /** Данные шага для отображения */
   step: StepViewData;
   /** CSS-класс */
   className?: string;
   /** Скрыть хвост-линию: нужно сторям, которые показывают шаг в отрыве от ряда */
   hideTailLine?: boolean;
-  /** data-test-id */
-  'data-test-id'?: string;
 };
 
 const getTailTestId = getTestIdBuilder('_element-tail');
 const getStepTestId = getTestIdBuilder('_element-step');
-const getTitleTestId = getTestIdBuilder(TEST_IDS.titleSuffix);
-const getDescriptionTestId = getTestIdBuilder(TEST_IDS.descriptionSuffix);
 
 export function DesktopStep({ step, className, 'data-test-id': testId, hideTailLine }: DesktopStepProps) {
   // hover/press state-layer есть только у кликабельных навигационных кружков —
@@ -61,13 +58,29 @@ export function DesktopStep({ step, className, 'data-test-id': testId, hideTailL
       </div>
 
       <div className={styles.content}>
-        <Typography variant='body' size='m' as='div' className={styles.title}>
-          <TruncateString text={step.title} data-test-id={getTitleTestId(testId)} />
+        <Typography
+          data-test-id={TEST_IDS.desktopStepTitleTypography}
+          variant='body'
+          size='m'
+          as='div'
+          className={styles.title}
+        >
+          <TruncateString text={step.title} data-test-id={TEST_IDS.title(testId ?? TEST_IDS.root)} />
         </Typography>
 
         {step.description && (
-          <Typography variant='body' size='s' as='div' className={styles.description}>
-            <TruncateString text={step.description} maxLines={2} data-test-id={getDescriptionTestId(testId)} />
+          <Typography
+            data-test-id={TEST_IDS.desktopStepDescriptionTypography}
+            variant='body'
+            size='s'
+            as='div'
+            className={styles.description}
+          >
+            <TruncateString
+              text={step.description}
+              maxLines={2}
+              data-test-id={TEST_IDS.description(testId ?? TEST_IDS.root)}
+            />
           </Typography>
         )}
       </div>

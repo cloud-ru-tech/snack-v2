@@ -364,7 +364,7 @@ export const ListPrivate = forwardRef(
             data-no-items={hasNoItems || undefined}
             data-test-id={TEST_IDS.loader}
           >
-            <Spinner size={SPINNER_SIZE_MAP[size]} />
+            <Spinner data-test-id={TEST_IDS.listPrivateSpinner} size={SPINNER_SIZE_MAP[size]} />
           </div>
         ),
       [hasNoItems, loading, size],
@@ -530,6 +530,7 @@ export const ListPrivate = forwardRef(
 
         {scroll ? (
           <Scroll
+            data-test-id={TEST_IDS.listPrivateScroll}
             className={cn(
               {
                 [commonStyles.scrollContainerS]: scroll && limitedScrollHeight && size === 's',

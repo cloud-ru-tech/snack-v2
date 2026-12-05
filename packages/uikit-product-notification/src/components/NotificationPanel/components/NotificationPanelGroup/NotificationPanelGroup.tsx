@@ -19,10 +19,21 @@ export type NotificationPanelGroupProps = WithSupportProps<{
 /** Группа уведомлений с заголовком внутри панели */
 export function NotificationPanelGroup({ title, children, className, ...rest }: NotificationPanelGroupProps) {
   return (
-    <div className={cn(styles.root, className)} data-test-id={TEST_IDS.panel.group.root} {...extractSupportProps(rest)}>
+    <div
+      className={cn(styles.root, className)}
+      {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.panel.group.root}
+    >
       <div className={styles.title} data-test-id={TEST_IDS.panel.group.title}>
-        <Typography variant='label' size='s' weight='thin' as='span' className={styles.text}>
-          <TruncateString text={title} />
+        <Typography
+          data-test-id={TEST_IDS.notificationPanelGroupTypography}
+          variant='label'
+          size='s'
+          weight='thin'
+          as='span'
+          className={styles.text}
+        >
+          <TruncateString data-test-id={TEST_IDS.notificationPanelGroupTitleTruncateString} text={title} />
         </Typography>
       </div>
       <div className={styles.content}>{children}</div>

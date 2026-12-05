@@ -200,7 +200,7 @@ export function WithDataView() {
 | `bulkActions` | `BulkAction` | — | Список массовых действий |
 | `checked` | `boolean` | — | Значение чекбокса |
 | `className` | `string` | — | Класснейм |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataView` | `DataViewBaseProps` \| `ToolbarDataViewProps` | — | Переключатель вида данных — SegmentControl (showDataView в Figma) |
 | `filterRow` | `FilterRow` | — |  |
 | `indeterminate` | `boolean` | — | Состояние частичного выбора |
@@ -222,7 +222,7 @@ export function WithDataView() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `content` | `ItemContent` | — | Основной контент айтема |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Флаг неактивности элемента |
 | `icon` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбек обработки клика |
@@ -232,7 +232,7 @@ export function WithDataView() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — |  |
 | `icon` | `((props: { className?: string; }, deprecatedLegacyContext?: any) => ReactNode) \| (new (props: { className?: string; }, deprecatedLegacyContext?: any) => Component<any, any>)` | — |  |
 | `label` | `string` | — |  |
@@ -281,7 +281,7 @@ export function WithDataView() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `"compact"` \| `"list"` | — |  |
 | `items` | `Segment` | — |  |
 | `onChange` | `((value: DataViewValue) => void) \| undefined` | — |  |

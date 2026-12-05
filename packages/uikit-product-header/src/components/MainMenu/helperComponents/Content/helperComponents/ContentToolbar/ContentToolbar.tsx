@@ -6,6 +6,7 @@ import { SwitchRow } from '@ds/uikit-product-switch-row';
 import { useValueControl } from '@ds/utils';
 import { ReactNode, startTransition } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../../../constants';
 import { headerLocale } from '../../../../../../locale';
 import { HeaderButton } from '../../../../../HeaderButton';
 import { MainMenuPreferencesProps } from '../../../../types';
@@ -83,7 +84,10 @@ export function ContentToolbar({
               data-test-id={TEST_IDS.segmentControl}
               data-mobile={isMobile || undefined}
             >
-              <Skeleton className={styles.segmentControlSkeletonBlock} />
+              <Skeleton
+                data-test-id={COMPONENT_TEST_IDS.contentToolbarSegmentControlSkeletonBlockSkeleton}
+                className={styles.segmentControlSkeletonBlock}
+              />
             </div>
           }
         >
@@ -109,7 +113,7 @@ export function ContentToolbar({
                 aria-label={t('menuSettingsTitle')}
                 data-test-id={TEST_IDS.settingsButton}
                 onClick={openModal}
-                tooltip={{ tip: t('menuSettingsTitle') }}
+                tooltip={{ 'data-test-id': COMPONENT_TEST_IDS.contentToolbarTooltip, tip: t('menuSettingsTitle') }}
               />
 
               <Modal
@@ -118,6 +122,7 @@ export function ContentToolbar({
                 title={t('menuSettingsTitle')}
                 data-test-id={TEST_IDS.settingsModal}
                 cancelButton={{
+                  'data-test-id': COMPONENT_TEST_IDS.contentToolbarCloseCancelButton,
                   label: t('close'),
                   onClick: closeModal,
                 }}
@@ -150,7 +155,10 @@ export function ContentToolbar({
               aria-label={allGroupsExpanded ? t('contentCollapseAllGroups') : t('contentExpandAllGroups')}
               data-test-id={TEST_IDS.toggleAllGroups}
               onClick={onToggleAllGroupsExpanded}
-              tooltip={{ tip: allGroupsExpanded ? t('contentCollapseAllGroups') : t('contentExpandAllGroups') }}
+              tooltip={{
+                'data-test-id': COMPONENT_TEST_IDS.contentToolbarTooltip,
+                tip: allGroupsExpanded ? t('contentCollapseAllGroups') : t('contentExpandAllGroups'),
+              }}
             />
           )}
         </div>

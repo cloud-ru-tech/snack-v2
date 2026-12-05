@@ -108,7 +108,7 @@ export function QuotaUsage() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корня |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `title` | `ReactNode` | — | Заголовок над кольцом |
 | `total` | `number` | — | Общий объём, от которого считается заполненность |
 | `value` | `number` | — | Занятое значение. Определяет длину сегмента и его цвет: до 50% — зелёный, до 75% — жёлтый, выше — красный |
@@ -254,7 +254,7 @@ export function AggregatedLegend() {
 | `aggregatedLegend` | `PieChartAggregatedLegend` | — | Дополнительная легенда справа от диаграммы — например, сводка по группам |
 | `className` | `string` | — | CSS-класс корня |
 | `data` | `PieChartDataItem[]` | — | Сегменты диаграммы |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onLegendItemClick` | `((item: PieChartLegendItem) => void)` | — | Колбэк клика по пункту основной легенды |
 | `onPieSegmentClick` | `((item: PieChartDataItem) => void)` | — | Колбэк клика по сегменту |
 | `options` | `PieChartOptions` | — | Настройки отображения |
@@ -365,7 +365,7 @@ export function CustomCell() {
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корня |
 | `data` | `number[][]` | — | Матрица значений: строки × столбцы |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `options` | `HeatMapChartOptions` | — | Настройки отображения |
 
 ### Смотри также
@@ -510,7 +510,7 @@ export function BoxPlot() {
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корня |
 | `data` | `AlignedData` | — | Данные в формате uPlot: первый массив — значения оси X, остальные — серии |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `options` | `Partial<Options>` | — | Опции uPlot, которые глубоко сливаются поверх базовой конфигурации `type` |
 | `type` | `"boxPlot"` \| `"default"` | `default` | Базовая конфигурация графика |
 

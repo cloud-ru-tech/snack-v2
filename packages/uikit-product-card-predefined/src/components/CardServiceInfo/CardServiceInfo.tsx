@@ -2,21 +2,17 @@ import { Card, PolymorphicRef } from '@ds/card';
 import { useThemeClassnames } from '@ds/theme';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { useValueControl, withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, useValueControl, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import mergeRefs from 'merge-refs';
 import { ComponentPropsWithoutRef, ElementType, KeyboardEventHandler, ReactElement, useRef } from 'react';
 
 import { TEST_IDS, VISIBILITY_STRATEGY } from '../../constants';
-import {
-  CardActionsSurface,
-  CardPromoTag,
-  createCardActionsKeyDownHandler,
-} from '../../helperComponents';
+import { CardActionsSurface, CardPromoTag, createCardActionsKeyDownHandler } from '../../helperComponents';
 import { CardPromoTagProps, FavoriteProps, VisibilityStrategy } from '../../types';
 import styles from './styles.module.scss';
 
-type BaseCardServiceInfoProps = {
+type BaseCardServiceInfoProps = DataTestIdProps & {
   /** Иконка сервиса */
   icon?: ReactElement;
   /** Заголовок карточки */
@@ -39,8 +35,6 @@ type BaseCardServiceInfoProps = {
   disabled?: boolean;
   /** CSS-класс корневого элемента */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
   /** Настройки кнопки раскрытия */
   expandable?: {
     value: boolean;
@@ -141,7 +135,12 @@ export function CardServiceInfo<T extends ElementType = 'button'>({
                 className={styles.title}
                 data-test-id={TEST_IDS.cardServiceInfoTitle}
               >
-                <TruncateString text={title} maxLines={1} variant='end' />
+                <TruncateString
+                  data-test-id={TEST_IDS.cardServiceInfoTitleTruncateString}
+                  text={title}
+                  maxLines={1}
+                  variant='end'
+                />
               </Typography>
 
               {promoTag && (
@@ -188,7 +187,12 @@ export function CardServiceInfo<T extends ElementType = 'button'>({
             className={styles.description}
             data-test-id={TEST_IDS.cardServiceInfoDescription}
           >
-            <TruncateString text={description} maxLines={2} variant='end' />
+            <TruncateString
+              data-test-id={TEST_IDS.cardServiceInfoDescriptionTruncateString}
+              text={description}
+              maxLines={2}
+              variant='end'
+            />
           </Typography>
         </div>
       </div>

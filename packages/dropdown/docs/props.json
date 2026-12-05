@@ -38,7 +38,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultSnapIndex": {
         "type": "number",
@@ -241,7 +242,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultSnapIndex": {
         "type": "number",
@@ -510,8 +512,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "icon": {
             "type": "((props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => ReactNode) | (new (props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => Component<any, any>)",
@@ -690,7 +693,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultSnapIndex": {
         "type": "number",

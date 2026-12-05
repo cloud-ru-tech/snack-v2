@@ -38,8 +38,8 @@ export function QuotaTooltip({ quota }: QuotaTooltipProps) {
 
       {checkIsExceeded(quota) && (
         <>
-          <Divider appearance={APPEARANCE.InvertNeutral} />
-          <Typography variant='body' size='m'>
+          <Divider data-test-id={TEST_IDS.quotaTooltipDivider} appearance={APPEARANCE.InvertNeutral} />
+          <Typography data-test-id={TEST_IDS.quotaTooltipTypography} variant='body' size='m'>
             {exhaustedHint}
           </Typography>
         </>

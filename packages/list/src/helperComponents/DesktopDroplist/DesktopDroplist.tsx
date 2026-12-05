@@ -22,6 +22,7 @@ import { useListItemsModel, useNewKeyboardNavigation } from '../../components/Li
 import { ListPrivate } from '../../components/Lists/ListPrivate';
 import styles from '../../components/Lists/styles.module.scss';
 import { DesktopDroplistProps } from '../../components/Lists/types';
+import { TEST_IDS } from '../../constants';
 
 const NO_ITEMS: Item[] = [];
 
@@ -267,6 +268,7 @@ export function DesktopDroplist({
           <FocusListContext.Provider value={focusListContextValue}>
             <OpenListContext.Provider value={openListContextValue}>
               <Dropdown
+                data-test-id={TEST_IDS.desktopDroplistDropdown}
                 content={
                   // onKeyDown — пассивный детектор Escape для возврата фокуса на триггер
                   // (см. handleContentKeyDown). Контейнер презентационный, не интерактивный.

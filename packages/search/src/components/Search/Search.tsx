@@ -3,7 +3,7 @@ import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { forwardRef, useState } from 'react';
 
-import { SIZE } from '../../constants';
+import { SIZE, TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 
 export type SearchProps = Omit<SearchPrivateProps, 'onKeyDown'> & {
@@ -71,6 +71,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
       </div>
       <div className={styles.fieldContainer}>
         <SearchPrivate
+          data-test-id={TEST_IDS.searchPrivate}
           className={styles.search}
           ref={ref}
           size={size}

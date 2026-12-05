@@ -1,3 +1,5 @@
+import { DataTestIdProps } from '@ds/utils';
+
 import styles from './styles.module.scss';
 
 /**
@@ -10,9 +12,7 @@ const SVG_COLOR = {
   background: 'var(--svg-background)',
 } as const;
 
-type IllustrationProps = {
-  'data-test-id'?: string;
-};
+type IllustrationProps = DataTestIdProps;
 
 /**
  * Декоративная иллюстрация error-страницы: окно браузера, бумажный самолётик,

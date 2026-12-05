@@ -27,7 +27,7 @@ function ButtonKebabComponent({ button, list }: ButtonKebabProps) {
         appearance='neutral'
         size='m'
         view={VIEW.Outline}
-        data-test-id={TEST_IDS.kebabButton}
+        data-test-id={button?.['data-test-id'] ?? TEST_IDS.kebabButton}
       />
     </Droplist>
   );

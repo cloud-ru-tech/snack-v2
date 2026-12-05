@@ -104,6 +104,7 @@ function PrivateSideBar({
         <div className={styles.content} data-collapsed={!open || undefined}>
           <div className={styles.list}>
             <List
+              data-test-id={TEST_IDS.pageSidebarList}
               selection={{ mode: 'single', value: selected }}
               size='m'
               items={list}

@@ -1,13 +1,12 @@
-import { extractSupportProps } from '@ds/utils';
+import { DataTestIdProps, extractSupportProps } from '@ds/utils';
 import { ReactNode } from 'react';
 
 import styles from './styles.module.scss';
 
-type PlugProps = {
+type PlugProps = DataTestIdProps & {
   label: ReactNode;
   height?: number;
   width?: number;
-  'data-test-id'?: string;
 };
 
 export function Plug({ label, height, width, ...rest }: PlugProps) {

@@ -25,8 +25,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-reasoning"
+        "required": true,
+        "defaultValue": "ai-reasoning",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "stepperLine": {
         "type": "boolean",

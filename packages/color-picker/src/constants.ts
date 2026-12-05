@@ -24,6 +24,8 @@ export const SIZE = {
 export const NATIVE_INPUT_SUFFIX = '-native-input';
 
 export const TEST_IDS = {
+  field: 'color-field',
+  fieldInput: (parentId: string) => `${parentId}${NATIVE_INPUT_SUFFIX}`,
   root: 'color-picker',
   segments: 'color-picker__segments',
   apply: 'color-picker__apply',

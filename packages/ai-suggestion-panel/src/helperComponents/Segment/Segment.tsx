@@ -1,5 +1,5 @@
 import { Sun, SUN_SIZE } from '@ds/loader';
-import { withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { KeyboardEventHandler, MouseEventHandler, Ref } from 'react';
 
@@ -7,7 +7,7 @@ import { Size } from '../../AiSuggestionPanel';
 import { TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 
-export type SegmentProps = {
+export type SegmentProps = DataTestIdProps & {
   label: string;
   size: Size;
   disabled?: boolean;
@@ -22,7 +22,6 @@ export type SegmentProps = {
   className?: string;
   'aria-label'?: string;
   'aria-expanded'?: boolean;
-  'data-test-id'?: string;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   onKeyDown?: KeyboardEventHandler<HTMLButtonElement>;
 };
@@ -45,7 +44,7 @@ export function Segment({
   const content = (
     <>
       {label}
-      {loading && <Sun size={SUN_SIZE.XS} data-test-id={measure ? undefined : TEST_IDS.itemLoader} />}
+      {loading && <Sun size={SUN_SIZE.XS} data-test-id={measure ? TEST_IDS.measureLoader : TEST_IDS.itemLoader} />}
     </>
   );
 
@@ -58,7 +57,7 @@ export function Segment({
 
   if (measure) {
     return (
-      <span className={cn(styles.segment, className)} {...dataProps}>
+      <span data-test-id={rest['data-test-id']} className={cn(styles.segment, className)} {...dataProps}>
         {content}
       </span>
     );

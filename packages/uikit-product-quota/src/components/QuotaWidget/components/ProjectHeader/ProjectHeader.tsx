@@ -33,8 +33,15 @@ export function ProjectHeader({
     <div className={styles.header} data-test-id={TEST_IDS.quotaWidget.projectHeader}>
       <div className={styles.projectWrapper}>
         <TitleClickable
+          data-test-id={TEST_IDS.projectHeaderTitleLinkTitleClickable}
           className={styles.titleLink}
-          content={<TitleClickable.SimpleTitle title={t(widgetTitle, { project: projectName })} icon={<QuotaSVG />} />}
+          content={
+            <TitleClickable.SimpleTitle
+              data-test-id={TEST_IDS.projectHeaderTitleClickableSimpleTitle}
+              title={t(widgetTitle, { project: projectName })}
+              icon={<QuotaSVG />}
+            />
+          }
           href={quotasUrl}
           showArrow={false}
           target='_blank'
@@ -46,6 +53,7 @@ export function ProjectHeader({
 
       {canEditQuota && !error && (
         <Button
+          data-test-id={TEST_IDS.projectHeaderIncreaseQuotaButton}
           view='outline'
           appearance='neutral'
           label={t('increaseQuota')}

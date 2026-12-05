@@ -193,7 +193,7 @@ export function DeployFailureCard() {
 | `actions` | `Action` | — | Дополнительные действия у карточки |
 | `appearance` | `"default"` \| `"error"` \| `"success"` \| `"warning"` | `default` | Тип уведомления |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `date` | `string` | — | Дата уведомления |
 | `description` | `ReactNode` | — | Описание уведомления — вторичный текст под заголовком |
 | `groupItemRender` | `((props: GroupItemRenderProps) => ReactNode)` | — | Рендер-функция заголовка группы вместо дефолтной разметки `Separator`. <br/> Не задана — заголовок/разделитель рисуются как раньше. |
@@ -215,6 +215,7 @@ export function DeployFailureCard() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `content` | `ItemContent` | — | Основной контент айтема |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Флаг неактивности элемента |
 | `icon` | `ReactElement<any, string \| JSXElementConstructor<any>> \| undefined` | — | Иконка слева от текста |
 | `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбек обработки клика |
@@ -698,7 +699,7 @@ export function PanelScenario() {
 | `closeOnPopstate` | `boolean` | — | Закрывать дровер при перемещении по истории браузера |
 | `container` | `string \| HTMLElement` | — | Контейнер в котором будет рендерится Drawer. По-умолчанию - body |
 | `content` | `ReactNode` | — | Контент для отрисовки (e.g NotificationCard \| NotificationPanel.Blank) |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `loading` | `boolean` | — | Состояние загрузки |
 | `onClose` | `() => void` | — | Колбэк закрытия |
 | `open` | `boolean` | — | Управление состоянием показан/не показан. |
@@ -734,7 +735,7 @@ export function PanelScenario() {
 |------|------|---------|-------------|
 | `actions` | `Action` | — | Список действий в выпадающем меню |
 | `children` | `Iterable<ReactNode>` | — | Карточки в стопке, видна первая карточка, остальные схлопываются под нее. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | — | Состояние открыт/закрыт по умолчанию |
 | `groupItemRender` | `((props: GroupItemRenderProps) => ReactNode)` | — | Рендер-функция заголовка группы вместо дефолтной разметки `Separator`. <br/> Не задана — заголовок/разделитель рисуются как раньше. |
 | `itemRender` | `((props: ItemRenderProps) => ReactNode)` | — | Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`. <br/> Не задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат. |
@@ -749,6 +750,7 @@ export function PanelScenario() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `content` | `ItemContent` | — | Основной контент айтема |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Флаг неактивности элемента |
 | `icon` | `ReactElement<any, string \| JSXElementConstructor<any>> \| undefined` | — | Иконка слева от текста |
 | `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбек обработки клика |
@@ -762,7 +764,7 @@ export function PanelScenario() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | — | Содержимое группы |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `title` | `string` | — | Заголовок группы |
 
 #### NotificationPanel.Blank
@@ -773,6 +775,6 @@ export function PanelScenario() {
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный класс |
 | `content` | `ReactNode` | — | Подзаголовок |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `IconPredefinedProps` | — | Иконка |
 | `title` | `string` | — | Заголовок |

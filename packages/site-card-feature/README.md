@@ -40,7 +40,7 @@ export function CardFeatureDemo() {
 |------|------|---------|-------------|
 | `appearance` | `"filled"` \| `"plain"` | `filled` | Фон карточки: filled — заливка в цветах текущей темы, plain — без фона и внутренних отступов. По умолчанию filled. |
 | `className` | `string` | — | CSS-класс карточки. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание под заголовком. Поддерживает обычный текст и HTML со ссылками и списками. |
 | `disabled` | `boolean` | — | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string` | — | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
@@ -73,7 +73,7 @@ export function CardFeatureDemo() {
 |------|------|---------|-------------|
 | `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | — |  |
 | `className` | `string \| undefined` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `((instance: HTMLAnchorElement \| null) => void \| DO_NOT_USE_OR_YOU_WILL_BE_FIRED_CALLBACK_REF_RETURN_VALUES[keyof DO_NOT_USE_OR_YOU_WILL_BE_FIRED_CALLBACK_REF_RETURN_VALUES]) \| RefObject<HTMLAnchorElement> \| Ref<HTMLSpanElement> \| undefined` | — | Ref на корневой DOM-элемент. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. <br/> Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `label` | `string` | — |  |
 | `tabIndex` | `number \| undefined` | — |  |

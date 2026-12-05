@@ -34,20 +34,20 @@ export type WidgetErrorStateProps = {
   onClickUpdate: MouseEventHandler<HTMLElement>;
 };
 
-export type WidgetActionListItem = {
-  content: { label: string };
+export type WidgetActionListItem = WithSupportProps<{
+  content: WithSupportProps<{ label: string }>;
   beforeContent?: ReactNode;
   disabled?: boolean;
   hidden?: boolean;
   onClick?: MouseEventHandler<HTMLElement>;
-};
+}>;
 
-export type WidgetActionListGroup = {
+export type WidgetActionListGroup = WithSupportProps<{
   type: 'group';
   label?: string;
   divider?: boolean;
-  items: WidgetActionListItem[];
-};
+  items: WidgetActionListEntry[];
+}>;
 
 export type WidgetActionListEntry = WidgetActionListItem | WidgetActionListGroup;
 

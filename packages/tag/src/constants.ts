@@ -23,6 +23,10 @@ export const APPEARANCE = {
  * источника.
  */
 export const TEST_IDS = {
+  tagBaseTruncateString: 'tag-base-truncate-string',
+  tagListTag: 'tag-list-tag',
+  tagMoreTagRowDroplistContainerDropdown: 'tag-more-tag-row-droplist-container-dropdown',
+  tagMoreTagRowDroplistScroll: 'tag-more-tag-row-droplist-scroll',
   tag: {
     removeButton: 'tag-remove-button',
   },

@@ -96,7 +96,7 @@ export function Controlled({ itemsCount = 15 }: ControlledProps) {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `currentItem` | `number` | — | Текущий элемент, начиная с 1. Значение хранит и обновляет потребитель. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ссылка на корневой элемент. |
 | `itemsCount` | `number` | — | Количество элементов. Целое число не меньше 1. |
 | `nextAction` | `AiPagerAction` | — | Настройки кнопки перехода вперёд. |

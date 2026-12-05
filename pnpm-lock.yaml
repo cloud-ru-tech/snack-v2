@@ -2537,7 +2537,11 @@ importers:
         specifier: ^8.23.3
         version: 8.24.2
 
-  packages/site-reveal-section: {}
+  packages/site-reveal-section:
+    dependencies:
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
 
   packages/site-rich-text:
     dependencies:
@@ -3092,6 +3096,9 @@ importers:
 
   packages/typography:
     dependencies:
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
       classnames:
         specifier: 'catalog:'
         version: 2.5.1

@@ -48,8 +48,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "field-color"
+        "required": true,
+        "defaultValue": "field-color",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -434,8 +435,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -658,7 +660,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -677,7 +680,6 @@
         "required": false,
         "description": "Слот справа (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -686,7 +688,6 @@
         "required": false,
         "description": "Слот слева (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -990,9 +991,50 @@
         "type": "(params: { getReferenceProps: GetReferencePropsFunc; ref: (node: ReferenceType | null) => void; }) => ReactNode",
         "own": false
       },
+      "DroplistAdaptiveProps": {
+        "kind": "interface",
+        "props": {
+          "layoutPresets": {
+            "type": "Partial<Record<LayoutType, Partial<DroplistLayoutDefaults>>> | undefined",
+            "required": false,
+            "description": "Переопределение размера списка и видимости поиска по раскладке. На mobile по умолчанию `l`.",
+            "typeRefs": [
+              "DroplistLayoutDefaults",
+              "LayoutPresets"
+            ]
+          }
+        },
+        "own": false
+      },
       "DroplistListProps": {
         "kind": "alias",
         "type": "{ [P in Exclude<keyof T, \"tabIndex\" | \"onKeyDown\" | \"keyboardNavigationRef\" | \"hasListInFocusChain\">]: T[P]; }",
+        "own": false
+      },
+      "DroplistMobileSlots": {
+        "kind": "interface",
+        "props": {
+          "actionButton": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): action-кнопка справа в шапке."
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): заголовок шапки."
+          },
+          "onBackButtonClick": {
+            "type": "(() => void) | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): callback back-кнопки."
+          },
+          "slotAfterTitle": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): slot справа от заголовка."
+          }
+        },
         "own": false
       },
       "EmptyState": {
@@ -1035,87 +1077,6 @@
         },
         "own": false
       },
-      "FieldElementButtonProps": {
-        "kind": "interface",
-        "props": {
-          "action": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": true,
-            "description": "Содержимое (иконка и т.д.)"
-          },
-          "className": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
-          },
-          "disabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Деактивировано"
-          },
-          "loading": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Состояние загрузки"
-          },
-          "onClick": {
-            "type": "(() => void) | undefined",
-            "required": false,
-            "description": "Обработчик клика"
-          },
-          "onKeyDown": {
-            "type": "((event: KeyboardEvent<HTMLButtonElement>) => void) | undefined",
-            "required": false,
-            "description": "Обработчик нажатия клавиш (передаётся обёрткой `Droplist` для ArrowDown/ArrowUp)"
-          },
-          "open": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Контролируемое состояние раскрытия (используется обёрткой `FieldElementButtonList`).\nЕсли задано — шеврон отражает это значение; иначе кнопка управляет шевроном сама."
-          },
-          "size": {
-            "type": "ButtonSize | undefined",
-            "required": false,
-            "values": [
-              "l",
-              "m",
-              "s"
-            ],
-            "description": "Размер (совпадает с размером поля)",
-            "typeRefs": [
-              "ButtonSize"
-            ]
-          },
-          "tabIndex": {
-            "type": "number | undefined",
-            "required": false,
-            "description": "HTML tabIndex (`-1` — исключить кнопку из tab-order, фокус по Tab уходит в поле)"
-          },
-          "variant": {
-            "type": "\"before\" | \"after\"",
-            "required": true,
-            "values": [
-              "after",
-              "before"
-            ],
-            "description": "Положение относительно поля",
-            "typeRefs": [
-              "Variant"
-            ]
-          },
-          "withDropdownList": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать шеврон раскрытия"
-          }
-        },
-        "own": true
-      },
       "FieldElementSlot": {
         "kind": "interface",
         "props": {
@@ -1130,9 +1091,9 @@
             "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -1324,8 +1285,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -1565,14 +1527,6 @@
           "warning"
         ],
         "own": false
-      },
-      "Variant": {
-        "kind": "union",
-        "values": [
-          "after",
-          "before"
-        ],
-        "own": true
       }
     }
   },
@@ -1621,7 +1575,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "DateValue | DateRangeValue",
@@ -2034,8 +1989,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -2222,8 +2178,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "data-test-id кнопки-слота"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -2302,8 +2258,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "data-test-id кнопки-слота"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -2403,7 +2359,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultHidden": {
         "type": "boolean",
@@ -2732,8 +2689,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -2965,8 +2923,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Тестовый id корня"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -3062,7 +3020,6 @@
         "description": "Список айтемов дроплиста (формат `@ds/list`)",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "FieldSelectItem",
           "ScrollProps"
         ]
@@ -3173,7 +3130,6 @@
         "description": "Пресет-айтемы снизу (формат `@ds/list`)",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "FieldSelectItem",
           "ScrollProps"
         ]
@@ -3184,7 +3140,6 @@
         "description": "Пресет-айтемы сверху (формат `@ds/list`)",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "FieldSelectItem",
           "ScrollProps"
         ]
@@ -3398,8 +3353,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -3467,46 +3423,6 @@
         "type": "(params: { getReferenceProps: GetReferencePropsFunc; ref: (node: ReferenceType | null) => void; }) => ReactNode",
         "own": false
       },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
-          }
-        },
-        "own": false
-      },
       "EmptyStateProps": {
         "kind": "interface",
         "props": {
@@ -3521,8 +3437,9 @@
             "description": "Подзаголовок"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -3580,7 +3497,7 @@
       },
       "FieldSelectItem": {
         "kind": "alias",
-        "type": "({ 'data-test-id'?: string; } & AriaAttributes & { beforeContent?: ReactNode; afterContent?: ReactNode; content?: ItemContentProps | ReactNode; onClick?(e: MouseEvent<HTMLElement>): void; onMouseDown?(e: MouseEvent<HTMLElement>): void; onKeyDown?(e: KeyboardEvent<HTMLElement>): void; onFocus?(e: FocusEvent<HTMLElement>): void; onBlur?(e: FocusEvent<HTMLElement>): void; id?: ItemId; disabled?: boolean; hidden?: boolean; itemRef?: RefObject<HTMLElement>; className?: string; inactive?: boolean; switch?: boolean; showSwitchIcon?: boolean; itemWrapRender?(item: ReactNode): ReactNode; checked?: boolean; } & { appearance?: TagAppearance; }) | (Omit<GroupItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<GroupSelectItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<NextListItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<AccordionItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; })",
+        "type": "({ 'data-test-id': string; } & AriaAttributes & { beforeContent?: ReactNode; afterContent?: ReactNode; content?: ItemContentProps | ReactNode; onClick?(e: MouseEvent<HTMLElement>): void; onMouseDown?(e: MouseEvent<HTMLElement>): void; onKeyDown?(e: KeyboardEvent<HTMLElement>): void; onFocus?(e: FocusEvent<HTMLElement>): void; onBlur?(e: FocusEvent<HTMLElement>): void; id?: ItemId; disabled?: boolean; hidden?: boolean; itemRef?: RefObject<HTMLElement>; className?: string; inactive?: boolean; switch?: boolean; showSwitchIcon?: boolean; itemWrapRender?(item: ReactNode): ReactNode; checked?: boolean; } & { appearance?: TagAppearance; }) | (Omit<GroupItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<GroupSelectItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<NextListItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<AccordionItem, \"items\"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; })",
         "own": true
       },
       "IconPredefinedProps": {
@@ -3616,8 +3533,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "icon": {
             "type": "((props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => ReactNode) | (new (props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => Component<any, any>)",
@@ -3668,8 +3586,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -3746,8 +3665,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -3986,7 +3906,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -4117,7 +4038,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "SliderValue",
@@ -4429,8 +4351,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -4655,7 +4578,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "number",
@@ -4933,8 +4857,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -5101,8 +5026,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -5270,7 +5196,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -5632,8 +5559,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -5849,7 +5777,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -6161,8 +6090,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -6366,8 +6296,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "field-time"
+        "required": true,
+        "defaultValue": "field-time",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "TimeValue",
@@ -6653,8 +6584,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",

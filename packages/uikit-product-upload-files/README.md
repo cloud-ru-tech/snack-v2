@@ -186,7 +186,7 @@ export function Disabled() {
 | `accept` | `UploadFilesAcceptItem` | `[{ extention: '*' }]` | Допустимые типы файлов с иконкой для каждого расширения |
 | `attachmentClassname` | `string` | — | CSS-класс прикрепленного файла |
 | `className` | `string` | — | CSS-класс корня |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `UploadFileItem` | — | Начальное значение |
 | `disabled` | `boolean` | `false` | Заблокировано |
 | `error` | `string` | — | Ошибка формы (например required из RHF) |

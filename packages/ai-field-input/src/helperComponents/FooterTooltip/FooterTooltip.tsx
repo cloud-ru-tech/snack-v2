@@ -1,7 +1,7 @@
 import { Tooltip } from '@ds/tooltip';
 import { ReactElement, RefObject } from 'react';
 
-import { TOOLTIP_HOVER_DELAY_OPEN } from '../../constants';
+import { TEST_IDS, TOOLTIP_HOVER_DELAY_OPEN } from '../../constants';
 import { AiFieldInputFooterButtonTooltip } from '../../types';
 import styles from './styles.module.scss';
 
@@ -19,6 +19,7 @@ export function FooterTooltip({ tooltip, children, triggerRef, hidden = false }:
 
   return (
     <Tooltip
+      data-test-id={TEST_IDS.footerTooltipContentTooltip}
       disableSpanWrapper
       triggerRef={triggerRef}
       open={hidden ? false : undefined}

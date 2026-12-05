@@ -37,7 +37,12 @@ export function CopyCell({ value }: CopyCellProps) {
   return (
     <div className={styles.copyCell} onClick={handleClick} role='presentation'>
       <div className={styles.content}>
-        <TruncateString className={styles.text} text={String(value ?? '')} maxLines={1} />
+        <TruncateString
+          data-test-id={TEST_IDS.copyCellTruncateString}
+          className={styles.text}
+          text={String(value ?? '')}
+          maxLines={1}
+        />
         <Button
           appearance='neutral'
           data-test-id={TEST_IDS.copyButton}

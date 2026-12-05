@@ -1,3 +1,4 @@
+import { DataTestIdProps } from '@ds/utils';
 import { CSSProperties, HTMLAttributes, PropsWithChildren, ReactNode } from 'react';
 
 export type RevealAnimationOptions = {
@@ -19,11 +20,7 @@ export type RevealAnimationOptions = {
   threshold?: IntersectionObserverInit['threshold'];
 };
 
-export type RevealSectionProps = HTMLAttributes<HTMLDivElement> &
-  RevealAnimationOptions & {
-    /** Тестовый идентификатор обёртки. */
-    'data-test-id'?: string;
-  };
+export type RevealSectionProps = HTMLAttributes<HTMLDivElement> & RevealAnimationOptions & DataTestIdProps;
 
 export type RevealSectionsProps = PropsWithChildren<
   RevealAnimationOptions &

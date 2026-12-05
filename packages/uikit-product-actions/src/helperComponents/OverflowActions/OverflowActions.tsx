@@ -1,10 +1,10 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { Button, VIEW } from '@ds/button';
 import { KebabSVG } from '@ds/icons/interface/system';
-import { Droplist, DroplistProps, Item } from '@ds/list';
+import { Droplist, DroplistProps, getBaseItemTestId, getDefaultItemId, Item } from '@ds/list';
 import { Tooltip } from '@ds/tooltip';
 import { quotaLocale } from '@ds/uikit-product-quota';
-import { useDynamicList } from '@ds/utils';
+import { DataTestIdProps, useDynamicList } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, ReactNode, useMemo, useRef, useState } from 'react';
 
@@ -17,7 +17,7 @@ import { ActionView } from '../ActionView';
 import { QuotaModal } from '../QuotaModal';
 
 /** Узкий тип action'а-кнопки внутри droplist'а: читаем только используемые слоты. */
-type SimpleButtonAction = {
+type SimpleButtonAction = DataTestIdProps & {
   label?: string;
   icon?: ReactNode;
   href?: string;
@@ -25,7 +25,6 @@ type SimpleButtonAction = {
   rel?: string;
   disabled?: boolean;
   loading?: boolean;
-  'data-test-id'?: string;
   onClick?(event: MouseEvent<HTMLElement>): void;
 };
 
@@ -88,7 +87,7 @@ export function OverflowActions({
         const simpleAction = action as SimpleButtonAction;
 
         acc.push({
-          content: { label: simpleAction.label ?? '' },
+          content: { 'data-test-id': TEST_IDS.overflowActionsContent, label: simpleAction.label ?? '' },
           'data-test-id': simpleAction['data-test-id'],
           onClick: event => {
             setIsOpen(false);
@@ -117,7 +116,11 @@ export function OverflowActions({
       }
       case BUTTON_TYPE.Quota: {
         acc.push({
-          content: { label: action.buttonProps?.label ?? tQuota('quotas') },
+          'data-test-id': getBaseItemTestId(getDefaultItemId(acc.length)),
+          content: {
+            'data-test-id': TEST_IDS.overflowActionsContent,
+            label: action.buttonProps?.label ?? tQuota('quotas'),
+          },
           disabled: action.buttonProps?.disabled,
           onClick: () => {
             setIsOpen(false);
@@ -194,7 +197,13 @@ export function OverflowActions({
         </div>
       ))}
       {droplistItems.length > 0 && (
-        <Droplist size='m' open={isOpen} onOpenChange={setIsOpen} items={droplistItems}>
+        <Droplist
+          data-test-id={TEST_IDS.overflowActionsDroplist}
+          size='m'
+          open={isOpen}
+          onOpenChange={setIsOpen}
+          items={droplistItems}
+        >
           <Button
             className={styles.button}
             view={VIEW.Outline}

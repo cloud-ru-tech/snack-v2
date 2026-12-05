@@ -1,6 +1,7 @@
 import { Tooltip } from '@ds/tooltip';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../testIds';
 import { BulkAction } from './types';
 
 export function getBulkActionKey(action: BulkAction, index: number): string {
@@ -18,7 +19,7 @@ export function mapBulkActionToDroplistItem(action: BulkAction, index: number) {
 
   return {
     id: getBulkActionKey(action, index),
-    content: { label },
+    content: { 'data-test-id': TEST_IDS.utilsOptionContent(getBulkActionKey(action, index)), label },
     beforeContent: <Icon />,
     onClick,
     disabled,

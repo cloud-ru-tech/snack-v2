@@ -194,7 +194,7 @@ export function WrapTags() {
 | `children` | `ReactNode` | — | Содержимое контейнера. |
 | `className` | `string` | — | Дополнительный класс. |
 | `columnGap` | `"025m"` \| `"050m"` \| `"10m"` \| `"1m"` \| `"2m"` \| `"3m"` \| `"4m"` \| `"5m"` \| `"6m"` \| `"7m"` \| `"8m"` \| `"9m"` | — | Отступ между колонками (CSS `column-gap`). Только токен модульной шкалы (см. `gap`). |
-| `data-test-id` | `string` | — | Стабильный идентификатор для e2e/tests. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `direction` | `"column"` \| `"column-reverse"` \| `"row"` \| `"row-reverse"` | — | Направление главной оси (`flex-direction`). По умолчанию `row`. |
 | `flex` | `Size` | — | Значение CSS-свойства `flex`. Keyword (`ElementSize` — `auto` / `max-content` / … → <br/> через `data-*`), число (`flex-grow`) или shorthand-строка (`'1 1 auto'`). |
 | `fullWidth` | `boolean` | `false` | Растянуть контейнер на всю ширину родителя (`width: 100%`). |

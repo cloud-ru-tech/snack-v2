@@ -6,6 +6,7 @@ import { useEventHandler, useValueControl } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, useMemo } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { headerLocale } from '../../../../locale';
 import { renderListItemCustom, renderListItemGroupCustom } from '../../../ListCustom';
 import { FavoriteProps, InnerLink } from '../../types';
@@ -82,6 +83,7 @@ export function Favorites({ favorite, servicesById, headerClassName, isMobile }:
 
         {favorite.actions && (
           <Droplist
+            data-test-id={TEST_IDS.favoritesDroplist}
             {...favorite.actions}
             size={isMobile ? 'm' : 's'}
             closeDroplistOnItemClick

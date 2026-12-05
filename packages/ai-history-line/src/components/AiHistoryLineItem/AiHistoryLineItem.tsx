@@ -116,11 +116,13 @@ export function AiHistoryLineItem<T extends ElementType = 'li'>({
   return (
     <Component {...rest} id={id} ref={handleItemRef} data-test-id={dataTestId} className={cn(styles.root, className)}>
       <AiHistoryLineStepper
+        data-test-id={TEST_IDS.stepper}
         showLeadingConnector={!firstItem}
         showClosingConnector={!lastItem}
         offset={resolveOffset(offset)}
       >
         <IndicatorInGroup
+          data-test-id={TEST_IDS.indicator}
           id={id}
           href={href}
           background={indicatorBackground}

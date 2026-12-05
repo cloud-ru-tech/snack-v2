@@ -6,7 +6,7 @@ import { useUncontrolledProp } from '@ds/utils';
 import cn from 'classnames';
 import { useMemo } from 'react';
 
-import { TREE_NAVIGATION_MODE } from '../../constants';
+import { TEST_IDS, TREE_NAVIGATION_MODE } from '../../constants';
 import { pageLayoutLocale } from '../../locale';
 import { ConditionalPopover, Menu } from './helperComponents';
 import styles from './styles.module.scss';
@@ -66,6 +66,7 @@ export function TreeNavigation({
               >
                 <div className={styles.innerElement}>
                   <Button
+                    data-test-id={TEST_IDS.treeNavigationButton}
                     view={VIEW.Function}
                     appearance={APPEARANCE.Neutral}
                     size={SIZE.S}
@@ -81,7 +82,12 @@ export function TreeNavigation({
                 <div className={styles.icon}>{icon}</div>
               </div>
             )}
-            <Typography variant={VARIANT.title} size={TYPOGRAPHY_SIZE.l} className={styles.title}>
+            <Typography
+              data-test-id={TEST_IDS.treeNavigationTitleTypography}
+              variant={VARIANT.title}
+              size={TYPOGRAPHY_SIZE.l}
+              className={styles.title}
+            >
               {title}
             </Typography>
 
@@ -92,7 +98,12 @@ export function TreeNavigation({
             )}
           </div>
           {description && (
-            <Typography variant={VARIANT.body} size={TYPOGRAPHY_SIZE.s} className={styles.description}>
+            <Typography
+              data-test-id={TEST_IDS.treeNavigationDescriptionTypography}
+              variant={VARIANT.body}
+              size={TYPOGRAPHY_SIZE.s}
+              className={styles.description}
+            >
               {description}
             </Typography>
           )}

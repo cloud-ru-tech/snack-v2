@@ -3,6 +3,7 @@ import { extractSupportProps, throttle, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { isEllipsisActive } from '../../helpers';
 import styles from './styles.module.scss';
 
@@ -77,6 +78,7 @@ export function TruncateStringEnd({
   if (showTooltip && !hideTooltip) {
     return (
       <Tooltip
+        data-test-id={TEST_IDS.truncateStringEndTooltip}
         tip={text}
         placement={placement}
         hoverDelayOpen={500}

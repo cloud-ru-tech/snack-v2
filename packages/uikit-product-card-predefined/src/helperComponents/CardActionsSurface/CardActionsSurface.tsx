@@ -3,11 +3,11 @@ import { Button } from '@ds/button';
 import { InfoOutlineSVG } from '@ds/icons/interface/product';
 import { CollapseVerticalSVG, ExpandVerticalSVG, StarFilledSVG, StarSVG } from '@ds/icons/interface/system';
 import { Tooltip, TooltipProps, TRIGGER } from '@ds/tooltip';
-import { preventEventDefault, preventEventDefaultAndPropagation } from '@ds/utils';
+import { DataTestIdProps, preventEventDefault, preventEventDefaultAndPropagation } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, ReactElement, RefObject, useCallback, useEffect, useRef, useState } from 'react';
 
-import { TOOLTIP_HOVER_DELAY_OPEN_MS, VISIBILITY_STRATEGY } from '../../constants';
+import { TEST_IDS, TOOLTIP_HOVER_DELAY_OPEN_MS, VISIBILITY_STRATEGY } from '../../constants';
 import { cardPredefinedLocale } from '../../locale';
 import { FavoriteProps, VisibilityStrategy } from '../../types';
 import styles from './styles.module.scss';
@@ -21,15 +21,15 @@ export type CardActionsSurfaceProps = {
    */
   actionsVisibility?: VisibilityStrategy;
   /** Кнопка info с тултипом */
-  tooltip?: Omit<TooltipProps, 'children'> & {
-    buttonRef?: RefObject<HTMLButtonElement>;
-    'data-test-id'?: string;
-  };
+  tooltip?: Omit<TooltipProps, 'children'> &
+    DataTestIdProps & {
+      buttonRef?: RefObject<HTMLButtonElement>;
+    };
   /** Кнопка «Избранное» */
-  favorite?: FavoriteProps & {
-    buttonRef?: RefObject<HTMLButtonElement>;
-    'data-test-id'?: string;
-  };
+  favorite?: FavoriteProps &
+    DataTestIdProps & {
+      buttonRef?: RefObject<HTMLButtonElement>;
+    };
   /** Кнопка раскрытия */
   expandable?: {
     value: boolean;
@@ -136,6 +136,7 @@ export function CardActionsSurface({
     >
       {tooltip && (
         <Tooltip
+          data-test-id={TEST_IDS.cardActionsSurfaceTipTooltip}
           {...tooltipProps}
           open={visibleTooltip === 'info'}
           onOpenChange={getHandleTooltipOpenChange('info')}
@@ -157,13 +158,14 @@ export function CardActionsSurface({
             tabIndex={-1}
             onClick={preventEventDefault}
             innerRef={tooltipButtonRef}
-            data-test-id={tooltipTestId}
+            data-test-id={tooltipTestId ?? TEST_IDS.infoButton}
           />
         </Tooltip>
       )}
 
       {favoriteButton && !isMobile ? (
         <Tooltip
+          data-test-id={TEST_IDS.cardActionsSurfaceFavoriteLabelTooltip}
           tip={favoriteLabel}
           trigger={tooltipTrigger}
           triggerClassName={styles.tooltipTrigger}
@@ -179,6 +181,7 @@ export function CardActionsSurface({
 
       {expandable && (
         <Tooltip
+          data-test-id={TEST_IDS.cardActionsSurfaceTooltip}
           tip={expandable.value ? t('actions.collapse') : t('actions.expand')}
           trigger={tooltipTrigger}
           triggerClassName={styles.tooltipTrigger}
@@ -187,6 +190,7 @@ export function CardActionsSurface({
           onOpenChange={getHandleTooltipOpenChange('expandable')}
         >
           <Button
+            data-test-id={TEST_IDS.cardActionsSurfaceExpandButton}
             as='span'
             role='button'
             aria-expanded={expandable.value}

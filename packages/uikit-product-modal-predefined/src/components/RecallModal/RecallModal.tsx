@@ -53,21 +53,32 @@ export function RecallModal({
       mode={mode}
       closeOnPopstate={closeOnPopstate}
       width={WIDTH.S}
-      data-test-id={TEST_IDS.recallModal}
       {...rest}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.recallModal}
     >
       <ModalCustom.Header
+        data-test-id={TEST_IDS.recallModalTitleTooltipModalCustomHeader}
         title={t('recallModal.title')}
         subtitle={subtitle}
-        slotAfterTitle={titleTooltip ? <QuestionTooltip size='s' tip={titleTooltip} /> : undefined}
+        slotAfterTitle={
+          titleTooltip ? (
+            <QuestionTooltip
+              data-test-id={TEST_IDS.recallModalTitleTooltipQuestionTooltip}
+              size='s'
+              tip={titleTooltip}
+            />
+          ) : undefined
+        }
       />
       <ModalCustom.Body
+        data-test-id={TEST_IDS.recallModalBodyModalCustomBody}
         className={styles.body}
         content={
           <div className={styles.content}>
             {content ?? t('recallModal.content')}
             {shouldShowConfirm && (
               <InputConfirm
+                data-test-id={TEST_IDS.recallModalInputConfirm}
                 ref={inputRef}
                 confirmText={confirmText ?? ''}
                 confirmLabel={t('recallModal.confirmLabel')}
@@ -84,8 +95,14 @@ export function RecallModal({
         }
       />
       <ModalCustom.Footer
-        cancelButton={{ label: t('recallModal.cancel'), onClick: handleClose }}
+        data-test-id={TEST_IDS.recallModalModalCustomFooter}
+        cancelButton={{
+          'data-test-id': TEST_IDS.cancelButton,
+          label: t('recallModal.cancel'),
+          onClick: handleClose,
+        }}
         approveButton={{
+          'data-test-id': TEST_IDS.approveButton,
           label: t('recallModal.approve'),
           appearance: APPEARANCE.Critical,
           loading: loading,

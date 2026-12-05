@@ -2,7 +2,7 @@ import { Button, VIEW } from '@ds/button';
 import { Tooltip } from '@ds/tooltip';
 import { memo, ReactNode } from 'react';
 
-import { BUTTON_TYPE } from '../../constants';
+import { BUTTON_TYPE, TEST_IDS } from '../../constants';
 import { WidgetAction } from '../../types';
 import { ButtonDroplist } from '../ButtonDroplist';
 import { ButtonKebab } from '../ButtonKebab';
@@ -32,16 +32,31 @@ function ActionViewComponent({
 
   switch (variant) {
     case BUTTON_TYPE.Outline:
-      return withTooltip(<Button {...rest} {...commonProps} view={VIEW.Outline} />, tooltip);
+      return withTooltip(
+        <Button data-test-id={TEST_IDS.actionViewButton} {...rest} {...commonProps} view={VIEW.Outline} />,
+        tooltip,
+      );
     case BUTTON_TYPE.Tonal:
-      return withTooltip(<Button {...rest} {...commonProps} view={VIEW.Tonal} />, tooltip);
+      return withTooltip(
+        <Button data-test-id={TEST_IDS.actionViewButton} {...rest} {...commonProps} view={VIEW.Tonal} />,
+        tooltip,
+      );
     case BUTTON_TYPE.Function:
-      return withTooltip(<Button {...rest} {...commonProps} view={VIEW.Function} />, tooltip);
+      return withTooltip(
+        <Button data-test-id={TEST_IDS.actionViewButton} {...rest} {...commonProps} view={VIEW.Function} />,
+        tooltip,
+      );
     case BUTTON_TYPE.Simple:
-      return withTooltip(<Button {...rest} {...commonProps} view={VIEW.Simple} />, tooltip);
+      return withTooltip(
+        <Button data-test-id={TEST_IDS.actionViewButton} {...rest} {...commonProps} view={VIEW.Simple} />,
+        tooltip,
+      );
     case BUTTON_TYPE.Kebab: {
       const { button, list } = rest as Extract<WidgetAction, { variant: typeof BUTTON_TYPE.Kebab }>;
-      return withTooltip(<ButtonKebab button={{ ...button, ...commonProps }} list={list} />, tooltip);
+      return withTooltip(
+        <ButtonKebab button={{ 'data-test-id': TEST_IDS.kebabButton, ...button, ...commonProps }} list={list} />,
+        tooltip,
+      );
     }
     case BUTTON_TYPE.Droplist: {
       const { button, list } = rest as Extract<WidgetAction, { variant: typeof BUTTON_TYPE.Droplist }>;
@@ -49,7 +64,10 @@ function ActionViewComponent({
     }
     case BUTTON_TYPE.Filled:
     default:
-      return withTooltip(<Button {...rest} {...commonProps} view={VIEW.Filled} />, tooltip);
+      return withTooltip(
+        <Button data-test-id={TEST_IDS.actionViewButton} {...rest} {...commonProps} view={VIEW.Filled} />,
+        tooltip,
+      );
   }
 }
 

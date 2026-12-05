@@ -27,8 +27,8 @@ export function PopupCloseButton({
       className={cn(styles.root, className)}
       onClick={onClick}
       aria-label={ariaLabel}
-      data-test-id={TEST_IDS.closeButton}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.closeButton}
     >
       <div className={styles.stateLayer} aria-hidden data-state='versionOnColor' />
       <CrossSVG />

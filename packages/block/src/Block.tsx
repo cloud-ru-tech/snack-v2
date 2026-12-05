@@ -3,6 +3,7 @@ import {
   type BackgroundPredefinedFill,
   backgroundPredefinedFillToAcrylic,
 } from '@ds/materials';
+import { DataTestIdProps } from '@ds/utils';
 import cn from 'classnames';
 import { HTMLProps, ReactNode } from 'react';
 
@@ -10,7 +11,7 @@ import { SIZE, VIEW } from './constants';
 import styles from './styles.module.scss';
 import { Size, View } from './types';
 
-export type BlockProps = {
+export type BlockProps = DataTestIdProps & {
   /** Содержимое */
   children: ReactNode;
   /** Содержимое шапки. Растягивается на всю доступную ширину блока. */
@@ -25,8 +26,6 @@ export type BlockProps = {
    * По умолчанию `material/neutralBackground1Level`.
    */
   backgroundPredefined?: BackgroundPredefinedFill;
-  /** Стабильный идентификатор для e2e/tests */
-  'data-test-id'?: string;
   /**
    * Класс на внутренний слот содержимого (`.content`). Block — подложка, а не layout-контейнер
    * (`display: block`); раскладку контента задаёт потребитель. Этот проп даёт управлять слотом

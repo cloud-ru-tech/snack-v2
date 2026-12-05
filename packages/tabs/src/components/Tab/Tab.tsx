@@ -5,7 +5,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { FocusEvent, KeyboardEvent, MouseEvent, useCallback, useEffect, useRef } from 'react';
 
-import { ORIENTATION, VARIANT } from '../../constants';
+import { ORIENTATION, TEST_IDS, VARIANT } from '../../constants';
 import { useTabBarContext, useTabsContext } from '../../context';
 import { Variant } from '../../types';
 import { getTabContentId } from '../../utils';
@@ -118,8 +118,8 @@ export function Tab({ label, value, disabled = false, className, onClick, counte
     <button
       type='button'
       role='tab'
-      data-test-id={`tabs__tab-${value}`}
       {...extractSupportProps(otherProps)}
+      data-test-id={otherProps['data-test-id'] ?? `tabs__tab-${value}`}
       id={value}
       ref={ref}
       aria-disabled={disabled}
@@ -134,8 +134,17 @@ export function Tab({ label, value, disabled = false, className, onClick, counte
       onFocus={onFocusHandler}
       onKeyDown={clickByEnterOrSpaceKey}
     >
-      <Typography className={styles.container} as='div' {...typographyProps}>
-        {orientation === ORIENTATION.Vertical ? <TruncateString text={label} className={styles.label} /> : label}
+      <Typography
+        data-test-id={TEST_IDS.tabContainerTypography}
+        className={styles.container}
+        as='div'
+        {...typographyProps}
+      >
+        {orientation === ORIENTATION.Vertical ? (
+          <TruncateString data-test-id={TEST_IDS.tabTruncateString} text={label} className={styles.label} />
+        ) : (
+          label
+        )}
         {counter && (
           <Counter
             className={styles.counter}

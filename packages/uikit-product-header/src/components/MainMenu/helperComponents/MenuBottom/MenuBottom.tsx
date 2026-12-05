@@ -21,7 +21,13 @@ export function MenuBottom({ settingItems, leftBottom }: MenuBottomProps) {
         <div className={styles.bottomItems} data-test-id={TEST_IDS.mainMenu.leftBottomItems}>
           {settingItems?.map(item => (
             <Fragment key={item.id}>
-              {item.divider === 'before' && <Divider orientation='horizontal' className={styles.bottomDivider} />}
+              {item.divider === 'before' && (
+                <Divider
+                  data-test-id={TEST_IDS.menuBottomDivider(item.id, item.divider)}
+                  orientation='horizontal'
+                  className={styles.bottomDivider}
+                />
+              )}
 
               <CardNavigation
                 {...(item.href ? { href: item.href, as: 'a' } : { as: 'button', type: 'button' })}
@@ -31,7 +37,13 @@ export function MenuBottom({ settingItems, leftBottom }: MenuBottomProps) {
                 data-test-id={`header__drawer-menu__setting-${item.id}`}
               />
 
-              {item.divider === 'after' && <Divider orientation='horizontal' className={styles.bottomDivider} />}
+              {item.divider === 'after' && (
+                <Divider
+                  data-test-id={TEST_IDS.menuBottomDivider(item.id, item.divider)}
+                  orientation='horizontal'
+                  className={styles.bottomDivider}
+                />
+              )}
             </Fragment>
           ))}
         </div>

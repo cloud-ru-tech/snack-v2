@@ -9,23 +9,32 @@ import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
-import { POSITION } from '../../constants';
+import { POSITION, TEST_IDS } from '../../constants';
 import sharedStyles from '../shared/styles.module.scss';
 import styles from './styles.module.scss';
 import { MobileInfoRowProps, MobileRowActionButton } from './types';
 
-function withTip(children: ReactNode, tip?: TooltipProps | string) {
+function withTip(children: ReactNode, tip?: Omit<TooltipProps, 'data-test-id'> | string) {
   if (!tip) {
     return children;
   }
 
-  return typeof tip === 'string' ? <Tooltip tip={tip}>{children}</Tooltip> : <Tooltip {...tip}>{children}</Tooltip>;
+  return typeof tip === 'string' ? (
+    <Tooltip data-test-id={TEST_IDS.mobileInfoRowTipTooltip} tip={tip}>
+      {children}
+    </Tooltip>
+  ) : (
+    <Tooltip data-test-id={TEST_IDS.mobileInfoRowTipTooltip} {...tip}>
+      {children}
+    </Tooltip>
+  );
 }
 
 function renderRowActionButton(action: MobileRowActionButton, loading: boolean) {
   const { tip, ...buttonProps } = action;
   return withTip(
     <Button
+      data-test-id={TEST_IDS.mobileInfoRowButton}
       {...buttonProps}
       disabled={loading || buttonProps.disabled}
       appearance='neutral'
@@ -57,28 +66,45 @@ export function MobileInfoRow({
   return (
     <div {...extractSupportProps(rest)} className={cn(styles.wrapper, className)}>
       {topDivider && position !== POSITION.First && (
-        <Divider className={cn(sharedStyles.divider, sharedStyles.dividerTop)} variant={DIVIDER_VARIANT.Regular} />
+        <Divider
+          data-test-id={TEST_IDS.mobileInfoRowDivider}
+          className={cn(sharedStyles.divider, sharedStyles.dividerTop)}
+          variant={DIVIDER_VARIANT.Regular}
+        />
       )}
 
       <div className={styles.infoRow} data-position={position}>
         <div className={styles.labelLayout}>
           {showTruncate ? (
-            <TruncateString className={styles.label} text={label} maxLines={labelTruncate} />
+            <TruncateString
+              data-test-id={TEST_IDS.mobileInfoRowTruncateString}
+              className={styles.label}
+              text={label}
+              maxLines={labelTruncate}
+            />
           ) : (
             <span className={styles.label}>{label}</span>
           )}
 
           {labelTooltip &&
             (typeof labelTooltip === 'string' ? (
-              <QuestionTooltip tip={labelTooltip} placement={PLACEMENT.Top} trigger={TRIGGER.Hover} tabIndex={-1} />
+              <QuestionTooltip
+                data-test-id={TEST_IDS.mobileInfoRowLabelTooltipQuestionTooltip}
+                tip={labelTooltip}
+                placement={PLACEMENT.Top}
+                trigger={TRIGGER.Hover}
+                tabIndex={-1}
+              />
             ) : (
-              <QuestionTooltip {...labelTooltip} />
+              <QuestionTooltip data-test-id={TEST_IDS.mobileInfoRowQuestionTooltip} {...labelTooltip} />
             ))}
         </div>
 
         <div className={styles.contentLayout}>
           <SkeletonContextProvider loading={loading}>
-            <WithSkeleton skeleton={<SkeletonText width='100%' lines={1} />}>
+            <WithSkeleton
+              skeleton={<SkeletonText data-test-id={TEST_IDS.mobileInfoRowSkeletonText} width='100%' lines={1} />}
+            >
               <div className={styles.content}>{content}</div>
             </WithSkeleton>
           </SkeletonContextProvider>
@@ -93,7 +119,11 @@ export function MobileInfoRow({
       </div>
 
       {bottomDivider && position !== POSITION.Last && (
-        <Divider className={cn(sharedStyles.divider, sharedStyles.dividerBottom)} variant={DIVIDER_VARIANT.Regular} />
+        <Divider
+          data-test-id={TEST_IDS.mobileInfoRowDivider}
+          className={cn(sharedStyles.divider, sharedStyles.dividerBottom)}
+          variant={DIVIDER_VARIANT.Regular}
+        />
       )}
     </div>
   );

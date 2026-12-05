@@ -48,6 +48,7 @@ export function SearchItem({ search, itemRef, onNavKeyDown, onFocus, inTopBar }:
       data-test-id={TEST_IDS.searchItem}
     >
       <SearchPrivate
+        data-test-id={TEST_IDS.searchItemSearchPrivate}
         size={size}
         tabIndex={ITEM_PREFIXES.search === firstItemId ? 0 : -1}
         onKeyDown={handleKeyDown}

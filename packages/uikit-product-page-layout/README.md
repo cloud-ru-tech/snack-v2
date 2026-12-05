@@ -107,7 +107,7 @@ import {
 | `actions` | `Action` \| `ButtonDropdownDroplistConfig` \| `ButtonDroplistProps` \| `ButtonKebabProps` \| `CustomAction` \| `QuotaWidgetPropsBase` | — |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `maxVisibleActionsItems` | `number` | — |  |
 | `title` | `string` | — | Заголовок страницы |
 
@@ -148,7 +148,7 @@ import {
 | `autoHeight` | `boolean` | — |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `limitContentMaxWidth` | `boolean` | — |  |
 | `maxVisibleActionsItems` | `number` | — |  |
 | `sidebar` | `PageSidebarProps` | — |  |
@@ -176,13 +176,13 @@ import {
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — |  |
 | `collapse` | `CollapseState` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean \| undefined` | — |  |
 | `documentation` | `Documentation` | — | Зарезервировано, в текущей реализации не используется. |
-| `footerItems` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `footerItems` | `SidebarItem` | — |  |
 | `hasSearch` | `boolean \| undefined` | — |  |
 | `header` | `HeaderProps` | — |  |
-| `items` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `items` | `SidebarItem` | — |  |
 | `onOpenChanged` | `((open: boolean) => void) \| undefined` | — |  |
 | `onSelect` | `((id: string \| number) => void) \| undefined` | — |  |
 | `open` | `boolean \| undefined` | — |  |
@@ -190,19 +190,6 @@ import {
 | `selected` | `string \| number \| undefined` | — |  |
 
 - `SidebarItem` = `SidebarItemWithHref | SidebarItemWithItems`
-
-**SidebarItemBase**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `afterContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `beforeContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
-| `disabledReason` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `disabledReasonPlacement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | — |  |
-| `id` | `string \| number` | — |  |
-| `label` | `string` | — |  |
-| `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — |  |
 
 ### Кастомные действия
 
@@ -272,10 +259,10 @@ const actions: Action[] = [
 |------|------|---------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ButtonPrimaryVariant` \| `ButtonProps` \| `ButtonSecondaryVariant` \| `TooltipProps` | — |  |
 | `priceSummary` | `{ total: ReactNode; content?: ReactNode; }` | — |  |
-| `sideBlock` | `SnapPoint` | — |  |
+| `sideBlock` | `DataTestIdProps` \| `SnapPoint` | — |  |
 | `stepper` | `ReactNode` | — |  |
 | `stickyFooter` | `boolean` | — | Закрепляет футер внизу формы при прокрутке контента. |
 | `subtitle` | `ReactNode` | — | Подзаголовок под заголовком |
@@ -381,13 +368,13 @@ const actions: Action[] = [
 |------|------|---------|-------------|
 | `className` | `string` | — |  |
 | `collapse` | `CollapseState` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | — |  |
 | `documentation` | `Documentation` | — | Зарезервировано, в текущей реализации не используется. |
-| `footerItems` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `footerItems` | `SidebarItem` | — |  |
 | `hasSearch` | `boolean` | — |  |
 | `header` | `HeaderProps` | — |  |
-| `items` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `items` | `SidebarItem` | — |  |
 | `onOpenChanged` | `((open: boolean) => void)` | — |  |
 | `onSelect` | `((id: string \| number) => void)` | — |  |
 | `open` | `boolean` | — |  |
@@ -407,19 +394,6 @@ const actions: Action[] = [
 - `HeaderProps` = `{ type: typeof SIDEBAR_HEADER_TYPE.Title; label: string; icon: Icon; afterContent?: ReactNode; } | { type: typeof SIDEBAR_HEADER_TYPE.Back; label: string; href?: string; onClick?: MouseEventHandler; }`
 
 - `SidebarItem` = `SidebarItemWithHref | SidebarItemWithItems`
-
-**SidebarItemBase**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `afterContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `beforeContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
-| `disabledReason` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `disabledReasonPlacement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | — |  |
-| `id` | `string \| number` | — |  |
-| `label` | `string` | — |  |
-| `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — |  |
 
 ## Headline
 
@@ -449,7 +423,7 @@ const actions: Action[] = [
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `actions` | `ReactNode` | — | Действия справа от заголовка |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `moreActions` | `ReactNode` | — | Слот действий внутри строки заголовка (mobile-рендереры кладут сюда kebab/«ещё») |
 | `slotAfterTitle` | `ReactNode` | — | Слот после заголовка (например, статус) |
 | `slotBeforeTitle` | `ReactNode` | — | Слот перед заголовком (например, кнопка «назад») |
@@ -480,7 +454,7 @@ const actions: Action[] = [
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | Подпись слева |
 | `labelTooltip` | `ReactNode` | — | Тултип-подсказка рядом с подписью |
 | `value` | `CopyLineProps` | — | Копируемое значение (пропсы CopyLine) |
@@ -509,7 +483,7 @@ const actions: Action[] = [
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 
 ## ActionView
 
@@ -527,7 +501,7 @@ const actions: Action[] = [
 | `closeOnPopstate` | `boolean` | — | Закрывать ли поповер при переходе по истории браузера |
 | `commonProps` | `CommonProps` | — |  |
 | `counter` | `Omit<CounterProps, "size">` | — | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | Флаг отключения сортировки квот |
 | `disabled` | `boolean` | — | Отключена |
 | `error` | `boolean` | — | Флаг ошибки при загрузке квот |
@@ -589,7 +563,7 @@ const actions: Action[] = [
 |------|------|---------|-------------|
 | `buttonProps` | `ButtonProps` | — | Свойства кнопки открытия виджета |
 | `canEditQuota` | `boolean` | — | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | Флаг ошибки при загрузке квот |
 | `loading` | `boolean` | — | Флаг загрузки квот |
@@ -638,7 +612,7 @@ const actions: Action[] = [
 | `actions` | `ReactNode` | — | Действия справа от заголовка |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `title` | `string` | — | Заголовок страницы |
 
 ## DesktopPageForm
@@ -649,10 +623,10 @@ const actions: Action[] = [
 |------|------|---------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ButtonPrimaryVariant` \| `ButtonProps` \| `ButtonSecondaryVariant` \| `TooltipProps` | — |  |
 | `priceSummary` | `{ total: ReactNode; content?: ReactNode; }` | — |  |
-| `sideBlock` | `SnapPoint` | — |  |
+| `sideBlock` | `DataTestIdProps` \| `SnapPoint` | — |  |
 | `stepper` | `ReactNode` | — |  |
 | `stickyFooter` | `boolean` | — | Закрепляет футер внизу формы при прокрутке контента. |
 | `subtitle` | `ReactNode` | — | Подзаголовок под заголовком |
@@ -674,7 +648,7 @@ const actions: Action[] = [
 | `autoHeight` | `boolean` | — |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `limitContentMaxWidth` | `boolean` | — |  |
 | `sidebar` | `PageSidebarProps` | — |  |
 | `slotAfterTitle` | `ReactNode` | — | Слот после заголовка (например, статус) |
@@ -701,13 +675,13 @@ const actions: Action[] = [
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — |  |
 | `collapse` | `CollapseState` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean \| undefined` | — |  |
 | `documentation` | `Documentation` | — | Зарезервировано, в текущей реализации не используется. |
-| `footerItems` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `footerItems` | `SidebarItem` | — |  |
 | `hasSearch` | `boolean \| undefined` | — |  |
 | `header` | `HeaderProps` | — |  |
-| `items` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `items` | `SidebarItem` | — |  |
 | `onOpenChanged` | `((open: boolean) => void) \| undefined` | — |  |
 | `onSelect` | `((id: string \| number) => void) \| undefined` | — |  |
 | `open` | `boolean \| undefined` | — |  |
@@ -715,19 +689,6 @@ const actions: Action[] = [
 | `selected` | `string \| number \| undefined` | — |  |
 
 - `SidebarItem` = `SidebarItemWithHref | SidebarItemWithItems`
-
-**SidebarItemBase**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `afterContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `beforeContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
-| `disabledReason` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `disabledReasonPlacement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | — |  |
-| `id` | `string \| number` | — |  |
-| `label` | `string` | — |  |
-| `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — |  |
 
 ## Menu
 
@@ -763,7 +724,7 @@ const actions: Action[] = [
 | `actions` | `Action` \| `ButtonDropdownDroplistConfig` \| `ButtonDroplistProps` \| `ButtonKebabProps` \| `CustomAction` \| `QuotaWidgetPropsBase` | `[]` |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `maxVisibleActionsItems` | `number` | — |  |
 | `title` | `string` | — | Заголовок страницы |
 
@@ -775,10 +736,10 @@ const actions: Action[] = [
 |------|------|---------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ButtonPrimaryVariant` \| `ButtonProps` \| `ButtonSecondaryVariant` \| `TooltipProps` | — |  |
 | `priceSummary` | `{ total: ReactNode; content?: ReactNode; }` | — |  |
-| `sideBlock` | `SnapPoint` | — |  |
+| `sideBlock` | `DataTestIdProps` \| `SnapPoint` | — |  |
 | `stepper` | `ReactNode` | — |  |
 | `stickyFooter` | `boolean` | — | Закрепляет футер внизу формы при прокрутке контента. |
 | `subtitle` | `ReactNode` | — | Подзаголовок под заголовком |
@@ -799,7 +760,7 @@ const actions: Action[] = [
 | `actions` | `Action` \| `ButtonDropdownDroplistConfig` \| `ButtonDroplistProps` \| `ButtonKebabProps` \| `CustomAction` \| `QuotaWidgetPropsBase` | `[]` |  |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `maxVisibleActionsItems` | `number` | — |  |
 | `sidebar` | `SidebarSelectProps` | — |  |
 | `slotAfterTitle` | `ReactNode` | — | Слот после заголовка (например, статус) |
@@ -812,29 +773,16 @@ const actions: Action[] = [
 
 - `SidebarItem` = `SidebarItemWithHref | SidebarItemWithItems`
 
-**SidebarItemBase**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `afterContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `beforeContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
-| `disabledReason` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `disabledReasonPlacement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | — |  |
-| `id` | `string \| number` | — |  |
-| `label` | `string` | — |  |
-| `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — |  |
-
 **SidebarSelectProps**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — |  |
 | `collapse` | `CollapseState` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
-| `footerItems` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
+| `footerItems` | `SidebarItem` | — |  |
 | `hasSearch` | `boolean \| undefined` | — |  |
-| `items` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `items` | `SidebarItem` | — |  |
 | `onSelect` | `((id: string \| number) => void) \| undefined` | — |  |
 | `selected` | `string \| number \| undefined` | — |  |
 
@@ -853,29 +801,16 @@ const actions: Action[] = [
 |------|------|---------|-------------|
 | `className` | `string` | — |  |
 | `collapse` | `CollapseState` | — |  |
-| `data-test-id` | `string` | — |  |
-| `footerItems` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
+| `footerItems` | `SidebarItem` | — |  |
 | `hasSearch` | `boolean` | — |  |
-| `items` | `SidebarItem` \| `SidebarItemBase` | — |  |
+| `items` | `SidebarItem` | — |  |
 | `onSelect` | `((id: string \| number) => void)` | — |  |
 | `selected` | `string \| number` | — |  |
 
 #### Related types
 
 - `SidebarItem` = `SidebarItemWithHref | SidebarItemWithItems`
-
-**SidebarItemBase**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `afterContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `beforeContent` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `data-test-id` | `string \| undefined` | — |  |
-| `disabledReason` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
-| `disabledReasonPlacement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | — |  |
-| `id` | `string \| number` | — |  |
-| `label` | `string` | — |  |
-| `onClick` | `((e: MouseEvent<HTMLElement>) => void) \| undefined` | — |  |
 
 ## SidebarTitle
 

@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { MouseEvent, ReactNode, useCallback, useEffect, useState } from 'react';
 
 import { AiSuggestionSimple } from '../AiSuggestionSimple';
-import { APPEARANCE, SIZE } from '../AiSuggestionSimple/constants';
+import { APPEARANCE, SIZE, TEST_IDS as SIMPLE_TEST_IDS } from '../AiSuggestionSimple/constants';
 import { Size } from '../AiSuggestionSimple/types';
 import { AiSuggestionParentChip } from './AiSuggestionParentChip';
 import { AnimatedExpandableItem, AnimatedTriggerWrap } from './animation/AnimatedExpandableItem';
@@ -49,6 +49,7 @@ function renderSuggestionLeaf({ item, index, total, shown, size, onLeafClick }: 
   return (
     <AnimatedExpandableItem key={key} index={index} total={total} shown={shown}>
       <AiSuggestionSimple
+        data-test-id={SIMPLE_TEST_IDS.root}
         label={item.label}
         icon={item.icon}
         size={size}

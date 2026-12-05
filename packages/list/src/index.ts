@@ -12,6 +12,7 @@ export * from './helperComponents';
 // подхватывали size при рендере вне List (читают useNewListContext()).
 export { NewListContextProvider } from './components/Lists/contexts';
 
+export { getBaseItemTestId } from './constants';
 export { getDefaultItemId, getFooterItemId, getItemAutoId } from './utils';
 export * from './constants';
 

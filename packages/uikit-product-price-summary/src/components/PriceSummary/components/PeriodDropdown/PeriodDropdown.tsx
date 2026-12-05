@@ -21,20 +21,20 @@ export function PeriodDropdown({ period, onPeriodChanged = () => {}, periodOptio
     .filter(item => item !== period)
     .map(item => ({
       id: item,
-      content: { label: formatPeriod(item) },
+      content: { 'data-test-id': TEST_IDS.periodDropdownOptionContent(item), label: formatPeriod(item) },
       onClick: () => onPeriodChanged(item),
       'data-test-id': PERIOD_OPTION_TEST_IDS[item],
     }));
 
   return (
     <div className={styles.period} data-single={actions.length === 0 ? true : undefined}>
-      <Typography variant={VARIANT.body} size={SIZE.m}>
+      <Typography data-test-id={TEST_IDS.periodDropdownTypography} variant={VARIANT.body} size={SIZE.m}>
         {t('total')}
       </Typography>
 
       {actions.length === 0 && (
         <div className={styles.single}>
-          <Typography variant={VARIANT.body} size={SIZE.m}>
+          <Typography data-test-id={TEST_IDS.periodDropdownTypography} variant={VARIANT.body} size={SIZE.m}>
             {formatPeriod(period)}
           </Typography>
         </div>

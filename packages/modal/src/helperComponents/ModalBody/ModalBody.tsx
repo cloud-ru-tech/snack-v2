@@ -13,10 +13,11 @@ export function ModalBody({ content, children, bodyPadding = true, className, ..
   return (
     <Scroll
       className={cn(styles.bodyWrapper, className)}
-      data-test-id={TEST_IDS.body}
+
       data-no-padding={bodyPadding === false || undefined}
       barHideStrategy={BAR_HIDE_STRATEGY.Never}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.body}
     >
       {children ?? content}
     </Scroll>

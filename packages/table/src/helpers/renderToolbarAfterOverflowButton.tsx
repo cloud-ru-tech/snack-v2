@@ -1,12 +1,12 @@
 import { APPEARANCE, Button, VIEW as BUTTON_VIEW } from '@ds/button';
 import { TOOLBAR_AFTER_OVERFLOW_ATTR } from '@ds/toolbar';
+import { DataTestIdProps } from '@ds/utils';
 import { MouseEvent, ReactNode } from 'react';
 
-type RenderToolbarAfterOverflowButtonParams = {
+type RenderToolbarAfterOverflowButtonParams = DataTestIdProps & {
   'aria-label': string;
   icon: ReactNode;
   onClick: (event: MouseEvent<HTMLElement>) => void;
-  'data-test-id'?: string;
 };
 
 export function renderToolbarAfterOverflowButton({

@@ -65,7 +65,13 @@ export function LogoButton({ size, docsUrl, onClick }: LogoButtonProps) {
 
   return (
     <span className={styles.logoCell}>
-      <Tooltip tip={tip} placement='bottom-start' hoverDelayOpen={TOOLTIP_DELAY_OPEN_MS} disableSpanWrapper>
+      <Tooltip
+        data-test-id={TEST_IDS.logoButtonTipTooltip}
+        tip={tip}
+        placement='bottom-start'
+        hoverDelayOpen={TOOLTIP_DELAY_OPEN_MS}
+        disableSpanWrapper
+      >
         <AiButtonGigaFunction
           size={size}
           appearance={GIGA_APPEARANCE.Neutral}

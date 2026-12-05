@@ -137,8 +137,8 @@ export function CardFeature({
         aria-disabled={disabled || undefined}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
-        data-test-id={TEST_IDS.root}
         {...extractSupportProps(rest)}
+        data-test-id={rest['data-test-id'] ?? TEST_IDS.root}
       >
         <div
           className={styles.content}
@@ -167,7 +167,12 @@ export function CardFeature({
                 {title}
               </span>
               {description && (
-                <RichText content={description} className={styles.description} data-layout-type={layoutType} />
+                <RichText
+                  data-test-id={TEST_IDS.description}
+                  content={description}
+                  className={styles.description}
+                  data-layout-type={layoutType}
+                />
               )}
             </div>
             {tagsBelowText && <FeatureTags tags={tags} inline decorative={inlineTags && leading === LEADING.None} />}
@@ -175,7 +180,9 @@ export function CardFeature({
         </div>
         {!tagsBelowText && <FeatureTags tags={tags} />}
       </Card>
-      {hasTag && <PromoTag roleAppearance='decor' {...tag} size='s' className={styles.tag} />}
+      {hasTag && (
+        <PromoTag data-test-id={TEST_IDS.promoTag} roleAppearance='decor' {...tag} size='s' className={styles.tag} />
+      )}
     </div>
   );
 }

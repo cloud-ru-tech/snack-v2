@@ -134,7 +134,13 @@ describe('getMissingSelectedItems', () => {
   ] as unknown as Parameters<typeof getMissingSelectedItems>[1];
 
   it('returns placeholder items for selected ids missing from the tree', () => {
-    expect(getMissingSelectedItems(['custom', 'a'], items)).toEqual([{ id: 'custom', content: { label: 'custom' } }]);
+    expect(getMissingSelectedItems(['custom', 'a'], items)).toEqual([
+      {
+        'data-test-id': 'list__base-item_custom',
+        id: 'custom',
+        content: { 'data-test-id': 'field-select-placeholder-label-custom', label: 'custom' },
+      },
+    ]);
   });
 
   it('does not duplicate nested or pin items', () => {

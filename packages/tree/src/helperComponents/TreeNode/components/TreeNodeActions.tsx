@@ -106,6 +106,7 @@ export function TreeNodeActions({
       onFocus={stopPropagationFocus}
     >
       <Droplist
+        data-test-id={TEST_IDS.treeNodeActionsDroplist}
         open={isDroplistOpen}
         onOpenChange={open => {
           setDroplistOpen(open);

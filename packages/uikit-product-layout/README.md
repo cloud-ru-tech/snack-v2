@@ -80,7 +80,7 @@ export function NoAccessBasic() {
 | `align` | `"horizontal"` \| `"vertical"` | — | Выравнивание иконки и текста |
 | `className` | `string` | — | Дополнительный класс |
 | `content` | `ReactNode` | — | Описание под заголовком |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | Слот действий под текстом (например, `ButtonGroup`) |
 | `icon` | `IconPredefinedProps` | — | Иконка |
 | `layoutPresets` | `EmptyBlockLayoutDefaults` \| `LayoutPresets` | — | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `EMPTY_BLOCK_LAYOUT_PRESETS`). <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
@@ -101,7 +101,7 @@ export function NoAccessBasic() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `serviceName` | `string` | — | Заголовок над блоком (например, название сервиса) |
 
 ## Адаптивность

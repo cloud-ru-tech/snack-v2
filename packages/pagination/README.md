@@ -98,7 +98,7 @@ export function AsLinks() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS класснейм |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `hrefFormatter` | `((page: number) => string)` | — | Колбэк форматирования ссылки |
 | `maxLength` | `number` | `7` | Максимальное количество страниц/элементов, помещающихся до транкейта |
 | `onChange` | `(page: number, event?: MouseEvent<HTMLButtonElement \| HTMLAnchorElement, MouseEvent> \| undefined) => void` | — | Колбэк смены значения |
@@ -163,7 +163,7 @@ export function SliderSizeS() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS класснейм |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onChange` | `(page: number) => void` | — | Колбек смены значения |
 | `page` | `number` | — | Текущая страница |
 | `size` | `"s"` \| `"xs"` | `xs` | Размер |

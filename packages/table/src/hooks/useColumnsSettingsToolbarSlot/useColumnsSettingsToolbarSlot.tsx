@@ -76,6 +76,7 @@ export function useColumnsSettingsToolbarSlot({
     <span className={styles.hiddenTrigger} aria-hidden />
   ) : (
     <Tooltip
+      data-test-id={TEST_IDS.useColumnsSettingsToolbarSlotSettingsHeaderLabelTooltip}
       tip={t('settingsHeaderLabel')}
       triggerClassName={tooltipStyles.trigger}
       placement='bottom'

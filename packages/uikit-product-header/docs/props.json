@@ -9,7 +9,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       }
     },
     "relatedTypes": {}
@@ -394,8 +395,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -791,7 +793,8 @@
       },
       "data-test-id": {
         "type": "any",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "any",
@@ -928,8 +931,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -1054,8 +1058,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -1205,7 +1210,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "logo": {
         "type": "ReactNode",
@@ -1280,7 +1286,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1405,8 +1412,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -1487,6 +1495,11 @@
         "required": false,
         "description": "Слот иконки слева от label."
       },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
       "divider": {
         "type": "boolean",
         "required": false,
@@ -1561,7 +1574,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "href": {
         "type": "string",
@@ -1661,8 +1675,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -1967,8 +1982,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -2596,7 +2612,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onClose": {
         "type": "MouseEventHandler<HTMLElement>",
@@ -2765,8 +2782,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "PolymorphicRef<T> | undefined",
@@ -3244,8 +3262,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -3828,7 +3847,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "type": {
         "type": "enum",
@@ -4037,8 +4057,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "expandable": {
         "type": "{ value: boolean; onClick(): void; }",
@@ -4380,7 +4400,6 @@
         "description": "Пункты перед «Выйти из аккаунта». На desktop закреплены снизу",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -4406,7 +4425,6 @@
         "description": "Список организаций. На desktop — единственная прокручиваемая часть меню.\n\nНе передан или пуст — меню отображается единым списком без закреплённых частей.",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -4447,7 +4465,6 @@
         "description": "Пункты после темы. На desktop закреплены сверху вместе с профилем и темой",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -4501,8 +4518,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -4607,8 +4625,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -4671,46 +4690,6 @@
         },
         "own": false
       },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
-          }
-        },
-        "own": false
-      },
       "Item": {
         "kind": "alias",
         "type": "BaseItem | GroupItem | GroupSelectItem | NextListItem | AccordionItem",
@@ -4728,8 +4707,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -4938,7 +4918,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -5060,8 +5041,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -5140,6 +5122,11 @@
         "type": "ReactNode",
         "required": false,
         "description": "Слот иконки слева от label."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "divider": {
         "type": "boolean",

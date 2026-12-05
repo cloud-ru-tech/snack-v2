@@ -6,6 +6,8 @@ export const SIZE = {
 const PREFIX = 'attachment';
 
 export const TEST_IDS = {
+  emblemSpinner: 'emblem-spinner',
+  loadingContentSpinner: 'loading-content-spinner',
   root: PREFIX,
   rootSquare: `${PREFIX}-square`,
   icon: `${PREFIX}__icon`,

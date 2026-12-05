@@ -126,7 +126,7 @@ export function CustomLabel() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-button-close` |  |
+| `data-test-id` | `string` | `ai-button-close` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Блокирует нажатие. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Нажатие на крестик. Что происходит после нажатия, решает потребитель. |
 | `outline` | `boolean` | `false` | Подложка с обводкой. У `xs` включена всегда, у `m` не применяется. По умолчанию `false`. |

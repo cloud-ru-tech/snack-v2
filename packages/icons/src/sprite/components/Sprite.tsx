@@ -1,12 +1,12 @@
 'use client';
 
+import { DataTestIdProps } from '@ds/utils';
 import { memo, useEffect } from 'react';
 
 import { notifySpriteMounted } from '../registry';
 
-type SpriteProps = {
+type SpriteProps = DataTestIdProps & {
   content: string;
-  'data-test-id'?: string;
 };
 
 export const Sprite = memo(function Sprite(props: SpriteProps) {

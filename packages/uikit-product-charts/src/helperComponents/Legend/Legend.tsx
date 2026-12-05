@@ -1,6 +1,7 @@
 import { Divider } from '@ds/divider';
 import { Link } from '@ds/link';
 import { Typography, TypographySize } from '@ds/typography';
+import { DataTestIdProps } from '@ds/utils';
 import { Fragment, MouseEvent, useCallback } from 'react';
 
 import { PieChartLegendItem } from '../../components/PieChart/types';
@@ -45,11 +46,10 @@ function LegendItem<T extends LegendItemData>({ item, size, itemTestId, onItemCl
   );
 }
 
-export type LegendProps<T extends LegendItemData> = {
+export type LegendProps<T extends LegendItemData> = DataTestIdProps & {
   data: T[];
   size: TypographySize;
   title?: string;
-  'data-test-id': string;
   itemTestId: string;
   onItemClick?(item: T): void;
 };
@@ -66,17 +66,17 @@ export function Legend<T extends LegendItemData>({
     <div className={styles.legend} data-test-id={testId}>
       {title && (
         <>
-          <Typography variant='label' size={size}>
+          <Typography data-test-id={TEST_IDS.legendTypography} variant='label' size={size}>
             {title}
           </Typography>
-          <Divider className={styles.divider} />
+          <Divider data-test-id={TEST_IDS.legendDivider} className={styles.divider} />
         </>
       )}
 
       {data.map((item, index) => (
         <Fragment key={item.id ?? `${item.label}_${index}`}>
           <LegendItem item={item} size={size} itemTestId={itemTestId} onItemClick={onItemClick} />
-          {index !== data.length - 1 && <Divider className={styles.divider} />}
+          {index !== data.length - 1 && <Divider data-test-id={TEST_IDS.legendDivider} className={styles.divider} />}
         </Fragment>
       ))}
     </div>

@@ -102,7 +102,7 @@ export function UserMenu({
   const trigger = useMemo(
     () => (
       <HeaderButton
-        tooltip={{ tip: triggerTooltip }}
+        tooltip={{ 'data-test-id': TEST_IDS.userMenuTooltip, tip: triggerTooltip }}
         isMobile={isMobile}
         onClick={() => {
           setOpen?.(true);
@@ -110,14 +110,13 @@ export function UserMenu({
         }}
         counter={
           Number(inviteCount)
-            ? {
-                value: Number(inviteCount),
-                appearance: 'primary',
-              }
+            ? { 'data-test-id': TEST_IDS.userMenuCounter, value: Number(inviteCount), appearance: 'primary' }
             : undefined
         }
         data-test-id={TEST_IDS.userMenu.button}
-        icon={<Avatar appearance='red' size='s' name={fullName} showTwoSymbols />}
+        icon={
+          <Avatar data-test-id={TEST_IDS.userMenuAvatar} appearance='red' size='s' name={fullName} showTwoSymbols />
+        }
         data-pressed={open}
       />
     ),

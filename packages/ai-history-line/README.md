@@ -36,7 +36,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 | `as` | `ElementType` | — | Полиморфный тег корня. По умолчанию `ul`. |
 | `children` | `ReactNode` | — | Элементы ленты. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | `id` индикатора, выбранного при первом рендере. |
 | `innerRef` | `PolymorphicRef` | — | Ref на корневой элемент. |
 | `onIndicatorChange` | `((value: string) => void)` | — | Сообщает `id` выбранного индикатора. Повторный клик по нему передаёт `undefined`. |
@@ -50,7 +50,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 |------|------|---------|-------------|
 | `children` | `ReactNode` | — | Слот содержимого. Статус каждой строки задаёт сам ребёнок. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | `ai-history-line-accordion` |  |
+| `data-test-id` | `string` | `ai-history-line-accordion` | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | Карточка раскрыта при первом рендере. |
 | `id` | `string` | — | Идентификатор карточки. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ref на корень карточки, не на кнопку. |
@@ -66,7 +66,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 |------|------|---------|-------------|
 | `children` | `ReactNode` | — | Блоки ответа. Расстояние задаётся между соседними блоками. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | `ai-history-line-agent-content` |  |
+| `data-test-id` | `string` | `ai-history-line-agent-content` | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ref на корневой элемент. |
 
 ## AiHistoryLineCheckpoint
@@ -78,7 +78,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 | `added` | `number` | — | Количество добавленных строк. Целое неотрицательное число, знак `+` ставит `AiCodeDiff`. |
 | `as` | `ElementType` | — | Полиморфный тег корня. По умолчанию `div`. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | `ai-history-line-checkpoint` |  |
+| `data-test-id` | `string` | `ai-history-line-checkpoint` | Идентификатор для поиска элемента в автотестах. |
 | `hash` | `string` | — | Короткий идентификатор коммита. |
 | `innerRef` | `PolymorphicRef` | — | Ref на корневой элемент. |
 | `removed` | `number` | — | Количество удалённых строк. Целое неотрицательное число, знак `-` ставит `AiCodeDiff`. |
@@ -94,7 +94,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 | `background` | `boolean` | `true` | Подложка колодца. `false` убирает заливку и внутреннюю обводку, кольцо выбора остаётся. |
 | `children` | `ReactNode` | — | Содержимое колодца 24×24: аватар или иконка. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | `ai-history-line__indicator` |  |
+| `data-test-id` | `string` | `ai-history-line__indicator` | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string` | — | Делает индикатор ссылкой. Переход выполняет потребитель. |
 | `indicatorLabel` | `string` | — | Доступное имя кнопки или ссылки. |
 | `innerRef` | `Ref<HTMLButtonElement \| HTMLAnchorElement \| HTMLSpanElement>` | — | Ref на корневой элемент. |
@@ -109,7 +109,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 | `as` | `ElementType` | — | Полиморфный тег корня. По умолчанию `li`. |
 | `children` | `ReactNode` | — | Тело строки. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | `ai-history-line__item` |  |
+| `data-test-id` | `string` | `ai-history-line__item` | Идентификатор для поиска элемента в автотестах. |
 | `firstItem` | `boolean` | — | Первая строка. Верхний коннектор остаётся и держит смещение, линия не видна. |
 | `href` | `string` | — | Делает индикатор ссылкой. <br/> Переход, запись адреса и прокрутка остаются на стороне потребителя. |
 | `id` | `string` | — | Значение в группе активного индикатора. С `id` индикатор становится кнопкой выбора. |
@@ -129,7 +129,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 | `as` | `ElementType` | — | Полиморфный тег корня. По умолчанию `div`. |
 | `children` | `ReactNode` | — | Текст запроса. Переносится по ширине, лимита строк нет. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | `ai-history-line-request` |  |
+| `data-test-id` | `string` | `ai-history-line-request` | Идентификатор для поиска элемента в автотестах. |
 | `duration` | `string` | — | Уже отформатированная длительность. Нет значения — скрыты и длительность, и разделитель. |
 | `innerRef` | `PolymorphicRef` | — | Ref на корневой элемент. |
 | `timestamp` | `string` | — | Уже отформатированные дата и время. |
@@ -142,7 +142,7 @@ import { AiHistoryLine } from '@ds/ai-history-line'
 |------|------|---------|-------------|
 | `children` | `ReactNode` | — | Индикатор между коннекторами. |
 | `className` | `string` | — | Дополнительный класс корня. |
-| `data-test-id` | `string` | `ai-history-line__stepper` |  |
+| `data-test-id` | `string` | `ai-history-line__stepper` | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ref на корневой элемент. |
 | `offset` | `Height<string \| number>` | — | Высота верхнего коннектора. <br/> Число — пиксели, строка — CSS-длина. <br/> Нет значения и `0` — коннектор не рендерится. |
 | `showClosingConnector` | `boolean` | — | Показать нижний коннектор. |

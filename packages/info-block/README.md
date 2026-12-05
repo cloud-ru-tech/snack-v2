@@ -102,7 +102,7 @@ export function WithIcon() {
 | `align` | `"horizontal"` \| `"vertical"` | `vertical` | Расположение элементов |
 | `className` | `string` | — | Дополнительный класс |
 | `content` | `ReactNode` | — | Подзаголовок |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | Вложенный контент (например ButtonGroup) |
 | `icon` | `IconPredefinedProps` | — | Иконка |
 | `size` | `"l"` \| `"m"` \| `"s"` | `m` | Размер |

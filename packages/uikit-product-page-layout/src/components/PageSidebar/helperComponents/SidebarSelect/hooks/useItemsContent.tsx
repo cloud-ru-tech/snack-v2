@@ -1,7 +1,8 @@
-import { DroplistProps } from '@ds/list';
+import { DroplistProps, getBaseItemTestId } from '@ds/list';
 import { Tooltip } from '@ds/tooltip';
 import { MouseEvent, ReactNode, useMemo } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import { SidebarItem } from '../types';
 
 const getItemsContent = (items: SidebarItem[], onSelect?: (id: string | number) => void): DroplistProps['items'] =>
@@ -33,10 +34,9 @@ const getItemsContent = (items: SidebarItem[], onSelect?: (id: string | number) 
     }
 
     const newItem = {
+      'data-test-id': getBaseItemTestId(id),
       id,
-      content: {
-        label: label,
-      },
+      content: { 'data-test-id': TEST_IDS.sidebarItemLabel(id), label: label },
       itemWrapRender: (item: ReactNode) => {
         if (!disabledReason) {
           return href ? (
@@ -50,6 +50,7 @@ const getItemsContent = (items: SidebarItem[], onSelect?: (id: string | number) 
 
         return (
           <Tooltip
+            data-test-id={TEST_IDS.sidebarSelectDisabledTooltip(id)}
             hoverDelayOpen={500}
             open={disabledReason ? undefined : false}
             tip={disabledReason}

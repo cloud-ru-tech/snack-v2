@@ -64,8 +64,9 @@ describe('prepareReorderableColumnsSettings', () => {
     const age = prepareReorderableColumnsSettings({ pinnedGroups, columnOrder }).items.find(item => item.id === 'age');
 
     expect(age).toEqual({
+      'data-test-id': 'list__base-item_age',
       id: 'age',
-      content: { label: 'Age' },
+      content: { 'data-test-id': 'column-settings-label-age', label: 'Age' },
       switch: true,
       showSwitchIcon: true,
       disabled: false,

@@ -3,6 +3,7 @@ import { FieldDecorator, FieldDecoratorProps } from '@ds/field-decorator';
 import cn from 'classnames';
 import { forwardRef, useImperativeHandle } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { Cell, ResendCode, ResendCodeProps } from './components';
 import { useCodeInput, UseCodeInputParams, useFieldCodeOverflow, useFieldHelpers, useFocusCell } from './hooks';
 import styles from './styles.module.scss';
@@ -97,6 +98,7 @@ export const FieldCode = forwardRef<FieldCodeRef, FieldCodeProps>(function Field
       {...(dataTestId ? { 'data-test-id': dataTestId } : undefined)}
     >
       <FieldDecorator
+        data-test-id={TEST_IDS.fieldCodeFieldDecorator}
         className={cn(!hasOverflow && styles.fieldDecorator)}
         label={label}
         disabled={disabled}

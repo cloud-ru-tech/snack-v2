@@ -24,7 +24,7 @@ export function UserTitle({ subtitle, className, size = 'm', name, ...avatarProp
       />
       <div className={styles.text}>
         <Typography variant='label' size='l' as='span' data-test-id={TEST_IDS.avatarLabel} className={styles.line}>
-          <TruncateString text={name} maxLines={1} variant='end' />
+          <TruncateString data-test-id={TEST_IDS.userTitleNameTruncateString} text={name} maxLines={1} variant='end' />
         </Typography>
         {subtitle && (
           <Typography
@@ -34,7 +34,12 @@ export function UserTitle({ subtitle, className, size = 'm', name, ...avatarProp
             className={cn(styles.line, styles.subtitle)}
             data-test-id={TEST_IDS.avatarSubtitle}
           >
-            <TruncateString text={subtitle} maxLines={1} variant='end' />
+            <TruncateString
+              data-test-id={TEST_IDS.userTitleSubtitleTruncateString}
+              text={subtitle}
+              maxLines={1}
+              variant='end'
+            />
           </Typography>
         )}
       </div>

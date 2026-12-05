@@ -181,7 +181,7 @@ export function AiFieldRequest({
               <TruncateIfString maxLines={TITLE_MAX_LINES}>{title}</TruncateIfString>
             </div>
           </div>
-          {pager && <AiPager {...pager} />}
+          {pager && <AiPager data-test-id={TEST_IDS.aiFieldRequestAiPager} {...pager} />}
           {onClose && (
             <Button
               view='simple'

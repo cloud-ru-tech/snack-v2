@@ -22,14 +22,18 @@ export function FilterButton({ open, onOpenChange, numberOfFilters }: FilterButt
   const { t } = toolbarLocale.useTranslations();
 
   return (
-    <Tooltip tip={open ? t('hideFilters') : t('showFilters')} triggerClassName={styles.trigger}>
+    <Tooltip
+      data-test-id={TEST_IDS.filterButtonTooltip}
+      tip={open ? t('hideFilters') : t('showFilters')}
+      triggerClassName={styles.trigger}
+    >
       <Button
         view='function'
         appearance='neutral'
         size='m'
         icon={<FilterSVG />}
         iconPosition='after'
-        counter={numberOfFilters ? { value: numberOfFilters } : undefined}
+        counter={numberOfFilters ? { 'data-test-id': TEST_IDS.filterButtonCounter, value: numberOfFilters } : undefined}
         onClick={() => onOpenChange(!open)}
         aria-pressed={open}
         data-test-id={TEST_IDS.filterButton}

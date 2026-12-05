@@ -48,10 +48,17 @@ export function SectionExperts({ id, title, className, items, ...rest }: Section
   }, [items.length]);
 
   return (
-    <SectionBasic id={id} title={title} className={className} data-test-id={TEST_IDS.experts} {...rest}>
+    <SectionBasic
+      id={id}
+      title={title}
+      className={className}
+      {...rest}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.experts}
+    >
       {items.length > 0 && (
         <div ref={trackRef}>
           <Carousel
+            data-test-id={TEST_IDS.sectionExpertsCarousel}
             showItems={showItems}
             gap={`${CAROUSEL_GAP}px`}
             layoutPresets={{ [LAYOUT_TYPE.Tablet]: { arrows: false } }}

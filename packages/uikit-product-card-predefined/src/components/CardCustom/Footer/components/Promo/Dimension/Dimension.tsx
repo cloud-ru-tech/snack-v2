@@ -1,6 +1,7 @@
 import { Size, useCardContext } from '@ds/card';
 import { Typography, VARIANT } from '@ds/typography';
 
+import { TEST_IDS } from '../../../../../../constants';
 import { TYPOGRAPHY_SIZE_MAP } from './constants';
 import styles from './styles.module.scss';
 
@@ -22,17 +23,35 @@ export function Dimension({ dimension, currentValue, oldValue, size: sizeProp }:
   return (
     <div className={styles.wrapper}>
       {dimension && (
-        <Typography as='span' variant={VARIANT.title} size={size} className={styles.dimension}>
+        <Typography
+          data-test-id={TEST_IDS.dimensionTypography}
+          as='span'
+          variant={VARIANT.title}
+          size={size}
+          className={styles.dimension}
+        >
           {dimension}
         </Typography>
       )}
       <div className={styles.valueContainer}>
-        <Typography as='span' variant={VARIANT.title} size={size} className={styles.currentValue}>
+        <Typography
+          data-test-id={TEST_IDS.dimensionCurrentValueTypography}
+          as='span'
+          variant={VARIANT.title}
+          size={size}
+          className={styles.currentValue}
+        >
           {currentValue}
         </Typography>
 
         {oldValue && (
-          <Typography as='span' variant={VARIANT.body} size='s' className={styles.oldValue}>
+          <Typography
+            data-test-id={TEST_IDS.dimensionOldValueTypography}
+            as='span'
+            variant={VARIANT.body}
+            size='s'
+            className={styles.oldValue}
+          >
             {oldValue}
           </Typography>
         )}

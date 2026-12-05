@@ -5,6 +5,7 @@ import { extractDataTestProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEventHandler, useEffect, useMemo, useState } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { HeaderButton } from '../HeaderButton';
 import { HEADER_LOGO_MODE, HeaderLogoMode, MAP_LOGO_MODE_TO_APPEARANCE, MAP_LOGO_MODE_TO_LABEL } from './constants';
 import styles from './styles.module.scss';
@@ -60,7 +61,12 @@ export function Logo({ path, loading, mode, href, onClick, className, tooltip, .
         </span>
 
         {showMode && (
-          <PromoTag label={MAP_LOGO_MODE_TO_LABEL[mode]} size='xs' appearance={MAP_LOGO_MODE_TO_APPEARANCE[mode]} />
+          <PromoTag
+            data-test-id={TEST_IDS.logoPromoTag}
+            label={MAP_LOGO_MODE_TO_LABEL[mode]}
+            size='xs'
+            appearance={MAP_LOGO_MODE_TO_APPEARANCE[mode]}
+          />
         )}
       </span>
     );

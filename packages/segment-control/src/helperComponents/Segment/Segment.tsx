@@ -3,7 +3,7 @@ import { TruncateString } from '@ds/truncate-string';
 import cn from 'classnames';
 import { useEffect, useRef } from 'react';
 
-import { ICON_POSITION, segmentTestId } from '../../constants';
+import { ICON_POSITION, segmentTestId, TEST_IDS } from '../../constants';
 import { Segment as SegmentType, Size } from '../../types';
 import { getLayout } from '../../utils';
 import styles from './styles.module.scss';
@@ -76,7 +76,7 @@ export function Segment({
         )}
         {label && (
           <span className={styles.label} data-text-opacity>
-            <TruncateString text={label} />
+            <TruncateString data-test-id={TEST_IDS.segmentTruncateString} text={label} />
           </span>
         )}
         {iconAfter && (

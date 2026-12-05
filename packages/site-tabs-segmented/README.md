@@ -204,7 +204,7 @@ export function Wrap() {
 |------|------|---------|-------------|
 | `appearance` | `"default"` \| `"onAccent"` | `default` | Оформление. |
 | `className` | `string` | — | CSS-класс корня. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Значение вкладки, выбранной изначально (uncontrolled). По умолчанию — первая вкладка. |
 | `items` | `TabsSegmentedItem` | — | Горизонтальный ряд принимает `TabsSegmentedItem[]`, вертикальный — `VerticalTabsSegmentedItem[]`. |
 | `onChange` | `((value: string) => void)` | — | Колбэк выбора вкладки. |
@@ -224,7 +224,7 @@ export function Wrap() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | CSS-класс вкладки. |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Вкладка недоступна для выбора. |
 | `icon` | `IconImage` \| `IconSource` | — | Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. |
 | `label` | `string` | — | Текст вкладки. |

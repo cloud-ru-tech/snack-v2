@@ -45,11 +45,11 @@ export function AvatarDetail({ name, description, contactData, avatar, className
         <Avatar size={AVATAR_SIZE.S} {...avatar} name={name} data-test-id={TEST_IDS.avatar} />
 
         <Typography variant='body' size='m' as='span' className={styles.name} data-test-id={TEST_IDS.name}>
-          <TruncateString text={name} maxLines={1} />
+          <TruncateString data-test-id={TEST_IDS.avatarDetailNameTruncateString} text={name} maxLines={1} />
         </Typography>
 
         {contactData && (
-          <Tooltip tip={isChecked ? copiedLabel : copyLabel}>
+          <Tooltip data-test-id={TEST_IDS.avatarDetailTooltip} tip={isChecked ? copiedLabel : copyLabel}>
             <Button
               className={styles.contactButton}
               view='function'
@@ -67,7 +67,11 @@ export function AvatarDetail({ name, description, contactData, avatar, className
 
       {description && (
         <Typography variant='body' size='m' as='p' className={styles.description} data-test-id={TEST_IDS.description}>
-          <TruncateString text={description} maxLines={1} />
+          <TruncateString
+            data-test-id={TEST_IDS.avatarDetailDescriptionTruncateString}
+            text={description}
+            maxLines={1}
+          />
         </Typography>
       )}
     </div>

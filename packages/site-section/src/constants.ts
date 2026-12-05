@@ -1,4 +1,5 @@
 import { BACKGROUND_PREDEFINED_FILL } from '@ds/materials';
+import type { DataTestIdProps } from '@ds/utils';
 
 const PREFIX = 'section-basic';
 
@@ -43,6 +44,23 @@ export const MEDIA_POSITION = {
 } as const;
 
 export const TEST_IDS = {
+  categoryTab: (id: string | number) => `category-tab-${id}`,
+  sectionAccordionRichText: 'section-accordion-rich-text',
+  sectionAccordionItemTitleTypography: 'section-accordion-item-title-typography',
+  listItemDescription: (parentId: DataTestIdProps['data-test-id']) => parentId && `${parentId}-description`,
+  expertCardNameTypography: 'expert-card-name-typography',
+  expertCardPositionTypography: 'expert-card-position-typography',
+  sectionExpertsCarousel: 'section-experts-carousel',
+  sectionStatsTitleTypography: 'section-stats-title-typography',
+  mediaContentSiteVideo: 'site-video',
+  productCardTitleTruncateString: 'product-card-title-truncate-string',
+  productCardDescriptionTruncateString: 'product-card-description-truncate-string',
+  productStatsColumnLoadTag: 'product-stats-column-load-tag',
+  sectionWrapperBackgroundLayer: 'section-wrapper-background-layer',
+  statItemTypography: 'stat-item-typography',
+  statItemUnitTypography: 'stat-item-unit-typography',
+  statItemDescriptionTypography: 'stat-item-description-typography',
+  statItemRichText: 'stat-item-rich-text',
   section: 'section-media',
   image: 'section-media__image',
   root: PREFIX,
@@ -80,6 +98,7 @@ export const TEST_IDS = {
 } as const;
 
 export const CATALOG_TEST_IDS = {
+  tagTooltip: (parentId: string) => `${parentId}-tooltip`,
   root: 'section-catalog-block',
   filter: 'section-catalog-filter',
   list: 'section-catalog-list',
@@ -107,6 +126,7 @@ export const PERSONAL_MANAGER_TEST_IDS = {
   managerTitle: 'section-personal-manager__manager-title',
   image: 'section-personal-manager__image',
   tags: 'section-personal-manager__tags',
+  tag: 'section-personal-manager__tag',
   benefits: 'section-personal-manager__benefits',
   item: 'section-personal-manager__item',
   promo: 'section-personal-manager__promo',

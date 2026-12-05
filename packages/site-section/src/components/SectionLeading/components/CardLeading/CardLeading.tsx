@@ -18,8 +18,8 @@ export function CardLeading({ value, label, description, image, titleTag: TitleT
       role='listitem'
       className={styles.card}
       data-layout-type={layoutType}
-      data-test-id={TEST_IDS.card}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.card}
     >
       <div className={styles.media}>
         <SiteImage

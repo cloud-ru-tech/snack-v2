@@ -3,7 +3,7 @@ import { isBrowser } from '@ds/utils';
 import { DrawerProps } from '@rc-component/drawer';
 import { useCallback, useMemo, useRef, useState } from 'react';
 
-import { RESIZABLE_MAX_FULL } from '../../../constants';
+import { RESIZABLE_MAX_FULL, TEST_IDS } from '../../../constants';
 import styles from '../styles.module.scss';
 import { DrawerCustomProps } from '../types';
 
@@ -46,6 +46,7 @@ export function useDrawerResize({ position, resizable: resizableProp }: UseDrawe
 
   const tooltip = draggerTooltip ? (
     <Tooltip
+      data-test-id={TEST_IDS.useDrawerResizeDraggerTooltip}
       placement={position}
       offset={4}
       hoverDelayOpen={500}

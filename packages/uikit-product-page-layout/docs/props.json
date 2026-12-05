@@ -64,7 +64,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disableSorting": {
         "type": "boolean",
@@ -359,8 +360,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -498,8 +500,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -668,8 +671,9 @@
             "description": "Рендер функция основного контента айтема"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "dataError": {
             "type": "boolean | undefined",
@@ -735,7 +739,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -816,7 +819,6 @@
             "description": "Элементы списка, закрепленные снизу",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -827,7 +829,6 @@
             "description": "Элементы списка, закрепленные сверху",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -1321,8 +1322,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -1460,8 +1462,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -1630,8 +1633,9 @@
             "description": "Рендер функция основного контента айтема"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "dataError": {
             "type": "boolean | undefined",
@@ -1697,7 +1701,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -1778,7 +1781,6 @@
             "description": "Элементы списка, закрепленные снизу",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -1789,7 +1791,6 @@
             "description": "Элементы списка, закрепленные сверху",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -2221,7 +2222,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disableSorting": {
         "type": "boolean",
@@ -2328,8 +2330,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -2467,8 +2470,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -2628,7 +2632,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "label": {
         "type": "string",
@@ -2715,8 +2720,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "layoutPresets": {
             "type": "Partial<Record<LayoutType, Partial<CopyLineLayoutDefaults>>> | undefined",
@@ -2810,7 +2816,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "title": {
         "type": "string",
@@ -2834,7 +2841,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footer": {
         "type": "{ buttonPrimary: ({ variant: ButtonPrimaryVariant; } | { variant: \"custom\"; label: string; }) & { tooltip?: TooltipProps; } & Omit<ButtonProps, \"label\">; buttonSecondary?: (({ ...; } | { ...; }) & ... 1 more ... & Omit<...>); buttonAdditional?: ({ ...; } & ... 4 more ... & { ...; }) | undefin...",
@@ -2851,9 +2859,10 @@
         "required": false
       },
       "sideBlock": {
-        "type": "{ label: string; content: ReactNode; snapPoints?: SnapPoint[]; }[]",
+        "type": "({ 'data-test-id': string; } & { label: string; content: ReactNode; snapPoints?: SnapPoint[]; })[]",
         "required": false,
         "typeRefs": [
+          "DataTestIdProps",
           "SnapPoint"
         ]
       },
@@ -2935,8 +2944,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -3087,8 +3097,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -3141,6 +3152,17 @@
             "typeRefs": [
               "Variant"
             ]
+          }
+        },
+        "own": false
+      },
+      "DataTestIdProps": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           }
         },
         "own": false
@@ -3211,8 +3233,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -3364,7 +3387,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "limitContentMaxWidth": {
         "type": "boolean",
@@ -3478,8 +3502,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "defaultOpen": {
             "type": "boolean | undefined",
@@ -3497,8 +3522,7 @@
             "type": "SidebarItem[] | undefined",
             "required": false,
             "typeRefs": [
-              "SidebarItem",
-              "SidebarItemBase"
+              "SidebarItem"
             ]
           },
           "hasSearch": {
@@ -3516,8 +3540,7 @@
             "type": "SidebarItem[]",
             "required": true,
             "typeRefs": [
-              "SidebarItem",
-              "SidebarItemBase"
+              "SidebarItem"
             ]
           },
           "onOpenChanged": {
@@ -3548,61 +3571,6 @@
         "kind": "alias",
         "type": "SidebarItemWithHref | SidebarItemWithItems",
         "own": true
-      },
-      "SidebarItemBase": {
-        "kind": "interface",
-        "props": {
-          "afterContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false
-          },
-          "disabledReason": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "disabledReasonPlacement": {
-            "type": "Placement | undefined",
-            "required": false,
-            "values": [
-              "bottom",
-              "bottom-end",
-              "bottom-start",
-              "left",
-              "left-end",
-              "left-start",
-              "right",
-              "right-end",
-              "right-start",
-              "top",
-              "top-end",
-              "top-start"
-            ],
-            "typeRefs": [
-              "Placement"
-            ]
-          },
-          "id": {
-            "type": "string | number",
-            "required": true
-          },
-          "label": {
-            "type": "string",
-            "required": true
-          },
-          "onClick": {
-            "type": "((e: MouseEvent<HTMLElement>) => void) | undefined",
-            "required": false
-          }
-        },
-        "own": true
       }
     }
   },
@@ -3617,7 +3585,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "moreActions": {
         "type": "ReactNode",
@@ -3743,7 +3712,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "maxVisibleActionsItems": {
         "type": "number",
@@ -3793,8 +3763,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -3876,7 +3847,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -4000,8 +3970,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -4089,46 +4060,6 @@
             "typeRefs": [
               "View"
             ]
-          }
-        },
-        "own": false
-      },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
           }
         },
         "own": false
@@ -4271,8 +4202,9 @@
             "description": "Рендер функция основного контента айтема"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "dataError": {
             "type": "boolean | undefined",
@@ -4338,7 +4270,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -4419,7 +4350,6 @@
             "description": "Элементы списка, закрепленные снизу",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -4430,7 +4360,6 @@
             "description": "Элементы списка, закрепленные сверху",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -4689,6 +4618,37 @@
         },
         "own": false
       },
+      "QuotaItem": {
+        "kind": "interface",
+        "props": {
+          "limit": {
+            "type": "number",
+            "required": true,
+            "description": "Лимит квоты"
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "description": "Название квоты"
+          },
+          "remains": {
+            "type": "number",
+            "required": true,
+            "description": "Остаток квоты"
+          },
+          "unitDisplayName": {
+            "type": "string",
+            "required": true,
+            "description": "Единица измерения квоты"
+          },
+          "usage": {
+            "type": "number",
+            "required": true,
+            "description": "Потребление квоты"
+          }
+        },
+        "own": false
+      },
       "QuotaWidgetPropsBase": {
         "kind": "interface",
         "props": {
@@ -4829,8 +4789,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -4949,7 +4910,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footer": {
         "type": "{ buttonPrimary: ({ variant: ButtonPrimaryVariant; } | { variant: \"custom\"; label: string; }) & { tooltip?: TooltipProps; } & Omit<ButtonProps, \"label\">; buttonSecondary?: (({ ...; } | { ...; }) & ... 1 more ... & Omit<...>); buttonAdditional?: ({ ...; } & ... 4 more ... & { ...; }) | undefin...",
@@ -4966,9 +4928,10 @@
         "required": false
       },
       "sideBlock": {
-        "type": "{ label: string; content: ReactNode; snapPoints?: SnapPoint[]; }[]",
+        "type": "({ 'data-test-id': string; } & { label: string; content: ReactNode; snapPoints?: SnapPoint[]; })[]",
         "required": false,
         "typeRefs": [
+          "DataTestIdProps",
           "SnapPoint"
         ]
       },
@@ -5050,8 +5013,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -5202,8 +5166,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -5256,6 +5221,17 @@
             "typeRefs": [
               "Variant"
             ]
+          }
+        },
+        "own": false
+      },
+      "DataTestIdProps": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           }
         },
         "own": false
@@ -5326,8 +5302,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -5483,7 +5460,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "maxVisibleActionsItems": {
         "type": "number",
@@ -5560,8 +5538,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -5643,7 +5622,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -5767,8 +5745,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -5896,46 +5875,6 @@
         },
         "own": false
       },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
-          }
-        },
-        "own": false
-      },
       "CustomAction": {
         "kind": "interface",
         "props": {
@@ -5962,9 +5901,64 @@
         },
         "own": false
       },
+      "DroplistAdaptiveProps": {
+        "kind": "interface",
+        "props": {
+          "layoutPresets": {
+            "type": "Partial<Record<LayoutType, Partial<DroplistLayoutDefaults>>> | undefined",
+            "required": false,
+            "description": "Переопределение размера списка и видимости поиска по раскладке. На mobile по умолчанию `l`.",
+            "typeRefs": [
+              "DroplistLayoutDefaults",
+              "LayoutPresets"
+            ]
+          }
+        },
+        "own": false
+      },
       "DroplistListProps": {
         "kind": "alias",
         "type": "{ [P in Exclude<keyof T, \"tabIndex\" | \"onKeyDown\" | \"keyboardNavigationRef\" | \"hasListInFocusChain\">]: T[P]; }",
+        "own": false
+      },
+      "EmptyState": {
+        "kind": "interface",
+        "props": {
+          "dataError": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Загрузка данных завершилась ошибкой: показывается `errorDataState`"
+          },
+          "dataFiltered": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState`"
+          },
+          "errorDataState": {
+            "type": "EmptyStateProps | undefined",
+            "required": false,
+            "description": "Экран при ошибке запроса",
+            "typeRefs": [
+              "EmptyStateProps"
+            ]
+          },
+          "noDataState": {
+            "type": "EmptyStateProps | undefined",
+            "required": false,
+            "description": "Экран при отсутствии данных",
+            "typeRefs": [
+              "EmptyStateProps"
+            ]
+          },
+          "noResultsState": {
+            "type": "EmptyStateProps | undefined",
+            "required": false,
+            "description": "Экран при отсутствии результатов поиска или фильтров",
+            "typeRefs": [
+              "EmptyStateProps"
+            ]
+          }
+        },
         "own": false
       },
       "Item": {
@@ -6157,61 +6151,6 @@
         "type": "SidebarItemWithHref | SidebarItemWithItems",
         "own": true
       },
-      "SidebarItemBase": {
-        "kind": "interface",
-        "props": {
-          "afterContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false
-          },
-          "disabledReason": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "disabledReasonPlacement": {
-            "type": "Placement | undefined",
-            "required": false,
-            "values": [
-              "bottom",
-              "bottom-end",
-              "bottom-start",
-              "left",
-              "left-end",
-              "left-start",
-              "right",
-              "right-end",
-              "right-start",
-              "top",
-              "top-end",
-              "top-start"
-            ],
-            "typeRefs": [
-              "Placement"
-            ]
-          },
-          "id": {
-            "type": "string | number",
-            "required": true
-          },
-          "label": {
-            "type": "string",
-            "required": true
-          },
-          "onClick": {
-            "type": "((e: MouseEvent<HTMLElement>) => void) | undefined",
-            "required": false
-          }
-        },
-        "own": true
-      },
       "SidebarSelectProps": {
         "kind": "interface",
         "props": {
@@ -6227,15 +6166,15 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footerItems": {
             "type": "SidebarItem[] | undefined",
             "required": false,
             "typeRefs": [
-              "SidebarItem",
-              "SidebarItemBase"
+              "SidebarItem"
             ]
           },
           "hasSearch": {
@@ -6246,8 +6185,7 @@
             "type": "SidebarItem[]",
             "required": true,
             "typeRefs": [
-              "SidebarItem",
-              "SidebarItemBase"
+              "SidebarItem"
             ]
           },
           "onSelect": {
@@ -6282,8 +6220,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -6415,7 +6354,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "maxVisibleActionsItems": {
         "type": "number",
@@ -6465,8 +6405,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -6548,7 +6489,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -6672,8 +6612,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -6761,46 +6702,6 @@
             "typeRefs": [
               "View"
             ]
-          }
-        },
-        "own": false
-      },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
           }
         },
         "own": false
@@ -6943,8 +6844,9 @@
             "description": "Рендер функция основного контента айтема"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "dataError": {
             "type": "boolean | undefined",
@@ -7010,7 +6912,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -7091,7 +6992,6 @@
             "description": "Элементы списка, закрепленные снизу",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -7102,7 +7002,6 @@
             "description": "Элементы списка, закрепленные сверху",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -7361,6 +7260,37 @@
         },
         "own": false
       },
+      "QuotaItem": {
+        "kind": "interface",
+        "props": {
+          "limit": {
+            "type": "number",
+            "required": true,
+            "description": "Лимит квоты"
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "description": "Название квоты"
+          },
+          "remains": {
+            "type": "number",
+            "required": true,
+            "description": "Остаток квоты"
+          },
+          "unitDisplayName": {
+            "type": "string",
+            "required": true,
+            "description": "Единица измерения квоты"
+          },
+          "usage": {
+            "type": "number",
+            "required": true,
+            "description": "Потребление квоты"
+          }
+        },
+        "own": false
+      },
       "QuotaWidgetPropsBase": {
         "kind": "interface",
         "props": {
@@ -7501,8 +7431,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -7621,7 +7552,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footer": {
         "type": "{ buttonPrimary: ({ variant: ButtonPrimaryVariant; } | { variant: \"custom\"; label: string; }) & { tooltip?: TooltipProps; } & Omit<ButtonProps, \"label\">; buttonSecondary?: (({ ...; } | { ...; }) & ... 1 more ... & Omit<...>); buttonAdditional?: ({ ...; } & ... 4 more ... & { ...; }) | undefin...",
@@ -7638,9 +7570,10 @@
         "required": false
       },
       "sideBlock": {
-        "type": "{ label: string; content: ReactNode; snapPoints?: SnapPoint[]; }[]",
+        "type": "({ 'data-test-id': string; } & { label: string; content: ReactNode; snapPoints?: SnapPoint[]; })[]",
         "required": false,
         "typeRefs": [
+          "DataTestIdProps",
           "SnapPoint"
         ]
       },
@@ -7722,8 +7655,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -7874,8 +7808,9 @@
             "description": "Дополнительный CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",
@@ -7928,6 +7863,17 @@
             "typeRefs": [
               "Variant"
             ]
+          }
+        },
+        "own": false
+      },
+      "DataTestIdProps": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           }
         },
         "own": false
@@ -7998,8 +7944,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -8139,7 +8086,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       }
     },
     "relatedTypes": {}
@@ -8175,7 +8123,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "limitContentMaxWidth": {
         "type": "boolean",
@@ -8256,8 +8205,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -8339,7 +8289,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -8463,8 +8412,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -8592,46 +8542,6 @@
         },
         "own": false
       },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
-          }
-        },
-        "own": false
-      },
       "CustomAction": {
         "kind": "interface",
         "props": {
@@ -8706,8 +8616,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "defaultOpen": {
             "type": "boolean | undefined",
@@ -8725,8 +8636,7 @@
             "type": "SidebarItem[] | undefined",
             "required": false,
             "typeRefs": [
-              "SidebarItem",
-              "SidebarItemBase"
+              "SidebarItem"
             ]
           },
           "hasSearch": {
@@ -8744,8 +8654,7 @@
             "type": "SidebarItem[]",
             "required": true,
             "typeRefs": [
-              "SidebarItem",
-              "SidebarItemBase"
+              "SidebarItem"
             ]
           },
           "onOpenChanged": {
@@ -8788,6 +8697,49 @@
           "top-end",
           "top-start"
         ],
+        "own": false
+      },
+      "PublicListContextType": {
+        "kind": "interface",
+        "props": {
+          "contentRender": {
+            "type": "((props: ContentRenderProps) => ReactNode) | undefined",
+            "required": false,
+            "description": "Рендер функция основного контента айтема"
+          },
+          "groupItemRender": {
+            "type": "((props: GroupItemRenderProps) => ReactNode) | undefined",
+            "required": false,
+            "description": "Рендер-функция заголовка группы вместо дефолтной разметки `Separator`.\nНе задана — заголовок/разделитель рисуются как раньше."
+          },
+          "itemRender": {
+            "type": "((props: ItemRenderProps) => ReactNode) | undefined",
+            "required": false,
+            "description": "Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`.\nНе задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат."
+          },
+          "marker": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отображать ли маркер у выбранного элемента списка"
+          },
+          "size": {
+            "type": "Size | undefined",
+            "required": false,
+            "values": [
+              "l",
+              "m",
+              "s"
+            ],
+            "description": "Размер списка",
+            "typeRefs": [
+              "Size (@ds/list)"
+            ]
+          },
+          "virtualized": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
         "own": false
       },
       "QuotaWidgetPropsBase": {
@@ -8894,64 +8846,24 @@
         },
         "own": false
       },
+      "SelectionState": {
+        "kind": "interface",
+        "props": {
+          "selection": {
+            "type": "SelectionMultipleState | SelectionSingleState | undefined",
+            "required": false,
+            "description": "Настройки выбора элементов. `mode: 'single'` — один выбранный элемент (`value: ItemId`),\n`mode: 'multiple'` — множественный выбор (`value: ItemId[]`). Без `selection` выбора нет —\nклик вызывает только `onClick` элемента.",
+            "typeRefs": [
+              "SelectionMultipleState",
+              "SelectionSingleState"
+            ]
+          }
+        },
+        "own": false
+      },
       "SidebarItem": {
         "kind": "alias",
         "type": "SidebarItemWithHref | SidebarItemWithItems",
-        "own": true
-      },
-      "SidebarItemBase": {
-        "kind": "interface",
-        "props": {
-          "afterContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false
-          },
-          "disabledReason": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "disabledReasonPlacement": {
-            "type": "Placement | undefined",
-            "required": false,
-            "values": [
-              "bottom",
-              "bottom-end",
-              "bottom-start",
-              "left",
-              "left-end",
-              "left-start",
-              "right",
-              "right-end",
-              "right-start",
-              "top",
-              "top-end",
-              "top-start"
-            ],
-            "typeRefs": [
-              "Placement"
-            ]
-          },
-          "id": {
-            "type": "string | number",
-            "required": true
-          },
-          "label": {
-            "type": "string",
-            "required": true
-          },
-          "onClick": {
-            "type": "((e: MouseEvent<HTMLElement>) => void) | undefined",
-            "required": false
-          }
-        },
         "own": true
       },
       "TooltipProps": {
@@ -8975,8 +8887,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -9097,7 +9010,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultOpen": {
         "type": "boolean",
@@ -9115,8 +9029,7 @@
         "type": "SidebarItem[]",
         "required": false,
         "typeRefs": [
-          "SidebarItem",
-          "SidebarItemBase"
+          "SidebarItem"
         ]
       },
       "hasSearch": {
@@ -9134,8 +9047,7 @@
         "type": "SidebarItem[]",
         "required": true,
         "typeRefs": [
-          "SidebarItem",
-          "SidebarItemBase"
+          "SidebarItem"
         ]
       },
       "onOpenChanged": {
@@ -9233,82 +9145,9 @@
         "type": "string | number",
         "own": false
       },
-      "Placement": {
-        "kind": "union",
-        "values": [
-          "bottom",
-          "bottom-end",
-          "bottom-start",
-          "left",
-          "left-end",
-          "left-start",
-          "right",
-          "right-end",
-          "right-start",
-          "top",
-          "top-end",
-          "top-start"
-        ],
-        "own": false
-      },
       "SidebarItem": {
         "kind": "alias",
         "type": "SidebarItemWithHref | SidebarItemWithItems",
-        "own": true
-      },
-      "SidebarItemBase": {
-        "kind": "interface",
-        "props": {
-          "afterContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false
-          },
-          "disabledReason": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "disabledReasonPlacement": {
-            "type": "Placement | undefined",
-            "required": false,
-            "values": [
-              "bottom",
-              "bottom-end",
-              "bottom-start",
-              "left",
-              "left-end",
-              "left-start",
-              "right",
-              "right-end",
-              "right-start",
-              "top",
-              "top-end",
-              "top-start"
-            ],
-            "typeRefs": [
-              "Placement"
-            ]
-          },
-          "id": {
-            "type": "string | number",
-            "required": true
-          },
-          "label": {
-            "type": "string",
-            "required": true
-          },
-          "onClick": {
-            "type": "((e: MouseEvent<HTMLElement>) => void) | undefined",
-            "required": false
-          }
-        },
         "own": true
       }
     }
@@ -9337,14 +9176,14 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footerItems": {
         "type": "SidebarItem[]",
         "required": false,
         "typeRefs": [
-          "SidebarItem",
-          "SidebarItemBase"
+          "SidebarItem"
         ]
       },
       "hasSearch": {
@@ -9355,8 +9194,7 @@
         "type": "SidebarItem[]",
         "required": true,
         "typeRefs": [
-          "SidebarItem",
-          "SidebarItemBase"
+          "SidebarItem"
         ]
       },
       "onSelect": {
@@ -9418,82 +9256,9 @@
         "type": "string | number",
         "own": false
       },
-      "Placement": {
-        "kind": "union",
-        "values": [
-          "bottom",
-          "bottom-end",
-          "bottom-start",
-          "left",
-          "left-end",
-          "left-start",
-          "right",
-          "right-end",
-          "right-start",
-          "top",
-          "top-end",
-          "top-start"
-        ],
-        "own": false
-      },
       "SidebarItem": {
         "kind": "alias",
         "type": "SidebarItemWithHref | SidebarItemWithItems",
-        "own": true
-      },
-      "SidebarItemBase": {
-        "kind": "interface",
-        "props": {
-          "afterContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false
-          },
-          "disabledReason": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false
-          },
-          "disabledReasonPlacement": {
-            "type": "Placement | undefined",
-            "required": false,
-            "values": [
-              "bottom",
-              "bottom-end",
-              "bottom-start",
-              "left",
-              "left-end",
-              "left-start",
-              "right",
-              "right-end",
-              "right-start",
-              "top",
-              "top-end",
-              "top-start"
-            ],
-            "typeRefs": [
-              "Placement"
-            ]
-          },
-          "id": {
-            "type": "string | number",
-            "required": true
-          },
-          "label": {
-            "type": "string",
-            "required": true
-          },
-          "onClick": {
-            "type": "((e: MouseEvent<HTMLElement>) => void) | undefined",
-            "required": false
-          }
-        },
         "own": true
       }
     }
@@ -9611,8 +9376,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "Ref<HTMLDivElement> | undefined",

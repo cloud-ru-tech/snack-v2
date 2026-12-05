@@ -1,6 +1,6 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { FieldCombo, FieldComboProps } from '@ds/fields';
-import { Item, ItemId } from '@ds/list';
+import { getBaseItemTestId, Item, ItemId } from '@ds/list';
 import { useValueControl } from '@ds/utils';
 import cn from 'classnames';
 import mergeRefs from 'merge-refs';
@@ -94,9 +94,14 @@ export const FieldPhone = forwardRef<HTMLInputElement, FieldPhoneProps>(function
   const items = useMemo<Item[]>(
     () =>
       filteredOptions.map(opt => ({
+        'data-test-id': getBaseItemTestId(opt.id),
         id: opt.id,
         beforeContent: opt.beforeContent,
-        content: { label: opt.content.label, caption: opt.content.caption },
+        content: {
+          'data-test-id': TEST_IDS.fieldPhoneOptionContent(opt.id),
+          label: opt.content.label,
+          caption: opt.content.caption,
+        },
       })),
     [filteredOptions],
   );

@@ -1,9 +1,10 @@
+import { DataTestIdProps } from '@ds/utils';
 import { PointerEvent } from 'react';
 
 import styles from './styles.module.scss';
 
 // Одна ячейка из grid-picker'а.
-export type TableSelectItemProps = {
+export type TableSelectItemProps = DataTestIdProps & {
   /** Hover-состояние (управляется родителем по pointerEnter). */
   hovered?: boolean;
   /** Будет ли ячейка попадать в выбранный диапазон. */
@@ -11,7 +12,6 @@ export type TableSelectItemProps = {
   onPointerEnter?(event: PointerEvent<HTMLButtonElement>): void;
   onClick?(): void;
   'aria-label'?: string;
-  'data-test-id'?: string;
 };
 
 export function TableSelectItem({

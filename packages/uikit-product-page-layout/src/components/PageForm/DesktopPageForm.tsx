@@ -4,6 +4,7 @@ import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { useMemo } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { Headline } from '../Headline';
 import { useButtonWithTooltip, useGetButtonLabel, useStickyFooterShadow } from './hooks';
 import styles from './styles.module.scss';
@@ -26,7 +27,11 @@ export function DesktopPageForm({
   const { sentinelRef, atBottom } = useStickyFooterShadow(stickyFooter);
 
   const moreItems = useMemo(
-    () => [priceSummary?.content].concat(sideBlock?.map(item => item.content)).filter(Boolean),
+    () =>
+      [
+        ...(priceSummary?.content ? [{ content: priceSummary.content, 'data-test-id': undefined }] : []),
+        ...(sideBlock ?? []),
+      ].filter(item => item.content),
     [priceSummary?.content, sideBlock],
   );
 
@@ -36,9 +41,14 @@ export function DesktopPageForm({
 
   return (
     <div className={cn(styles.container, className)} {...extractSupportProps(rest)}>
-      <Block size={BLOCK_SIZE.L} className={styles.form} contentClassName={styles.formContent}>
+      <Block
+        data-test-id={TEST_IDS.desktopPageFormBlock}
+        size={BLOCK_SIZE.L}
+        className={styles.form}
+        contentClassName={styles.formContent}
+      >
         <div className={styles.headline}>
-          <Headline title={title} subtitle={subtitle} />
+          <Headline data-test-id={TEST_IDS.desktopPageFormHeadline} title={title} subtitle={subtitle} />
         </div>
 
         {stepper}
@@ -101,7 +111,9 @@ export function DesktopPageForm({
               Своя `.card`-обёртка давала двойную подложку и расходилась с mobile-PageForm
               (там контент рендерится без карточки) и с легаси-PageForm. */}
           {moreItems.map((item, index) => (
-            <div key={index}>{item}</div>
+            <div key={item['data-test-id'] ?? index} data-test-id={item['data-test-id']}>
+              {item.content}
+            </div>
           ))}
         </div>
       )}

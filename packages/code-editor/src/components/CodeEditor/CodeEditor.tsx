@@ -216,8 +216,8 @@ function CodeEditorClient({
       data-has-header={hasHeader ? 'true' : undefined}
       data-loading={isLoading ? 'true' : undefined}
       data-language={language || undefined}
-      data-test-id={TEST_IDS.root}
       {...extractSupportProps(props)}
+      data-test-id={props['data-test-id'] ?? TEST_IDS.root}
       ref={setWrapperRef}
     >
       {hasHeader && (
@@ -237,7 +237,7 @@ function CodeEditorClient({
       )}
       {isLoading ? (
         <div className={styles.loadingOverlay} data-test-id={TEST_IDS.loading}>
-          <Spinner />
+          <Spinner data-test-id={TEST_IDS.codeEditorSpinner} />
         </div>
       ) : (
         // Собственный flex-обёрточный div: @monaco-editor/react рендерит вокруг
@@ -265,7 +265,13 @@ function CodeEditorClient({
             theme={theme ?? (dark ? 'snackDark' : 'snack')}
             className={styles.editor}
             // Boolean `loading` управляется нашим overlay'ем — Monaco-prop принимает только ReactNode/undefined.
-            loading={typeof loading === 'boolean' ? <Spinner /> : (loading ?? <Spinner />)}
+            loading={
+              typeof loading === 'boolean' ? (
+                <Spinner data-test-id={TEST_IDS.codeEditorSpinner} />
+              ) : (
+                (loading ?? <Spinner data-test-id={TEST_IDS.codeEditorSpinner} />)
+              )
+            }
             options={mergedOptions}
             onMount={onEditorMount}
             language={language}

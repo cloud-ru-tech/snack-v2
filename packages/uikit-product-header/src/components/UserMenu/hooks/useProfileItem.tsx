@@ -4,6 +4,7 @@ import { BaseItemProps } from '@ds/list';
 import { TruncateString } from '@ds/truncate-string';
 import { useMemo } from 'react';
 
+import { TEST_IDS } from '../../../constants';
 import styles from '../styles.module.scss';
 import { UserProfileProps } from '../types';
 
@@ -22,6 +23,7 @@ export function useProfileItem({
       content: isMobile ? (
         {
           label: fullName,
+          'data-test-id': TEST_IDS.profileLabel,
           description: email,
           truncate: {
             description: 1,
@@ -48,7 +50,9 @@ export function useProfileItem({
         </div>
       ),
       onClick,
-      beforeContent: <Avatar appearance='red' size='s' name={fullName} showTwoSymbols />,
+      beforeContent: (
+        <Avatar data-test-id={TEST_IDS.useProfileItemAvatar} appearance='red' size='s' name={fullName} showTwoSymbols />
+      ),
       afterContent: <SettingsSVG className={styles.profileSettingsIcon} />,
       itemWrapRender,
 

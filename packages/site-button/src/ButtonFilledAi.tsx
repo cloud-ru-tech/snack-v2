@@ -38,6 +38,7 @@ export function ButtonFilledAi({
   disabled = false,
   fullWidth = false,
   className,
+  'data-test-id': dataTestId = TEST_IDS.root,
   ...rest
 }: ButtonFilledAiProps) {
   const { t } = buttonFilledAiLocale.useTranslations();
@@ -69,7 +70,7 @@ export function ButtonFilledAi({
       data-appearance={appearance}
       data-disabled={disabled || undefined}
       data-full-width={fullWidth || undefined}
-      data-test-id={TEST_IDS.root}
+      data-test-id={dataTestId}
       onClick={handleClick}
       {...extractSupportProps(rest)}
     >
@@ -77,6 +78,7 @@ export function ButtonFilledAi({
       {appearance === BUTTON_FILLED_AI_APPEARANCE.Neutral && <span className={styles.label}>{t('calculateWith')}</span>}
       <span className={styles.actionLabel}>
         <AiIconGiga
+          data-test-id={TEST_IDS.iconGiga}
           className={styles.icon}
           size={size === 's' ? 16 : 24}
           variant={appearance === BUTTON_FILLED_AI_APPEARANCE.Neutral ? VARIANT.LogoLight : VARIANT.Neutral}

@@ -1,7 +1,7 @@
 import { extractSupportProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 
-import { SIZE, VALIDATION_STATE } from '../../constants';
+import { SIZE, TEST_IDS, VALIDATION_STATE } from '../../constants';
 import { FieldDecoratorProps } from '../../types';
 import { Hint } from '../Hint';
 import { Label } from '../Label';
@@ -45,6 +45,7 @@ export function FieldDecorator({
     >
       {showHeader && (
         <Label
+          data-test-id={TEST_IDS.fieldDecoratorLabel}
           label={label}
           labelTooltip={labelTooltip}
           caption={caption}
@@ -59,6 +60,7 @@ export function FieldDecorator({
 
       {showFooter && (
         <Hint
+          data-test-id={TEST_IDS.fieldDecoratorHint}
           hint={hint}
           error={error}
           validationState={validationStateProp}

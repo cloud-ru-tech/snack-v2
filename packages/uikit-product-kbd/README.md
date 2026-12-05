@@ -197,7 +197,7 @@ export function ShortcutText() {
 | `aria-label` | `string` | — | Название клавиши для скринридера, если видимый символ его не передаёт (`↵` → `Enter`). |
 | `children` | `ReactNode` | — | Клавиша: текст или unicode-символ (`K`, `/`, `F1`). Игнорируется, если задан `keyName`. |
 | `className` | `string` | — | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | Ref на корневой `<kbd>` |
 | `keyName` | `"alt"` \| `"ctrl"` \| `"down"` \| `"enter"` \| `"esc"` \| `"left"` \| `"meta"` \| `"mod"` \| `"right"` \| `"shift"` \| `"up"` | — | Предопределённая клавиша: символ и доступное название берутся из карты. <br/> Модификаторы зависят от ОС: `mod` — `⌘` на macOS и `Ctrl` на остальных. |
 | `platform` | `"mac"` \| `"other"` | — | Платформа для `keyName`. По умолчанию определяется по user-agent. |
@@ -216,7 +216,7 @@ export function ShortcutText() {
 |------|------|---------|-------------|
 | `aria-label` | `string` | — | Название сочетания для скринридера. По умолчанию собирается из названий клавиш: «Command + K». |
 | `className` | `string` | — | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | Ref на корневой `<kbd>` |
 | `keys` | `KbdShortcutKey` | — | Клавиши сочетания по порядку. Значение `keyName` (`mod`, `shift`, `enter`, …) резолвится по ОС, <br/> остальное выводится текстом (`K`, `/`, `F1`). |
 | `platform` | `"mac"` \| `"other"` | — | Платформа для клавиш из `keyName`. По умолчанию определяется по user-agent. |

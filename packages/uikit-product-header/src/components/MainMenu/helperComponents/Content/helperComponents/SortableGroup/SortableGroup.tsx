@@ -5,6 +5,7 @@ import { DRAG_MODE, DragGhost, DragPreview } from '@ds/drag-and-drop';
 import { useThemeAppearance } from '@ds/theme';
 import { AnimationEvent, CSSProperties, memo, Ref, useCallback, useState } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../../../constants';
 import { LinksGroup, LinksGroupBlockColor, LinksGroupTitle } from '../../../../types';
 import { CardsContext, CardsContextValue } from '../../cardsContext';
 import { TEST_IDS } from '../../constants';
@@ -97,6 +98,7 @@ function GroupView({
         </div>
       </div>
       <Accordion.CollapseBlockTertiary
+        data-test-id={TEST_IDS.accordionCollapseBlock}
         id={id}
         showChevron={false}
         afterTitle={
@@ -179,7 +181,10 @@ export function SortableGroupDragPreview({
   };
 
   return (
-    <DragPreview className={styles.groupDragPreview}>
+    <DragPreview
+      data-test-id={COMPONENT_TEST_IDS.sortableGroupDragPreviewDragPreview}
+      className={styles.groupDragPreview}
+    >
       <div className={styles.group} data-drag-preview={true}>
         <div className={styles.decoration} data-color-scheme={colorScheme} data-is-highlighted={highlight || undefined}>
           <div className={styles.decorationBackground}>

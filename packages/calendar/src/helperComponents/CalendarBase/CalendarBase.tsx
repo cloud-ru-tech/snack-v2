@@ -6,7 +6,7 @@ import { extractSupportProps, useUncontrolledProp, WithSupportProps } from '@ds/
 import cn from 'classnames';
 import { CSSProperties, ReactNode, RefObject, useCallback, useMemo, useRef, useState } from 'react';
 
-import { AUTOFOCUS, CALENDAR_MODE, SIZE, VIEW_MODE } from '../../constants';
+import { AUTOFOCUS, CALENDAR_MODE, SIZE, TEST_IDS, VIEW_MODE } from '../../constants';
 import { useDateAndTime } from '../../hooks';
 import { calendarLocale } from '../../locale';
 import {
@@ -252,19 +252,19 @@ export function CalendarBase({
                     icon={<ChevronDownSVG />}
                     iconPosition='after'
                     size={size}
-                    data-test-id={getTestId('presets-header')}
+                    data-test-id={getTestId('presets-header') ?? TEST_IDS.calendarPresetsHeader}
                   />
                 </div>
-                <Divider orientation='horizontal' />
+                <Divider data-test-id={TEST_IDS.calendarBaseDivider} orientation='horizontal' />
                 <PeriodPresetsList
                   items={presetsItems}
                   className={styles.presetsList}
                   onChange={onPresetClick}
-                  data-test-id={getTestId('presets')}
+                  data-test-id={getTestId('presets') ?? TEST_IDS.calendarPresets}
                 />
               </div>
               <div className={styles.verticalDividerWrap}>
-                <Divider orientation='vertical' />
+                <Divider data-test-id={TEST_IDS.calendarBaseDivider} orientation='vertical' />
               </div>
             </>
           )}
@@ -276,7 +276,7 @@ export function CalendarBase({
           >
             <Header />
 
-            <Divider orientation='horizontal' />
+            <Divider data-test-id={TEST_IDS.calendarBaseDivider} orientation='horizontal' />
 
             <div className={styles.body} data-size={size} data-fit-to-container={fitToContainer || undefined}>
               <CalendarBody />
@@ -286,7 +286,7 @@ export function CalendarBase({
           {showTimePicker && (
             <>
               <div className={styles.verticalDividerWrap}>
-                <Divider orientation='vertical' />
+                <Divider data-test-id={TEST_IDS.calendarBaseDivider} orientation='vertical' />
               </div>
               <TimePickerBase fixedWidth />
             </>

@@ -2,6 +2,7 @@ import { Droplist, DroplistProps } from '@ds/list';
 import { useValueControl } from '@ds/utils';
 import { forwardRef, KeyboardEvent } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { FieldElementButton, FieldElementButtonProps } from './FieldElementButton';
 
 /**
@@ -51,6 +52,7 @@ export const FieldElementButtonList = forwardRef<HTMLButtonElement, FieldElement
 
     return (
       <Droplist
+        data-test-id={TEST_IDS.fieldElementButtonListDroplist}
         {...droplistProps}
         trigger='click'
         size={size}

@@ -80,7 +80,7 @@ export function CheckboxStates() {
 | `autofocus` | `boolean` | — | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | HTML-аттрибут checked |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | HTML-аттрибут disabled |
 | `id` | `string` | — | HTML-аттрибут id |
@@ -178,7 +178,7 @@ export function RadioStates() {
 | `autofocus` | `boolean` | — | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | HTML-аттрибут checked |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | HTML-аттрибут disabled |
 | `id` | `string` | — | HTML-аттрибут id |
@@ -268,7 +268,7 @@ export function SwitchStates() {
 | `autofocus` | `boolean` | — | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | HTML-аттрибут checked |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | HTML-аттрибут disabled |
 | `id` | `string` | — | HTML-аттрибут id |
@@ -353,7 +353,7 @@ export function FavouriteStates() {
 | `autofocus` | `boolean` | — | HTML-аттрибут autofocus |
 | `checked` | `boolean` | — | HTML-аттрибут checked |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | HTML-аттрибут checked по-умолчанию |
 | `disabled` | `boolean` | `false` | HTML-аттрибут disabled |
 | `icon` | `"heart"` \| `"star"` | `heart` | Вариант иконки: звезда или сердце |

@@ -45,6 +45,7 @@ export const TOUR_BUTTON = {
  * `src/index.ts`, чтобы потребитель и e2e helpers брали строки из одного источника.
  */
 export const TEST_IDS = {
+  tourHintActionsButtonGroup: 'tour-hint-actions-button-group',
   hint: 'welcome-tour-hint',
   title: 'welcome-tour-hint__title',
   subtitle: 'welcome-tour-hint__subtitle',

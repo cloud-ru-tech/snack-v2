@@ -25,8 +25,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Стабильный идентификатор для e2e/tests"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "maxVisibleActionsItems": {
         "type": "number",
@@ -78,8 +78,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -161,7 +162,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -285,8 +285,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -374,46 +375,6 @@
             "typeRefs": [
               "View"
             ]
-          }
-        },
-        "own": false
-      },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
           }
         },
         "own": false
@@ -556,8 +517,9 @@
             "description": "Рендер функция основного контента айтема"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "dataError": {
             "type": "boolean | undefined",
@@ -623,7 +585,6 @@
             "description": "Основные элементы списка",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -704,7 +665,6 @@
             "description": "Элементы списка, закрепленные снизу",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -715,7 +675,6 @@
             "description": "Элементы списка, закрепленные сверху",
             "typeRefs": [
               "BaseItemWithoutNonGroup",
-              "CommonGroupItem",
               "Item",
               "ScrollProps"
             ]
@@ -974,6 +933,37 @@
         },
         "own": false
       },
+      "QuotaItem": {
+        "kind": "interface",
+        "props": {
+          "limit": {
+            "type": "number",
+            "required": true,
+            "description": "Лимит квоты"
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "description": "Название квоты"
+          },
+          "remains": {
+            "type": "number",
+            "required": true,
+            "description": "Остаток квоты"
+          },
+          "unitDisplayName": {
+            "type": "string",
+            "required": true,
+            "description": "Единица измерения квоты"
+          },
+          "usage": {
+            "type": "number",
+            "required": true,
+            "description": "Потребление квоты"
+          }
+        },
+        "own": false
+      },
       "QuotaWidgetPropsBase": {
         "kind": "interface",
         "props": {
@@ -1114,8 +1104,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",

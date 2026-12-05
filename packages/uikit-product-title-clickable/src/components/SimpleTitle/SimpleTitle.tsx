@@ -27,7 +27,7 @@ export function SimpleTitle({ title, icon, titleTag, className, ...rest }: Simpl
         </span>
       )}
       <Typography variant='title' size='m' as={titleTag} className={styles.title} data-test-id={TEST_IDS.title}>
-        <TruncateString text={title} maxLines={1} variant='end' />
+        <TruncateString data-test-id={TEST_IDS.simpleTitleTruncateString} text={title} maxLines={1} variant='end' />
       </Typography>
     </div>
   );

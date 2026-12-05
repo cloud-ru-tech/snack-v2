@@ -1,4 +1,5 @@
 export const TEST_IDS = {
+  aiHistoryLineCheckpointAiCodeDiff: 'ai-history-line-checkpoint-ai-code-diff',
   root: 'ai-history-line',
   item: 'ai-history-line__item',
   content: 'ai-history-line__content',

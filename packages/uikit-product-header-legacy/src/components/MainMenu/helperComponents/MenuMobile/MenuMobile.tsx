@@ -4,6 +4,7 @@ import { CardServiceLight } from '@ds/uikit-product-card-predefined';
 import { useValueControl } from '@ds/utils';
 import { MouseEvent, ReactElement, useCallback } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../constants/testIds';
 import { headerLegacyLocale } from '../../../../locale';
 import { shouldBeOpenedInNewTab } from '../../../../utils/shouldBeOpenedInNewTab';
 import { TEST_IDS } from '../../constants';
@@ -80,9 +81,15 @@ export function MenuMobile({
       data-test-id={TEST_IDS.drawerMobile}
     >
       <AdaptiveProvider layoutType={layoutType}>
-        <DesktopDrawerCustom.Header title={t('mainMenu.navigation')} />
+        <DesktopDrawerCustom.Header
+          data-test-id={COMPONENT_TEST_IDS.menuMobileDesktopDrawerCustomHeader}
+          title={t('mainMenu.navigation')}
+        />
 
-        <DesktopDrawerCustom.Body className={styles.scrollBody}>
+        <DesktopDrawerCustom.Body
+          data-test-id={COMPONENT_TEST_IDS.menuMobileScrollBodyDesktopDrawerCustomBody}
+          className={styles.scrollBody}
+        >
           <div className={styles.scrollMobile}>
             {leftTop ? <div className={styles.leftTop}>{leftTop}</div> : null}
 
@@ -91,6 +98,7 @@ export function MenuMobile({
                 {showSearch && search ? (
                   <div className={styles.searchItem} data-test-id={TEST_IDS.search}>
                     <NavigationSearch
+                      data-test-id={COMPONENT_TEST_IDS.menuMobileSearchValueNavigationSearch}
                       ref={searchRef}
                       value={search.searchValue}
                       onChange={search.onSearchValueChange}
@@ -121,7 +129,7 @@ export function MenuMobile({
             {hasBottomItems ? (
               <div className={styles.bottom} data-test-id={TEST_IDS.leftBottom}>
                 <div className={styles.bottomDivider}>
-                  <Divider />
+                  <Divider data-test-id={COMPONENT_TEST_IDS.menuMobileDivider} />
                 </div>
 
                 <div className={styles.bottomItems} data-test-id={TEST_IDS.leftBottomItems}>

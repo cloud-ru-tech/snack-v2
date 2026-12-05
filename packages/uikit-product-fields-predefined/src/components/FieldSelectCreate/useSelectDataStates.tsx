@@ -23,11 +23,13 @@ export function useSelectDataStates({ entityName, entityIcon, onRefetch }: Props
   return useMemo(
     () => ({
       noDataState: {
-        icon: { icon: entityIcon ?? SearchSVG, appearance: 'green' },
+        'data-test-id': TEST_IDS.noDataState,
+        icon: { 'data-test-id': TEST_IDS.fieldSelectStateIcon, icon: entityIcon ?? SearchSVG, appearance: 'green' },
         description: `${capitalize(entityName.plural)} ${t('FieldSelectCreate.noData')}`,
       },
       noResultsState: {
-        icon: { icon: SearchSVG, appearance: 'green' },
+        'data-test-id': TEST_IDS.noResultsState,
+        icon: { 'data-test-id': TEST_IDS.fieldSelectStateIcon, icon: SearchSVG, appearance: 'green' },
         description: (
           <>
             {capitalize(entityName.plural)} {t('FieldSelectCreate.noResult')}.
@@ -37,7 +39,8 @@ export function useSelectDataStates({ entityName, entityIcon, onRefetch }: Props
         ),
       },
       errorDataState: {
-        icon: { icon: CrossSVG, appearance: 'neutral' },
+        'data-test-id': TEST_IDS.errorDataState,
+        icon: { 'data-test-id': TEST_IDS.fieldSelectStateIcon, icon: CrossSVG, appearance: 'neutral' },
         description: `${t('FieldSelectCreate.loadError')} ${entityName.plural.toLocaleLowerCase()}`,
         footer: onRefetch ? (
           <Button

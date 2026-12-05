@@ -64,7 +64,7 @@
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — | CSS-класс контейнера body. |
 | `content` | `ReactNode` | — | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLElement>` | — | Ссылка на скроллируемый контейнер body. |
 
 ## PopupCloseButton
@@ -75,7 +75,7 @@
 |------|------|---------|-------------|
 | `aria-label` | `string \| undefined` | — | Defines a string value that labels the current element. <br/> Доступное имя кнопки. По умолчанию `close popup`. |
 | `className` | `string` | — | CSS-класс. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onClick` | `() => void` | — | Действие при клике. |
 
 ## PopupFooter
@@ -86,7 +86,7 @@
 |------|------|---------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — | CSS-класс контейнера footer'а. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 
 ## PopupHeader
 
@@ -96,7 +96,7 @@
 |------|------|---------|-------------|
 | `actionButton` | `ReactNode` | — | Slot справа от headline-строки (любой `ReactNode`, обычно `Button` с иконкой). |
 | `className` | `string` | — | CSS-класс контейнера header'а. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onBackButtonClick` | `(() => void)` | — | Callback клика на back-кнопку (слева в шапке). <br/> Наличие callback'а авто-рендерит `Button view='function' icon={<ArrowLeftSVG />}`. |
 | `slotAfterTitle` | `ReactNode` | — | Slot справа от title (например, `QuestionTooltip` из `@ds/tooltip`). |
 | `slotSecondTitle` | `ReactNode` | — | Slot под подзаголовком — типично `SearchBar`, `SegmentControl` или `Filter`. <br/> Рендерится на обеих поверхностях: `secondWrapper` в мастере `bottomSheet`, <br/> `subHeadlineWrapper` в мастере `window` (modal / drawer). |

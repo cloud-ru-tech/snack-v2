@@ -118,7 +118,7 @@ export function WithoutAlpha() {
 | `autoApply` | `boolean` | `true` | Применять изменения автоматически. Если `false` — появляются кнопки Cancel/Apply. <br/> По умолчанию `true` — без футера (паритет с Figma colorPicker, где Cancel/Apply нет). |
 | `availableModes` | `ColorMode` | `['hex', 'hsv', 'rgb']` | Какие цветовые модели доступны переключателю. |
 | `className` | `string` | — | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onChange` | `((rawColor: RawColor) => void)` | — | Колбек на изменение значения. Вызывается на каждое изменение если `autoApply`, иначе только по нажатию Apply. |
 | `size` | `"l"` \| `"m"` \| `"s"` | `m` | Размер компонента. |
 | `value` | `Alpha` \| `Color` \| `HslColor` \| `HsvColor` \| `RgbColor` | — | Текущее значение цвета. Если задано — компонент синхронизируется с ним при изменении. |

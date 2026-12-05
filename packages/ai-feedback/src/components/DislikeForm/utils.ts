@@ -1,7 +1,6 @@
-import { TEST_IDS as FIELD_TEST_IDS } from '@ds/fields';
 import { CSSProperties } from 'react';
 
-import { FORM_STATE } from '../../constants';
+import { FORM_STATE, TEST_IDS } from '../../constants';
 import { FormState } from '../../types';
 
 export type CommentBounds = {
@@ -107,7 +106,7 @@ export function measureCommentBounds(field: HTMLElement, form: HTMLElement, view
   const belowInForm = Math.max(formRect.bottom - fieldRect.bottom, 0);
   const available = viewportHeight - spaceAroundForm.above - spaceAroundForm.below - aboveInForm - belowInForm;
   const fieldMax = Math.max(available, parseCssLength(getComputedStyle(field).minHeight));
-  const scroll = field.querySelector(`[data-test-id="${FIELD_TEST_IDS.fieldTextAreaScrollArea}"]`);
+  const scroll = field.querySelector(`[data-test-id="${TEST_IDS.fieldTextAreaScrollArea}"]`);
   const scrollRect = scroll instanceof HTMLElement ? scroll.getBoundingClientRect() : fieldRect;
   const contentStyle =
     scroll instanceof HTMLElement && scroll.parentElement != null ? getComputedStyle(scroll.parentElement) : null;

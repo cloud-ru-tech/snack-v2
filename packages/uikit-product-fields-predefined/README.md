@@ -116,11 +116,11 @@ export function FieldMaskControlled() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
-| `elementAfter` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
-| `elementBefore` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
+| `elementAfter` | `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
+| `elementBefore` | `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `fieldClassName` | `string` | — | CSS-класс оболочки поля ввода |
 | `hint` | `string` | — | Подсказка |
@@ -304,7 +304,7 @@ export function FieldPhoneCountrySettings() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -467,11 +467,11 @@ export function FieldNameRHFExample() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | Дополнительная yup-схема, конкатенируется к встроенной (обязательность, длина, допустимые символы). <br/> Через неё подключают data-зависимые проверки, которые компонент не может выполнить сам — например, <br/> проверку уникальности имени по данным потребителя. Текст ошибки можно взять из локали пакета: <br/> `fieldsPredefinedLocale.useTranslations().t('FieldName.errorDuplicate')`. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
-| `elementAfter` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
-| `elementBefore` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
+| `elementAfter` | `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
+| `elementBefore` | `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `fieldClassName` | `string` | — | CSS-класс оболочки поля ввода |
 | `iconAfter` | `ReactNode` | — | Иконка справа от строки ввода |
@@ -626,7 +626,7 @@ export function FieldDescriptionRHFExample() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | Дополнительная yup-схема, которая конкатенируется к встроенной |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -870,7 +870,7 @@ export function FieldSelectCreateModal() {
 | `className` | `string` | — | CSS-класс корневой обёртки. |
 | `createLayoutProps` | `ManagedLayoutKeys` \| `ModalProps` | — | Пропсы модалки создания (`content` — форма создания опции). <br/> Пропсы дровера создания (`content` — форма создания опции); `position` по умолчанию `right`. |
 | `createLayoutType` | `"drawer"` \| `"modal"` | `drawer` | По клику на «Создать» открывается модальное окно. <br/> По клику на «Создать» открывается дровер (по умолчанию). |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `entityIcon` | `EntityIcon` | — | Иконка пустого состояния `noData` (по умолчанию — иконка поиска). |
 | `entityName` | `EntityName` | — | Название сущности в единственном и множественном числе — для кнопок и пустых состояний. |
 | `onRefetch` | `(() => void)` | — | Повтор загрузки в состоянии ошибки (кнопка «Обновить» в футере `errorDataState`). |
@@ -997,7 +997,7 @@ export function FieldChatWithAttachments() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -1182,7 +1182,7 @@ export function FieldCodeResend() {
 | `cellClassName` | `string` | — | CSS-класс ячейки кода |
 | `className` | `string` | — | CSS-класс компонента |
 | `codeLength` | `number` | — | Количество цифр в коде (целое ≥ 1) |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `invalidCode` | `string` | — | Сообщение при неверном коде, если не передан свой `error` |
@@ -1243,7 +1243,7 @@ export function FieldDescriptionRHFExample() {
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
 | `controllerProps` | `Omit<ControllerProps<FieldValues>, "disabled" \| "rules" \| "render">` | — | Режим контроллера с использованием react-hook-form |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | Дополнительная yup-схема, которая конкатенируется к встроенной |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -1312,11 +1312,11 @@ export function FieldNameRHFExample() {
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
 | `controllerProps` | `Omit<ControllerProps<FieldValues>, "disabled" \| "rules" \| "render">` | — | Режим контроллера с использованием react-hook-form |
 | `customSchema` | `StringSchema<string, AnyObject, undefined, "">` | — | Дополнительная yup-схема, конкатенируется к встроенной (обязательность, длина, допустимые символы). <br/> Через неё подключают data-зависимые проверки, которые компонент не может выполнить сам — например, <br/> проверку уникальности имени по данным потребителя. Текст ошибки можно взять из локали пакета: <br/> `fieldsPredefinedLocale.useTranslations().t('FieldName.errorDuplicate')`. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
-| `elementAfter` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
-| `elementBefore` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
+| `elementAfter` | `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
+| `elementBefore` | `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `fieldClassName` | `string` | — | CSS-класс оболочки поля ввода |
 | `iconAfter` | `ReactNode` | — | Иконка справа от строки ввода |

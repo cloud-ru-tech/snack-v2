@@ -289,7 +289,7 @@ export function OldContainer() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | `{ type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg }` | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `CustomOptionProps` \| `DroplistAdaptiveProps` \| `DroplistListProps` \| `DroplistMobileSlots` \| `EmptyState` \| `FieldSelectDecoratorProps` \| `FieldSelectProps` \| `PublicListContextType` \| `ScrollProps` \| `SelectionState` | — | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -323,7 +323,7 @@ export function OldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | CSS-класс кнопки. |
-| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
@@ -364,7 +364,7 @@ export function OldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корня. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание секции под заголовком. |
 | `expandedDefault` | `string \| string[]` | — |  |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
@@ -399,7 +399,7 @@ export function OldContainer() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionExpert` | — | Карточки экспертов. |
 | `title` | `string` | — | Заголовок секции. |
@@ -470,7 +470,7 @@ export function OldContainer() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `CustomOptionProps` \| `DroplistAdaptiveProps` \| `DroplistListProps` \| `DroplistMobileSlots` \| `EmptyState` \| `FieldSelectDecoratorProps` \| `FieldSelectProps` \| `PublicListContextType` \| `ScrollProps` \| `SelectionState` | — | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -507,7 +507,7 @@ export function OldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | CSS-класс кнопки. |
-| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
@@ -661,7 +661,7 @@ export function TableOldContainer() {
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
 | `data` | `TData[]` | — | Строки таблицы. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `CustomOptionProps` \| `DroplistAdaptiveProps` \| `DroplistListProps` \| `DroplistMobileSlots` \| `EmptyState` \| `FieldSelectDecoratorProps` \| `FieldSelectProps` \| `PublicListContextType` \| `ScrollProps` \| `SelectionState` | — | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -695,7 +695,7 @@ export function TableOldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | CSS-класс кнопки. |
-| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
@@ -722,7 +722,7 @@ export function TableOldContainer() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | Содержимое вместо пустого списка. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
 | `footer` | `SectionCatalogAction` | — | Дополнительные ссылки: под фильтром на компьютере и под списком карточек на планшете и телефоне. |
@@ -771,7 +771,7 @@ export function TableOldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `count` | `number \| undefined` | — | Число в скобках после текста. Остаётся видимым, даже если длинный текст обрезается. |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Адрес ссылки. Без него отображается кнопка. |
 | `label` | `string` | — | Текст ссылки или кнопки. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при клике по ссылке или кнопке. |
@@ -998,7 +998,7 @@ export function ContentVideoRight() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео 16:9 рядом с текстом. |
@@ -1029,7 +1029,7 @@ export function ContentVideoRight() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string` | — | Текст кнопки. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
@@ -1095,7 +1095,7 @@ export function ContentVideoRight() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footnote` | `string` | — | Сноска под карточкой. Поддерживает HTML-разметку. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionStatsItem` | — | Пункты статистики. |
@@ -1218,7 +1218,7 @@ export function ContentListRichText() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `itemTitleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h3` | Тег заголовков пунктов списка. По умолчанию `h3`. |
 | `items` | `SectionContentListItem` | — | Пункты списка рядом с медиа. |
@@ -1248,6 +1248,7 @@ export function ContentListRichText() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Описание пункта. Строка — HTML из CMS: рендерится через `RichText` из `@ds/site-rich-text`, который очищает <br/> разметку от XSS. `ReactNode` рендерится как есть. |
 | `title` | `string` | — | Заголовок пункта: простой текст, HTML не разбирается. Тег — `itemTitleTag` секции. |
 
@@ -1339,7 +1340,7 @@ export function Products() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Категория, выбранная при первом показе, если не задан value. По умолчанию выбирается первая доступная категория. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | Содержимое вместо пустого списка продуктов. Если не задано, показывается текст «Ничего не найдено» на выбранном языке. |
@@ -1370,7 +1371,7 @@ export function Products() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string \| undefined` | — | Описание продукта. На компьютере у кликабельной карточки раскрывается при наведении или фокусе. |
 | `disabled` | `boolean \| undefined` | — | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string \| undefined` | — | Адрес страницы продукта. |
@@ -1396,7 +1397,7 @@ export function Products() {
 |------|------|---------|-------------|
 | `content` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Содержимое под описанием продукта: например, тарифы, форма или таблица. |
 | `contentTitle` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Подпись над content, например «Доступные тарифы». Показывается только вместе с content. |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string \| undefined` | — | Описание под названием продукта на большой карточке. |
 | `href` | `string \| undefined` | — | Адрес страницы продукта. Ссылкой становится только его название. |
 | `icon` | `SectionProductIcon` | — | Иконка или изображение продукта, например `<CloudSVG />`. Должна принимать className и size. |
@@ -1409,7 +1410,7 @@ export function Products() {
 |------|------|---------|-------------|
 | `caption` | `string \| undefined` | — | Подпись над заголовком. Показывается на компьютере. |
 | `compactTitle` | `string \| undefined` | — | Короткий заголовок для планшета и телефона. Если не задан, используется title. |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string \| undefined` | — | Адрес страницы, на которую ведёт акцентная карточка. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при клике по акцентной карточке. |
@@ -1486,7 +1487,7 @@ export function Tariff() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | — | Содержимое под ресурсами, например кнопка выбора тарифа или пояснение. |
 | `className` | `string` | — | CSS-класс карточки тарифа. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `load` | `string` | — | Уровень нагрузки, например «Средняя нагрузка». Показывается в нейтральном теге. |
 | `period` | `string` | — | Подпись после цены, например «В месяц с НДС». |
 | `price` | `ReactNode` | — | Готовый текст цены или React-элемент. Например, «1 774,81 ₽»; компонент не форматирует значение. |
@@ -1660,7 +1661,7 @@ export function ContentTabsControlled() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). По умолчанию — первая доступная. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionContentTab` | — | Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную. <br/> Пустой список — секция без вкладок, медиа и кнопки. |
@@ -1691,7 +1692,7 @@ export function ContentTabsControlled() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string` | — | Текст кнопки. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
@@ -1700,7 +1701,7 @@ export function ContentTabsControlled() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Вкладка недоступна для выбора. |
 | `label` | `string` | — | Текст вкладки. |
 | `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео вкладки: показывается рядом с вкладками, пока она выбрана. |
@@ -1747,7 +1748,7 @@ export function ContentTabsControlled() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | `section-tariffs` | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `disclaimer` | `ReactNode` | — | Пояснение под тарифами, а при боковой навигации — под вкладками. |
 | `emptyState` | `ReactNode` | — | Содержимое вместо карусели, если cards пуст. |
@@ -1766,7 +1767,7 @@ export function ContentTabsControlled() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Отключена |
 | `label` | `string` | — | Текст основной кнопки. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Вызывается при нажатии кнопки или ссылки. Переходы и аналитика остаются у потребителя. |
@@ -1817,7 +1818,7 @@ export function ContentTabsControlled() {
 | `button` | `CardPredefinedButton` | — | Основная кнопка. Для promo залитая, для остальных вариантов — контурная. С href выводится ссылка. |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Содержимое после параметров, например пояснение или дополнительные поля. |
 | `className` | `string \| undefined` | — | CSS-класс карточки. Ширина определяется родительским контейнером. |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Описание продукта или нагрузки. |
 | `id` | `string` | — | Уникальный идентификатор карточки. Сохраняйте его при обновлении цены и опций. |
 | `loading` | `boolean \| undefined` | — | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
@@ -1961,7 +1962,7 @@ export function Benefits() {
 | `columns` | `"1"` \| `"2"` \| `"3"` \| `"4"` | — | Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | Вкладка, выбранная при первом показе без tabBarValue. По умолчанию — первая доступная вкладка. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке. |
@@ -2008,7 +2009,7 @@ export function Benefits() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | CSS-класс кнопки. |
-| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
@@ -2114,7 +2115,7 @@ export function PersonalManager() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionPersonalManagerItem` | — | Массив `SectionPersonalManagerItem[]` в порядке отображения. Если список пуст или не задан, карточки преимуществ не показываются. |
@@ -2240,7 +2241,7 @@ export function SectionCardsBenefitsPromoDemo() {
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции. По умолчанию new. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `filterItems` | `CustomOptionProps` \| `DroplistAdaptiveProps` \| `DroplistListProps` \| `DroplistMobileSlots` \| `EmptyState` \| `FieldSelectDecoratorProps` \| `FieldSelectProps` \| `PublicListContextType` \| `ScrollProps` \| `SelectionState` | — | Поля-фильтры под вкладками. Рендерятся как `FieldSelect` размера `l`. |
@@ -2271,7 +2272,7 @@ export function SectionCardsBenefitsPromoDemo() {
 |------|------|---------|-------------|
 | `background` | `string \| undefined` | — | Адрес фонового изображения, которое появляется при наведении или фокусе. Если не задан, используется стандартный узор. |
 | `className` | `string \| undefined` | — | CSS-класс карточки. |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Текст под заголовком с поддержкой HTML и ссылок. У статичных карточек виден сразу. У карточек с действием на компьютере раскрывается при наведении или фокусе, на планшете и телефоне виден сразу. |
 | `disabled` | `boolean \| undefined` | — | Запрещает переход по ссылкам и вызов onClick. |
 | `icon` | `IconImage` \| `IconSource` | — | Иконка карточки. Принимает JSX, компонент иконки, URL или объект изображения с полями src и alt. |
@@ -2288,7 +2289,7 @@ export function SectionCardsBenefitsPromoDemo() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | CSS-класс кнопки. |
-| `data-test-id` | `string \| undefined` | — | Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
@@ -2389,7 +2390,7 @@ export function SectionLeadingDemo() {
 |------|------|---------|-------------|
 | `backgroundColor` | `"graphite-accent-default"` \| `"neutral-background"` \| `"neutral-background1-level"` | `neutral-background1-level` | Фон секции. Нейтральные варианты следуют теме страницы, graphite-accent-default задаёт тёмную тему. По умолчанию neutral-background1-level. |
 | `className` | `string` | — | CSS-класс корня. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `footerDescription` | `string` | — | Сноска под карточками, например название источника исследования. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
@@ -2404,7 +2405,7 @@ export function SectionLeadingDemo() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Пояснение под заголовком карточки, например название исследования. |
 | `image` | `string` | — | Адрес иллюстрации достижения. Изображение сохраняет пропорции и считается декоративным. |
 | `label` | `string` | — | Подпись после значения, например «на рынке AI». |

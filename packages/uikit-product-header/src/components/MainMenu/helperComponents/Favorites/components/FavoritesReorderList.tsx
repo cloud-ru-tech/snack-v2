@@ -3,6 +3,7 @@ import { DropTarget } from '@ds/drag-and-drop';
 import { Scroll } from '@ds/scroll';
 import { memo, MouseEvent } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import { FavoriteProps, InnerLink } from '../../../types';
 import { FAVORITES_TEST_IDS } from '../constants';
 import { useFavoritesReorder } from '../hooks/useFavoritesReorder';
@@ -39,9 +40,19 @@ function FavoritesReorderListBase({ favoriteIds, onFavoriteChange, items, onServ
 
   return (
     <div className={styles.listScroll} data-insert-new={showInsertNew}>
-      <DropTarget active={Boolean(showDropOver)} className={styles.dropTarget} aria-hidden />
+      <DropTarget
+        data-test-id={TEST_IDS.favoritesReorderListDropTargetDropTarget}
+        active={Boolean(showDropOver)}
+        className={styles.dropTarget}
+        aria-hidden
+      />
 
-      <Scroll className={styles.listScrollInner} overflow={{ x: 'hidden' }} barHideStrategy='never'>
+      <Scroll
+        data-test-id={TEST_IDS.favoritesReorderListScrollInnerScroll}
+        className={styles.listScrollInner}
+        overflow={{ x: 'hidden' }}
+        barHideStrategy='never'
+      >
         <div ref={setNodeRef} className={styles.list} data-test-id={FAVORITES_TEST_IDS.list}>
           {isEmpty ? (
             <EmptyState isFavoritesSegment />

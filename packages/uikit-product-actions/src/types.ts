@@ -2,6 +2,7 @@ import { ButtonProps } from '@ds/button';
 import { Item } from '@ds/list';
 import { TooltipProps } from '@ds/tooltip';
 import { ButtonDropdownProps } from '@ds/uikit-product-button-predefined';
+import { DataTestIdProps } from '@ds/utils';
 import { ReactNode } from 'react';
 
 import { BUTTON_TYPE } from './constants';
@@ -43,7 +44,7 @@ type StandardAction = {
   | ({ variant: typeof BUTTON_TYPE.Quota } & ButtonQuotaProps)
 );
 
-export type ActionsProps = {
+export type ActionsProps = DataTestIdProps & {
   /** Класс контейнера действий. */
   className?: string;
   /** Действия в порядке приоритета: первое остаётся видимым дольше остальных. */
@@ -56,6 +57,4 @@ export type ActionsProps = {
   groupDividers?: boolean;
   /** Подпись и тестовый идентификатор кнопки дополнительных действий. */
   moreButtonProps?: Pick<ButtonProps, 'aria-label' | 'data-test-id'>;
-  /** Тестовый идентификатор панели. */
-  'data-test-id'?: string;
 };

@@ -5,6 +5,7 @@ import { Typography } from '@ds/typography';
 import { TitleClickable } from '@ds/uikit-product-title-clickable';
 import { memo, MouseEventHandler, useCallback } from 'react';
 
+import { TEST_IDS } from '../../../../../../../constants';
 import { LinksGroup, LinksGroupTitle } from '../../../../../types';
 import { getLinkEmblem } from '../../../../../utils';
 import styles from '../styles.module.scss';
@@ -49,9 +50,16 @@ function SortableGroupHeaderBase({
       >
         {label.onClick || label.href ? (
           <TitleClickable
+            data-test-id={TEST_IDS.sortableGroupHeaderTitleClickable}
             {...(label.href ? { as: 'a', href: label.href } : { as: 'div' })}
             onClick={handleLabelClick}
-            content={<TitleClickable.SimpleTitle title={label.text} icon={getLinkEmblem({ icon })} />}
+            content={
+              <TitleClickable.SimpleTitle
+                data-test-id={TEST_IDS.sortableGroupHeaderTitleClickableSimpleTitle}
+                title={label.text}
+                icon={getLinkEmblem({ icon })}
+              />
+            }
           />
         ) : (
           label.text

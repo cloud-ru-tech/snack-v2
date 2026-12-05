@@ -1,5 +1,6 @@
 import { FolderSVG, HomeSVG, StarSVG } from '@ds/icons/interface/system';
 import { ItemContentProps, ItemProps as Item, List, TEST_IDS as INTERNAL_TEST_IDS } from '@ds/list';
+import { DataTestIdProps } from '@ds/utils';
 import { Meta, StoryObj } from '@storybook/react';
 import { FocusEvent, KeyboardEvent, MouseEvent, ReactNode, RefObject, useState } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
@@ -65,9 +66,8 @@ function renderItemShell({
   onKeyDown,
   onFocus,
   itemRef,
-}: {
+}: DataTestIdProps & {
   contentNode: ReactNode;
-  'data-test-id'?: string;
   tabIndex: number;
   onClick?(e: MouseEvent<HTMLElement>): void;
   onKeyDown?(e: KeyboardEvent<HTMLElement>): void;

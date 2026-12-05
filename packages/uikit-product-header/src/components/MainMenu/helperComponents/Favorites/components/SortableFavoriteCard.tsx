@@ -4,6 +4,7 @@ import { DRAG_MODE, DragGhost, DropIndicator, PLACEMENT } from '@ds/drag-and-dro
 import { CardNavigation, CardNavigationProps } from '@ds/uikit-product-card-predefined';
 import { memo } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import { getServiceFavoriteDragId } from '../../../utils/dnd';
 import styles from '../styles.module.scss';
 
@@ -57,6 +58,7 @@ function SortableFavoriteCardBase({
 
   return (
     <DragGhost
+      data-test-id={TEST_IDS.sortableFavoriteCardSortableCardDragGhost}
       innerRef={setNodeRef}
       style={style}
       className={styles.sortableCard}
@@ -65,11 +67,19 @@ function SortableFavoriteCardBase({
       {...listeners}
       {...restAttributes}
     >
-      {showInsertIndicatorBefore && <DropIndicator placement={PLACEMENT.Before} atEdge={isFirst} />}
+      {showInsertIndicatorBefore && (
+        <DropIndicator
+          data-test-id={TEST_IDS.sortableFavoriteCardDropIndicator}
+          placement={PLACEMENT.Before}
+          atEdge={isFirst}
+        />
+      )}
 
       <CardNavigation as='a' {...cardProps} className={className ?? styles.card} tabIndex={tabIndex} />
 
-      {showInsertIndicatorAfter && <DropIndicator placement={PLACEMENT.After} atEdge />}
+      {showInsertIndicatorAfter && (
+        <DropIndicator data-test-id={TEST_IDS.sortableFavoriteCardDropIndicator} placement={PLACEMENT.After} atEdge />
+      )}
     </DragGhost>
   );
 }

@@ -1,5 +1,5 @@
 import { Tag } from '../../components/Tag';
-import { SIZE } from '../../constants';
+import { SIZE, TEST_IDS } from '../../constants';
 import { Size, TagRowItemInner } from '../../types';
 import styles from './styles.module.scss';
 
@@ -15,7 +15,12 @@ function renderTag(size: Size, handleRemoveItem?: (item: TagRowItemInner) => OnD
   return function TagRowItem(item: TagRowItemInner) {
     return (
       <div key={item.id ?? item.label} className={styles.tagWrapper}>
-        <Tag size={size} {...(item.href ? {} : { onDelete: handleRemoveItem?.(item) })} {...item} />
+        <Tag
+          data-test-id={TEST_IDS.tagListTag}
+          size={size}
+          {...(item.href ? {} : { onDelete: handleRemoveItem?.(item) })}
+          {...item}
+        />
       </div>
     );
   };

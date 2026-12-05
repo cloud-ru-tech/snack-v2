@@ -17,7 +17,7 @@ type ExpandableTreeNodeProps = {
 };
 
 export const ExpandableTreeNode = forwardRef<HTMLDivElement, ExpandableTreeNodeProps>(
-  ({ node: { 'data-test-id': dataTestId, ...node }, parentNode, tabIndexAvailable }, ref) => {
+  ({ node, parentNode, tabIndexAvailable }, ref) => {
     const { expandedNodes, onExpand, onDataLoad, showLines } = useTreeContext();
 
     const isExpandable = Boolean(node.nested);
@@ -110,13 +110,14 @@ export const ExpandableTreeNode = forwardRef<HTMLDivElement, ExpandableTreeNodeP
     return (
       <div
         className={styles.expandableTreeNode}
-        data-test-id={dataTestId}
+        data-test-id={node['data-test-id']}
         data-expandable={Boolean(node.nested) || undefined}
         data-disabled={node.disabled || undefined}
         ref={ref}
       >
         <TreeNode
           {...node}
+          data-test-id={TEST_IDS.nodeContent(node.id)}
           loading={loading}
           parentNode={parentNode}
           onChevronClick={toggleExpand}

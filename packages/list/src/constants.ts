@@ -37,6 +37,26 @@ export const ITEM_TYPE = {
 } as const;
 
 export const TEST_IDS = {
+  noDataState: 'no-data-state',
+  noResultsState: 'no-results-state',
+  errorDataState: 'error-data-state',
+  listEmptyStateSearchIcon: 'list-empty-state-search-icon',
+  listEmptyStateCrossIcon: 'list-empty-state-cross-icon',
+  baseItemContentItemContent: 'base-item-content-item-content',
+  nextListItemDropdown: 'next-list-item-dropdown',
+  nextListItemListPrivate: 'next-list-item-list-private',
+  pinGroupItemDivider: 'pin-group-item-divider',
+  searchItemSearchPrivate: 'search-item-search-private',
+  simpleGroupBlockDragGhost: 'simple-group-block-drag-ghost',
+  simpleItemDragGhost: 'simple-item-drag-ghost',
+  listPrivateSpinner: 'list-private-spinner',
+  listPrivateScroll: 'list-private-scroll',
+  desktopDroplistDropdown: 'desktop-droplist-dropdown',
+  mobileDroplistReorderableList: 'mobile-droplist-reorderable-list',
+  mobileDroplistList: 'mobile-droplist-list',
+  mobileDroplistBottomSheet: 'bottom-sheet',
+  separatorDivider: 'separator-divider',
+  separatorTruncateString: 'separator-truncate-string',
   root: 'list',
   loader: 'list__loader',
   noData: 'list__no-data',
@@ -59,3 +79,5 @@ export const TEST_IDS = {
   mobileDroplistRoot: 'list__mobile-droplist-root',
   mobileDroplistTrigger: 'list__mobile-droplist-trigger',
 } as const;
+
+export const getBaseItemTestId = (id: string | number) => `${TEST_IDS.baseItem}_${id}`;

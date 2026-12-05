@@ -1,6 +1,6 @@
 import { expect, test } from '#playwright-tooling/fixtures';
 
-import { BOTTOM_SHEET_HANDLE_TEST_ID, buildStoryOptions, KEY_COMBOS, MODAL_TRIGGER_TEST_ID, TEST_IDS } from './helpers';
+import { buildStoryOptions, KEY_COMBOS, MODAL_TRIGGER_TEST_ID, TEST_IDS } from './helpers';
 
 const MOCK = {
   title: 'test title',
@@ -118,14 +118,14 @@ test.describe('Modal — rendering', () => {
       await gotoStory(buildStoryOptions(undefined, undefined, { layoutType: 'desktop' }));
       await getByTestId(MODAL_TRIGGER_TEST_ID).click();
       await expect(getByTestId(M.root)).toBeVisible();
-      await expect(getByTestId(BOTTOM_SHEET_HANDLE_TEST_ID)).toHaveCount(0);
+      await expect(getByTestId(TEST_IDS.sheet.handle)).toHaveCount(0);
     });
 
     test('mobile layout swaps to bottom-sheet surface', async ({ gotoStory, getByTestId }) => {
       await gotoStory(buildStoryOptions(undefined, undefined, { layoutType: 'mobile' }));
       await getByTestId(MODAL_TRIGGER_TEST_ID).click();
       await expect(getByTestId(M.root)).toBeVisible();
-      await expect(getByTestId(BOTTOM_SHEET_HANDLE_TEST_ID)).toBeVisible();
+      await expect(getByTestId(TEST_IDS.sheet.handle)).toBeVisible();
     });
   });
 });

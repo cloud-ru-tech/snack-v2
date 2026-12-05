@@ -126,7 +126,7 @@ export function ViewerCodeCopy() {
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корневого элемента. |
 | `components` | `Components` | — | Override рендера элементов |
-| `data-test-id` | `string` | `markdown` |  |
+| `data-test-id` | `string` | `markdown` | Идентификатор для поиска элемента в автотестах. |
 | `onCodeCopyClick` | `((code: string) => void)` | — | Колбэк кнопки Copy на code-блоке |
 | `rehypePlugins` | `PluggableList` | — | Доп. rehype-плагины |
 | `remarkPlugins` | `PluggableList` | — | Доп. remark-плагины |
@@ -253,7 +253,7 @@ export function EditorCustomToolbar() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | `markdown-editor` |  |
+| `data-test-id` | `string` | `markdown-editor` | Идентификатор для поиска элемента в автотестах. |
 | `defaultPreview` | `boolean` | — | Uncontrolled |
 | `defaultValue` | `string` | — | Uncontrolled |
 | `hideHeader` | `boolean` | `false` | Скрыть шапку с тоглом Preview и подписью |

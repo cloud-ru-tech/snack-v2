@@ -60,6 +60,7 @@ export function CardTariff({
   children,
   loading = false,
   className,
+  'data-test-id': dataTestId = TEST_IDS.root,
   ...rest
 }: CardTariffProps) {
   return (
@@ -71,7 +72,7 @@ export function CardTariff({
       data-type={type}
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
-      data-test-id={TEST_IDS.root}
+      data-test-id={dataTestId}
       {...extractSupportProps(rest)}
     >
       {type === 'promo' &&

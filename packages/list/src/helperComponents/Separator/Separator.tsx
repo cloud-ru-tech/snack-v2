@@ -1,15 +1,17 @@
 import { Button } from '@ds/button';
 import { Divider, VARIANT } from '@ds/divider';
 import { TruncateString, TruncateStringProps } from '@ds/truncate-string';
+import { extractSupportProps } from '@ds/utils';
 import { CSSProperties, ForwardedRef, MouseEvent, ReactNode, RefObject, useMemo } from 'react';
 
+import type { ListItemSupportProps } from '../../components/Items/types';
 import { useCollapseLevelContext, useNewListContext } from '../../components/Lists/contexts';
 import { TEST_IDS } from '../../constants';
 import { listLocale } from '../../locale';
 import { stopPropagation } from '../../utils';
 import styles from './styles.module.scss';
 
-export type SeparatorProps = {
+export type SeparatorProps = ListItemSupportProps & {
   label?: string;
   /** Слот иконки слева от label. */
   beforeContent?: ReactNode;
@@ -34,10 +36,12 @@ export function Separator({
   divider,
   groupVariant = 'subtitleTertiary',
   selectButton,
+  ...rest
 }: SeparatorProps) {
   const { size = 'm', groupItemRender } = useNewListContext();
   const { level = 0 } = useCollapseLevelContext();
 
+  const supportProps = extractSupportProps(rest);
   const { t } = listLocale.useTranslations();
 
   const selectButtonJSX = useMemo(() => {
@@ -72,6 +76,7 @@ export function Separator({
     return (
       <>
         {groupItemRender({
+          ...supportProps,
           label,
           beforeContent,
           truncate,
@@ -87,17 +92,20 @@ export function Separator({
   }
 
   const dividerRow = divider ? (
-    <div className={styles.dividerRow} data-size={size}>
-      <Divider variant={label && groupVariant === 'subtitleTertiary' ? VARIANT.Thin : VARIANT.Regular} />
+    <div {...(!label && supportProps)} className={styles.dividerRow} data-size={size}>
+      <Divider
+        data-test-id={TEST_IDS.separatorDivider}
+        variant={label && groupVariant === 'subtitleTertiary' ? VARIANT.Thin : VARIANT.Regular}
+      />
     </div>
   ) : null;
 
   if (!label) {
-    return dividerRow;
+    return dividerRow ?? (Object.keys(supportProps).length ? <div {...supportProps} /> : null);
   }
 
   return (
-    <div className={styles.groupHeader}>
+    <div {...supportProps} className={styles.groupHeader}>
       {dividerRow}
       <div
         className={styles.separatorWithLabel}
@@ -116,7 +124,12 @@ export function Separator({
           <div className={styles.textWrapper}>
             <div className={styles.textContent}>
               <span className={styles.headline} data-group-variant={groupVariant}>
-                <TruncateString variant={truncate?.variant} text={label} maxLines={1} />
+                <TruncateString
+                  data-test-id={TEST_IDS.separatorTruncateString}
+                  variant={truncate?.variant}
+                  text={label}
+                  maxLines={1}
+                />
               </span>
             </div>
 

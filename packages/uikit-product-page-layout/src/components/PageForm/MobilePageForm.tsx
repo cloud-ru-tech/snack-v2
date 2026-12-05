@@ -56,26 +56,33 @@ function MobilePageFormBase({
     <div className={cn(styles.container, className)} {...extractSupportProps(rest)}>
       <div className={styles.header}>
         <Headline
+          data-test-id={TEST_IDS.mobilePageFormHeadline}
           title={title}
           subtitle={subtitle}
           moreActions={
             sideBlock ? (
               <Droplist
+                data-test-id={TEST_IDS.sideBlockMenu}
                 size='m'
                 open={openMore}
                 onOpenChange={setOpenMore}
-                items={sideBlock.map(({ label }, idx) => ({
+                items={sideBlock.map(({ label, 'data-test-id': testId }, idx) => ({
+                  'data-test-id': testId,
                   id: idx,
-                  content: {
-                    label: label,
-                  },
+                  content: label,
                   onClick: () => {
                     setOpenMoreContentIndex(idx);
                     setOpenMore(false);
                   },
                 }))}
               >
-                <Button view={VIEW.Function} appearance={APPEARANCE.Neutral} icon={<KebabSVG />} size='s' />
+                <Button
+                  data-test-id={TEST_IDS.mobilePageFormButton}
+                  view={VIEW.Function}
+                  appearance={APPEARANCE.Neutral}
+                  icon={<KebabSVG />}
+                  size='s'
+                />
               </Droplist>
             ) : undefined
           }
@@ -86,13 +93,17 @@ function MobilePageFormBase({
 
       {sideBlock && (
         <ModalCustom
+          data-test-id={TEST_IDS.mobilePageFormModalCustom}
           open={openMoreContentIndex !== undefined}
           onClose={() => setOpenMoreContentIndex(undefined)}
           // Высоту листа задаёт сам sideBlock-элемент (`snapPoints`); напр. `[1]` — на всю высоту.
           // По умолчанию — по высоте контента.
           snapPoints={sideBlock[openMoreContentIndex ?? 0].snapPoints}
         >
-          <ModalCustom.Body content={sideBlock[openMoreContentIndex ?? 0].content} />
+          <ModalCustom.Body
+            data-test-id={TEST_IDS.mobilePageFormModalCustomBody}
+            content={sideBlock[openMoreContentIndex ?? 0].content}
+          />
         </ModalCustom>
       )}
 
@@ -102,7 +113,12 @@ function MobilePageFormBase({
         <div className={styles.footer}>
           {priceSummary && (
             <div className={styles.priceSummary}>
-              <Typography variant={VARIANT.body} size={SIZE.m} className={styles.priceSummaryText}>
+              <Typography
+                data-test-id={TEST_IDS.mobilePageFormPriceSummaryTextTypography}
+                variant={VARIANT.body}
+                size={SIZE.m}
+                className={styles.priceSummaryText}
+              >
                 Оценка бюджета
               </Typography>
 
@@ -124,7 +140,7 @@ function MobilePageFormBase({
                   />
                 ) : (
                   <div className={styles.priceSummaryRight} data-test-id={TEST_IDS.pageForm.priceSummaryTrigger}>
-                    <Typography variant={VARIANT.label} size={SIZE.s}>
+                    <Typography data-test-id={TEST_IDS.mobilePageFormTypography} variant={VARIANT.label} size={SIZE.s}>
                       {priceSummary.total}
                     </Typography>
                     {priceSummary.content && <ChevronRightSVG size={16} />}
@@ -136,6 +152,7 @@ function MobilePageFormBase({
 
           {footer && (
             <ButtonGroup
+              data-test-id={TEST_IDS.mobilePageFormButtonGroup}
               size='m'
               filled
               // 2 кнопки — в ряд (делят ширину); 3 — в столбик (правило футеров).

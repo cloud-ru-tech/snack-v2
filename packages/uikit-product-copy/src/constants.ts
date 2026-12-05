@@ -1,4 +1,5 @@
 export const TEST_IDS = {
+  copyLineTruncateString: 'copy-line-truncate-string',
   copyButton: {
     root: 'copy-button',
   },

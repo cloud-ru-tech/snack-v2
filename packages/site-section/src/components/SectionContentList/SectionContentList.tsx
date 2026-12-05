@@ -44,8 +44,8 @@ export function SectionContentList({
       background={background}
       containerBackground={containerBackground}
       className={className}
-      data-test-id={TEST_IDS.sectionContentList}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.sectionContentList}
     >
       <SectionContentLayout
         type={CONTENT_TYPE.List}
@@ -57,12 +57,21 @@ export function SectionContentList({
           // eslint-disable-next-line jsx-a11y/no-redundant-roles
           <ul role='list' className={styles.list} data-layout-type={layoutType}>
             {items.map((item, index) => (
-              // Пункты — статичный контент без собственного id: позиция стабильна между рендерами.
-              <li key={index} className={styles.item} data-test-id={TEST_IDS.listItem}>
+              <li
+                key={item['data-test-id'] ?? index}
+                className={styles.item}
+                data-test-id={item['data-test-id'] ?? TEST_IDS.listItem}
+              >
                 <ItemTitleTag className={styles.itemTitle} data-test-id={TEST_IDS.listItemTitle}>
                   {item.title}
                 </ItemTitleTag>
-                {item.description && <RichText content={item.description} className={styles.itemDescription} />}
+                {item.description && (
+                  <RichText
+                    data-test-id={TEST_IDS.listItemDescription(item['data-test-id'])}
+                    content={item.description}
+                    className={styles.itemDescription}
+                  />
+                )}
               </li>
             ))}
           </ul>

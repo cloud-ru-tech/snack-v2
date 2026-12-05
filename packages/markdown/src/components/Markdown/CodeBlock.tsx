@@ -85,7 +85,7 @@ export function CodeBlock({ children, onCopyClick }: CodeBlockProps) {
         </span>
         {/* Горизонтальный скролл длинных строк кода — через @ds/scroll вместо нативного overflow.
             Вертикаль скрыта: блок растёт по высоте вместе с нумерацией строк. */}
-        <Scroll className={styles.codeScroll} overflow={{ y: 'hidden' }}>
+        <Scroll data-test-id={TEST_IDS.codeBlockCodeScroll} className={styles.codeScroll} overflow={{ y: 'hidden' }}>
           <pre className={styles.codePre}>
             <code className={cn(styles.codeContent, className)}>{codeChildren}</code>
           </pre>

@@ -7,7 +7,7 @@ import cn from 'classnames';
 import { MouseEvent, useCallback, useId } from 'react';
 
 import { SectionProduct } from '../../components';
-import { PRODUCTS_TEST_IDS } from '../../constants';
+import { PRODUCTS_TEST_IDS, TEST_IDS } from '../../constants';
 import { ProductIcon } from '../ProductIcon';
 import styles from './styles.module.scss';
 
@@ -60,19 +60,29 @@ export function ProductCard({
         aria-describedby={description ? descriptionId : undefined}
         onClick={handleClick}
         data-description-collapsible={(isDesktop && interactive) || undefined}
-        data-test-id={`${PRODUCTS_TEST_IDS.card}-${id}`}
         {...extractSupportProps(rest)}
+        data-test-id={rest['data-test-id'] ?? `${PRODUCTS_TEST_IDS.card}-${id}`}
       >
         <div className={styles.body} data-layout-type={layoutType}>
           {icon && <ProductIcon icon={icon} />}
           <div className={styles.text}>
             <span className={styles.title} data-layout-type={layoutType}>
-              <TruncateString text={title} maxLines={2} hideTooltip />
+              <TruncateString
+                data-test-id={TEST_IDS.productCardTitleTruncateString}
+                text={title}
+                maxLines={2}
+                hideTooltip
+              />
             </span>
             {description && (
               <div className={styles.descriptionWrapper}>
                 <span id={descriptionId} className={styles.description} data-layout-type={layoutType}>
-                  <TruncateString text={description} maxLines={2} hideTooltip />
+                  <TruncateString
+                    data-test-id={TEST_IDS.productCardDescriptionTruncateString}
+                    text={description}
+                    maxLines={2}
+                    hideTooltip
+                  />
                 </span>
               </div>
             )}

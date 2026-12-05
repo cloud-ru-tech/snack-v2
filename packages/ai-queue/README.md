@@ -9,7 +9,7 @@
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный CSS-класс корня. |
-| `data-test-id` | `string` | `ai-queue` |  |
+| `data-test-id` | `string` | `ai-queue` | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | Начальное состояние раскрытия в uncontrolled-режиме. |
 | `labels` | `AiQueueLabels` | — | Тексты счётчика в заголовке. |
 | `onOpenChange` | `((open: boolean) => void)` | — | Коллбек изменения раскрытия. |

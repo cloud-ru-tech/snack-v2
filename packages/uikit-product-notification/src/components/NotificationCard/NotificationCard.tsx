@@ -176,7 +176,13 @@ export function NotificationCard({
       ) : null}
 
       {label && (
-        <Typography variant='body' size='s' as='div' className={styles.notificationCardLabel}>
+        <Typography
+          data-test-id={TEST_IDS.notificationCardNotificationCardLabelTypography}
+          variant='body'
+          size='s'
+          as='div'
+          className={styles.notificationCardLabel}
+        >
           <TruncateString maxLines={1} text={label} data-test-id={TEST_IDS.card.label} />
         </Typography>
       )}
@@ -186,7 +192,13 @@ export function NotificationCard({
           {icon}
         </div>
 
-        <Typography variant='label' size='l' as='div' className={styles.notificationCardTitleText}>
+        <Typography
+          data-test-id={TEST_IDS.notificationCardNotificationCardTitleTextTypography}
+          variant='label'
+          size='l'
+          as='div'
+          className={styles.notificationCardTitleText}
+        >
           <TruncateString maxLines={2} text={title} data-test-id={TEST_IDS.card.title} />
         </Typography>
       </div>
@@ -229,7 +241,13 @@ export function NotificationCard({
       )}
 
       {showFooter && (
-        <Typography variant='body' size='s' as='div' className={styles.notificationCardFooter}>
+        <Typography
+          data-test-id={TEST_IDS.notificationCardNotificationCardFooterTypography}
+          variant='body'
+          size='s'
+          as='div'
+          className={styles.notificationCardFooter}
+        >
           {link && <Link {...link} onClick={handleLinkClick} appearance='primary' data-test-id={TEST_IDS.card.link} />}
 
           {date && (

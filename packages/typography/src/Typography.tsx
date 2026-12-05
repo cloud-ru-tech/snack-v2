@@ -1,3 +1,4 @@
+import { DataTestIdProps } from '@ds/utils';
 import cn from 'classnames';
 import { ElementType, forwardRef, HTMLAttributes, ReactNode } from 'react';
 
@@ -5,7 +6,7 @@ import { DEFAULT_SIZE, DEFAULT_VARIANT, DEFAULT_WEIGHT, VARIANT } from './consta
 import styles from './styles.module.scss';
 import { TypographySize, TypographyVariant, TypographyWeight } from './types';
 
-export type TypographyProps = {
+export type TypographyProps = DataTestIdProps & {
   /** Дочерние элементы */
   children?: ReactNode;
   /** Вариант типографики */
@@ -18,8 +19,6 @@ export type TypographyProps = {
   as?: ElementType;
   /** CSS-класс */
   className?: string;
-  /** Стабильный идентификатор для e2e/tests */
-  'data-test-id'?: string;
 } & HTMLAttributes<HTMLElement>;
 
 /**

@@ -3,6 +3,7 @@ import cn from 'classnames';
 import { Fragment } from 'react';
 
 import { KBD_SHORTCUT_SEPARATOR } from '../../constants';
+import { TEST_IDS } from '../../constants/testIds';
 import { useKbdPlatform } from '../../hooks';
 import { kbdLocale } from '../../locale';
 import sharedStyles from '../../shared/styles.module.scss';
@@ -41,7 +42,11 @@ export function KbdShortcut({
 
           <Fragment key={index}>
             {index > 0 && KBD_SHORTCUT_SEPARATOR}
-            {isKbdKeyName(key) ? <Kbd keyName={key} platform={resolvedPlatform} /> : <Kbd>{key}</Kbd>}
+            {isKbdKeyName(key) ? (
+              <Kbd data-test-id={TEST_IDS.kbdShortcutKbd(key)} keyName={key} platform={resolvedPlatform} />
+            ) : (
+              <Kbd data-test-id={TEST_IDS.kbdShortcutKbd(key)}>{key}</Kbd>
+            )}
           </Fragment>
         ))}
       </span>

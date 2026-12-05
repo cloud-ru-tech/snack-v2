@@ -1,4 +1,4 @@
-import { isBrowser } from '@ds/utils';
+import { DataTestIdProps, isBrowser } from '@ds/utils';
 import cn from 'classnames';
 import {
   CSSProperties,
@@ -23,7 +23,7 @@ const MOMENTUM_STOP_VELOCITY = 0.02;
 /** Минимальная |скорость| отпускания (px/ms), запускающая инерцию; ниже — сразу snap. */
 const MOMENTUM_MIN_FLING_VELOCITY = 0.05;
 
-export type TimePickerDrumWheelColumnProps = {
+export type TimePickerDrumWheelColumnProps = DataTestIdProps & {
   /**
    * Допустимые значения колонки: отсортированный по возрастанию список без дубликатов.
    * Циклическая прокрутка выполняется только по индексам этого массива.
@@ -41,8 +41,6 @@ export type TimePickerDrumWheelColumnProps = {
   formatLabel(value: number): string;
   /** Дополнительный CSS-класс корневого элемента колонки (обёртка с обработчиками указателя). */
   className?: string;
-  /** Идентификатор для автотестов на корневом элементе колонки. */
-  'data-test-id'?: string;
 };
 
 /** Императивный интерфейс колонки: форсит «оседание» незавершённого жеста (инерция/колесо) в `onChange`. */

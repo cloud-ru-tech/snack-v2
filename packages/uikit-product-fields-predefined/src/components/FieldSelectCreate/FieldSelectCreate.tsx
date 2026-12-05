@@ -72,8 +72,16 @@ export const FieldSelectCreate = forwardRef<HTMLInputElement, FieldSelectCreateP
     open: isOpen,
     onClose: handleClose,
     'data-test-id': TEST_IDS.fieldSelectCreateSurface,
-    approveButton: { label: t('FieldSelectCreate.create'), onClick: handleCreate },
-    cancelButton: { label: t('FieldSelectCreate.cancel'), onClick: handleClose },
+    approveButton: {
+      'data-test-id': TEST_IDS.fieldSelectApprove,
+      label: t('FieldSelectCreate.create'),
+      onClick: handleCreate,
+    },
+    cancelButton: {
+      'data-test-id': TEST_IDS.fieldSelectCancel,
+      label: t('FieldSelectCreate.cancel'),
+      onClick: handleClose,
+    },
   };
 
   const formLayout =
@@ -87,7 +95,13 @@ export const FieldSelectCreate = forwardRef<HTMLInputElement, FieldSelectCreateP
     );
 
   const withTip = (node: ReactElement, show: boolean) =>
-    show ? <Tooltip tip={noPermissionTip}>{node}</Tooltip> : node;
+    show ? (
+      <Tooltip data-test-id={TEST_IDS.fieldSelectCreateNoPermissionTipTooltip} tip={noPermissionTip}>
+        {node}
+      </Tooltip>
+    ) : (
+      node
+    );
 
   return (
     <div

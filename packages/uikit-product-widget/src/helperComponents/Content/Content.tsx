@@ -28,7 +28,7 @@ function ContentComponent({ children, state, wide, loadingState, errorState }: C
       if (loadingState?.showSkeleton) {
         return (
           <div className={styles.skeletonContent}>
-            <Skeleton loading className={styles.skeleton} />
+            <Skeleton data-test-id={TEST_IDS.contentSkeleton} loading className={styles.skeleton} />
           </div>
         );
       }
@@ -40,9 +40,17 @@ function ContentComponent({ children, state, wide, loadingState, errorState }: C
       return (
         <div className={styles.errorWrapper} data-wide={wide || undefined}>
           <InfoBlock
+            data-test-id={TEST_IDS.contentInfoBlock}
             size='m'
             className={styles.infoBlock}
-            icon={errorState?.errorIcon ?? { icon: CrossSVG, appearance: 'neutral', background: true }}
+            icon={
+              errorState?.errorIcon ?? {
+                'data-test-id': TEST_IDS.contentCrossIcon,
+                icon: CrossSVG,
+                appearance: 'neutral',
+                background: true,
+              }
+            }
             title={errorState?.errorTitle || t('dataErrorTitle')}
             content={errorState?.errorDescription || t('dataErrorDescription')}
             footer={

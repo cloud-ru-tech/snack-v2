@@ -128,7 +128,7 @@ export function Clickable() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-attachment` |  |
+| `data-test-id` | `string` | `ai-attachment` | Идентификатор для поиска элемента в автотестах. |
 | `fileName` | `string` | — | Имя файла — для `type='file'`. |
 | `icon` | `ReactNode` | — | Иконка типа файла. Подставляется снаружи (AT-7.3). |
 | `onClick` | `(() => void)` | — | Нажатие на плитку. |

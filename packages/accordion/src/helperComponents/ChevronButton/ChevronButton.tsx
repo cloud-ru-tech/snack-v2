@@ -1,15 +1,15 @@
 import { ChevronDownSVG, ChevronUpSVG } from '@ds/icons/interface/system';
+import { DataTestIdProps } from '@ds/utils';
 
 import styles from './styles.module.scss';
 
-export type ChevronButtonProps = {
+export type ChevronButtonProps = DataTestIdProps & {
   /** Раскрыт ли блок: шеврон вверх / вниз */
   expanded: boolean;
   /** id раскрываемой области */
   contentId: string;
   /** id элементов, из текста которых складывается имя кнопки (через пробел, как в `aria-labelledby`) */
   labelledBy?: string;
-  'data-test-id'?: string;
 };
 
 /** Шеврон заголовка аккордеона — Figma `buttonAccordion`. Клик обрабатывает строка заголовка. */

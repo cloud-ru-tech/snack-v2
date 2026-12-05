@@ -25,8 +25,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-banner"
+        "required": true,
+        "defaultValue": "ai-field-banner",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "icon": {
         "type": "ReactNode",

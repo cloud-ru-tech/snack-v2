@@ -1,8 +1,9 @@
-import { isContentItem, isPrimitiveContent, ItemContentProps, MODE, TEST_IDS } from '@ds/list';
+import { isContentItem, isPrimitiveContent, ItemContentProps, MODE } from '@ds/list';
 import { Checkbox } from '@ds/toggles';
 import cn from 'classnames';
 import { CSSProperties, RefObject } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { ContentWrapperCustom } from '../ContentWrapperCustom';
 import styles from './styles.module.scss';
 import { ListItemCustomProps } from './types';
@@ -18,7 +19,7 @@ function resolveStructuredContent(
     return content;
   }
   if (isPrimitiveContent(content)) {
-    return { label: content };
+    return { 'data-test-id': TEST_IDS.listItemCustomItem, label: content };
   }
   return undefined;
 }
@@ -106,7 +107,13 @@ export function ListItemCustom({
 
         {showCheckbox && (
           <div className={styles.checkboxCenterWrapper}>
-            <Checkbox size='xs' disabled={disabled} checked={checked} tabIndex={-1} />
+            <Checkbox
+              data-test-id={TEST_IDS.listItemCustomCheckbox}
+              size='xs'
+              disabled={disabled}
+              checked={checked}
+              tabIndex={-1}
+            />
           </div>
         )}
 
@@ -131,7 +138,7 @@ export function ListItemCustom({
               data-open={open || undefined}
               data-disabled={disabled || undefined}
               data-interactive={expandIconInteractive || undefined}
-              data-test-id={TEST_IDS.groupIndicator}
+              data-test-id={TEST_IDS.listGroupIndicator}
               onClick={onExpandIconClick}
               aria-hidden
             >

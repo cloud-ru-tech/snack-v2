@@ -128,7 +128,7 @@ export function SendError() {
 |------|------|---------|-------------|
 | `checked` | `boolean` | — | Ответ отмечен как плохой. |
 | `comment` | `string` | — | Текст комментария. |
-| `data-test-id` | `string` | `ai-feedback-dislike` | Идентификатор для тестов. |
+| `data-test-id` | `string` | `ai-feedback-dislike` | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | `false` | Начальная отметка. |
 | `defaultComment` | `string` | — | Начальный текст комментария. |
 | `defaultOpen` | `boolean` | `false` | Начальное состояние формы. |

@@ -4,7 +4,7 @@ import { Divider } from '@ds/divider';
 import { getDefaultItemId } from '@ds/list';
 import { KeyboardEventHandler, RefObject } from 'react';
 
-import { CALENDAR_MODE } from '../../constants';
+import { CALENDAR_MODE, TEST_IDS } from '../../constants';
 import { useCalendarContext } from '../../hooks';
 import { calendarLocale } from '../../locale';
 import { getMonthShift } from '../../utils';
@@ -131,6 +131,7 @@ export function Footer({ onApply, onCurrent, inline = false, showCurrent = true 
       // Кнопки футера следуют размеру календаря: в мастере дропдаунов они 24 / 32 / 40 при s / m / l.
       size={size}
       approveButton={{
+        'data-test-id': getTestId('apply-button') ?? '',
         label: t('apply'),
         disabled: isApplyButtonDisabled,
         innerRef: applyButtonRef as RefObject<HTMLButtonElement>,
@@ -140,6 +141,7 @@ export function Footer({ onApply, onCurrent, inline = false, showCurrent = true 
       additionalButton={
         showCurrent
           ? {
+              'data-test-id': getTestId('current-button') ?? '',
               label: t('current'),
               // `popupDropdownFooter` держит третью кнопку на `function`, а не на дефолтном
               // из `FooterActions` `simple`: у `simple` остаётся горизонтальный паддинг.
@@ -165,7 +167,7 @@ export function Footer({ onApply, onCurrent, inline = false, showCurrent = true 
 
   return (
     <div className={styles.inline}>
-      <Divider className={styles.divider} />
+      <Divider data-test-id={TEST_IDS.footerDivider} className={styles.divider} />
       {actions}
     </div>
   );

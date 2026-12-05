@@ -140,7 +140,7 @@ export function CollapseBlock({
                 id={titleId}
                 data-test-id={TEST_IDS.title}
               >
-                <TruncateString text={title} variant='end' />
+                <TruncateString data-test-id={TEST_IDS.collapseBlockTitleTruncateString} text={title} variant='end' />
               </Typography>
             )}
             {afterTitle && (

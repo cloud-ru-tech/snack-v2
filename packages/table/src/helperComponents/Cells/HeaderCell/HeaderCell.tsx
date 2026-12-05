@@ -80,6 +80,7 @@ export function HeaderCell<TData>({
       }}
     >
       <DragGhost
+        data-test-id={TEST_IDS.headerCellTableHeaderCellDragWrapperDragGhost}
         dragging={isDraggable && isDragging}
         mode={DRAG_MODE.Dynamic}
         className={styles.tableHeaderCellDragWrapper}
@@ -91,7 +92,7 @@ export function HeaderCell<TData>({
               {rowAutoHeight || typeof renderedHeader !== 'string' ? (
                 renderedHeader
               ) : (
-                <TruncateString text={renderedHeader} />
+                <TruncateString data-test-id={TEST_IDS.headerCellRenderedHeaderTruncateString} text={renderedHeader} />
               )}
             </div>
           )}

@@ -35,6 +35,10 @@ export const FOOTER_ACTIONS_ORIENTATION = {
  * они переносятся 1:1 без смены поведения; переименование в `popup-private__*` — отдельная фаза.
  */
 export const TEST_IDS = {
+  footerActionsButtonGroup: 'footer-actions-button-group',
+  popupHeaderTitleTruncateString: 'popup-header-title-truncate-string',
+  popupHeaderSubtitleTruncateString: 'popup-header-subtitle-truncate-string',
+  popupHeaderSubtitleTypography: 'popup-header-subtitle-typography',
   root: 'bottom-sheet',
   backdrop: 'bottom-sheet__backdrop',
   handle: 'bottom-sheet__handle',

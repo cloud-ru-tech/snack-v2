@@ -59,7 +59,7 @@ export function NotificationCardStack({
 
   if (!stack.length) {
     return (
-      <div data-test-id={TEST_IDS.panel.cardStack.wrapper} {...extractSupportProps(rest)}>
+      <div {...extractSupportProps(rest)} data-test-id={rest['data-test-id'] ?? TEST_IDS.panel.cardStack.wrapper}>
         {first}
       </div>
     );
@@ -77,11 +77,12 @@ export function NotificationCardStack({
     <div
       className={styles.container}
       style={{ '--snack-notification-stack-animation-duration': `${ANIMATION_DURATION}s` } as CSSProperties}
-      data-test-id={TEST_IDS.panel.cardStack.wrapper}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.panel.cardStack.wrapper}
     >
       <div className={styles.header} data-test-id={TEST_IDS.panel.cardStack.headline}>
         <Typography
+          data-test-id={TEST_IDS.notificationCardStackTitleTypography}
           variant='label'
           size='l'
           as='div'

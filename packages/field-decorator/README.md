@@ -251,7 +251,7 @@ export function HintStandalone() {
 | `caption` | `string` | — | Вторичная подпись справа |
 | `children` | `ReactNode` | — | Содержимое (декорируемое поле) |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `hint` | `string` | — | Подсказка |
@@ -287,7 +287,7 @@ export function HintStandalone() {
 |------|------|---------|-------------|
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Поле выключено |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ref на корневой DOM-элемент |
 | `label` | `string` | — | Заголовок |
@@ -307,7 +307,7 @@ export function HintStandalone() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `hint` | `string` | — | Подсказка |

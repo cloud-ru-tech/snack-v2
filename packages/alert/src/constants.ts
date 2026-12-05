@@ -31,6 +31,7 @@ export const BUTTON_VARIANT = {
 
 /** Ключ темы для фона/иконки inline Alert (data-color) */
 export const TEST_IDS = {
+  alertButtonSun: 'alert-button-sun',
   alert: {
     root: 'alert',
     title: 'alert__title',

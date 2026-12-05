@@ -6,18 +6,19 @@ import {
   SERIES_COLORS,
   useLayer,
 } from '@ds/uikit-product-charts';
+import { DataTestIdProps } from '@ds/utils';
 import { useMemo } from 'react';
 
 import { BOX_PLOT_DATA } from '../mockData';
 
-export type LayeredChartProps = InteractiveChartProps & {
-  drawStyle: DrawStyle;
-  lineInterpolation?: LineInterpolation;
-  title?: string;
-  width?: number;
-  height?: number;
-  'data-test-id'?: string;
-};
+export type LayeredChartProps = InteractiveChartProps &
+  DataTestIdProps & {
+    drawStyle: DrawStyle;
+    lineInterpolation?: LineInterpolation;
+    title?: string;
+    width?: number;
+    height?: number;
+  };
 
 /**
  * Две серии через `useLayer` — хук нельзя вызвать в args, поэтому демо-обёртка.

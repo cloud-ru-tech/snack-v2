@@ -1,6 +1,7 @@
 import { PLACEMENT, Popover, TRIGGER } from '@ds/popover';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import styles from './styles.module.scss';
 
 type ConditionalPopoverProps = {
@@ -15,6 +16,7 @@ export function ConditionalPopover({ tip, withPopover, isOpen, onOpenChange, chi
   if (withPopover) {
     return (
       <Popover
+        data-test-id={TEST_IDS.conditionalPopoverContentPopover}
         open={isOpen}
         onOpenChange={nextOpen => onOpenChange(nextOpen)}
         content={<div className={styles.content}>{tip}</div>}

@@ -21,7 +21,11 @@ export type SiteVideoProps = WithSupportProps<{
 /** Воспроизводит MP4 и HLS со своей панелью управления, а YouTube и Rutube — во встроенном плеере провайдера. */
 export function SiteVideo({ video, onPlay, onError, className, ...rest }: SiteVideoProps) {
   return (
-    <div className={cn(styles.videoWrapper, className)} data-test-id={TEST_IDS.root} {...extractSupportProps(rest)}>
+    <div
+      className={cn(styles.videoWrapper, className)}
+      {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.root}
+    >
       <VideoContent video={video} onPlay={onPlay} onError={onError} />
     </div>
   );

@@ -1,4 +1,4 @@
-import { WithSupportProps } from '@ds/utils';
+import { DataTestIdProps, WithSupportProps } from '@ds/utils';
 import { ReactNode } from 'react';
 
 import { DesktopInfoRowPropsBase } from '../DesktopInfoRow';
@@ -14,7 +14,7 @@ type PropsWithRender<T extends DataType> = {
   accessorKey?: never;
 } & Omit<DesktopInfoRowPropsBase, 'content'>;
 
-export type InfoGroupItem<T extends DataType> = PropsWithRender<T> | PropsWithAccessorKey<T>;
+export type InfoGroupItem<T extends DataType> = DataTestIdProps & (PropsWithRender<T> | PropsWithAccessorKey<T>);
 
 /**
  * Пропы `DesktopInfoGroup`: `data`, `items`, `className`, `loading`, `columns`, `width` и `WithSupportProps`.

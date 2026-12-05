@@ -1,4 +1,4 @@
-import { WithSupportProps } from '@ds/utils';
+import { DataTestIdProps, WithSupportProps } from '@ds/utils';
 import { ReactNode } from 'react';
 
 import { MobileInfoRowPropsBase } from '../MobileInfoRow/types';
@@ -14,7 +14,7 @@ type PropsWithRender<T extends DataType> = {
   accessorKey?: never;
 } & Omit<MobileInfoRowPropsBase, 'content'>;
 
-export type MobileInfoGroupItem<T extends DataType> = PropsWithRender<T> | PropsWithAccessorKey<T>;
+export type MobileInfoGroupItem<T extends DataType> = DataTestIdProps & (PropsWithRender<T> | PropsWithAccessorKey<T>);
 
 export type MobileInfoGroupProps<T extends DataType> = WithSupportProps<{
   data: T | undefined;

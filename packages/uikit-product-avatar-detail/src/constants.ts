@@ -6,6 +6,9 @@ export const COPY_TIP = {
 export const COPY_BUTTON_ARIA_LABEL = 'copyContactData' as const;
 
 export const TEST_IDS = {
+  avatarDetailNameTruncateString: 'avatar-detail-name-truncate-string',
+  avatarDetailTooltip: 'avatar-detail-tooltip',
+  avatarDetailDescriptionTruncateString: 'avatar-detail-description-truncate-string',
   root: 'uikit-product-avatar-detail',
   avatar: 'uikit-product-avatar-detail__avatar',
   name: 'uikit-product-avatar-detail__name',

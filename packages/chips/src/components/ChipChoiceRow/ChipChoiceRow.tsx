@@ -168,7 +168,10 @@ export function ChipChoiceRow<TState extends FiltersState>({
 
           res.push({
             id: filter.id,
-            content: { label: filter.label ?? filter.id },
+            content: {
+              'data-test-id': CHIP_CHOICE_ROW_TEST_IDS.optionContent(filter.id),
+              label: filter.label ?? filter.id,
+            },
             onClick: () => {
               setAddListValue((prevValue?: string[]) => [...(prevValue ?? []), filter.id]);
               setAddListOpen(false);

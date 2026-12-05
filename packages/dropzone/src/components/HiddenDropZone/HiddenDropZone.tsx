@@ -2,6 +2,7 @@ import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { useDrag } from '../../hooks/useDrag';
 import { DropzoneProps } from '../Dropzone';
 import { PrivateDropZone } from '../PrivateDropZone';
@@ -28,7 +29,14 @@ export function HiddenDropZone(props: HiddenDropZoneProps) {
       {...events}
     >
       {showOverlay && (
-        <PrivateDropZone className={styles.dropZone} {...events} {...rest} isOver disabled={disabled}>
+        <PrivateDropZone
+          data-test-id={TEST_IDS.hiddenDropZoneDropZonePrivateDropZone}
+          className={styles.dropZone}
+          {...events}
+          {...rest}
+          isOver
+          disabled={disabled}
+        >
           {content}
         </PrivateDropZone>
       )}

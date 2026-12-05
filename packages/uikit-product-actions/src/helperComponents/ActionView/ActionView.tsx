@@ -3,7 +3,7 @@ import { Tooltip } from '@ds/tooltip';
 import { ButtonDropdown, ButtonDropdownProps } from '@ds/uikit-product-button-predefined';
 import { ReactNode } from 'react';
 
-import { BUTTON_TYPE } from '../../constants';
+import { BUTTON_TYPE, TEST_IDS } from '../../constants';
 import { Action } from '../../types';
 import { ButtonDroplist, ButtonDroplistProps } from '../ButtonDroplist';
 import { ButtonKebab, ButtonKebabProps } from '../ButtonKebab';
@@ -62,7 +62,9 @@ export function ActionView({ hidden, tooltip, commonProps, ...action }: Action &
     }
     case BUTTON_TYPE.Kebab: {
       const { button, list } = buttonProps as ButtonKebabProps;
-      return addTooltip(<ButtonKebab button={{ ...button, ...commonProps }} list={list} />);
+      return addTooltip(
+        <ButtonKebab button={{ 'data-test-id': TEST_IDS.buttonKebabButton, ...button, ...commonProps }} list={list} />,
+      );
     }
     case BUTTON_TYPE.Droplist: {
       const { button, list } = buttonProps as ButtonDroplistProps;

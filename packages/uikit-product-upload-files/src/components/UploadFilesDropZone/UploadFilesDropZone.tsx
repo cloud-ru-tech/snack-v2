@@ -8,10 +8,17 @@ import { UploadFilesDropZoneProps } from '../../types';
 export function UploadFilesDropZone({ title, description, buttonLabel }: UploadFilesDropZoneProps) {
   return (
     <div className={styles.dropzoneContent} data-test-id={TEST_IDS.dropzone}>
-      <Typography size='s' as='span' variant='body' weight='regular'>
+      <Typography
+        data-test-id={TEST_IDS.uploadFilesDropZoneTypography}
+        size='s'
+        as='span'
+        variant='body'
+        weight='regular'
+      >
         {title}
       </Typography>
       <Button
+        data-test-id={TEST_IDS.uploadFilesDropZoneButtonLabelButton}
         label={buttonLabel}
         appearance={APPEARANCE.Neutral}
         view={VIEW.Outline}
@@ -19,7 +26,14 @@ export function UploadFilesDropZone({ title, description, buttonLabel }: UploadF
         tabIndex={-1}
         as='div'
       />
-      <Typography className={styles.dropzoneDescription} size='m' as='span' variant='body' weight='regular'>
+      <Typography
+        data-test-id={TEST_IDS.uploadFilesDropZoneDropzoneDescriptionTypography}
+        className={styles.dropzoneDescription}
+        size='m'
+        as='span'
+        variant='body'
+        weight='regular'
+      >
         {description}
       </Typography>
     </div>

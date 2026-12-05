@@ -1,6 +1,6 @@
 import { SiteImageProps, VideoPlayerProps } from '@ds/site-media';
 import { ThemeAppearance } from '@ds/theme';
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 import { MouseEvent, ReactNode } from 'react';
 
 import {
@@ -65,7 +65,7 @@ export type SectionContainerBackground = SectionContainerFill & {
   theme?: Partial<ThemeAppearance>;
 };
 
-export type SectionMoreButton = {
+export type SectionMoreButton = DataTestIdProps & {
   /** CSS-класс кнопки. */
   className?: string;
   /** Текст кнопки. По умолчанию — «Показать еще» из локали пакета. */
@@ -74,24 +74,23 @@ export type SectionMoreButton = {
   href?: string;
   /** Колбэк клика. */
   onClick?(event: MouseEvent<HTMLElement>): void;
-  /** Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`. */
-  'data-test-id'?: string;
 };
 
-/** Кнопка действия под текстом секций `SectionContent*` (Figma `buttonFilledL`, свойство `showButton`). */
-export type SectionContentButton = {
+/**
+ * Кнопка действия под текстом секций `SectionContent*` (Figma `buttonFilledL`, свойство `showButton`).
+ * По умолчанию кнопка получает `data-test-id` из `TEST_IDS.actionButton`.
+ */
+export type SectionContentButton = DataTestIdProps & {
   /** Текст кнопки. */
   label: string;
   /** Ссылка. Если задана, кнопка рендерится как `<a>`. */
   href?: string;
   /** Колбэк клика. */
   onClick?(event: MouseEvent<HTMLElement>): void;
-  /** Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`. */
-  'data-test-id'?: string;
 };
 
 /** Пункт списка `SectionContentList`. */
-export type SectionContentListItem = {
+export type SectionContentListItem = DataTestIdProps & {
   /** Заголовок пункта: простой текст, HTML не разбирается. Тег — `itemTitleTag` секции. */
   title: string;
   /**

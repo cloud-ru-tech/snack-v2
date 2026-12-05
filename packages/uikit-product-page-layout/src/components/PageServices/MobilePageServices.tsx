@@ -2,6 +2,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { PropsWithChildren } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { ActionsProps, MobileActions } from '../Actions';
 import { Headline, HeadlineProps } from '../Headline';
 import { SidebarSelect, SidebarSelectProps } from '../PageSidebar';
@@ -36,6 +37,7 @@ export function MobilePageServices({
       <div className={styles.body}>
         <div className={styles.headlineWrapper}>
           <Headline
+            data-test-id={TEST_IDS.mobilePageServicesHeadline}
             title={title}
             truncateTitle={truncateTitle}
             slotBeforeTitle={slotBeforeTitle}

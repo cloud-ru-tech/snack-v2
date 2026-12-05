@@ -26,8 +26,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-chain-of-thoughts"
+        "required": true,
+        "defaultValue": "ai-chain-of-thoughts",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultOpen": {
         "type": "boolean",
@@ -103,8 +104,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-chain-of-thoughts-headline"
+        "required": true,
+        "defaultValue": "ai-chain-of-thoughts-headline",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "duration": {
         "type": "number",

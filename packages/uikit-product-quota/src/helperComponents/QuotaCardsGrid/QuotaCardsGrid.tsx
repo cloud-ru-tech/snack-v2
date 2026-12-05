@@ -1,6 +1,7 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { Scroll } from '@ds/scroll';
 
+import { TEST_IDS } from '../../constants';
 import { QuotaWidgetPropsBase } from '../../types';
 import { Grid } from './components/Grid';
 import { QuotaError } from './components/QuotaError';
@@ -49,7 +50,7 @@ export function QuotaCardsGrid({
   }
 
   return (
-    <Scroll {...wrapperAttributes} size='s'>
+    <Scroll data-test-id={TEST_IDS.quotaCardsGridScroll} {...wrapperAttributes} size='s'>
       <Grid {...gridProps} />
     </Scroll>
   );

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 
 import { ITEM_RENDER_MODE } from '../../constants';
 import { Item, ItemRenderMode } from '../../types';
+import { getTestId } from '../../utils';
 import { Crumb } from '../Crumb';
 
 type RenderModes = [ItemRenderMode, 'label' | 'shortLabel'][];
@@ -34,7 +35,15 @@ const getItemModesRenderer = (firstItemIconOnly: boolean) => (item: Item, index:
       return null;
     }
 
-    return <Crumb useIconOnly={isIconOnlyMode} renderMode={mode} key={item.id + mode} item={item} />;
+    return (
+      <Crumb
+        data-test-id={getTestId('crumb', 'hidden-wrapper')}
+        useIconOnly={isIconOnlyMode}
+        renderMode={mode}
+        key={item.id + mode}
+        item={item}
+      />
+    );
   });
 };
 

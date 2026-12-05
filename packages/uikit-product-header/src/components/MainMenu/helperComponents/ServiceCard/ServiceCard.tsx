@@ -4,6 +4,7 @@ import { CardNavigation, CardNavigationProps } from '@ds/uikit-product-card-pred
 import cn from 'classnames';
 import { memo, MouseEvent, useCallback, useMemo } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { FavoriteProps, InnerLink } from '../../types';
 import { getLinkEmblem, getServiceSourceDragId } from '../../utils';
 import styles from './styles.module.scss';
@@ -74,7 +75,10 @@ function ServiceCardBase({
   const emblem = useMemo(() => getLinkEmblem({ icon }), [icon]);
 
   const tooltip = useMemo(
-    () => (!dragPreview && description ? { tip: description } : undefined),
+    () =>
+      !dragPreview && description
+        ? { 'data-test-id': TEST_IDS.serviceDescriptionTooltip, tip: description }
+        : undefined,
     [dragPreview, description],
   );
 
@@ -102,7 +106,13 @@ function ServiceCardBase({
     />
   );
 
-  return dragPreview ? <DragPreview className={styles.dragCardPreview}>{card}</DragPreview> : card;
+  return dragPreview ? (
+    <DragPreview data-test-id={TEST_IDS.serviceCardDragCardPreviewDragPreview} className={styles.dragCardPreview}>
+      {card}
+    </DragPreview>
+  ) : (
+    card
+  );
 }
 
 export const ServiceCard = memo(ServiceCardBase);
@@ -122,6 +132,7 @@ function DraggableServiceCardBase({ groupId, service, favoriteChecked, ...props 
 
   return (
     <DragGhost
+      data-test-id={TEST_IDS.serviceCardDraggableCardDragGhost}
       innerRef={setNodeRef}
       className={styles.draggableCard}
       dragging={isDragging}

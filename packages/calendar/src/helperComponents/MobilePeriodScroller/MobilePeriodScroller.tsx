@@ -3,6 +3,7 @@ import { useLayoutEffect } from '@ds/utils';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { CSSProperties, useCallback, useRef, useState } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { Size, ViewMode } from '../../types';
 import { LevelConfig } from '../MobileCalendar/levelConfig';
 import { MobilePeriodBlock } from '../MobilePeriodBlock';
@@ -104,7 +105,12 @@ export function MobilePeriodScroller({ level, config, size, anchorDate, onSelect
   }, [scrollElementReady, virtualItems.length]);
 
   return (
-    <Scroll ref={innerScrollRef} className={styles.scrollHost} onInitialized={handleInitialized}>
+    <Scroll
+      data-test-id={TEST_IDS.mobilePeriodScrollerScrollHostScroll}
+      ref={innerScrollRef}
+      className={styles.scrollHost}
+      onInitialized={handleInitialized}
+    >
       <div className={styles.virtualContainer} style={{ height: virtualizer.getTotalSize() }}>
         {virtualItems.map(virtualRow => (
           <div

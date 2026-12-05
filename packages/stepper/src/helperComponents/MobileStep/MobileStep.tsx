@@ -1,17 +1,16 @@
 import { CheckSVG, CrossSVG } from '@ds/icons/interface/system';
 import { Sun } from '@ds/loader';
+import { DataTestIdProps } from '@ds/utils';
 import { ReactNode } from 'react';
 
-import { STEP_STATE } from '../../constants';
+import { STEP_STATE, TEST_IDS } from '../../constants';
 import { StepState, StepViewData } from '../../types';
 import { getTestIdBuilder } from '../../utils';
 import styles from './styles.module.scss';
 
-export type MobileStepProps = {
+export type MobileStepProps = DataTestIdProps & {
   /** Данные шага для отображения */
   step: StepViewData;
-  /** data-test-id */
-  'data-test-id'?: string;
 };
 
 const getStepTestId = getTestIdBuilder('_element-step');
@@ -23,7 +22,7 @@ function getContent(state: StepState): ReactNode {
     case STEP_STATE.Rejected:
       return <CrossSVG size={24} />;
     case STEP_STATE.Loading:
-      return <Sun size='s' />;
+      return <Sun data-test-id={TEST_IDS.mobileStepSun} size='s' />;
     default:
       return null;
   }

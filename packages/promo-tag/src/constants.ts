@@ -22,5 +22,6 @@ export const ROLE_APPEARANCE = {
 } as const;
 
 export const TEST_IDS = {
+  promoTagTruncateString: 'promo-tag-truncate-string',
   root: 'promo-tag',
 } as const;

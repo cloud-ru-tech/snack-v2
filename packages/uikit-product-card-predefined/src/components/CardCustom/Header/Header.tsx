@@ -62,11 +62,22 @@ export function Header({
           className={styles.title}
           data-test-id={TEST_IDS.cardCustomTitle}
         >
-          <TruncateString variant='end' maxLines={truncateStrings.title} text={title} />
+          <TruncateString
+            data-test-id={TEST_IDS.headerTitleTruncateString}
+            variant='end'
+            maxLines={truncateStrings.title}
+            text={title}
+          />
         </Typography>
 
         {metadata && (
-          <Typography as='p' variant={VARIANT.body} size={TYPOGRAPHY_SIZE.s} className={styles.metadata}>
+          <Typography
+            data-test-id={TEST_IDS.headerMetadataTypography}
+            as='p'
+            variant={VARIANT.body}
+            size={TYPOGRAPHY_SIZE.s}
+            className={styles.metadata}
+          >
             <TruncateString
               variant='end'
               maxLines={truncateStrings.metadata}
@@ -84,7 +95,12 @@ export function Header({
             className={styles.description}
             data-test-id={TEST_IDS.cardCustomDescription}
           >
-            <TruncateString variant='end' maxLines={truncateStrings.description} text={description} />
+            <TruncateString
+              data-test-id={TEST_IDS.headerDescriptionTruncateString}
+              variant='end'
+              maxLines={truncateStrings.description}
+              text={description}
+            />
           </Typography>
         )}
       </div>

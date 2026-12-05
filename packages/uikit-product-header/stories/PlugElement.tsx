@@ -1,13 +1,12 @@
-import { extractSupportProps } from '@ds/utils';
+import { DataTestIdProps, extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
 import styles from './styles.module.scss';
 
-type PlugProps = {
+type PlugProps = DataTestIdProps & {
   label: ReactNode;
   className?: string;
-  'data-test-id'?: string;
 };
 
 function Plug({ label, className, ...rest }: PlugProps) {

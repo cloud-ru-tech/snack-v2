@@ -1,4 +1,6 @@
 export const TEST_IDS = {
+  codeEditorSpinner: 'code-editor-spinner',
+  lazyCodeEditorSpinner: 'lazy-code-editor-spinner',
   root: 'code-editor',
   header: 'code-editor__header',
   language: 'code-editor__language',

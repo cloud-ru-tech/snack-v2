@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTestIdProps } from '@ds/utils';
 import { useEffect, useState } from 'react';
 
 import { notifySpriteMounted } from '../registry';
@@ -24,7 +25,7 @@ function fetchSpriteContent(url: string): Promise<string> {
   return promise;
 }
 
-type SpriteFromUrlProps = {
+type SpriteFromUrlProps = DataTestIdProps & {
   /**
    * URL статического sprite-файла (например, скопированного `npx @ds/icons` в public/
    * потребительского приложения). В отличие от `Sprite` (см. `content`), этот файл — обычный
@@ -32,7 +33,6 @@ type SpriteFromUrlProps = {
    * между страницами, только один раз, пока `Cache-Control` не протухнет.
    */
   src: string;
-  'data-test-id'?: string;
 };
 
 /**

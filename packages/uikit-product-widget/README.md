@@ -213,7 +213,7 @@ export function ErrorState() {
 | `actionsChildren` | `ReactNode` | — | Дополнительный слот рядом с действиями. |
 | `children` | `ReactNode` | — | Контент виджета. |
 | `className` | `string` | — | Дополнительный CSS-класс. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `errorState` | `WidgetErrorStateProps` | — | Настройки error-состояния. |
 | `header` | `WidgetHeaderProps` | — | Пропсы кликабельного заголовка. |
 | `loadingState` | `WidgetLoadingStateProps` | — | Настройки loading-состояния. |
@@ -252,7 +252,7 @@ export function ErrorState() {
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — |  |
 | `closeDroplistOnItemClick` | `boolean \| undefined` | — |  |
-| `items` | `WidgetActionListEntry` \| `WidgetActionListGroup` \| `WidgetActionListItem` | — |  |
+| `items` | `WidgetActionListEntry` | — |  |
 | `onOpenChange` | `((open: boolean) => void) \| undefined` | — |  |
 | `open` | `boolean \| undefined` | — |  |
 
@@ -272,7 +272,7 @@ export function ErrorState() {
 |------|------|---------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string \| undefined` | — | CSS-класс корневого контейнера. |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string` | — |  |
 | `icon` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Иконка слева, 24×24. |
 | `title` | `string` | — | Текст заголовка. |

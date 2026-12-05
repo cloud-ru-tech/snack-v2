@@ -88,7 +88,7 @@ export function Disabled() {
 | `autoFocus` | `boolean \| undefined` | — |  |
 | `className` | `string \| undefined` | — |  |
 | `count` | `number \| undefined` | — |  |
-| `data-test-id` | `string` | — | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `number \| number[] \| undefined` | — |  |
 | `disabled` | `boolean \| undefined` | — |  |
 | `dots` | `boolean \| undefined` | — |  |

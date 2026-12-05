@@ -62,6 +62,7 @@ export function ImageModal({ open, onClose, onSubmit }: ImageModalProps) {
       }
       footer={
         <ButtonGroup
+          data-test-id={TEST_IDS.imageModalButtonGroup}
           size='m'
           primaryAction={{
             label: t('add'),

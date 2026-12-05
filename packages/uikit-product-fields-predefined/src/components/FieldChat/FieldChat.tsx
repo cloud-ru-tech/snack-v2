@@ -33,6 +33,7 @@ export function FieldChat({ handleSubmit: handleSubmitProp, value, attachment, a
   const files = useMemo<AttachmentSquareProps[]>(
     () =>
       attachment?.files?.map(file => ({
+        'data-test-id': TEST_IDS.fieldChatFile(file.name),
         file,
         onDelete: attachment?.onFileDelete,
       })) ?? [],
@@ -74,12 +75,14 @@ export function FieldChat({ handleSubmit: handleSubmitProp, value, attachment, a
               <>
                 {attachment && (
                   <Tooltip
+                    data-test-id={TEST_IDS.fieldChatAttachFileTooltip}
                     tip={t('FieldChat.attachFileTooltip')}
                     hoverDelayOpen={600}
                     open={isInactive ? false : undefined}
                     triggerClassName={styles.uploadTooltip}
                   >
                     <FileUpload
+                      data-test-id={TEST_IDS.fieldChatFileUpload}
                       mode={UPLOAD_MODE.Multiple}
                       onFilesUpload={attachment.onFilesUpload}
                       accept={attachment.accept}

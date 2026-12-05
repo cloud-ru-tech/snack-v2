@@ -61,12 +61,16 @@ export function ToggleCard({
       aria-checked={isChecked}
       onClick={!disabled ? handleClick : undefined}
       onKeyDown={handleKeyDown}
-      data-test-id={TEST_IDS.card}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.card}
     >
       {promoBadge && (
         <div className={styles.promoBadge} data-size={size} data-test-id={TEST_IDS.promoBadge}>
-          <PromoTag {...(typeof promoBadge === 'string' ? { label: promoBadge } : promoBadge)} roleAppearance='decor' />
+          <PromoTag
+            data-test-id={TEST_IDS.toggleCardPromoTag}
+            {...(typeof promoBadge === 'string' ? { label: promoBadge } : promoBadge)}
+            roleAppearance='decor'
+          />
         </div>
       )}
 
@@ -81,6 +85,7 @@ export function ToggleCard({
               <img className={styles.picture} src={emblem.src} alt={emblem.alt} data-size={sizeToEmblemSize(size)} />
             ) : (
               <IconPredefined
+                data-test-id={TEST_IDS.toggleCardIconPredefined}
                 {...emblem}
                 size={sizeToEmblemSize(size)}
                 background={emblem.background ?? true}
@@ -92,12 +97,20 @@ export function ToggleCard({
 
         <div className={styles.textContent}>
           <span className={styles.title} data-test-id={TEST_IDS.cardTitle}>
-            <TruncateString text={title} maxLines={maxLines.title} />
+            <TruncateString
+              data-test-id={TEST_IDS.toggleCardTitleTruncateString}
+              text={title}
+              maxLines={maxLines.title}
+            />
           </span>
 
           {description && (
             <span className={styles.description} data-test-id={TEST_IDS.cardDescription}>
-              <TruncateString text={description} maxLines={maxLines.description} />
+              <TruncateString
+                data-test-id={TEST_IDS.toggleCardDescriptionTruncateString}
+                text={description}
+                maxLines={maxLines.description}
+              />
             </span>
           )}
         </div>

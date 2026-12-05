@@ -14,7 +14,7 @@ import {
 } from 'react';
 import ScrollContainer from 'react-indiana-drag-scroll';
 
-import { MARKER_POSITION, ORIENTATION, VARIANT } from '../../constants';
+import { MARKER_POSITION, ORIENTATION, TEST_IDS, VARIANT } from '../../constants';
 import { TabBarContext, useTabsContext } from '../../context';
 import { MarkerPosition, Orientation, Variant } from '../../types';
 import { ScrollButton } from '../ScrollButton';
@@ -199,7 +199,7 @@ export function TabBar({
     >
       {divider && (
         <div className={styles.divider} data-position={markerPosition}>
-          <Divider variant='regular' orientation={orientation} />
+          <Divider data-test-id={TEST_IDS.tabBarDivider} variant='regular' orientation={orientation} />
         </div>
       )}
       <div className={styles.tabListWrapper} data-orientation={orientation}>

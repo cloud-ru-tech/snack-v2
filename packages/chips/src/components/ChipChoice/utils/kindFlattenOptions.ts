@@ -1,10 +1,10 @@
 import { ItemId } from '@ds/list';
 import { ReactNode } from 'react';
 
-import { ContentRenderProps, FilterOption } from '../types';
+import { BaseOption, ContentRenderProps, FilterOption } from '../types';
 import { isBaseOption } from './typeGuards';
 
-export type FlattenOption<T extends ContentRenderProps = ContentRenderProps> = {
+export type FlattenOption<T extends ContentRenderProps = ContentRenderProps> = Pick<BaseOption<T>, 'data-test-id'> & {
   value: ItemId;
   label: ItemId;
   contentRenderProps?: T;
@@ -30,6 +30,7 @@ export function kindFlattenOptions<T extends ContentRenderProps = ContentRenderP
       const { value, label, contentRenderProps, disabled, afterContent, beforeContent, hidden } = option;
 
       flattenOptions[value] = {
+        'data-test-id': option['data-test-id'],
         value,
         label,
         contentRenderProps,

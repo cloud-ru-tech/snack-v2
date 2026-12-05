@@ -2,7 +2,7 @@ import { LAYOUT_TYPE, useAdaptiveLayout } from '@ds/adaptive';
 import { SIZE, TabsSegmented } from '@ds/site-tabs-segmented';
 import { useCallback } from 'react';
 
-import { PRODUCTS_TEST_IDS } from '../../constants';
+import { PRODUCTS_TEST_IDS, TEST_IDS } from '../../constants';
 import { siteSectionLocale } from '../../locale';
 import { SectionProductsCategory } from './types';
 
@@ -35,7 +35,13 @@ export function SectionProductsTabs({ categories, value, onChange, showTabs, pan
   if (!showTabs || categories.length === 0) {
     return null;
   }
-  const items = categories.map(({ value, label, disabled }) => ({ value, label, disabled, 'aria-controls': panelId }));
+  const items = categories.map(({ value, label, disabled }) => ({
+    'data-test-id': TEST_IDS.categoryTab(value),
+    value,
+    label,
+    disabled,
+    'aria-controls': panelId,
+  }));
 
   return (
     <TabsSegmented

@@ -25,5 +25,5 @@ export function MediaContent({ media, onPlay, onError }: MediaContentProps) {
     );
   }
 
-  return <SiteVideo video={media} onPlay={onPlay} onError={onError} />;
+  return <SiteVideo data-test-id={TEST_IDS.mediaContentSiteVideo} video={media} onPlay={onPlay} onError={onError} />;
 }

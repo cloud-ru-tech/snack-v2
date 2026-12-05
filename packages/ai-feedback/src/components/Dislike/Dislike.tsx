@@ -125,7 +125,12 @@ export function Dislike({
   );
 
   const trigger = (
-    <Tooltip tip={t('dislike.tooltip')} placement={PLACEMENT.Top} open={formOpen || hoverOpensForm ? false : undefined}>
+    <Tooltip
+      data-test-id={TEST_IDS.dislikeTooltip}
+      tip={t('dislike.tooltip')}
+      placement={PLACEMENT.Top}
+      open={formOpen || hoverOpensForm ? false : undefined}
+    >
       <Button
         {...rest}
         className={className}
@@ -150,6 +155,7 @@ export function Dislike({
 
   const form = (
     <DislikeForm
+      data-test-id={TEST_IDS.form}
       state={state}
       showComment={showComment}
       reasons={reasons}
@@ -168,6 +174,7 @@ export function Dislike({
       <>
         {trigger}
         <BottomSheet
+          data-test-id={TEST_IDS.dislikeSheetThemeBottomSheet}
           open={formOpen}
           onClose={handleClose}
           aria-label={t('dislike.title')}
@@ -183,6 +190,7 @@ export function Dislike({
 
   return (
     <Popover
+      data-test-id={TEST_IDS.dislikePopover}
       open={formOpen}
       onOpenChange={handleOpenChange}
       trigger={TRIGGER.Click}

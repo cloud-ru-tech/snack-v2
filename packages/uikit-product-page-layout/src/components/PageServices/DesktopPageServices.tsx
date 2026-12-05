@@ -1,6 +1,7 @@
 import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 
+import { TEST_IDS } from '../../constants';
 import { Headline } from '../Headline';
 import { PageSidebar } from '../PageSidebar';
 import { usePageHeight } from './hooks';
@@ -32,6 +33,7 @@ export function DesktopPageServices({
       <div className={styles.tempContainer}>
         <div className={styles.container} data-limited={limitContentMaxWidth}>
           <Headline
+            data-test-id={TEST_IDS.desktopPageServicesHeadline}
             title={title}
             actions={actions}
             slotBeforeTitle={slotBeforeTitle}

@@ -61,7 +61,7 @@ function WidgetComponent({
         <div className={styles.headerMain}>
           {state === WIDGET_STATE.Loading ? (
             <div className={styles.skeletonHeader}>
-              <Skeleton loading className={styles.skeletonTitle} />
+              <Skeleton data-test-id={TEST_IDS.widgetSkeletonTitleSkeleton} loading className={styles.skeletonTitle} />
             </div>
           ) : (
             <TitleClickable
@@ -69,7 +69,12 @@ function WidgetComponent({
               className={cn(styles.titleClickable, header.className)}
               content={
                 <>
-                  <TitleClickable.SimpleTitle title={title} icon={icon} titleTag={titleTag} />
+                  <TitleClickable.SimpleTitle
+                    data-test-id={TEST_IDS.widgetTitleClickableSimpleTitle}
+                    title={title}
+                    icon={icon}
+                    titleTag={titleTag}
+                  />
                   {headerChildren}
                 </>
               }
@@ -104,7 +109,12 @@ function WidgetComponent({
         state !== WIDGET_STATE.Error &&
         visibleItemsWithoutKebab.map((action, index) =>
           state === WIDGET_STATE.Loading ? (
-            <Skeleton key={index} loading className={styles.skeletonButton} />
+            <Skeleton
+              data-test-id={TEST_IDS.widgetSkeletonButtonSkeleton}
+              key={index}
+              loading
+              className={styles.skeletonButton}
+            />
           ) : (
             <ActionView
               {...action}

@@ -3,7 +3,7 @@ import { getPolymorphicButtonProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { ElementType, ReactElement } from 'react';
 
-import { BUTTON_SIZE, BUTTON_VARIANT } from '../../constants';
+import { BUTTON_SIZE, BUTTON_VARIANT, TEST_IDS } from '../../constants';
 import { ICON_POSITION } from './constants';
 import styles from './styles.module.scss';
 import { AlertButtonProps } from './types';
@@ -27,7 +27,7 @@ export function AlertButton<T extends ElementType = 'button'>({
   const variant = getVariant({ label, icon, iconPosition });
   const isDisabled = disabled && !loading;
 
-  const iconNode = loading ? <Sun /> : icon;
+  const iconNode = loading ? <Sun data-test-id={TEST_IDS.alertButtonSun} /> : icon;
 
   return (
     <Component
@@ -58,7 +58,11 @@ export function AlertButton<T extends ElementType = 'button'>({
         ) : (
           <>
             {icon && iconPosition === ICON_POSITION.Before && <span className={styles.icon}>{iconNode}</span>}
-            {label && <span className={styles.label}>{variant === 'label-only' && loading ? <Sun /> : label}</span>}
+            {label && (
+              <span className={styles.label}>
+                {variant === 'label-only' && loading ? <Sun data-test-id={TEST_IDS.alertButtonSun} /> : label}
+              </span>
+            )}
             {icon && iconPosition === ICON_POSITION.After && <span className={styles.icon}>{iconNode}</span>}
           </>
         )}

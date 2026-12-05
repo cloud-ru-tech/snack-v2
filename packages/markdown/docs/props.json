@@ -119,8 +119,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "markdown"
+        "required": true,
+        "defaultValue": "markdown",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onCodeCopyClick": {
         "type": "((code: string) => void)",
@@ -162,8 +163,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "markdown-editor"
+        "required": true,
+        "defaultValue": "markdown-editor",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultPreview": {
         "type": "boolean",
@@ -272,7 +274,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "icon": {
         "type": "ReactNode",
@@ -311,7 +314,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "hovered": {
         "type": "boolean",

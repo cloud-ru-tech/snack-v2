@@ -92,7 +92,7 @@ export function Standalone() {
 | `appearance` | `"blue"` \| `"green"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | `primary` | Внешний вид |
 | `children` | `ReactNode` | — | Вложенный контент |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dotRender` | `((dot: ReactNode) => ReactNode)` | — | Рендер функция для dot |
 | `duration` | `string` | `2s` | Время анимации пульсации |
 | `enabled` | `boolean` | `true` | Управление состоянием отрисовки |

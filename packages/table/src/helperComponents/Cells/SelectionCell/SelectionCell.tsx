@@ -103,7 +103,11 @@ export function getSelectionCellColumnDef<TData>(
       return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions
         <div onClick={handleCellClick} className={styles.selectionCell} data-test-id={TEST_IDS.rowSelect}>
-          {isMulti ? <Checkbox size='xs' checked={checked} /> : <Radio size='xs' checked={checked} />}
+          {isMulti ? (
+            <Checkbox data-test-id={TEST_IDS.selectionCellCheckbox} size='xs' checked={checked} />
+          ) : (
+            <Radio data-test-id={TEST_IDS.selectionCellRadio} size='xs' checked={checked} />
+          )}
         </div>
       );
     },

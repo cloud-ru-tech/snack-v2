@@ -21,8 +21,14 @@ function ActionsSkeleton({ wide }: Pick<ActionsProps, 'wide'>) {
   return (
     <div className={styles.actionsWrapper} data-wide={wide || undefined}>
       <div className={styles.skeletonActions}>
-        {wide && <Skeleton loading className={styles.skeletonAction} />}
-        <Skeleton loading className={styles.skeletonIconAction} />
+        {wide && (
+          <Skeleton data-test-id={TEST_IDS.actionsSkeletonActionSkeleton} loading className={styles.skeletonAction} />
+        )}
+        <Skeleton
+          data-test-id={TEST_IDS.actionsSkeletonIconActionSkeleton}
+          loading
+          className={styles.skeletonIconAction}
+        />
       </div>
     </div>
   );

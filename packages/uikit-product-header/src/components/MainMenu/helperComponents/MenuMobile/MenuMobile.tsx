@@ -75,11 +75,15 @@ export function MenuMobile({
         panel={
           <>
             <MenuHeaderBrand logo={logo} onClose={handleClose} className={styles.menuHeader} isMobile />
-            <Divider orientation='horizontal' />
+            <Divider data-test-id={TEST_IDS.menuMobileDivider} orientation='horizontal' />
           </>
         }
       >
-        <MountAnimation className={styles.scrollMobile} type='fade-slide-up'>
+        <MountAnimation
+          data-test-id={TEST_IDS.menuMobileScrollMobileMountAnimation}
+          className={styles.scrollMobile}
+          type='fade-slide-up'
+        >
           {leftTop}
           {search && <Search {...search} ref={searchRef} isMobile />}
           {!isSearching && favorite && <Favorites favorite={favorite} servicesById={servicesById} isMobile />}

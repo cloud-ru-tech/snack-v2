@@ -206,7 +206,7 @@ export function Loading() {
 | `as` | `ElementType` | — | Элемент или компонент для рендера: 'button' \| 'a' \| ComponentType (например Link из react-router-dom) |
 | `className` | `string` | — | Дополнительный класс |
 | `counter` | `CounterProps` | — | Пропсы для counter. `appearance` можно задать явно (по умолчанию наследуется от appearance кнопки). |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Отключена |
 | `fullWidth` | `boolean` | `false` | На всю ширину |
 | `icon` | `ReactNode` | — | Иконка |
@@ -364,7 +364,7 @@ export function ButtonGroupBreak() {
 | `break` | `boolean` | `false` | Перенос на новую строку при нехватке места |
 | `centered` | `boolean` | `false` | Центрирование по горизонтали |
 | `className` | `string` | — | Дополнительный класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `filled` | `boolean` | `false` | Заливка контейнера |
 | `primaryAction` | `ActionProps` | — | Основное действие (filled) |
 | `renderAction` | `((button: ReactNode, slot: ButtonGroupActionSlot) => ReactNode)` | — | Обёртка каждой кнопки. Получает готовый `<Button>` и слот действия (`primary`/`secondary`/`tertiary`) <br/> и возвращает узел, который встанет на место кнопки. Позволяет обернуть кнопку в `Tooltip` на стороне <br/> потребителя (сам `@ds/button` не зависит от `@ds/tooltip`). Чтобы не ломать раскладку `filled`, обёртка <br/> не должна добавлять лишний DOM-узел между группой и кнопкой (`Tooltip` — с `disableSpanWrapper`). |

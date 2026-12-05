@@ -137,7 +137,7 @@ export function Custom() {
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный класс. |
 | `custom` | `ErrorPageCustomConfig` | — | Объект с кастомными настройками, используется только для `ERROR_TYPE.Custom`. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `errorType` | `"Custom"` \| `"FrontendError"` \| `"Offline"` \| `"PageNotFound"` \| `"PageUnavailable"` \| `"Redirect"` | `FrontendError` | Тип ошибки — определяет заголовок, текст, код статуса и набор действий. |
 | `logo` | `ReactNode` | — | Кастомный логотип, используется только с `LOGO_VARIANT.Custom`. |
 | `logoVariant` | `"Cloud"` \| `"Custom"` \| `"None"` | `None` | Вариант логотипа над заголовком. |

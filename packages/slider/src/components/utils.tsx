@@ -150,6 +150,7 @@ export function createTipHandleRender(
     const display = valueToDomain ? valueToDomain(raw) : raw;
     return (
       <Tooltip
+        data-test-id={TEST_IDS.handleTooltip}
         className={styles.tipWrapper}
         disableSpanWrapper
         open={handleProps.dragging || undefined}

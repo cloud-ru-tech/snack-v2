@@ -49,8 +49,8 @@ export function SectionContent({
       background={background}
       containerBackground={containerBackground}
       className={className}
-      data-test-id={TEST_IDS.sectionContent}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.sectionContent}
     >
       <SectionContentLayout
         type={CONTENT_TYPE.TitleDescription}

@@ -10,6 +10,11 @@ export const DOUBLE_CLICK_DELAY = 200;
 
 /** Стабильные идентификаторы секции и элементов плеера. */
 export const TEST_IDS = {
+  speedSelectOptionContent: (id: string | number) => `speed-select-option-content-${id}`,
+  playbackControlsSlider: 'playback-controls-slider',
+  timelineSkeleton: 'timeline-skeleton',
+  timelinePreviewTipTimeTypography: 'timeline-preview-tip-time-typography',
+  toolbarButtonTooltip: 'toolbar-button-tooltip',
   root: 'site-video',
   poster: 'site-video__poster',
   player: 'site-video__player',

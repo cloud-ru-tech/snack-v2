@@ -419,7 +419,11 @@ export function AiFieldInput({
                 <div className={styles.footerRightSlot} data-test-id={TEST_IDS.footerRight}>
                   {footerRightActions}
                 </div>
-                <AiFieldInputSendButton state={resolvedSendState} onClick={handleSendClick} />
+                <AiFieldInputSendButton
+                  data-test-id={TEST_IDS.send}
+                  state={resolvedSendState}
+                  onClick={handleSendClick}
+                />
               </div>
             </div>
           </div>

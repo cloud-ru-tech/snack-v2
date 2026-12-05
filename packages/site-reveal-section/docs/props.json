@@ -5,8 +5,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Тестовый идентификатор обёртки."
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "delay": {
         "type": "number",

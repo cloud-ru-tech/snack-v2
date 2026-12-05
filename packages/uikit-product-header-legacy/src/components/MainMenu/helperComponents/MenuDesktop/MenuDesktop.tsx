@@ -5,6 +5,7 @@ import { CardServiceLight } from '@ds/uikit-product-card-predefined';
 import { useValueControl } from '@ds/utils';
 import { MouseEvent, useCallback, useEffect } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../constants/testIds';
 import { shouldBeOpenedInNewTab } from '../../../../utils/shouldBeOpenedInNewTab';
 import { DEFAULT_DRAWER_WIDTH, LEFT_COLUMN_WIDTH, TEST_IDS } from '../../constants';
 import { useMenuItems } from '../../hooks/useMenuItems';
@@ -129,7 +130,7 @@ export function MenuDesktop({
           {hasBottomItems ? (
             <div className={styles.leftBottom} data-test-id={TEST_IDS.leftBottom}>
               <div className={styles.leftBottomDivider}>
-                <Divider />
+                <Divider data-test-id={COMPONENT_TEST_IDS.menuDesktopDivider} />
               </div>
 
               <div className={styles.leftBottomItems} data-test-id={TEST_IDS.leftBottomItems}>
@@ -165,6 +166,7 @@ export function MenuDesktop({
               {showSearch && search ? (
                 <div className={styles.searchWrap} data-test-id={TEST_IDS.search}>
                   <NavigationSearch
+                    data-test-id={COMPONENT_TEST_IDS.menuDesktopSearchValueNavigationSearch}
                     ref={searchRef}
                     value={search.searchValue}
                     onChange={search.onSearchValueChange}
@@ -175,7 +177,13 @@ export function MenuDesktop({
                 </div>
               ) : null}
 
-              <Scroll paddingAbsolute className={styles.scroll} ref={scrollRef} barHideStrategy='never'>
+              <Scroll
+                data-test-id={COMPONENT_TEST_IDS.menuDesktopScroll}
+                paddingAbsolute
+                className={styles.scroll}
+                ref={scrollRef}
+                barHideStrategy='never'
+              >
                 {isInitialEmptyCards && rightTop ? <div className={styles.bannersWrap}>{rightTop}</div> : null}
 
                 {!isInitialEmptyCards ? (

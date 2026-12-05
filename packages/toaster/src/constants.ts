@@ -77,6 +77,12 @@ export const LEAVE_ANIMATION_MS = 280;
 export const STACK_TRANSITION_MS = 200;
 
 export const TEST_IDS = {
+  toastUploadList: 'toast-upload-list',
+  toasterScrollHostScroll: 'toaster-scroll-host-scroll',
+  toastUserActionSun: 'toast-user-action-sun',
+  toastUploadFileLineFileTitleTruncateString: 'toast-upload-file-line-file-title-truncate-string',
+  toastUploadFileLineFileStatusDescriptionTruncateString:
+    'toast-upload-file-line-file-status-description-truncate-string',
   toasterContainer: 'toaster-container',
   mainBlock: 'toaster-container__main-block',
   uploadBlock: 'toaster-container__upload-block',

@@ -59,7 +59,7 @@ export function PieChart({
 
       <div className={styles.content}>
         <div className={styles.legendWrapper}>
-          <Scroll size='s'>
+          <Scroll data-test-id={TEST_IDS.pieChartScroll} size='s'>
             <Legend
               data={colorizedData}
               title={legendTitle}
@@ -86,7 +86,7 @@ export function PieChart({
 
         {aggregatedLegend && (
           <div className={styles.legendWrapper}>
-            <Scroll size='s'>
+            <Scroll data-test-id={TEST_IDS.pieChartScroll} size='s'>
               <Legend
                 data={aggregatedLegend.data}
                 title={aggregatedLegend.title}

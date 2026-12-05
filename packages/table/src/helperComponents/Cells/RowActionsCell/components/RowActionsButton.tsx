@@ -28,7 +28,7 @@ export function RowActionsButton({ variant = 'cell', size, ...rest }: RowActions
           : undefined
       }
       icon={isCardsView ? <KebabSVG size={24} /> : <MoreSVG size={24} />}
-      data-test-id={variant === 'cell' ? TEST_IDS.rowActions.droplistTrigger : undefined}
+      data-test-id={variant === 'cell' ? TEST_IDS.rowActions.droplistTrigger : TEST_IDS.rowActions.placeholder}
     />
   );
 }

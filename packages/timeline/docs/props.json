@@ -28,7 +28,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "fullWidth": {
         "type": "boolean",
@@ -102,9 +103,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Стабильный идентификатор для e2e/tests"
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "dotAppearance": {
             "type": "Appearance | undefined",
@@ -351,8 +352,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Стабильный идентификатор для e2e/tests"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dotAppearance": {
         "type": "enum",

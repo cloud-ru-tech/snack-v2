@@ -346,6 +346,7 @@ export const FieldColor = forwardRef<HTMLInputElement, FieldColorProps>(function
 
   return (
     <FieldDecorator
+      data-test-id={TEST_IDS.fieldColorFieldDecorator}
       className={className}
       label={label}
       labelTooltip={labelTooltip}
@@ -362,6 +363,7 @@ export const FieldColor = forwardRef<HTMLInputElement, FieldColorProps>(function
       size={size}
     >
       <Dropdown
+        data-test-id={TEST_IDS.fieldColorSheetTitleDropdown}
         trigger='click'
         widthStrategy='auto'
         open={showOpen}

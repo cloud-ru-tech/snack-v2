@@ -1,4 +1,4 @@
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 import cn from 'classnames';
 
 import { SIZE, TEST_IDS } from './constants';
@@ -6,7 +6,7 @@ import styles from './styles.module.scss';
 
 export type Size = ValueOf<typeof SIZE>;
 
-export type AiCodeDiffProps = {
+export type AiCodeDiffProps = DataTestIdProps & {
   /** Количество добавленных строк. Целое неотрицательное число, знак `+` ставит компонент. */
   added: number;
   /** Количество удалённых строк. Целое неотрицательное число, знак `-` ставит компонент. */
@@ -22,7 +22,6 @@ export type AiCodeDiffProps = {
    */
   separator?: string;
   className?: string;
-  'data-test-id'?: string;
 };
 
 export function AiCodeDiff({

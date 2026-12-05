@@ -2,16 +2,15 @@ import { Button } from '@ds/button';
 import { KebabSVG } from '@ds/icons/interface/system';
 import { BaseItem, Droplist } from '@ds/list';
 import { Tag } from '@ds/tag';
-import { extractSupportProps, WithSupportProps } from '@ds/utils';
+import { DataTestIdProps, extractSupportProps, WithSupportProps } from '@ds/utils';
 import { MouseEvent, ReactNode, useRef, useState } from 'react';
 
 import { TEST_IDS } from '../../testIds';
 import styles from './styles.module.scss';
 
-export type Action = {
+export type Action = DataTestIdProps & {
   tagLabel?: string;
   icon?: ReactNode;
-  'data-test-id'?: string;
 } & Pick<BaseItem, 'content' | 'disabled' | 'onClick'>;
 
 export type MoreActionsProps = WithSupportProps<{
@@ -34,7 +33,9 @@ export function MoreActions({ moreActions, 'data-test-id': dataTestId, ...rest }
       disabled: item.disabled,
       content: item.content,
       beforeContent: item.icon,
-      afterContent: item.tagLabel ? <Tag label={item.tagLabel} /> : undefined,
+      afterContent: item.tagLabel ? (
+        <Tag data-test-id={TEST_IDS.moreActionsTagLabelTag} label={item.tagLabel} />
+      ) : undefined,
       'data-test-id': item['data-test-id'] ?? TEST_IDS.option,
     };
   }

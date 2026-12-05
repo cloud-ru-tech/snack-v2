@@ -1,3 +1,4 @@
+import type { DataTestIdProps } from '@ds/utils';
 export const APPEARANCE = {
   Default: 'default',
   Error: 'error',
@@ -6,6 +7,20 @@ export const APPEARANCE = {
 } as const;
 
 export const TEST_IDS = {
+  notificationDateSkeleton: 'notification-date-skeleton',
+  notificationIconSkeleton: 'notification-icon-skeleton',
+  notificationTitleSkeleton: 'notification-title-skeleton',
+  notificationBodySkeleton: 'notification-body-skeleton',
+  notificationActionSkeleton: 'notification-action-skeleton',
+  notificationStatusSkeleton: 'notification-status-skeleton',
+  notificationCardNotificationCardLabelTypography: 'notification-card-notification-card-label-typography',
+  notificationCardNotificationCardTitleTextTypography: 'notification-card-notification-card-title-text-typography',
+  notificationCardNotificationCardFooterTypography: 'notification-card-notification-card-footer-typography',
+  notificationCardStackTitleTypography: 'notification-card-stack-title-typography',
+  notificationPanelGroupTypography: 'notification-panel-group-typography',
+  notificationPanelGroupTitleTruncateString: 'notification-panel-group-title-truncate-string',
+  notificationPanelNotificationCardSkeleton: 'notification-card__skeleton',
+  actionTag: (parentId: DataTestIdProps['data-test-id']) => parentId && `${parentId}-tag`,
   card: {
     root: 'notification-card',
     label: 'notification-card__label',

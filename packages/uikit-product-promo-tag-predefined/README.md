@@ -187,7 +187,7 @@ export function CustomTip() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `context` | `"functional"` \| `"service"` | — | Контекст тега с вариантом "preview" |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `tooltip` | `TooltipSettings` | — | Настройки тултипа <br/> Настройки тултипа; если передан — `tip` обязателен. Без `tooltip` тултип не рендерится |
 | `variant` | `"connecting"` \| `"default"` \| `"freeTier"` \| `"latest"` \| `"partner"` \| `"preview"` \| `"private"` \| `"public"` \| `"soon"` | — | Вариант промо-тега |
 

@@ -108,7 +108,7 @@ export function WithValidator() {
 | `allowFreeNavigation` | `boolean` | — | Позволяет свободно переключаться между разными шагами без валидации |
 | `children` | `StepperApi` | — | Render function. Принимает `stepper` — JSX-элемент степпера, а также api: <br/> `goNext`, `goPrev`, `resetValidation`, `setValidator`, `isCompleted`, <br/> `currentStepIndex`, `stepCount`. |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — | data-test-id |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultCurrentStepIndex` | `number` | — | Индекс текущего шага по-дефолту |
 | `onChangeCurrentStep` | `((newValue: number, prevValue: number) => void)` | — | Колбек смены текущего степа |
 | `onCompleteChange` | `((isCompleted: boolean) => void)` | — | Колбек изменения завершённости |

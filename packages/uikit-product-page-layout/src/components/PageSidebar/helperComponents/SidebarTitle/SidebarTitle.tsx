@@ -4,6 +4,7 @@ import { SIZE as TYPOGRAPHY_SIZE, Typography, VARIANT } from '@ds/typography';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { Icon } from '../../types';
 import styles from './styles.module.scss';
 
@@ -20,11 +21,17 @@ export function SidebarTitle({ title, className, icon, afterContent }: SidebarTi
       <div className={styles.icon}>
         {/* Иконка сайдбара 24px (Figma density/size/icon/s, node 3334:70387 → itemPinTop). У @ds/icon-predefined
             нет ключа 's'; SIZE.M squared даёт ровно 24px-глиф — визуальный паритет с легаси size='s'. */}
-        <IconPredefined appearance={APPEARANCE.Neutral} size={SIZE.M} shape='squared' icon={icon} />
+        <IconPredefined
+          data-test-id={TEST_IDS.sidebarTitleIconPredefined}
+          appearance={APPEARANCE.Neutral}
+          size={SIZE.M}
+          shape='squared'
+          icon={icon}
+        />
       </div>
       <div className={styles.title}>
-        <Typography variant={VARIANT.label} size={TYPOGRAPHY_SIZE.l}>
-          <TruncateString text={title} />
+        <Typography data-test-id={TEST_IDS.sidebarTitleTypography} variant={VARIANT.label} size={TYPOGRAPHY_SIZE.l}>
+          <TruncateString data-test-id={TEST_IDS.sidebarTitleTruncateString} text={title} />
         </Typography>
       </div>
       {afterContent}

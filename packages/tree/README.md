@@ -314,7 +314,7 @@ export function AsyncLoad() {
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
 | `data` | `TreeNodeProps` | — | Данные для отрисовки |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `expandedNodes` | `TreeNodeId` | — | Состояние для раскрытых элементов |
 | `nodeActions` | `((node: TreeNodeProps) => Item[])` | — | Дополнительные действия для элемента-потомка |
 | `onDataLoad` | `((node: TreeNodeProps) => Promise<unknown>)` | — | Колбэк для асинхронной загрузки данных при раскрытии дерева |

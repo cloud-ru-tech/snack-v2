@@ -18,7 +18,7 @@ export function Timeline({ player, state, frames }: Pick<ToolbarProps, 'player' 
   );
 
   if (duration <= 0) {
-    return <Skeleton loading width='100%' height={8} />;
+    return <Skeleton data-test-id={TEST_IDS.timelineSkeleton} loading width='100%' height={8} />;
   }
 
   return (

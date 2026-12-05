@@ -20,7 +20,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -70,8 +71,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-history-line-accordion"
+        "required": true,
+        "defaultValue": "ai-history-line-accordion",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultOpen": {
         "type": "boolean",
@@ -123,8 +125,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-history-line-agent-content"
+        "required": true,
+        "defaultValue": "ai-history-line-agent-content",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLDivElement>",
@@ -155,8 +158,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-history-line-checkpoint"
+        "required": true,
+        "defaultValue": "ai-history-line-checkpoint",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "hash": {
         "type": "string",
@@ -218,8 +222,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-history-line__indicator"
+        "required": true,
+        "defaultValue": "ai-history-line__indicator",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "href": {
         "type": "string",
@@ -265,8 +270,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-history-line__item"
+        "required": true,
+        "defaultValue": "ai-history-line__item",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "firstItem": {
         "type": "boolean",
@@ -347,8 +353,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-history-line-request"
+        "required": true,
+        "defaultValue": "ai-history-line-request",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "duration": {
         "type": "string",
@@ -393,8 +400,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-history-line__stepper"
+        "required": true,
+        "defaultValue": "ai-history-line__stepper",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLDivElement>",

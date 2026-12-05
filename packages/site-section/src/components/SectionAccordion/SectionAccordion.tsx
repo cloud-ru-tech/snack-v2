@@ -45,7 +45,7 @@ export type SectionAccordionProps = WithSupportProps<
 
 function ItemDescription({ description }: { description: SectionAccordionItem['description'] }) {
   if (typeof description === 'string') {
-    return <RichText content={description} />;
+    return <RichText data-test-id={TEST_IDS.sectionAccordionRichText} content={description} />;
   }
 
   return description;
@@ -71,7 +71,12 @@ function AccordionItem({ item, index }: { item: SectionAccordionItem; index: num
       <Accordion.CollapseBlockPrimary
         id={`accordion-item-${item.title}-${index}`}
         afterTitle={
-          <Typography variant='title' size='l' className={styles.itemTitle}>
+          <Typography
+            data-test-id={TEST_IDS.sectionAccordionItemTitleTypography}
+            variant='title'
+            size='l'
+            className={styles.itemTitle}
+          >
             {item.title}
           </Typography>
         }

@@ -34,7 +34,12 @@ export function Attachments({ children, scrollStep }: AttachmentsProps) {
       data-test-id={TEST_IDS.attachments}
     >
       {isMobile ? (
-        <Scroll size={SCROLL_SIZE.S} barHideStrategy={BAR_HIDE_STRATEGY.Scroll} overflow={{ x: 'scroll', y: 'hidden' }}>
+        <Scroll
+          data-test-id={TEST_IDS.attachmentsScroll}
+          size={SCROLL_SIZE.S}
+          barHideStrategy={BAR_HIDE_STRATEGY.Scroll}
+          overflow={{ x: 'scroll', y: 'hidden' }}
+        >
           <div className={styles.track}>{children}</div>
         </Scroll>
       ) : (

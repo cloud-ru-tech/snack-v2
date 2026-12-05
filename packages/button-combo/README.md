@@ -148,7 +148,7 @@ export function FullWidth() {
 |------|------|---------|-------------|
 | `appearance` | `"critical"` \| `"neutral"` \| `"primary"` | `primary` | Цветовое назначение обеих кнопок |
 | `className` | `string` | — | CSS-класс корневого контейнера |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultLabel` | `string` | `` | Начальный label основной кнопки, пока ничего не выбрано |
 | `defaultValue` | `ItemId` | — | Начальный выбранный элемент (uncontrolled) |
 | `disabled` | `boolean` | — | Отключена |
@@ -178,7 +178,7 @@ export function FullWidth() {
 | `checked` | `boolean \| undefined` | — | Управляемое состояние выбранности айтема |
 | `className` | `string \| undefined` | — | CSS-класс |
 | `content` | `ItemContent` | — | Основной контент айтема |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Флаг неактивности элемента |
 | `hidden` | `boolean \| undefined` | — | Скрыть элемент из списка (не рендерится и исключается из навигации) |
 | `id` | `ItemId` | — | Уникальный идентификатор |

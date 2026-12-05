@@ -75,7 +75,11 @@ export function CopyLine({
       {...extractSupportProps(rest)}
     >
       <span className={styles.content}>
-        {isStringOrNumber(content) ? <TruncateString text={String(content)} maxLines={1} /> : content}
+        {isStringOrNumber(content) ? (
+          <TruncateString data-test-id={TEST_IDS.copyLineTruncateString} text={String(content)} maxLines={1} />
+        ) : (
+          content
+        )}
       </span>
       <Button
         className={styles.copyButton}

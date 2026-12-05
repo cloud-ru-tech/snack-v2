@@ -45,7 +45,7 @@ import { SiteImage, SiteVideo } from '@ds/site-media';
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс обёртки плеера. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onError` | `(() => void)` | — | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
 | `video` | `VideoPlayerProps` | — | Параметры видео (src, обложка, управление) или React-элемент собственного плеера. |
@@ -67,7 +67,7 @@ import { SiteImage, SiteVideo } from '@ds/site-media';
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `alt` | `string` | — | Альтернативный текст; пустая строка — для декоративного изображения. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `src` | `string` | — | URL изображения. |
 
 ## Смотри также
@@ -106,7 +106,7 @@ import { SiteImage, SiteVideo } from '@ds/site-media';
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `alt` | `string` | — | Альтернативный текст; пустая строка — для декоративного изображения. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `src` | `string` | — | URL изображения. |
 
 ## SiteVideo
@@ -145,7 +145,7 @@ YouTube и Rutube определяются по домену URL. Их iframe п
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс обёртки плеера. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `onError` | `(() => void)` | — | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
 | `video` | `VideoPlayerProps` | — | Параметры видео (src, обложка, управление) или React-элемент собственного плеера. |

@@ -5,4 +5,5 @@ export const BUTTON_FILLED_AI_APPEARANCE = {
 
 export const TEST_IDS = {
   root: 'button-filled-ai',
+  iconGiga: 'ai-icon-giga',
 } as const;

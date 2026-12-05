@@ -18,6 +18,21 @@ export const HEADING_LEVEL = { H1: 1, H2: 2, H3: 3, H4: 4, H5: 5 } as const;
 export const ON_CHANGE_DEBOUNCE_MS = 150;
 
 export const TEST_IDS = {
+  toolbarItem: 'toolbar-item',
+  toolbarTableCustomizeContent: 'toolbar-table-customize-content',
+  toolbarContent: (id: string | number) => `toolbar-content-${id}`,
+  buttonHeadingParagraphContent: 'button-heading-paragraph-content',
+  buttonHeadingContent: (id: string | number) => `button-heading-content-${id}`,
+  privateButtonTooltip: 'private-button-tooltip',
+  codeBlockCodeScroll: 'code-block-code-scroll',
+  markdownEditorResizeBoxScroll: 'markdown-editor-resize-box-scroll',
+  toolbarDroplist: (id: string | number) => `toolbar-droplist-${id}`,
+  buttonsDivider: 'buttons-divider',
+  customizeTableModalButtonsButtonGroup: 'customize-table-modal-buttons-button-group',
+  imageModalButtonGroup: 'image-modal-button-group',
+  linkModalButtonGroup: 'link-modal-button-group',
+  privateButtonTipTitleTypography: 'private-button-tip-title-typography',
+  privateButtonTipCaptionTypography: 'private-button-tip-caption-typography',
   viewer: 'markdown',
   viewerCodeCopy: 'markdown__code-copy',
   editor: 'markdown-editor',

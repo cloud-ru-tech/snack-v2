@@ -25,7 +25,7 @@ export function Emblem({ loading, icon, imageData, title }: EmblemProps) {
   if (loading) {
     return (
       <span className={styles.loader} data-size={size} data-test-id={TEST_IDS.loading}>
-        <Spinner />
+        <Spinner data-test-id={TEST_IDS.emblemSpinner} />
       </span>
     );
   }

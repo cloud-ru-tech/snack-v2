@@ -116,6 +116,7 @@ function SubCategoryBase({ groupId, service, groupFavoritesEnabled }: SubCategor
     <div className={styles.subcategory} data-test-id={testId}>
       <Accordion selectionMode='single' expanded={isExpanded} onExpandedChange={handleExpandedChange}>
         <Accordion.CollapseBlockTertiary
+          data-test-id={TEST_IDS.accordionCollapseBlock}
           id={subcategoryId}
           showChevron={false}
           className={styles.subcategoryAccordion}

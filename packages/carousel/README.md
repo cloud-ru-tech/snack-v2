@@ -108,7 +108,7 @@ export function Infinite() {
 | `children` | `ReactElement<any, string \| JSXElementConstructor<any>>[]` | — | Массив айтемов |
 | `className` | `string` | — | CSS - класснейм |
 | `controlsVisibility` | `"always"` \| `"hover"` | `hover` | Управление видимостью стрелок: 'hover' — по ховеру, 'always' — всегда |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `gap` | `string` | `var(--dimension-2m)` | Расстояние между айтемами |
 | `infiniteScroll` | `boolean` | `false` | Цикличная прокрутка |
 | `layoutPresets` | `CarouselLayoutDefaults` \| `LayoutPresets` | — | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `CAROUSEL_LAYOUT_PRESETS`). <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |

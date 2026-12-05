@@ -1,3 +1,4 @@
+import { DataTestIdProps } from '@ds/utils';
 import { ReactNode } from 'react';
 
 import { notReachable } from '../../helpers';
@@ -6,7 +7,7 @@ import { CONTENT_POSITION } from './constants';
 import styles from './styles.module.scss';
 import { ContentPosition } from './types';
 
-export type TrackItemProps = {
+export type TrackItemProps = DataTestIdProps & {
   /** Уникальный ключ */
   key?: string;
   /** Контент */
@@ -27,8 +28,6 @@ export type TrackItemProps = {
   showLines?: boolean;
   /** Перемешать положение контента */
   alternateMode?: boolean;
-  /** Стабильный идентификатор для e2e/tests */
-  'data-test-id'?: string;
 };
 
 export function TrackItem({

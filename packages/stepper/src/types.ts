@@ -1,4 +1,4 @@
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 import { ReactElement } from 'react';
 
 import { STEP_STATE } from './constants';
@@ -33,7 +33,7 @@ export type StepperApi = {
 export type StepperState = StepperApi;
 
 /** Публичные пропсы адаптивного `Stepper` (единые для desktop/mobile поверхностей). */
-export type StepperProps = {
+export type StepperProps = DataTestIdProps & {
   /** Массив шагов */
   steps: StepData[];
   /** Индекс текущего шага по-дефолту */
@@ -52,8 +52,6 @@ export type StepperProps = {
   onChangeCurrentStep?: (newValue: number, prevValue: number) => void;
   /** Колбек изменения завершённости */
   onCompleteChange?: (isCompleted: boolean) => void;
-  /** data-test-id */
-  'data-test-id'?: string;
   /** Позволяет свободно переключаться между разными шагами без валидации */
   allowFreeNavigation?: boolean;
 };

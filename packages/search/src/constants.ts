@@ -5,6 +5,7 @@ export const SIZE = {
 } as const;
 
 export const TEST_IDS = {
+  searchPrivate: 'search-private',
   root: 'search',
   input: 'search__field-input',
   clearButton: 'button-clear-value',

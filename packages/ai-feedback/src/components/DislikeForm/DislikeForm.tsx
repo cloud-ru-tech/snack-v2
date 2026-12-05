@@ -83,6 +83,7 @@ export function DislikeForm({
         <div className={styles.reasons} data-test-id={TEST_IDS.reasons}>
           {reasons.map(item => (
             <ChipToggle
+              data-test-id={TEST_IDS.dislikeFormChipToggle(item.id)}
               key={item.id}
               size={CHIP_SIZE.S}
               label={item.label}

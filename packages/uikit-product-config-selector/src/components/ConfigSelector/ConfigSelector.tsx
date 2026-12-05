@@ -59,7 +59,7 @@ export function ConfigSelector({
   };
 
   return (
-    <Tooltip {...tipConfig} disableSpanWrapper>
+    <Tooltip data-test-id={TEST_IDS.configSelectorTooltip} {...tipConfig} disableSpanWrapper>
       <label
         {...extractSupportProps(rest)}
         data-available={available || undefined}
@@ -95,7 +95,7 @@ export function ConfigSelector({
           )}
 
           <span className={cn(styles.labelLayout, styles.label)} data-test-id={TEST_IDS.label}>
-            <TruncateString text={label} />
+            <TruncateString data-test-id={TEST_IDS.configSelectorTruncateString} text={label} />
           </span>
         </span>
       </label>

@@ -150,7 +150,7 @@ export function PolymorphicLink() {
 | `as` | `ElementType` | — | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | CSS-класс корневого элемента |
 | `content` | `string` | — | Описание |
-| `data-test-id` | `string` | — | Support prop для тестов |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Неактивное состояние |
 | `image` | `{ src: string; alt: string; }` | — | Изображение |
 | `innerRef` | `PolymorphicRef` | — | Ref на реальный DOM-элемент / инстанс |
@@ -178,7 +178,7 @@ export function PolymorphicLink() {
 | `as` | `ElementType` | — | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | CSS-класс корневого элемента |
 | `content` | `string` | — | Описание |
-| `data-test-id` | `string` | — | Support prop для тестов |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Неактивное состояние |
 | `emblem` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | Эмблема — передавайте `<IconPredefined icon={...} />` или произвольный ReactElement |
 | `innerRef` | `PolymorphicRef` | — | Ref на реальный DOM-элемент / инстанс |
@@ -360,7 +360,7 @@ export function PolymorphicLink() {
 | `actionsVisibility` | `"always"` \| `"hover"` | `'hover'` | Формат отображения дополнительных действий: всегда или при наведении и фокусе |
 | `as` | `ElementType` | — | Полиморфный элемент: `'button'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | Support prop для тестов |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Неактивное состояние |
 | `expandable` | `{ value: boolean; onClick(): void; }` | — | Настройки кнопки раскрытия |
 | `favorite` | `FavoriteProps` | — | Настройки кнопки «Избранное». <br/> Keyboard: ArrowRight на карточке → tooltip (если есть) → Favorite; ArrowLeft — в обратном порядке. |
@@ -586,7 +586,7 @@ export function PolymorphicLink() {
 | `actionsVisibility` | `"always"` \| `"hover"` | `'hover'` | Формат отображения дополнительных действий: всегда или при наведении и фокусе |
 | `as` | `ElementType` | — | Полиморфный элемент: `'button'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | Support prop для тестов |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание сервиса |
 | `disabled` | `boolean` | — | Неактивное состояние |
 | `expandable` | `{ value: boolean; onClick(): void; }` | — | Настройки кнопки раскрытия |
@@ -822,7 +822,7 @@ export function PolymorphicLink() {
 | `as` | `ElementType` | — | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `checked` | `boolean` | — | Выбранное состояние |
 | `className` | `string` | — | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — | Support prop для тестов |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Неактивное состояние |
 | `emblem` | `ReactElement<any, string \| JSXElementConstructor<any>> \| { icon: JSXElementConstructor<{ className?: string \| undefined; size?: number \| undefined; }>; }` | — | Эмблема: объект с иконкой-компонентом. <br/> Принимает `{ icon: JSXElementConstructor }` или произвольный ReactElement. |
 | `favorite` | `FavoriteProps` | — | Настройки кнопки «Избранное» |
@@ -1016,7 +1016,7 @@ export function PolymorphicLink() {
 | `as` | `ElementType` | — | Полиморфный элемент: `'div'`, `'a'`, `{Link}` и т.д. |
 | `className` | `string` | — | CSS-класс корневого элемента |
 | `content` | `string` | — | Описание |
-| `data-test-id` | `string` | — | Support prop для тестов |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Неактивное состояние |
 | `innerRef` | `PolymorphicRef` | — | Ref на реальный DOM-элемент / инстанс |
 | `promoBadge` | `PromoTagOwnProps` \| `PromoTagProps` | — | Промо-тег. <br/> Используйте `PromoTagProps` из `@ds/promo-tag`. |

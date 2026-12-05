@@ -3,6 +3,7 @@ import { Size, useCardContext } from '@ds/card';
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 
+import { TEST_IDS } from '../../../../../constants';
 import { Dimension, DimensionProps } from './Dimension';
 import styles from './styles.module.scss';
 
@@ -24,7 +25,14 @@ export function FooterPromo({ volume, button, className, size, ...rest }: Footer
   return (
     <div className={cn(styles.promo, className)} data-size={footerSize} {...extractSupportProps(rest)}>
       {button && (
-        <Button {...button} view={VIEW.Filled} appearance={APPEARANCE.Primary} size={SIZE.M} disabled={disabled} />
+        <Button
+          data-test-id={TEST_IDS.promoButton}
+          {...button}
+          view={VIEW.Filled}
+          appearance={APPEARANCE.Primary}
+          size={SIZE.M}
+          disabled={disabled}
+        />
       )}
       {volume && <Dimension {...volume} size={size} />}
     </div>

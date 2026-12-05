@@ -7,6 +7,15 @@ export const STEP_STATE = {
 } as const;
 
 export const TEST_IDS = {
+  title: (parentId: string) => `${parentId}_element-title`,
+  description: (parentId: string) => `${parentId}_element-description`,
+  desktopStepTitleTypography: 'desktop-step-title-typography',
+  desktopStepDescriptionTypography: 'desktop-step-description-typography',
+  mobileStepSun: 'mobile-step-sun',
+  mobileStepperTitleTypography: 'mobile-stepper-title-typography',
+  mobileStepperDescriptionTypography: 'mobile-stepper-description-typography',
+  stepIconSun: 'step-icon-sun',
+  stepIconTypography: 'step-icon-typography',
   root: 'stepper',
   stepSuffix: '_element-step',
   tailSuffix: '_element-tail',

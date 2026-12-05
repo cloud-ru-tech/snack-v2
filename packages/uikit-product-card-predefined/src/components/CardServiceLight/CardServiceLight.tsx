@@ -3,7 +3,7 @@ import { useThemeClassnames } from '@ds/theme';
 import { TooltipProps } from '@ds/tooltip';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { getLinkElementProps, useValueControl, withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, getLinkElementProps, useValueControl, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import mergeRefs from 'merge-refs';
 import { ComponentPropsWithoutRef, ElementType, KeyboardEventHandler, ReactElement, useRef, useState } from 'react';
@@ -13,7 +13,7 @@ import { CardActionsSurface, CardPromoTag, createCardActionsKeyDownHandler } fro
 import { CardPromoTagProps, FavoriteProps, VisibilityStrategy } from '../../types';
 import styles from './styles.module.scss';
 
-type BaseCardServiceLightProps = {
+type BaseCardServiceLightProps = DataTestIdProps & {
   /** Иконка сервиса */
   icon?: ReactElement;
   /** Заголовок карточки */
@@ -41,8 +41,6 @@ type BaseCardServiceLightProps = {
   disabled?: boolean;
   /** CSS-класс корневого элемента */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
   /** Настройки кнопки раскрытия */
   expandable?: {
     value: boolean;
@@ -150,7 +148,12 @@ export function CardServiceLight<T extends ElementType = 'button'>({
             className={styles.title}
             data-test-id={TEST_IDS.cardServiceLightTitle}
           >
-            <TruncateString text={title} maxLines={truncate?.title} variant='end' />
+            <TruncateString
+              data-test-id={TEST_IDS.cardServiceLightTitleTruncateString}
+              text={title}
+              maxLines={truncate?.title}
+              variant='end'
+            />
           </Typography>
 
           {promoTag && (

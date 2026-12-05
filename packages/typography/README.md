@@ -91,7 +91,7 @@ export function TypographyPolymorphic() {
 | `as` | `ElementType` | — | HTML тег для рендеринга |
 | `children` | `ReactNode` | — | Дочерние элементы |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `size` | `"l"` \| `"m"` \| `"s"` | `SIZE.m` | Размер типографики |
 | `variant` | `"body"` \| `"display"` \| `"headline"` \| `"label"` \| `"title"` | `VARIANT.body` | Вариант типографики |
 | `weight` | `"mono"` \| `"regular"` \| `"thin"` | `WEIGHT.regular` | Начертание шрифта |

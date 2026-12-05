@@ -10,8 +10,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-icon-giga"
+        "required": true,
+        "defaultValue": "ai-icon-giga",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "size": {
         "type": "number",

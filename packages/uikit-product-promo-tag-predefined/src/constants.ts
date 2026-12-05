@@ -18,6 +18,7 @@ export const VARIANTS = {
 export const HOVER_DELAY_OPEN_MS = 300;
 
 export const TEST_IDS = {
+  promoTagPredefinedTooltip: 'promo-tag-predefined-tooltip',
   root: 'promo-tag-predefined',
   promoTag: 'promo-tag-predefined__promo-tag',
   tooltipContent: 'promo-tag-predefined__tooltip-content',

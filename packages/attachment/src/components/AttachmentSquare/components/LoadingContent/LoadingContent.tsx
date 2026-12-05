@@ -7,7 +7,7 @@ import styles from './styles.module.scss';
 export function LoadingContent() {
   return (
     <div className={styles.composition} data-test-id={TEST_IDS.loadingSquare}>
-      <Spinner />
+      <Spinner data-test-id={TEST_IDS.loadingContentSpinner} />
       <Actions hideDownload hideRetry />
     </div>
   );

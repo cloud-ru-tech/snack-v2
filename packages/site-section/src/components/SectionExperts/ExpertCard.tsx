@@ -1,13 +1,13 @@
 import { Typography } from '@ds/typography';
+import { DataTestIdProps } from '@ds/utils';
 import { useEffect, useState } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { ExpertPhotoPlaceholder } from './ExpertPhotoPlaceholder';
 import styles from './styles.module.scss';
 import { SectionExpert } from './types';
 
-type ExpertCardProps = SectionExpert & {
-  'data-test-id'?: string;
-};
+type ExpertCardProps = SectionExpert & DataTestIdProps;
 
 export function ExpertCard({ image, name, surname, position, 'data-test-id': testId }: ExpertCardProps) {
   const [imageError, setImageError] = useState(false);
@@ -28,10 +28,24 @@ export function ExpertCard({ image, name, surname, position, 'data-test-id': tes
         )}
       </div>
       <div className={styles.details}>
-        <Typography as='p' weight='thin' variant='headline' size='s' className={styles.name}>
+        <Typography
+          data-test-id={TEST_IDS.expertCardNameTypography}
+          as='p'
+          weight='thin'
+          variant='headline'
+          size='s'
+          className={styles.name}
+        >
           {name} {surname}
         </Typography>
-        <Typography as='p' weight='thin' variant='body' size='m' className={styles.position}>
+        <Typography
+          data-test-id={TEST_IDS.expertCardPositionTypography}
+          as='p'
+          weight='thin'
+          variant='body'
+          size='m'
+          className={styles.position}
+        >
           {position}
         </Typography>
       </div>

@@ -1,6 +1,7 @@
 import { ItemContent, ItemId, ItemProps } from '@ds/list';
 import { ReactNode } from 'react';
 
+import { CHIP_CHOICE_TEST_IDS } from '../../../constants';
 import { BaseOption, ContentRenderProps, FilterOption } from '../types';
 import { isAccordionOption, isGroupOption, isGroupSelectOption, isNextListOption } from './typeGuards';
 
@@ -19,7 +20,12 @@ export function transformOptionsToItems<T extends ContentRenderProps = ContentRe
         content: contentRender ? (
           contentRender({ label, contentRenderProps, disabled })
         ) : (
-          <ItemContent label={label} {...contentRenderProps} disabled={disabled} />
+          <ItemContent
+            data-test-id={CHIP_CHOICE_TEST_IDS.optionContent(option['data-test-id'] ?? CHIP_CHOICE_TEST_IDS.label)}
+            label={label}
+            {...contentRenderProps}
+            disabled={disabled}
+          />
         ),
         items: transformOptionsToItems<T>(options, contentRender),
       };
@@ -52,7 +58,12 @@ export function transformOptionsToItems<T extends ContentRenderProps = ContentRe
       content: contentRender ? (
         contentRender({ label, contentRenderProps, disabled, value })
       ) : (
-        <ItemContent label={label} {...contentRenderProps} disabled={disabled} />
+        <ItemContent
+          data-test-id={CHIP_CHOICE_TEST_IDS.optionContent(option['data-test-id'] ?? CHIP_CHOICE_TEST_IDS.label)}
+          label={label}
+          {...contentRenderProps}
+          disabled={disabled}
+        />
       ),
     };
   });

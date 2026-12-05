@@ -4,6 +4,8 @@ import { Droplist, DroplistProps } from '@ds/list';
 import { useValueControl } from '@ds/utils';
 import { useMemo } from 'react';
 
+import { TEST_IDS } from '../../constants';
+
 export type ButtonDroplistProps = {
   button:
     | (Omit<ButtonProps, 'appearance' | 'view'> & { buttonType?: 'filled' })
@@ -25,6 +27,7 @@ export function ButtonDroplist({ button, list }: ButtonDroplistProps) {
 
   return (
     <Droplist
+      data-test-id={TEST_IDS.buttonDroplist}
       {...list}
       open={open}
       onOpenChange={onOpenChange}

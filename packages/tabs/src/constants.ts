@@ -20,6 +20,10 @@ export const VARIANT = {
  * закрепляют единый набор для stories и e2e, чтобы не плодить дубли строк.
  */
 export const TEST_IDS = {
+  scrollButton: 'scroll-button',
+  tabContainerTypography: 'tab-container-typography',
+  tabTruncateString: 'tab-truncate-string',
+  tabBarDivider: 'tab-bar-divider',
   tabs: {
     root: 'tabs',
   },

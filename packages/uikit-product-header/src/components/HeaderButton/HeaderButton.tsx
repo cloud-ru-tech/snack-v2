@@ -2,6 +2,7 @@ import { Button, ButtonProps } from '@ds/button';
 import { TooltipProps, WithTooltip } from '@ds/tooltip';
 import { ElementType } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 
 export type HeaderButtonProps<T extends ElementType = 'button'> = Omit<
@@ -34,6 +35,7 @@ export function HeaderButton<T extends ElementType = 'button'>({
           ? undefined
           : {
               disableSpanWrapper: true,
+              'data-test-id': TEST_IDS.headerButtonTooltip,
               hoverDelayOpen: 300,
               tip: tooltip?.tip,
               placement: 'bottom',

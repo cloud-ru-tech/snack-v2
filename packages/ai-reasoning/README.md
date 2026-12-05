@@ -75,5 +75,5 @@ export function Default() {
 | `className` | `string` | — | Дополнительный CSS-класс корневого контейнера. |
 | `connector` | `boolean` | — | Явно управляет нижним коннектором. Если не передан, совпадает с `stepperLine`. |
 | `content` | `ReactNode` | — | Текстовый контент блока reasoning. |
-| `data-test-id` | `string` | `ai-reasoning` |  |
+| `data-test-id` | `string` | `ai-reasoning` | Идентификатор для поиска элемента в автотестах. |
 | `stepperLine` | `boolean` | `true` | Показывает продолжение степпера вниз (для промежуточного шага). |

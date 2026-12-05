@@ -4,6 +4,7 @@ import { memo, useMemo, useRef } from 'react';
 import { ELEMENT_TYPE, ITEM_RENDER_MODE, SEPARATOR, SIZE } from '../../constants';
 import { useBreadcrumbsLayout } from '../../hooks';
 import { Item, Size } from '../../types';
+import { getTestId } from '../../utils';
 import { Collapse } from '../Collapse';
 import { Crumb } from '../Crumb';
 import { HiddenChain } from '../HiddenChain';
@@ -86,6 +87,7 @@ export const Breadcrumbs = memo(function Breadcrumbs({
               if (renderMode !== ITEM_RENDER_MODE.Collapsed) {
                 return (
                   <Crumb
+                    data-test-id={getTestId('crumb', rest['data-test-id'])}
                     useIconOnly={!index && firstItemIconOnly}
                     current={isLastElement}
                     renderMode={renderMode}

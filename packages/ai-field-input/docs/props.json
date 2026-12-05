@@ -10,8 +10,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input-action-list"
+        "required": true,
+        "defaultValue": "ai-field-input-action-list",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "emptyLabel": {
         "type": "string",
@@ -82,8 +83,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input"
+        "required": true,
+        "defaultValue": "ai-field-input",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "AiFieldInputValue",
@@ -516,7 +518,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "items": {
         "type": "(AiFieldInputActionListItem | AiFieldInputActionListGroup)[]",
@@ -663,8 +666,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input__context"
+        "required": true,
+        "defaultValue": "ai-field-input__context",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLButtonElement>",
@@ -742,8 +746,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input__effort"
+        "required": true,
+        "defaultValue": "ai-field-input__effort",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -838,8 +843,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input__model"
+        "required": true,
+        "defaultValue": "ai-field-input__model",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -941,8 +947,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input__plus"
+        "required": true,
+        "defaultValue": "ai-field-input__plus",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1032,8 +1039,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input__send"
+        "required": true,
+        "defaultValue": "ai-field-input__send",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLButtonElement>",
@@ -1084,8 +1092,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input__settings"
+        "required": true,
+        "defaultValue": "ai-field-input__settings",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1175,8 +1184,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-field-input__voice"
+        "required": true,
+        "defaultValue": "ai-field-input__voice",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1335,7 +1345,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1424,7 +1435,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",

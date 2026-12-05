@@ -4,7 +4,7 @@ import { useLayoutEffect } from '@ds/utils';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { MutableRefObject, Ref, useEffect, useMemo, useRef } from 'react';
 
-import { SEARCH_TRIGGER } from '../../constants';
+import { SEARCH_TRIGGER, TEST_IDS } from '../../constants';
 import { EditorHandle, useAiFieldInputContext } from '../../context';
 import { aiFieldInputLocale } from '../../locale';
 import { AiFieldInputSearchPlaceholder, AiFieldInputValue, SearchTrigger } from '../../types';
@@ -246,7 +246,12 @@ export function Editor({
             {placeholder}
           </span>
         )}
-        <Scroll className={styles.scroll} size={SCROLL_SIZE.S} barHideStrategy={BAR_HIDE_STRATEGY.Never}>
+        <Scroll
+          data-test-id={TEST_IDS.editorScroll}
+          className={styles.scroll}
+          size={SCROLL_SIZE.S}
+          barHideStrategy={BAR_HIDE_STRATEGY.Never}
+        >
           <EditorContent editor={editor} />
         </Scroll>
       </div>

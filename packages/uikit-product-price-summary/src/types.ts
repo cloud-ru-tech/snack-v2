@@ -1,5 +1,5 @@
 import { QuestionTooltipProps } from '@ds/tooltip';
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 
 import { APPEARANCE_STATE, PRICE_PERIOD } from './constants';
 
@@ -11,7 +11,7 @@ export type TotalSumType = 'equal' | 'from';
 /** Визуальное состояние подсказки и дельты общей суммы. */
 export type AppearanceState = ValueOf<typeof APPEARANCE_STATE>;
 
-export type DiscountItem = {
+export type DiscountItem = DataTestIdProps & {
   /** Сумма скидки в валюте (в UI выводится со знаком «−»). */
   value: number;
   /** Процент скидки для бейджа `−N%`. */

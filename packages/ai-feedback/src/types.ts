@@ -1,4 +1,4 @@
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 import { ComponentPropsWithoutRef } from 'react';
 
 import { FORM_STATE } from './constants';
@@ -19,7 +19,7 @@ export type DislikeSubmitValue = {
   reason?: string;
 };
 
-export type DislikeFormProps = {
+export type DislikeFormProps = DataTestIdProps & {
   /** Состояние формы: default, ready, loading или error. */
   state?: FormState;
   /** Показать поле комментария. */
@@ -46,13 +46,9 @@ export type DislikeFormProps = {
   onSupport?(): void;
   /** Дополнительный класс корня формы. */
   className?: string;
-  /** Идентификатор для тестов. */
-  'data-test-id'?: string;
 };
 
-type DislikeOwnProps = {
-  /** Идентификатор для тестов. */
-  'data-test-id'?: string;
+type DislikeOwnProps = DataTestIdProps & {
   /** Ответ отмечен как плохой. */
   checked?: boolean;
   /** Начальная отметка. */

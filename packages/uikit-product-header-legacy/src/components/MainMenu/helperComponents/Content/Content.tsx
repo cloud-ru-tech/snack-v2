@@ -3,6 +3,7 @@ import { CardServiceLight, VISIBILITY_STRATEGY } from '@ds/uikit-product-card-pr
 import cn from 'classnames';
 import { MouseEvent, ReactElement, ReactNode, useCallback, useMemo } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../constants/testIds';
 import { headerLegacyLocale } from '../../../../locale';
 import { shouldBeOpenedInNewTab } from '../../../../utils/shouldBeOpenedInNewTab';
 import { TEST_IDS } from '../../constants';
@@ -59,7 +60,12 @@ export function Content({
     () =>
       serviceGroups?.map(({ id, label, items, favoritesEnabled = true, highlight }) => (
         <div key={String(id)} id={id} data-test-id={TEST_IDS.groupCard(String(id))}>
-          <ServicesCategory title={label.text} onTitleClick={label.onClick} highlight={highlight}>
+          <ServicesCategory
+            data-test-id={COMPONENT_TEST_IDS.contentServicesCategory}
+            title={label.text}
+            onTitleClick={label.onClick}
+            highlight={highlight}
+          >
             {items.map(service => (
               <CardServiceLight
                 {...(service.href ? { href: service.href, as: 'a' } : { as: 'button', type: 'button' })}
@@ -105,13 +111,21 @@ export function Content({
 
       {!hasGroups && !searchValue && (
         <div className={styles.noData} data-test-id={TEST_IDS.noData}>
-          <InfoBlock content={t('mainMenu.noData')} icon={NO_DATA_ICON_PREDEFINED_PROPS} />
+          <InfoBlock
+            data-test-id={COMPONENT_TEST_IDS.contentInfoBlock}
+            content={t('mainMenu.noData')}
+            icon={NO_DATA_ICON_PREDEFINED_PROPS}
+          />
         </div>
       )}
 
       {!hasGroups && searchValue && (
         <div className={styles.noData} data-test-id={TEST_IDS.noDataFound}>
-          <InfoBlock content={t('mainMenu.noDataFound')} icon={NO_DATA_ICON_PREDEFINED_PROPS} />
+          <InfoBlock
+            data-test-id={COMPONENT_TEST_IDS.contentInfoBlock}
+            content={t('mainMenu.noDataFound')}
+            icon={NO_DATA_ICON_PREDEFINED_PROPS}
+          />
         </div>
       )}
     </div>

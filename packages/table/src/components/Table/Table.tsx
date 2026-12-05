@@ -16,6 +16,7 @@ import {
   DEFAULT_SORTING,
   DEFAULT_VIEW,
   TABLE_COLUMN_CSS_VARS,
+  TEST_IDS,
   VIEW,
 } from '../../constants';
 import { CellAutoResizeContext, TableContext, useCellAutoResizeController } from '../../contexts';
@@ -498,6 +499,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
     <DragOverlay dropAnimation={null} modifiers={[alignOverlayToHeader]}>
       {draggingHeader ? (
         <DragPreview
+          data-test-id={TEST_IDS.tableColumnDragPreviewDragPreview}
           className={styles.columnDragPreview}
           style={{ width: `var(${TABLE_COLUMN_CSS_VARS.size(draggingHeader.column.id)})` } as CSSProperties}
         >

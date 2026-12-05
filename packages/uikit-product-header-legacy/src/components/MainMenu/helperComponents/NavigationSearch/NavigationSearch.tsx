@@ -3,13 +3,14 @@ import { ChipToggle } from '@ds/chips';
 import { Divider } from '@ds/divider';
 import { ConfigurationSVG } from '@ds/icons/interface/product';
 import { SearchSVG } from '@ds/icons/interface/system';
-import { Droplist, ItemId } from '@ds/list';
+import { Droplist, getBaseItemTestId, ItemId } from '@ds/list';
 import { SearchPrivate, SIZE as SEARCH_SIZE } from '@ds/search-private';
 import { Typography } from '@ds/typography';
 import { extractSupportProps, useValueControl, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { FocusEventHandler, forwardRef, useEffect, useRef } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../constants/testIds';
 import { useMobileLayout } from '../../../../hooks/useMobileLayout';
 import { headerLegacyLocale } from '../../../../locale';
 import { TEST_IDS } from '../../constants';
@@ -163,9 +164,14 @@ export const NavigationSearch = forwardRef<HTMLDivElement, NavigationSearchProps
       afterContent={
         isMobile ? (
           <Droplist
+            data-test-id={COMPONENT_TEST_IDS.navigationSearchDroplist}
             open={showSettings}
             onOpenChange={setShowSettings}
-            items={options.map(option => ({ id: option.id, content: option.label }))}
+            items={options.map(option => ({
+              'data-test-id': getBaseItemTestId(option.id),
+              id: option.id,
+              content: option.label,
+            }))}
             selection={{ mode: 'single', value: selectedOption, onChange: handleMobileOptionChange }}
             closeDroplistOnItemClick
             closeOnPopstate
@@ -186,8 +192,8 @@ export const NavigationSearch = forwardRef<HTMLDivElement, NavigationSearchProps
       className={cn(styles.root, className)}
       data-mobile={isMobile || undefined}
       data-open-search={isMobile && openSearch ? true : undefined}
-      data-test-id={NAVIGATION_SEARCH_TEST_IDS.root}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? NAVIGATION_SEARCH_TEST_IDS.root}
     >
       {isMobile && !openSearch ? (
         <>
@@ -220,7 +226,11 @@ export const NavigationSearch = forwardRef<HTMLDivElement, NavigationSearchProps
 
       {!isMobile && showSettings && (
         <>
-          <Divider variant='regular' className={styles.settingsSectionDivider} />
+          <Divider
+            data-test-id={COMPONENT_TEST_IDS.navigationSearchSettingsSectionDivider}
+            variant='regular'
+            className={styles.settingsSectionDivider}
+          />
           <div className={styles.settings} data-test-id={NAVIGATION_SEARCH_TEST_IDS.settings}>
             {options.map(option => (
               <ChipToggle

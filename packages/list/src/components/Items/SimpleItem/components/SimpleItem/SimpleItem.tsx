@@ -4,6 +4,7 @@ import { NO_DRAG_ATTRIBUTE } from '@ds/bottom-sheet';
 import { DRAG_MODE, DragGhost } from '@ds/drag-and-drop';
 import { CSSProperties, MouseEvent } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import { stopPropagation } from '../../../../../utils';
 import { BaseItem } from '../../../BaseItem';
 import { FlattenSimpleItem, ItemId } from '../../../types';
@@ -50,7 +51,13 @@ export function SimpleItem({ id, disabled, groupId, ...option }: SimpleItemProps
 
   // Динамический перенос: точку вставки показывает пустой слот, поэтому линии (`DropIndicator`) нет.
   return (
-    <DragGhost innerRef={setNodeRef} style={style} dragging={isDragging} mode={DRAG_MODE.Dynamic}>
+    <DragGhost
+      data-test-id={TEST_IDS.simpleItemDragGhost}
+      innerRef={setNodeRef}
+      style={style}
+      dragging={isDragging}
+      mode={DRAG_MODE.Dynamic}
+    >
       <BaseItem
         {...option}
         id={id}

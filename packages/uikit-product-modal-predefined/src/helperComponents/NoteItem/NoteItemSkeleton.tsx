@@ -22,14 +22,20 @@ export function NoteItemSkeleton({ surface = SURFACE.Modal }: NoteItemSkeletonPr
   return (
     <div className={styles.root} data-surface={surface} aria-hidden data-test-id={TEST_IDS.releaseNotesSkeleton}>
       <div className={styles.media} data-test-id={TEST_IDS.releaseNotesMedia}>
-        <Skeleton loading width='100%' height='100%' />
+        <Skeleton data-test-id={TEST_IDS.noteItemSkeletonSkeleton} loading width='100%' height='100%' />
       </div>
 
       <div className={cn(styles.content, styles.skeletonContent)}>
-        <SkeletonText loading lines={TITLE_LINES} variant='title' size='l' />
+        <SkeletonText
+          data-test-id={TEST_IDS.noteItemSkeletonText}
+          loading
+          lines={TITLE_LINES}
+          variant='title'
+          size='l'
+        />
 
         {PARAGRAPH_LINES.map((lines, index) => (
-          <SkeletonText key={index} loading lines={lines} />
+          <SkeletonText data-test-id={TEST_IDS.noteItemSkeletonText} key={index} loading lines={lines} />
         ))}
       </div>
     </div>

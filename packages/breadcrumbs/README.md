@@ -95,7 +95,7 @@ export function CustomSeparator() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `firstItemIconOnly` | `boolean` | `false` | Использовать иконку без лейбла в первом айтеме |
 | `inactiveLastItem` | `boolean` | `false` | Делает некликабельным последний элемент, даже если для него переданы `href` или `onClick` |
 | `items` | `Item` | — | Массив айтемов |

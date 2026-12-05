@@ -74,7 +74,7 @@ export function HalfStars() {
 | `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | `yellow` | Внешний вид (цветовая схема) |
 | `className` | `string` | — | CSS-класс |
 | `count` | `number` | `5` | Общее количество звезд |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `number` | `0` | Количество звезд, заполненных по умолчанию |
 | `onChange` | `((value: number) => void)` | — | Колбек, вызываемый на смену состояния |
 | `readonly` | `boolean` | `false` | Является ли поле доступным на изменение |

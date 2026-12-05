@@ -1,6 +1,7 @@
 import { CardNavigationProps } from '@ds/uikit-product-card-predefined';
 import { MouseEventHandler } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { InnerLink } from '../../types';
 import { getLinkEmblem } from '../../utils';
 
@@ -17,6 +18,6 @@ export function getCommonCardProps(service: InnerLink, onClick: MouseEventHandle
     onClick,
     promoTag: service.badge,
     'data-test-id': `header__drawer-menu__favorite-${service.id}`,
-    tooltip: service.description ? { tip: service.description } : undefined,
+    tooltip: service.description ? { 'data-test-id': TEST_IDS.favoritesTooltip, tip: service.description } : undefined,
   };
 }

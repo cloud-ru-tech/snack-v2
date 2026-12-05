@@ -28,6 +28,7 @@ export function useThemeItem({
         beforeContent: <DaySVG />,
         content: {
           label: t('themeModeLight'),
+          'data-test-id': TEST_IDS.themeLightContent,
         },
         onClick: handleClick(THEME_MODE.Light),
         checked: themeMode === THEME_MODE.Light,
@@ -37,6 +38,7 @@ export function useThemeItem({
         beforeContent: <NightSVG />,
         content: {
           label: t('themeModeDark'),
+          'data-test-id': TEST_IDS.themeDarkContent,
         },
         checked: themeMode === THEME_MODE.Dark,
         onClick: handleClick(THEME_MODE.Dark),
@@ -46,6 +48,7 @@ export function useThemeItem({
         beforeContent: <LaptopPhoneSVG />,
         content: {
           label: t('themeModeSystem'),
+          'data-test-id': TEST_IDS.themeSystemContent,
         },
         checked: themeMode === THEME_MODE.System,
         onClick: handleClick(THEME_MODE.System),
@@ -60,6 +63,7 @@ export function useThemeItem({
       type: 'next-list',
       content: {
         label: t('themeModeLabel'),
+        'data-test-id': TEST_IDS.themeLabelContent,
       },
       placement: 'left-start',
       beforeContent: <ThemeContrastSVG />,

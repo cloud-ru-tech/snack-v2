@@ -46,7 +46,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disableMotions": {
         "type": "boolean",
@@ -227,7 +228,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLElement>",
@@ -264,7 +266,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footerActionsOrientation": {
         "type": "enum",
@@ -295,7 +298,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onBackButtonClick": {
         "type": "(() => void)",
@@ -400,7 +404,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disableMotions": {
         "type": "boolean",
@@ -635,8 +640,9 @@
             "description": "Ссылка на скроллируемый контейнер контента (например, для дозагрузки по скроллу)."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMotions": {
             "type": "boolean | undefined",
@@ -858,7 +864,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLElement>",
@@ -894,7 +901,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disableMotions": {
         "type": "boolean",
@@ -1041,8 +1049,9 @@
             "description": "Контейнер в котором будет рендерится Drawer. По-умолчанию - body"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMotions": {
             "type": "boolean | undefined",
@@ -1211,7 +1220,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLElement>",
@@ -1247,7 +1257,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footerActionsOrientation": {
         "type": "enum",
@@ -1277,7 +1288,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onBackButtonClick": {
         "type": "(() => void)",
@@ -1369,7 +1381,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disableMotions": {
         "type": "boolean",

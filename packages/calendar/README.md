@@ -241,7 +241,7 @@ export function CalendarYearRange() {
 | `bottomSlot` | `ReactNode` | — | Рендерится после основной разметки календаря, внутри `CalendarContext` (например футер с Apply в дропдауне). |
 | `buildCellProps` | `BuildCellPropsFunction` | — | Колбек установки свойств ячеек календаря. Вызывается на построение каждой ячейки. Принимает два параметра: <br/> <br> `Date` - дата ячейки <br/> <br> `ViewMode`: <br/> <br> - `month` отображение месяца, каждая ячейка - 1 день <br/> <br> - `year` отображение года, каждая ячейка - 1 месяц <br/> <br> - `decade` отображение декады, каждая ячейка - 1 год <br/> <br><br> Колбек должен возвращать объект с полями, отвечающими за отключение и подкраску ячейки. |
 | `className` | `string` | — | CSS-класс контейнера |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Range` | — | Значение по-умолчанию для uncontrolled.<br> - в режиме date тип `Date` <br/> <br> - в режиме date-range тип `Range` (`[Date, Date]`) <br/> <br> - в режиме month-range тип `Range` (`[Date, Date]`) <br/> <br> - в режиме year-range тип `Range` (`[Date, Date]`) <br/> <br> - в режиме month тип `Date` <br/> <br> - в режиме date-time тип `Date` <br/> <br> - в режиме year тип `Date` |
 | `fitToContainer` | `boolean` | `true` | Отключает предустановленный размер, заставляя компонент подстраиваться к размеру контейнра: (width: 100%, height: 100%). |
 | `locale` | `Intl.Locale` | `Проставляется в соответствие с языком в настройках браузера` | Локаль, в соответствие с которой выставляется язык названий и первый день недели |
@@ -433,7 +433,7 @@ export function TimePickerSizes() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс контейнера |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | Значение по-умолчанию для uncontrolled. |
 | `fitToContainer` | `boolean` | `true` | Отключает предустановленный размер, заставляя компонент подстраиваться к размеру контейнра: (width: 100%, height: 100%). |
 | `navigationStartRef` | `RefObject<{ focus(): void; }>` | — | Ссылка на управление первым элементом навигации |
@@ -603,7 +603,7 @@ export function TimePickerDropdownPlacement() {
 | `closeOnApply` | `boolean` | — | Закрыть dropdown после нажатия кнопки Apply |
 | `closeOnEscapeKey` | `boolean` | `true` | Закрывать ли по нажатию на кнопку `Esc` |
 | `closeOnPopstate` | `boolean` | — | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | Значение по-умолчанию для uncontrolled. |
 | `disableSpanWrapper` | `boolean` | — | Отключает для `isValidElement` внешнюю обертку триггера <br/> Пригодится для элементов с `position: absolute` <br/> Работает для триггеров, которые умеют отдать свою DOM-ноду: нативные элементы, `forwardRef`-компоненты <br/> и компоненты, помеченные `withInnerRefSupport` из `@ds/utils`. Остальные всё равно получают `<span>` — <br/> без ноды поповеру не от чего считать позицию; в dev-режиме об этом печатается предупреждение. |
 | `fallbackPlacements` | `Placement` | — | Цепочка расположений которая будет применяться к поповеру от первого к последнему если при текущем он не влезает. |

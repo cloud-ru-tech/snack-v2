@@ -19,12 +19,18 @@ export function TagMore({ items, text = '', size = SIZE.S, buttonRef, onItemRemo
   return (
     // TODO: replace with Popover
     <Dropdown
+      data-test-id={TEST_IDS.tagMoreTagRowDroplistContainerDropdown}
       placement='bottom-end'
       trigger='hoverAndFocusVisible'
       triggerClassName={styles.moreTrigger}
       content={
         <div className={styles.tagRowDroplistContainer} data-size={size}>
-          <Scroll className={styles.tagRowDroplistScroll} size='s' barHideStrategy='move'>
+          <Scroll
+            data-test-id={TEST_IDS.tagMoreTagRowDroplistScroll}
+            className={styles.tagRowDroplistScroll}
+            size='s'
+            barHideStrategy='move'
+          >
             <TagRowSimple
               items={items}
               size={size}

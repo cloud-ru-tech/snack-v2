@@ -597,7 +597,7 @@ export function ErrorState() {
 | `attachmentsScrollStep` | `number` | `92` | Шаг сдвига ряда вложений стрелкой, px. По умолчанию — одна плитка с зазором (92). |
 | `banner` | `ReactNode` | — | Слот над полем: `AiFieldBanner` или `AiFieldNotice`. Пока открыт список по `/` или `@`, на месте баннера стоит список. |
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-field-input` |  |
+| `data-test-id` | `string` | `ai-field-input` | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `AiFieldInputValue` | — | Начальное содержимое (uncontrolled). |
 | `disabled` | `boolean` | `false` | Выключенное поле: ввод недоступен, кнопки футера выключены, ряд вложений скрыт. |
 | `disclaimer` | `ReactNode` | — | Текст под полем. По умолчанию — дисклеймер из локали; `null` скрывает текст, строка сохраняет высоту. <br/> Пока показана ошибка (`error`), на месте дисклеймера стоит она. |
@@ -695,7 +695,7 @@ export function ErrorState() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `items` | `AiFieldInputActionListGroup` \| `AiFieldInputActionListItem` | — | Строки и группы строк. |
 | `onClose` | `(() => void)` | — | Нажатие Escape. |
 | `padding` | `boolean` | — | Отступ 8 со всех сторон; без него — только сверху и снизу. По умолчанию `false`. |
@@ -839,7 +839,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-field-input__context` |  |
+| `data-test-id` | `string` | `ai-field-input__context` | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ref на кнопку. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Нажатие. |
 | `progress` | `"green"` \| `"orange"` \| `"red"` | — | Цвет дуги. Не задан — по порогам: до 70 green, до 90 orange, выше red. |
@@ -946,7 +946,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-field-input__effort` |  |
+| `data-test-id` | `string` | `ai-field-input__effort` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Выключенная кнопка. Внутри выключенного поля выключается автоматически. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ref на кнопку. |
 | `items` | `AiFieldInputFooterMenuItem` | — | Пункты выпадающего списка: на desktop — над кнопкой, на mobile — в шторке снизу. <br/> Без пунктов кнопка только сообщает о нажатии через `onClick`. |
@@ -1061,7 +1061,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-field-input__model` |  |
+| `data-test-id` | `string` | `ai-field-input__model` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Выключенная кнопка. Внутри выключенного поля выключается автоматически. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ref на кнопку. |
 | `items` | `AiFieldInputFooterMenuItem` | — | Пункты выпадающего списка: на desktop — над кнопкой, на mobile — в шторке снизу. <br/> Без пунктов кнопка только сообщает о нажатии через `onClick`. |
@@ -1147,7 +1147,7 @@ export function ChatFiles() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-field-input__plus` |  |
+| `data-test-id` | `string` | `ai-field-input__plus` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Выключенная кнопка. Внутри выключенного поля выключается автоматически. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ref на кнопку. |
 | `items` | `AiFieldInputFooterMenuItem` | — | Пункты выпадающего списка: на desktop — над кнопкой, на mobile — в шторке снизу. <br/> Без пунктов кнопка только сообщает о нажатии через `onClick`. |
@@ -1261,7 +1261,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-field-input__settings` |  |
+| `data-test-id` | `string` | `ai-field-input__settings` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Выключенная кнопка. Внутри выключенного поля выключается автоматически. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ref на кнопку. |
 | `items` | `AiFieldInputFooterMenuItem` | — | Пункты выпадающего списка: на desktop — над кнопкой, на mobile — в шторке снизу. <br/> Без пунктов кнопка только сообщает о нажатии через `onClick`. |
@@ -1375,7 +1375,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-field-input__voice` |  |
+| `data-test-id` | `string` | `ai-field-input__voice` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Выключенная кнопка. Внутри выключенного поля выключается автоматически. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ref на кнопку. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Нажатие. |

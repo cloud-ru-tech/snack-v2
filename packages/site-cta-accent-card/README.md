@@ -39,7 +39,7 @@ export function CtaAccentCardDemo() {
 | `caption` | `string` | — | Подпись над заголовком. Показывается только в размерах l и xl. |
 | `className` | `string` | — | CSS-класс карточки. |
 | `compactTitle` | `string` | — | Короткий заголовок для размеров xs, s и m. Если не задан, используется title. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Запрещает переход по ссылке и вызов onClick. |
 | `href` | `string` | — | Адрес страницы, на которую ведёт вся карточка. Без href карточка с onClick работает как кнопка. |
 | `layoutPresets` | `CtaAccentCardLayoutDefaults` \| `LayoutPresets` | — | Размеры карточки для отдельных типов экрана. Пресет выбранного экрана имеет приоритет над size и стандартными настройками. |

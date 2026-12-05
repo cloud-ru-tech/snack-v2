@@ -3,7 +3,7 @@ import { createContext, CSSProperties, ForwardedRef, MouseEvent, ReactNode, useC
 import { ITEM_PREFIXES } from '../../../constants';
 import { ItemContentProps } from '../../../helperComponents';
 import { Mode, Size } from '../../../types';
-import { BaseItem, CommonGroupItem, FlattenItem, FocusFlattenItem, ItemId } from '../../Items';
+import { BaseItem, CommonGroupItem, FlattenItem, FocusFlattenItem, ItemId, ListItemSupportProps } from '../../Items';
 
 export type ContentRenderProps = {
   id?: ItemId;
@@ -17,72 +17,71 @@ export type ContentRenderProps = {
  * (слоты, режим выбора, уровень вложенности). Логика клика/выбора остаётся в `BaseItem`.
  * Индикаторы выбора оболочка рисует сама по `selectionMode` / `checked` / `disabled`.
  */
-export type ItemRenderProps = Pick<
-  BaseItem,
-  | 'id'
-  | 'content'
-  | 'beforeContent'
-  | 'afterContent'
-  | 'disabled'
-  | 'inactive'
-  | 'checked'
-  | 'className'
-  | 'itemRef'
-  | 'onClick'
-  | 'onMouseDown'
-  | 'onKeyDown'
-  | 'onFocus'
-  | 'data-test-id'
-> & {
-  /**
-   * Уже собранный контент: результат `contentRender`, либо дефолтный `ItemContent`,
-   * либо обёртка над произвольным `content`. Кастомная оболочка может использовать его
-   * как есть или пересобрать разметку из `content`.
-   */
-  contentNode: ReactNode;
-  /**
-   * `true`, если `contentNode` собран через `contentRender` (или это неструктурный
-   * `content`). Тогда оболочка должна вставить `contentNode` как есть, а не
-   * пересобирать текст из полей `content`.
-   */
-  contentFromRender?: boolean;
-  dragHandle?: ReactNode;
-  switchControl?: ReactNode;
-  /** Сырая иконка шеврона — обёртку рисует оболочка */
-  expandIcon?: ReactNode;
-  /** Режим выбора списка (`none` / `single` / `multiple`) */
-  selectionMode: Mode;
-  open?: boolean;
-  isParentNode?: boolean;
-  size: Size;
-  level: number;
-  tabIndex: number;
-  /** CSS-переменная `--level` и прочие инлайн-стили корня строки */
-  style?: CSSProperties;
-  onExpandIconClick?(e: MouseEvent<HTMLElement>): void;
-};
+export type ItemRenderProps = ListItemSupportProps &
+  Pick<
+    BaseItem,
+    | 'id'
+    | 'content'
+    | 'beforeContent'
+    | 'afterContent'
+    | 'disabled'
+    | 'inactive'
+    | 'checked'
+    | 'className'
+    | 'itemRef'
+    | 'onClick'
+    | 'onMouseDown'
+    | 'onKeyDown'
+    | 'onFocus'
+    | 'data-test-id'
+  > & {
+    /**
+     * Уже собранный контент: результат `contentRender`, либо дефолтный `ItemContent`,
+     * либо обёртка над произвольным `content`. Кастомная оболочка может использовать его
+     * как есть или пересобрать разметку из `content`.
+     */
+    contentNode: ReactNode;
+    /**
+     * `true`, если `contentNode` собран через `contentRender` (или это неструктурный
+     * `content`). Тогда оболочка должна вставить `contentNode` как есть, а не
+     * пересобирать текст из полей `content`.
+     */
+    contentFromRender?: boolean;
+    dragHandle?: ReactNode;
+    switchControl?: ReactNode;
+    /** Сырая иконка шеврона — обёртку рисует оболочка */
+    expandIcon?: ReactNode;
+    /** Режим выбора списка (`none` / `single` / `multiple`) */
+    selectionMode: Mode;
+    open?: boolean;
+    isParentNode?: boolean;
+    size: Size;
+    level: number;
+    tabIndex: number;
+    /** CSS-переменная `--level` и прочие инлайн-стили корня строки */
+    style?: CSSProperties;
+    onExpandIconClick?(e: MouseEvent<HTMLElement>): void;
+  };
 
 /**
  * Данные заголовка группы для кастомной оболочки (`groupItemRender`).
  * Поля заголовка — `Pick` из `CommonGroupItem`; `selectButton` / `selectButtonNode` /
  * `size` / `level` — runtime-контекст (кнопка массового выбора и вложенность).
  */
-export type GroupItemRenderProps = Pick<
-  CommonGroupItem,
-  'label' | 'beforeContent' | 'truncate' | 'groupVariant' | 'divider'
-> & {
-  /** Уже собранная кнопка массового выбора (если есть). */
-  selectButtonNode?: ReactNode;
-  selectButton?: {
-    onClick?(e: MouseEvent<HTMLElement>): void;
-    indeterminate?: boolean;
-    checked?: boolean;
-    itemRef?: ForwardedRef<HTMLElement>;
-    label?: string;
+export type GroupItemRenderProps = ListItemSupportProps &
+  Pick<CommonGroupItem, 'label' | 'beforeContent' | 'truncate' | 'groupVariant' | 'divider'> & {
+    /** Уже собранная кнопка массового выбора (если есть). */
+    selectButtonNode?: ReactNode;
+    selectButton?: {
+      onClick?(e: MouseEvent<HTMLElement>): void;
+      indeterminate?: boolean;
+      checked?: boolean;
+      itemRef?: ForwardedRef<HTMLElement>;
+      label?: string;
+    };
+    size: Size;
+    level: number;
   };
-  size: Size;
-  level: number;
-};
 
 export type PublicListContextType = {
   /** Размер списка */

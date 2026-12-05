@@ -201,7 +201,7 @@ export function Controlled() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Основной текст под заголовком |
 | `disabled` | `boolean` | `false` | Заблокированное состояние: интерактив отключён |
 | `emblem` | `Emblem` \| `EmblemIcon` \| `EmblemPicture` | — | Ведущая эмблема. Передаются только параметры — сам `IconPredefined` <br/> встроен в компонент; `size` эмблемы выводится из `size` карточки. <br/> По умолчанию `background: true` и `shape: 'squared'`, как в макете. |
@@ -242,7 +242,7 @@ export function Controlled() {
 | `breakpoint` | `number` | — | Минимальная ширина карточки для горизонтальной раскладки (px) |
 | `children` | `ReactNode` | — | Дочерние карточки `ToggleCard` |
 | `className` | `string` | — | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string \| string[]` | — | Начальное состояние |
 | `gap` | `"l"` \| `"m"` \| `"s"` | — | Расстояние между карточками |
 | `onChange` | `((value: string) => void) \| ((value: string[]) => void) \| undefined` | — | Controlled обработчик измения состояния |

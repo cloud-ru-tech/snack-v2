@@ -4,7 +4,7 @@ import { SIZE as TAG_SIZE, Tag } from '@ds/tag';
 import { Tooltip } from '@ds/tooltip';
 import { ReactNode } from 'react';
 
-import { ACTION_LIST_ITEM_TYPE, TOOLTIP_HOVER_DELAY_OPEN } from '../../constants';
+import { ACTION_LIST_ITEM_TYPE, TEST_IDS,TOOLTIP_HOVER_DELAY_OPEN } from '../../constants';
 import { AiFieldInputActionListItem, AiFieldInputActionListProps } from '../../types';
 import { isActionListGroup } from '../../utils';
 
@@ -14,7 +14,7 @@ function renderAfterContent(item: AiFieldInputActionListItem): ReactNode {
   }
 
   if (item.type !== ACTION_LIST_ITEM_TYPE.Back && item.shortcut) {
-    return <Tag label={item.shortcut} size={TAG_SIZE.Xs} />;
+    return <Tag data-test-id={TEST_IDS.actionListPanelShortcutTag(item.id)} label={item.shortcut} size={TAG_SIZE.Xs} />;
   }
 
   return undefined;
@@ -27,12 +27,16 @@ function toListItem(item: AiFieldInputActionListItem, onSelect: (item: AiFieldIn
   return {
     id: item.id,
     beforeContent: isBack ? <ArrowLeftSVG /> : item.icon,
-    content: { label: item.label, caption: isBack ? undefined : item.caption },
+    content: {
+      'data-test-id': TEST_IDS.actionListPanelContent(item.id),
+      label: item.label,
+      caption: isBack ? undefined : item.caption,
+    },
     afterContent: renderAfterContent(item),
     onClick: () => onSelect(item),
     itemWrapRender: tooltip
       ? node => (
-          <Tooltip tip={tooltip} placement='right' hoverDelayOpen={TOOLTIP_HOVER_DELAY_OPEN} disableSpanWrapper>
+          <Tooltip tip={tooltip} placement='right' hoverDelayOpen={TOOLTIP_HOVER_DELAY_OPEN} data-test-id={TEST_IDS.actionListPanelTooltip(item.id)} disableSpanWrapper>
             {node}
           </Tooltip>
         )

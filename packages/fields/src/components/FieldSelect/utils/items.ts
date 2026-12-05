@@ -1,5 +1,6 @@
-import { ItemId } from '@ds/list';
+import { getBaseItemTestId, ItemId } from '@ds/list';
 
+import { TEST_IDS } from '../../../constants';
 import { FieldSelectItem } from '../types';
 import { WithIdContent } from './extract';
 
@@ -29,7 +30,11 @@ export function findItem(items: FieldSelectItem[], id: ItemId): WithIdContent | 
 
 /** Айтем для выбранного значения, которого нет в `items` (кастомная опция, ленивая подгрузка). */
 export function createPlaceholderItem(id: ItemId): FieldSelectItem {
-  return { id, content: { label: String(id) } };
+  return {
+    'data-test-id': getBaseItemTestId(id),
+    id,
+    content: { 'data-test-id': TEST_IDS.placeholderLabel(id), label: String(id) },
+  };
 }
 
 /** Выбранные id, которых нет в дереве айтемов — в дроплист их нужно добавить отдельно. */

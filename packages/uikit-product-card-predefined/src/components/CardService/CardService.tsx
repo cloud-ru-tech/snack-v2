@@ -1,7 +1,7 @@
 import { Card, PolymorphicRef } from '@ds/card';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { ComponentPropsWithoutRef, ElementType, ReactElement } from 'react';
 
@@ -9,7 +9,7 @@ import { TEST_IDS } from '../../constants';
 import { CardAction } from '../../helperComponents';
 import styles from './styles.module.scss';
 
-type BaseCardServiceProps = {
+type BaseCardServiceProps = DataTestIdProps & {
   /** Заголовок карточки */
   title: string;
   /** Описание */
@@ -22,8 +22,6 @@ type BaseCardServiceProps = {
   disabled?: boolean;
   /** CSS-класс корневого элемента */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
 };
 
 export type CardServiceProps<T extends ElementType = 'div'> = BaseCardServiceProps & {
@@ -59,12 +57,29 @@ export function CardService<T extends ElementType = 'div'>({
         <div className={styles.header}>
           <div className={styles.emblem}>{emblem}</div>
 
-          <Typography as='p' variant='title' size='m' className={styles.title}>
-            <TruncateString text={title} maxLines={2} variant='end' />
+          <Typography
+            data-test-id={TEST_IDS.cardServiceTitleTypography}
+            as='p'
+            variant='title'
+            size='m'
+            className={styles.title}
+          >
+            <TruncateString
+              data-test-id={TEST_IDS.cardServiceTitleTruncateString}
+              text={title}
+              maxLines={2}
+              variant='end'
+            />
           </Typography>
         </div>
 
-        <Typography as='p' variant='body' size='m' className={styles.description}>
+        <Typography
+          data-test-id={TEST_IDS.cardServiceDescriptionTypography}
+          as='p'
+          variant='body'
+          size='m'
+          className={styles.description}
+        >
           <TruncateString text={content} maxLines={3} variant='end' data-test-id={TEST_IDS.cardServiceContent} />
         </Typography>
 

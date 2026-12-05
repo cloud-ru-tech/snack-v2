@@ -6,13 +6,13 @@
     "props": {
       "allowClear": {
         "type": "boolean",
-        "required": false,
+        "required": true,
         "defaultValue": "false",
         "description": "Разрещает сброс рейтинга при повторном нажатии на звезду"
       },
       "allowHalf": {
         "type": "boolean",
-        "required": false,
+        "required": true,
         "defaultValue": "false",
         "description": "Показывать или нет рейтинг в виде половины звезды"
       },
@@ -43,13 +43,14 @@
       },
       "count": {
         "type": "number",
-        "required": false,
+        "required": true,
         "defaultValue": "5",
         "description": "Общее количество звезд"
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "number",
@@ -64,7 +65,7 @@
       },
       "readonly": {
         "type": "boolean",
-        "required": false,
+        "required": true,
         "defaultValue": "false",
         "description": "Является ли поле доступным на изменение"
       },
@@ -142,8 +143,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Стабильный идентификатор для e2e"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "handleClick": {
         "type": "((value: Value) => void)",

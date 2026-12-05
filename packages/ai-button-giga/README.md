@@ -66,7 +66,7 @@ export function FunctionExample() {
 |------|------|---------|-------------|
 | `appearance` | `"neutral"` \| `"primary"` | — | Оформление подписи: primary использует primary/text, neutral — neutral/text. Обводка есть у Outline и Mama. |
 | `className` | `string` | — | Дополнительный CSS-класс корневой кнопки. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Нативно отключает кнопку, когда loading=false; глобус сохраняет цвет. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ссылка на корневой HTMLButtonElement. |
 | `label` | `string` | — | Однострочная подпись. Без подписи показывается квадратная кнопка с цветным глобусом. |
@@ -112,7 +112,7 @@ export function MamaExample() {
 |------|------|---------|-------------|
 | `appearance` | `"neutral"` \| `"primary"` | — | Оформление подписи: primary использует primary/text, neutral — neutral/text. Обводка есть у Outline и Mama. |
 | `className` | `string` | — | Дополнительный CSS-класс корневой кнопки. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Нативно отключает кнопку, когда loading=false; глобус сохраняет цвет. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ссылка на корневой HTMLButtonElement. |
 | `label` | `string` | — | Подпись действия. Длинный текст обрезается многоточием с учётом ширины кнопки и отступов. |
@@ -155,7 +155,7 @@ export function OutlineExample() {
 |------|------|---------|-------------|
 | `appearance` | `"neutral"` \| `"primary"` | — | Оформление подписи: primary использует primary/text, neutral — neutral/text. Обводка есть у Outline и Mama. |
 | `className` | `string` | — | Дополнительный CSS-класс корневой кнопки. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Нативно отключает кнопку, когда loading=false; глобус сохраняет цвет. |
 | `icon` | `ReactNode` | — | Сменная иконка. По умолчанию — цветной глобус; null скрывает иконку. |
 | `iconPosition` | `"after"` \| `"before"` | — | Положение иконки относительно подписи. По умолчанию before. |

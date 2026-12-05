@@ -9,11 +9,6 @@ export { TEST_IDS };
 export const MAIN_TEST_ID = TEST_IDS.modal.root;
 export const MODAL_TRIGGER_TEST_ID = TEST_IDS.modal.triggerOpen;
 
-// Локальная копия `@ds/bottom-sheet` TEST_IDS.handle — кросс-пакетный импорт в spec'ах
-// ломает playwright-compile (тянет SCSS). Маркер mobile-поверхности (swipe-handle рендерится
-// только у BottomSheet), по которому ассертим surface-swap desktop↔mobile. Синхронизируй при изменении.
-export const BOTTOM_SHEET_HANDLE_TEST_ID = 'bottom-sheet__handle';
-
 // Ключевая выборка для props propagation: один представитель на каждое
 // значение оси (mode × width). VisualMatrix покрывает декартово произведение.
 export const KEY_COMBOS = [

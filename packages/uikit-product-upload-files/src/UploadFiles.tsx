@@ -155,7 +155,10 @@ export const UploadFiles = forwardRef<HTMLDivElement, UploadFilesProps>(function
 
   const isOverLimit = typeof maxFiles === 'number' && value.length > maxFiles;
 
-  const labelTooltip = useMemo(() => (hint ? { tip: hint } : undefined), [hint]);
+  const labelTooltip = useMemo(
+    () => (hint ? { 'data-test-id': TEST_IDS.uploadFilesHint, tip: hint } : undefined),
+    [hint],
+  );
 
   const length = useMemo(
     () => (isOverLimit ? { current: value.length, max: maxFiles } : undefined),
@@ -174,6 +177,7 @@ export const UploadFiles = forwardRef<HTMLDivElement, UploadFilesProps>(function
       {name && <input type='hidden' name={name} value={formValue} readOnly />}
 
       <FieldDecorator
+        data-test-id={TEST_IDS.uploadFilesFieldDecorator}
         className={styles.dropzoneSection}
         label={label}
         labelTooltip={labelTooltip}
@@ -185,6 +189,7 @@ export const UploadFiles = forwardRef<HTMLDivElement, UploadFilesProps>(function
         disabled={disabled}
       >
         <Dropzone
+          data-test-id={TEST_IDS.uploadFilesDropzone}
           onFilesUpload={handleFilesUpload}
           onFilesReject={handleFilesReject}
           disabled={disabled}

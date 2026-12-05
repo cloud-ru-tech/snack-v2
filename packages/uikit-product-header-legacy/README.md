@@ -148,7 +148,7 @@ export function Minimal() {
 |------|------|---------|-------------|
 | `breadcrumbs` | `ReactNode` | — | Хлебные крошки. |
 | `className` | `string` | — | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `isMobile` | `boolean` | `false` | Переносит хлебные крошки под основную строку и скрывает селектор. |
 | `logo` | `ReactNode` | — | Логотип платформы. |
 | `menu` | `ReactNode` | — | Главное меню. |
@@ -232,7 +232,7 @@ export function CustomHref() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корневой кнопки. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `href` | `string` | — | Ссылка логотипа. |
 | `loading` | `boolean` | `false` | Состояние загрузки (spinner Button). |
 | `mode` | `"develop"` \| `"hybrid"` \| `"prod"` \| `"stage"` | — | Окружение: влияет на вариант брендового логотипа (legacy-extension). |
@@ -543,7 +543,7 @@ function HeaderMainMenu() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `customMobileMenu` | `ReactNode` | — | Только mobile: заменяет legacy `MenuMobile` (левый drawer). <br/> Например, `MenuMobile` из `@ds/uikit-product-header` (bottom sheet). <br/> Передавайте те же `open` / `setOpen`, что и в `MainMenu` (controlled), иначе триггер и кастомное меню разойдутся. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — |  |
 | `favorite` | `{ value: string[]; onChange: (productId: string) => (addingValue: boolean) => void; }` | — |  |
 | `leftTop` | `ReactNode` | — |  |
@@ -699,7 +699,7 @@ export function AvatarName() {
 | `avatarName` | `string` | — | Имя для Avatar в trigger (Figma mobile project selector). <br/> При наличии рендерится Avatar вместо SVG-иконки платформы. |
 | `className` | `string` | — | CSS-класс корневого элемента. |
 | `compact` | `boolean` | `false` | Компактный размер для пунктов Droplist (Figma listItem icon без padding, 24×24). |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `variant` | `"advanced"` \| `"evolution"` \| `"marketplace"` \| `"partner"` \| `"vmware"` | `evolution` | Вариант платформы (Figma `platformSelectorIcons` / variant). |
 
 ##### Related types

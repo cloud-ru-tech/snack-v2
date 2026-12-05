@@ -171,7 +171,7 @@ export function QuotaWidgetError() {
 |------|------|---------|-------------|
 | `buttonProps` | `ButtonProps` | — | Свойства кнопки открытия виджета |
 | `canEditQuota` | `boolean` | — | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | Флаг ошибки при загрузке квот |
 | `loading` | `boolean` | — | Флаг загрузки квот |
@@ -203,7 +203,7 @@ export function QuotaWidgetError() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `canEditQuota` | `boolean` | — | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disableSorting` | `boolean` | — | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | Флаг ошибки при загрузке квот |
 | `hideMobileHeader` | `boolean` | `false` | Не рендерить мобильную шапку (её выносят в pinned-`title` контейнера, напр. BottomSheet). <br/> На desktop не влияет. |
@@ -309,7 +309,7 @@ export function QuotaWidgetMiniExpanded() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `canEditQuota` | `boolean` | — | Флаг наличия прав на редактирование квот |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultExpanded` | `boolean` | — | Флаг раскрытия аккордиона по умолчанию |
 | `disableSorting` | `boolean` | — | Флаг отключения сортировки квот |
 | `error` | `boolean` | — | Флаг ошибки при загрузке квот |
@@ -433,7 +433,7 @@ export function QuotaCardNoData() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `loading` | `boolean` | `false` | Состояние загрузки (Figma: loading=true) |
 | `noData` | `boolean` | `false` | Состояние «не удалось загрузить данные» (Figma: noData=true) |
 | `onRefresh` | `(() => void)` | — | Колбек кнопки «Обновить» в состоянии noData |

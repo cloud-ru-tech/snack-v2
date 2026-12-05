@@ -8,6 +8,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { formatCurrency } from '../../helpers';
 import { priceSummaryLocale } from '../../locale';
 import { ContentBlock, ContentBlockProps } from '../ContentBlock';
@@ -52,27 +53,31 @@ export function PriceSummarySmall({
       <span className={styles.acrylic} aria-hidden data-acrylic-background />
 
       <div className={styles.content}>
-        <Typography variant={VARIANT.body} size={SIZE.m}>
+        <Typography data-test-id={TEST_IDS.priceSummarySmallTypography} variant={VARIANT.body} size={SIZE.m}>
           {t('total')}
         </Typography>
 
         <ContentBlock loading={loading} dataError={dataError} onRetry={onRetry}>
           <div className={styles.value}>
             {hintTooltipText ? (
-              <QuestionTooltip tip={hintTooltipText}>
+              <QuestionTooltip
+                data-test-id={TEST_IDS.priceSummarySmallHintTooltipTextQuestionTooltip}
+                tip={hintTooltipText}
+              >
                 <NotifierInfoFilledSVG size={16} className={styles.icon} />
               </QuestionTooltip>
             ) : (
               <NotifierInfoFilledSVG size={16} className={styles.icon} />
             )}
 
-            <Typography variant={VARIANT.title} size={SIZE.m}>
+            <Typography data-test-id={TEST_IDS.priceSummarySmallTypography} variant={VARIANT.title} size={SIZE.m}>
               {formatCurrency(value)}
             </Typography>
           </div>
 
           {docsLink?.href && (
             <Button
+              data-test-id={TEST_IDS.priceSummarySmallDocLinkButton}
               as='a'
               view='function'
               size='s'

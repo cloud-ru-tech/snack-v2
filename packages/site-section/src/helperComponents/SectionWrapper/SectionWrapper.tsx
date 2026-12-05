@@ -4,7 +4,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
-import { SECTION_BACKGROUND_FILL } from '../../constants';
+import { SECTION_BACKGROUND_FILL, TEST_IDS } from '../../constants';
 import { SectionBackground, SectionContainer, SectionContainerBackground } from '../../types';
 import { BackgroundLayer } from '../BackgroundLayer';
 import { BgLocal } from '../BgLocal';
@@ -51,7 +51,10 @@ export function SectionWrapper({
       {...extractSupportProps(rest)}
     >
       <ChildThemeProvider value={background?.theme ?? EMPTY_THEME} className={styles.background}>
-        <BackgroundLayer fill={background?.fill ?? SECTION_BACKGROUND_FILL.NeutralBackground} />
+        <BackgroundLayer
+          data-test-id={TEST_IDS.sectionWrapperBackgroundLayer}
+          fill={background?.fill ?? SECTION_BACKGROUND_FILL.NeutralBackground}
+        />
         <ChildThemeProvider value={containerBackground.theme ?? EMPTY_THEME} className={styles.contentWrapper}>
           <BgLocal background={containerBackground} />
           <div className={styles.content}>{children}</div>

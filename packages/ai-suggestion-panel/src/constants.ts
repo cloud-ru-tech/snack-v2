@@ -4,6 +4,12 @@ export const SIZE = {
 } as const;
 
 export const TEST_IDS = {
+  moreSegmentOptionContent: (id: string | number) => `more-segment-option-content-${id}`,
+  measureSegment: (value: string) => `ai-suggestion-panel-measure-${value}`,
+  measureClose: 'ai-suggestion-panel-measure-close',
+  measureLoader: 'ai-suggestion-panel-measure-loader',
+  aiSuggestionPanelSegment: 'ai-suggestion-panel-segment',
+  logoButtonTipTooltip: 'logo-button-tip-tooltip',
   root: 'ai-suggestion-panel',
   logo: 'ai-suggestion-panel__logo',
   logoTooltip: 'ai-suggestion-panel__logo-tooltip',

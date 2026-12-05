@@ -9,6 +9,7 @@ export const TEST_IDS = {
   noData: 'header__drawer-menu__no-data',
   noDataFound: 'header__drawer-menu__no-data-found',
   /** Префикс id карточки группы: `<prefix>-<groupId>` */
+  accordionCollapseBlock: 'accordion__collapse-block',
   groupCard: 'header__drawer-menu__group-card',
   /** Префикс id подкатегории: `<prefix>-<serviceId>` */
   subcategory: 'header__drawer-menu__subcategory',

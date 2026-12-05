@@ -39,8 +39,8 @@ export function SectionCardsBenefitsPromo({
       container={CONTAINER.New}
       containerBackground={CONTAINER_BACKGROUND}
       titleType={SECTION_TITLE_TYPE.DescriptionUnderTitle}
-      data-test-id={TEST_IDS.root}
       {...sectionProps}
+      data-test-id={sectionProps['data-test-id'] ?? TEST_IDS.root}
       className={cn(styles.root, className)}
       moreButton={moreButton && { ...moreButton, className: cn(styles.moreButton, moreButton.className) }}
     >

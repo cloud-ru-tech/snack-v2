@@ -83,8 +83,8 @@ export function Logo({ path, loading = false, mode, href, onClick, className, ..
       icon={icon}
       className={className}
       data-mode={mode}
-      data-test-id={TEST_IDS.root}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.root}
     />
   );
 }

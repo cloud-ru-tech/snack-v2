@@ -198,7 +198,7 @@ export function Forced() {
 | `closeOnPopstate` | `boolean` | — | Закрытие при навигации по истории |
 | `container` | `ModalContainer` | — | Явный DOM-контейнер для `createPortal`; иначе `usePortalContext()` или `document.body`. |
 | `content` | `ReactNode` | — | Содержимое body (альтернатива `children`). |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `ReactNode` | — | Произвольный футер. Приоритетнее `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `"horizontal"` \| `"vertical"` | — | Ориентация кнопок футера. Применяется только при двух кнопках; игнорируется при заданном `footer`. <br/> По умолчанию 'vertical' на mobile, 'horizontal' на desktop. |
 | `heightAuto` | `boolean` | — | Растягивать по высоте в пределах контейнера |
@@ -335,7 +335,7 @@ export function CustomComposition() {
 | `className` | `string` | — | CSS-класс окна |
 | `closeOnPopstate` | `boolean` | — | Закрытие при навигации по истории |
 | `container` | `ModalContainer` | — | Явный DOM-контейнер для `createPortal`; иначе `usePortalContext()` или `document.body`. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `heightAuto` | `boolean` | — | Растягивать по высоте в пределах контейнера |
 | `lockScroll` | `boolean` | `true` | Блокировать прокрутку вне модального окна. `false` позволяет передать управление внешнему оверлею. |
 | `mode` | `"aggressive"` \| `"forced"` \| `"regular"` | `MODE.Regular` | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. <br/> Aggressive и Forced размывают фон под подложкой. <br/> На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |

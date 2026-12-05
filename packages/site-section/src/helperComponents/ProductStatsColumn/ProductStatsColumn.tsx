@@ -5,7 +5,7 @@ import cn from 'classnames';
 import { ReactNode } from 'react';
 
 import { ProductTariffResource } from '../../components';
-import { PRODUCTS_TEST_IDS } from '../../constants';
+import { PRODUCTS_TEST_IDS, TEST_IDS } from '../../constants';
 import { ProductResourceScale } from './ProductResourceScale';
 import styles from './styles.module.scss';
 
@@ -36,7 +36,11 @@ export function ProductStatsColumn({
   const { layoutType } = useAdaptiveLayout();
 
   return (
-    <div className={cn(styles.card, className)} data-test-id={PRODUCTS_TEST_IDS.tariff} {...extractSupportProps(rest)}>
+    <div
+      className={cn(styles.card, className)}
+      {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? PRODUCTS_TEST_IDS.tariff}
+    >
       <div className={styles.body} data-layout-type={layoutType}>
         <div className={styles.header}>
           <div className={styles.priceRow} data-layout-type={layoutType}>
@@ -45,7 +49,7 @@ export function ProductStatsColumn({
           </div>
           {load && (
             <div className={styles.load}>
-              <Tag label={load} appearance='neutral' size='s' />
+              <Tag data-test-id={TEST_IDS.productStatsColumnLoadTag} label={load} appearance='neutral' size='s' />
             </div>
           )}
         </div>

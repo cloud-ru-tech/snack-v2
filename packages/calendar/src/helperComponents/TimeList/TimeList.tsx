@@ -2,6 +2,7 @@ import { BaseItemProps, getDefaultItemId, ItemProps, List, ListProps } from '@ds
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import { createRef, RefObject, useImperativeHandle, useMemo } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { useCalendarContext } from '../../hooks';
 import { OnKeyDownGetter } from '../../types';
 import styles from './styles.module.scss';
@@ -62,6 +63,7 @@ export function TimeList({
 
   return (
     <List
+      data-test-id={TEST_IDS.timeList}
       {...extractSupportProps(rest)}
       size={size}
       items={items}

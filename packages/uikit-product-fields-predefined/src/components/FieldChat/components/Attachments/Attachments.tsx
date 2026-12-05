@@ -1,6 +1,7 @@
 import { Attachment, AttachmentSquare, AttachmentSquareProps } from '@ds/attachment';
 import { Scroll } from '@ds/scroll';
 
+import { TEST_IDS } from '../../../../constants';
 import styles from './styles.module.scss';
 
 export type AttachmentsProps = {
@@ -16,7 +17,7 @@ export function Attachments({ files, isMobile }: AttachmentsProps) {
   }
 
   return (
-    <Scroll className={styles.attachmentsScroll}>
+    <Scroll data-test-id={TEST_IDS.attachmentsScroll} className={styles.attachmentsScroll}>
       <div className={styles.attachments}>
         {files.map((file, index) =>
           isMobile ? (

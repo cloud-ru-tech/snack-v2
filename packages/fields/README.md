@@ -66,7 +66,7 @@ export function ColorBasic() {
 | `background` | `boolean` | `true` | Фон поля (acrylic). |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | `field-color` |  |
+| `data-test-id` | `string` | `field-color` | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | `` | Начальное значение (uncontrolled-режим). |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -144,11 +144,11 @@ export function Affixes() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | `` | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
-| `elementAfter` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
-| `elementBefore` | `FieldElementButtonProps` \| `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
+| `elementAfter` | `FieldElementSlot` | — | Слот справа (кнопка / селект с опциональным выпадающим списком) |
+| `elementBefore` | `FieldElementSlot` | — | Слот слева (кнопка / селект с опциональным выпадающим списком) |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
 | `fieldClassName` | `string` | — | CSS-класс оболочки поля ввода |
 | `hint` | `string` | — | Подсказка |
@@ -199,30 +199,13 @@ export function Affixes() {
 
 - `ButtonSize` = `"l"` \| `"m"` \| `"s"`
 
-**FieldElementButtonProps**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `action` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Содержимое (иконка и т.д.) |
-| `className` | `string \| undefined` | — | CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер) |
-| `data-test-id` | `string \| undefined` | — | data-test-id кнопки-слота |
-| `disabled` | `boolean \| undefined` | — | Деактивировано |
-| `loading` | `boolean \| undefined` | — | Состояние загрузки |
-| `onClick` | `(() => void) \| undefined` | — | Обработчик клика |
-| `onKeyDown` | `((event: KeyboardEvent<HTMLButtonElement>) => void) \| undefined` | — | Обработчик нажатия клавиш (передаётся обёрткой `Droplist` для ArrowDown/ArrowUp) |
-| `open` | `boolean \| undefined` | — | Контролируемое состояние раскрытия (используется обёрткой `FieldElementButtonList`). <br/> Если задано — шеврон отражает это значение; иначе кнопка управляет шевроном сама. |
-| `size` | `"l"` \| `"m"` \| `"s"` | — | Размер (совпадает с размером поля) |
-| `tabIndex` | `number \| undefined` | — | HTML tabIndex (`-1` — исключить кнопку из tab-order, фокус по Tab уходит в поле) |
-| `variant` | `"after"` \| `"before"` | — | Положение относительно поля |
-| `withDropdownList` | `boolean \| undefined` | — | Показать шеврон раскрытия |
-
 **FieldElementSlot**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `action` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Содержимое (иконка и т.д.) |
 | `className` | `string \| undefined` | — | CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер) |
-| `data-test-id` | `string \| undefined` | — | data-test-id кнопки-слота |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Деактивировано |
 | `droplist` | `DroplistAdaptiveProps` \| `DroplistListProps` \| `DroplistMobileSlots` \| `EmptyState` \| `FieldElementDroplistProps` \| `PublicListContextType` \| `ScrollProps` \| `SelectionState` | — | Встроенный выпадающий список (действия / выбор) на `@ds/list` `Droplist` |
 | `loading` | `boolean \| undefined` | — | Состояние загрузки |
@@ -239,8 +222,6 @@ export function Affixes() {
 | `desktopSmall` | `any` | — |  |
 | `mobile` | `any` | — |  |
 | `tablet` | `any` | — |  |
-
-- `Variant` = `"after"` \| `"before"`
 
 ## FieldDate
 
@@ -265,7 +246,7 @@ export function DateBasic() {
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
 | `closeOnApply` | `boolean` | — | Закрыть dropdown после нажатия Apply. |
 | `closeOnPopstate` | `boolean` | — | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `DateRangeValue` \| `DateValue` | — | Неуправляемое значение по умолчанию |
 | `disabled` | `boolean` | — | Поле выключено <br/> Деактивировано |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -359,7 +340,7 @@ export function Secure() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultHidden` | `boolean` | `true` | Начальное состояние маскирования (uncontrolled-режим). Кнопка «глаз» переключает <br/> маскирование сама; `hidden` для этого передавать не нужно. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
@@ -445,7 +426,7 @@ export function Select() {
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
 | `closeDroplistOnItemClick` | `boolean` | `true false` | Закрывать дроплист после клика на айтем. |
 | `closeOnPopstate` | `boolean` | — | Закрывать ли поповер при переходе по истории браузера |
-| `data-test-id` | `string` | — | Тестовый id корня |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | Флаг «ошибка загрузки данных» — при `true` дроплист рендерит `errorDataState` <br/> вместо списка (для асинхронной подгрузки с провалившимся запросом). |
 | `dataFiltered` | `boolean` | — | Флаг «список отфильтрован» — при `true` и пустом результате дроплист рендерит <br/> `noResultsState`. По умолчанию выводится из строки поиска (`searchable` + ввод). |
 | `defaultValue` | `ItemId` | — | Неуправляемое значение по умолчанию. Пустая строка трактуется как «значение не выбрано». <br/> Неуправляемые значения по умолчанию |
@@ -462,7 +443,7 @@ export function Select() {
 | `iconBefore` | `ReactNode` | — | Иконка перед текстом |
 | `id` | `string` | — | HTML-атрибут `id` для input (и `for` у label) |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ref на корневой DOM-элемент |
-| `items` | `BaseItemWithoutNonGroup` \| `CommonGroupItem` \| `FieldSelectItem` \| `ScrollProps` | — | Список айтемов дроплиста (формат `@ds/list`) |
+| `items` | `BaseItemWithoutNonGroup` \| `FieldSelectItem` \| `ScrollProps` | — | Список айтемов дроплиста (формат `@ds/list`) |
 | `label` | `string` | — | Заголовок |
 | `labelFor` | `string` | — | HTML-атрибут `for` для `<label>` |
 | `labelTooltip` | `QuestionTooltipProps` | — | Подсказка (question-tooltip) у заголовка |
@@ -480,8 +461,8 @@ export function Select() {
 | `onKeyDown` | `((event: KeyboardEvent<HTMLInputElement>) => void)` | — | Колбек нажатия клавиши на input (вызывается после внутренней обработки навигации) |
 | `onOpenChange` | `((isOpen: boolean) => void)` | — | Колбек смены открытия |
 | `open` | `boolean` | — | Управляемое открытие дроплиста |
-| `pinBottom` | `BaseItemWithoutNonGroup` \| `CommonGroupItem` \| `FieldSelectItem` \| `ScrollProps` | — | Пресет-айтемы снизу (формат `@ds/list`) |
-| `pinTop` | `BaseItemWithoutNonGroup` \| `CommonGroupItem` \| `FieldSelectItem` \| `ScrollProps` | — | Пресет-айтемы сверху (формат `@ds/list`) |
+| `pinBottom` | `BaseItemWithoutNonGroup` \| `FieldSelectItem` \| `ScrollProps` | — | Пресет-айтемы снизу (формат `@ds/list`) |
+| `pinTop` | `BaseItemWithoutNonGroup` \| `FieldSelectItem` \| `ScrollProps` | — | Пресет-айтемы сверху (формат `@ds/list`) |
 | `placeholder` | `string` | — | Placeholder в триггере, когда нет выбранного значения |
 | `placement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | — | Placement дроплиста |
 | `postfix` | `ReactNode` | — | Постфикс — текст или нода после значения (Figma `postfix`) |
@@ -516,7 +497,7 @@ export function Select() {
 | `mobile` | `any` | — |  |
 | `tablet` | `any` | — |  |
 
-- `FieldSelectItem` = `({ 'data-test-id'?: string; } & AriaAttributes & { beforeContent?: ReactNode; afterContent?: ReactNode; content?: ItemContentProps | ReactNode; onClick?(e: MouseEvent<HTMLElement>): void; onMouseDown?(e: MouseEvent<HTMLElement>): void; onKeyDown?(e: KeyboardEvent<HTMLElement>): void; onFocus?(e: FocusEvent<HTMLElement>): void; onBlur?(e: FocusEvent<HTMLElement>): void; id?: ItemId; disabled?: boolean; hidden?: boolean; itemRef?: RefObject<HTMLElement>; className?: string; inactive?: boolean; switch?: boolean; showSwitchIcon?: boolean; itemWrapRender?(item: ReactNode): ReactNode; checked?: boolean; } & { appearance?: TagAppearance; }) | (Omit<GroupItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<GroupSelectItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<NextListItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<AccordionItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; })`
+- `FieldSelectItem` = `({ 'data-test-id': string; } & AriaAttributes & { beforeContent?: ReactNode; afterContent?: ReactNode; content?: ItemContentProps | ReactNode; onClick?(e: MouseEvent<HTMLElement>): void; onMouseDown?(e: MouseEvent<HTMLElement>): void; onKeyDown?(e: KeyboardEvent<HTMLElement>): void; onFocus?(e: FocusEvent<HTMLElement>): void; onBlur?(e: FocusEvent<HTMLElement>): void; id?: ItemId; disabled?: boolean; hidden?: boolean; itemRef?: RefObject<HTMLElement>; className?: string; inactive?: boolean; switch?: boolean; showSwitchIcon?: boolean; itemWrapRender?(item: ReactNode): ReactNode; checked?: boolean; } & { appearance?: TagAppearance; }) | (Omit<GroupItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<GroupSelectItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<NextListItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; }) | (Omit<AccordionItem, "items"> & { appearance?: TagAppearance; items: WithTagAppearance<ItemProps>[]; })`
 
 ## FieldSlider
 
@@ -550,7 +531,7 @@ export function SliderRange() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `SliderValue` | — | Начальное значение (uncontrolled-режим). По умолчанию `min` (или `[min, max]` при `range`). |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -627,7 +608,7 @@ export function Stepper() {
 | `caption` | `string` | — | Вторичная подпись справа |
 | `clampTooltipText` | `{ min?: ((value: number) => string); max?: ((value: number) => string); } \| undefined` | `{ min: 'Значение должно быть больше либо равно {value}', max: 'Значение должно быть меньше либо равно {value}' }` | Тексты тултипа клампа (показывается на 2с после blur с выходом за `min`/`max`). |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `number` | — | Начальное значение (uncontrolled-режим). По умолчанию выводится из `min`/`max`. |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -693,7 +674,7 @@ export function Basic() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | `false` | Поле выключено <br/> Является ли поле деактивированным |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -778,7 +759,7 @@ export function TextArea() {
 | `background` | `boolean` | `true` | Фон поля (acrylic) |
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | `` | Начальное значение (uncontrolled-режим) |
 | `disabled` | `boolean` | — | Поле выключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |
@@ -851,7 +832,7 @@ export function TimeBasic() {
 | `caption` | `string` | — | Вторичная подпись справа |
 | `className` | `string` | — | CSS-класс <br/> CSS-класс корня `FieldDecorator` |
 | `closeOnApply` | `boolean` | `true` | Закрыть picker после Apply. |
-| `data-test-id` | `string` | `field-time` |  |
+| `data-test-id` | `string` | `field-time` | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | Дефолтное значение для uncontrolled-режима |
 | `disabled` | `boolean` | — | Поле выключено <br/> Отключено |
 | `error` | `string` | — | Ошибка (приоритетнее `hint`; форсит `validationState=error`) |

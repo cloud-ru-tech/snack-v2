@@ -38,7 +38,7 @@ export function SkeletonText({
   align = 'left',
   ...restProps
 }: SkeletonTextProps) {
-  const lineTestId = restProps['data-test-id'] ? TEST_IDS.skeletonText.line : undefined;
+  const lineTestId = TEST_IDS.skeletonText.line;
 
   const rows = useMemo(
     () =>

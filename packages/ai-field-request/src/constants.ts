@@ -10,6 +10,8 @@ export const COLLAPSED_CONTENT_DEFAULT_MAX_LINES = 6;
 export const TITLE_MAX_LINES = 2;
 
 export const TEST_IDS = {
+  aiFieldRequestAiPager: 'ai-field-request-ai-pager',
+  truncateIfStringChildrenTruncateString: 'truncate-if-string-children-truncate-string',
   root: 'ai-field-request',
   card: 'ai-field-request__card',
   title: 'ai-field-request__title',

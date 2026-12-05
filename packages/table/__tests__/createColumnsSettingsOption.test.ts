@@ -44,8 +44,9 @@ describe('createColumnsSettingsOption', () => {
         columnSettings: { label: 'Name' },
       }),
     ).toEqual({
+      'data-test-id': 'list__base-item_name',
       id: 'name',
-      content: { label: 'Name' },
+      content: { 'data-test-id': 'column-settings-label-name', label: 'Name' },
       switch: true,
       showSwitchIcon: true,
       disabled: false,

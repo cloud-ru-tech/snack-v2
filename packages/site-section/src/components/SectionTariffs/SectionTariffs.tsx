@@ -73,6 +73,7 @@ export function SectionTariffs({
   disclaimer,
   emptyState,
   carouselState,
+  'data-test-id': dataTestId = TARIFFS_TEST_IDS.root,
   ...rest
 }: SectionTariffsProps) {
   const { layoutType } = useAdaptiveLayout();
@@ -99,7 +100,7 @@ export function SectionTariffs({
       containerBackground={containerBackground}
       id={id}
       className={className}
-      data-test-id={TARIFFS_TEST_IDS.root}
+      data-test-id={dataTestId}
       {...rest}
     >
       <div className={styles.content} data-vertical={isVertical || undefined} data-layout-type={layoutType}>

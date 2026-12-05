@@ -17,7 +17,7 @@ export function PinTopGroupItem({ children }: { children: ReactNode }) {
     <div className={cn(styles.pinTopItem)} data-size={size} data-test-id={TEST_IDS.pinTopGroupItem}>
       <div>{children}</div>
 
-      <Divider variant={VARIANT.Regular} />
+      <Divider data-test-id={TEST_IDS.pinGroupItemDivider} variant={VARIANT.Regular} />
     </div>
   );
 }
@@ -31,7 +31,7 @@ export function PinBottomGroupItem({ children }: { children: ReactNode }) {
 
   return (
     <div className={cn(styles.pinBottomItem)} data-size={size} data-test-id={TEST_IDS.pinBottomGroupItem}>
-      <Divider variant={VARIANT.Regular} />
+      <Divider data-test-id={TEST_IDS.pinGroupItemDivider} variant={VARIANT.Regular} />
       <div>{children}</div>
     </div>
   );

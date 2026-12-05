@@ -4,6 +4,8 @@ export const SWITCH_ROW_TYPES = {
 } as const;
 
 export const TEST_IDS = {
+  titleTipQuestionTooltip: 'title-tip-question-tooltip',
+  titleTruncateString: 'title-truncate-string',
   root: 'switch-row',
   switch: 'switch-row__switch',
   title: 'switch-row__title',

@@ -89,14 +89,18 @@ export function AiAttachment({
         )}
         {isFile && fileName && (
           <span className={styles.fileName}>
-            <TruncateString variant='middle' text={fileName} />
+            <TruncateString
+              data-test-id={TEST_IDS.aiAttachmentFileNameTruncateString}
+              variant='middle'
+              text={fileName}
+            />
           </span>
         )}
       </div>
 
       {state === ATTACHMENT_STATE.Loading && (
         <span className={styles.center} data-test-id={TEST_IDS.loader}>
-          <Spinner size='m' />
+          <Spinner data-test-id={TEST_IDS.aiAttachmentSpinner} size='m' />
         </span>
       )}
 
@@ -131,7 +135,12 @@ export function AiAttachment({
       {isMobile || !tooltip ? (
         tile
       ) : (
-        <Tooltip tip={tooltip} hoverDelayOpen={TOOLTIP_DELAY} disableSpanWrapper>
+        <Tooltip
+          data-test-id={TEST_IDS.aiAttachmentTooltip}
+          tip={tooltip}
+          hoverDelayOpen={TOOLTIP_DELAY}
+          disableSpanWrapper
+        >
           {tile}
         </Tooltip>
       )}

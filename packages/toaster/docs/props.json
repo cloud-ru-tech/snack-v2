@@ -74,7 +74,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "any",
@@ -103,8 +104,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "toast-system-event__button-action"
+        "required": true,
+        "defaultValue": "toast-system-event__button-action",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "label": {
         "type": "string",
@@ -203,7 +205,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -252,8 +255,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "label": {
             "type": "string",
@@ -355,7 +359,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -814,7 +819,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "label": {
         "type": "string",
@@ -889,8 +895,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Override `data-test-id` корня контейнера. Если не задан — используется\n`TEST_IDS.toasterContainer`. Имеет смысл, если на странице несколько\nконтейнеров одного типа и e2e-тестам нужно адресовать конкретный."
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "displayCloseAllButton": {
         "type": "boolean",
@@ -1022,8 +1028,8 @@
         "defaultValue": "isBrowser() ? document.body : undefined"
       },
       "toasterProps": {
-        "type": "ToastSystemEventProps | ToastUserActionProps | (ToastContentProps & { 'data-test-id'?: string; } & AriaAttributes & { ...; } & { ...; })",
-        "required": false
+        "type": "ToastSystemEventProps | ToastUserActionProps | (ToastContentProps & { 'data-test-id': string; } & AriaAttributes & { ...; } & { ...; })",
+        "required": true
       },
       "type": {
         "type": "enum",

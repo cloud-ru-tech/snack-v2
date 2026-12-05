@@ -147,7 +147,7 @@ export function AiSuggestionPanel({
       className={styles.close}
       aria-label={measure ? undefined : t('close')}
       tabIndex={measure ? -1 : undefined}
-      data-test-id={measure ? undefined : TEST_IDS.close}
+      data-test-id={measure ? TEST_IDS.measureClose : TEST_IDS.close}
       onClick={measure ? undefined : onClose}
     />
   );
@@ -197,12 +197,25 @@ export function AiSuggestionPanel({
             {items.map(item => (
               <span key={item.value} className={styles.measureCell} {...{ [MEASURE_ATTR]: 'item' }}>
                 <span className={styles.divider} aria-hidden />
-                <Segment measure label={item.label} size={size} mobile={mobile} loading={item.loading} />
+                <Segment
+                  data-test-id={TEST_IDS.measureSegment(item.value)}
+                  measure
+                  label={item.label}
+                  size={size}
+                  mobile={mobile}
+                  loading={item.loading}
+                />
               </span>
             ))}
             <span className={styles.measureCell} {...{ [MEASURE_ATTR]: 'more' }}>
               <span className={styles.divider} aria-hidden />
-              <Segment measure label={`+${items.length}`} size={size} mobile={mobile} />
+              <Segment
+                data-test-id={TEST_IDS.aiSuggestionPanelSegment}
+                measure
+                label={`+${items.length}`}
+                size={size}
+                mobile={mobile}
+              />
             </span>
           </div>
           {closable && closeButton(true)}

@@ -123,6 +123,7 @@ export function TourHint({
 
         {(showBack || showPrimary) && (
           <ButtonGroup
+            data-test-id={TEST_IDS.tourHintActionsButtonGroup}
             className={styles.actions}
             secondaryAction={
               showBack

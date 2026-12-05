@@ -2,7 +2,7 @@ import 'rc-slider/assets/index.css';
 
 import './slider.scss';
 
-import { excludeSupportProps, extractSupportProps } from '@ds/utils';
+import { DataTestIdProps, excludeSupportProps, extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import RcSlider, { SliderProps as RCSliderProps } from 'rc-slider';
 import { ReactNode, useCallback, useMemo } from 'react';
@@ -33,16 +33,15 @@ export type SliderProps = Omit<
   | 'style'
   | 'handleRender'
   | 'vertical'
-> & {
-  /** Показывать значение в тултипе на ручке */
-  handleTip?: boolean;
-  /** Форматирование подсказки; по умолчанию — сырое значение */
-  tipFormatter?(value: string | number): ReactNode;
-  /** Включение равномерного распределения при нелинейных значениях меток. */
-  marksEqualSpacing?: boolean;
-  /** Стабильный идентификатор для e2e/tests */
-  'data-test-id'?: string;
-};
+> &
+  DataTestIdProps & {
+    /** Показывать значение в тултипе на ручке */
+    handleTip?: boolean;
+    /** Форматирование подсказки; по умолчанию — сырое значение */
+    tipFormatter?(value: string | number): ReactNode;
+    /** Включение равномерного распределения при нелинейных значениях меток. */
+    marksEqualSpacing?: boolean;
+  };
 
 export function Slider({
   className,

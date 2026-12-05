@@ -53,7 +53,12 @@ export function AiQueue({
           <span>{mergedLabels.done}</span>
           <span>)</span>
         </span>
-        <AiButtonChevron open={open} interactive={false} className={styles.chevron} />
+        <AiButtonChevron
+          data-test-id={TEST_IDS.aiQueueChevronAiButtonChevron}
+          open={open}
+          interactive={false}
+          className={styles.chevron}
+        />
       </button>
 
       {open && steps.length > 0 && (

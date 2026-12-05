@@ -139,7 +139,7 @@ export function AssistStates() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Отключён |
 | `icon` | `ReactNode` | — | Иконка |
 | `label` | `string` | — | Текст чипа |
@@ -274,7 +274,7 @@ export function ToggleStates() {
 |------|------|---------|-------------|
 | `checked` | `boolean` | — | Отмечен ли компонент |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Отключён |
 | `icon` | `ReactNode` | — | Иконка |
 | `label` | `string` | — | Текст чипа |
@@ -432,7 +432,7 @@ export function ChoiceRowPinned() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Partial<TState>` | — | Начальное состояние фильтров |
 | `filters` | `BaseChipProps` \| `ChipChoiceDateWithSeconds` \| `ChipChoiceRowFilter` \| `DropdownBridgeProps` \| `DroplistAdaptiveProps` \| `DroplistListProps` \| `DroplistMobileSlots` \| `EmptyState` \| `PublicListContextType` \| `ScrollProps` \| `SelectionMultipleState` \| `SelectionSingleState` \| `SelectionState` | — | Массив чипов |
 | `onChange` | `((filters: TState) => void)` | — | Колбек изменения состояния фильтров |
@@ -595,7 +595,7 @@ export function ChoiceSingleManualApply() {
 | `autoApply` | `boolean` | `true` | Флаг, отвечающий за применение выбранного значения по умолчанию |
 | `className` | `string` | — | CSS-класс |
 | `contentRender` | `((option: { label: ItemId; value?: ItemId; contentRenderProps?: T; }) => ReactNode) \| undefined` | — | Кастомный рендер контента опции |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `defaultValue` | `ItemId` | — | Начальное состояние |
@@ -759,7 +759,7 @@ export function ChoiceMultipleSearchable() {
 | `autoApply` | `boolean` | `true` | Флаг, отвечающий за применение выбранного значения по умолчанию |
 | `className` | `string` | — | CSS-класс |
 | `contentRender` | `((option: { label: ItemId; value?: ItemId; contentRenderProps?: T; }) => ReactNode) \| undefined` | — | Кастомный рендер контента опции |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — | Загрузка данных завершилась ошибкой: показывается `errorDataState` |
 | `dataFiltered` | `boolean` | — | Текущий пустой список — результат поиска/фильтра: показывается `noResultsState` вместо `noDataState` |
 | `defaultValue` | `ItemId[]` | — | Начальное состояние |
@@ -901,7 +901,7 @@ export function ChoiceDateMonth() {
 |------|------|---------|-------------|
 | `buildCalendarCellProps` | `BuildCellPropsFunction` | — | Колбек свойств для управления ячейками календаря |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Date` | — | Значение компонента по-умолчанию |
 | `disabled` | `boolean` | — | Отключён |
 | `dropDownClassName` | `string` | — |  |
@@ -1002,7 +1002,7 @@ export function ChoiceDateRangeUncontrolled() {
 |------|------|---------|-------------|
 | `buildCalendarCellProps` | `BuildCellPropsFunction` | — | Колбек свойств для управления ячейками календаря |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `Range` | — | Значение компонента по умолчанию |
 | `disabled` | `boolean` | — | Отключён |
 | `dropDownClassName` | `string` | — |  |
@@ -1110,7 +1110,7 @@ export function ChoiceTimeSeconds() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `TimeValue` | — | Значение по-умолчанию для uncontrolled. |
 | `disabled` | `boolean` | — | Отключён |
 | `dropDownClassName` | `string` | — |  |
@@ -1229,7 +1229,7 @@ export function ChoiceCustomBasic() {
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
 | `content` | `((props: CustomContentRenderProps<any>) => ReactNode)` | — | Контент выпадающего меню |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Отключён |
 | `dropDownClassName` | `string` | — |  |
 | `icon` | `ReactNode` | — | Иконка |

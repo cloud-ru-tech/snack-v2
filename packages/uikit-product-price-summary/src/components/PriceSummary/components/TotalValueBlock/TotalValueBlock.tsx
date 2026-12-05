@@ -3,7 +3,7 @@ import { Tooltip } from '@ds/tooltip';
 import { SIZE, Typography, VARIANT, WEIGHT } from '@ds/typography';
 import { ReactNode } from 'react';
 
-import { APPEARANCE_STATE } from '../../../../constants';
+import { APPEARANCE_STATE, TEST_IDS } from '../../../../constants';
 import { formatCurrency } from '../../../../helpers';
 import { priceSummaryLocale } from '../../../../locale';
 import { AppearanceState, PriceDeltaDetails, TotalSumType } from '../../../../types';
@@ -42,19 +42,30 @@ export function TotalValueBlock({
 
   return (
     <div className={styles.content} data-appearance={hintAppearance}>
-      <Typography variant={VARIANT.headline} size={SIZE.s} weight={WEIGHT.thin}>
+      <Typography
+        data-test-id={TEST_IDS.totalValueBlockTypography}
+        variant={VARIANT.headline}
+        size={SIZE.s}
+        weight={WEIGHT.thin}
+      >
         {value !== undefined
           ? `${totalSumPrefix}${formatCurrency(Number(value))}`
           : (t as (key: string) => string)('notAvailable')}
       </Typography>
 
       {valueDelta && (
-        <Typography variant={VARIANT.body} size={SIZE.s} className={styles.valueDelta}>
+        <Typography
+          data-test-id={TEST_IDS.totalValueBlockValueDeltaTypography}
+          variant={VARIANT.body}
+          size={SIZE.s}
+          className={styles.valueDelta}
+        >
           {`${t(`${valueDelta.type}Price`)} ${formatCurrency(valueDelta.value)}`}
         </Typography>
       )}
 
       <Tooltip
+        data-test-id={TEST_IDS.totalValueBlockHintTooltipTextTooltip}
         open={showHintTooltip && hintTooltipText ? undefined : false}
         tip={hintTooltipText}
         placement='left-start'
@@ -62,7 +73,7 @@ export function TotalValueBlock({
         {hint && (
           <div className={styles.hint} data-appearance={hintAppearance}>
             {getAppearanceIcon(hintAppearance, styles.hintIcon)}
-            <Typography variant={VARIANT.body} size={SIZE.s}>
+            <Typography data-test-id={TEST_IDS.totalValueBlockTypography} variant={VARIANT.body} size={SIZE.s}>
               {hint}
             </Typography>
           </div>
@@ -70,6 +81,7 @@ export function TotalValueBlock({
       </Tooltip>
       {showHintLink && (
         <Link
+          data-test-id={TEST_IDS.totalValueBlockLink}
           roleAppearance={ROLE_APPEARANCE.OnAccent}
           appearance='neutral'
           href={hintLink?.href}

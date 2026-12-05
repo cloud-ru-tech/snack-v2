@@ -1,10 +1,12 @@
 import { LAYOUT_TYPE, LayoutType } from '@ds/adaptive';
 import { RichText } from '@ds/site-rich-text';
 import { SIZE, Typography, TypographySize, WEIGHT } from '@ds/typography';
+import { DataTestIdProps } from '@ds/utils';
 
+import { TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 
-export type StatItemProps = {
+export type StatItemProps = DataTestIdProps & {
   /** Заголовок пункта — отображаемое число. */
   title: string;
   /** Подзаголовок пункта — единица рядом с числом, например `%`. */
@@ -13,8 +15,6 @@ export type StatItemProps = {
   description: string;
   /** Раскладка: от неё зависит размер подписи. */
   layoutType: LayoutType;
-  /** Стабильный идентификатор для e2e. */
-  'data-test-id'?: string;
 };
 
 const CAPTION_SIZE: Record<LayoutType, TypographySize> = {
@@ -28,23 +28,38 @@ export function StatItem({ title, subtitle, description, layoutType, 'data-test-
   return (
     <div className={styles.item} data-test-id={dataTestId}>
       <div className={styles.valueRow}>
-        <Typography as='span' variant='display' size={SIZE.l} weight={WEIGHT.thin} className={styles.value}>
+        <Typography
+          data-test-id={TEST_IDS.statItemTypography}
+          as='span'
+          variant='display'
+          size={SIZE.l}
+          weight={WEIGHT.thin}
+          className={styles.value}
+        >
           {title}
         </Typography>
         {subtitle && (
-          <Typography as='span' variant='headline' size={SIZE.s} weight={WEIGHT.thin} className={styles.unit}>
+          <Typography
+            data-test-id={TEST_IDS.statItemUnitTypography}
+            as='span'
+            variant='headline'
+            size={SIZE.s}
+            weight={WEIGHT.thin}
+            className={styles.unit}
+          >
             {subtitle}
           </Typography>
         )}
       </div>
       <Typography
+        data-test-id={TEST_IDS.statItemDescriptionTypography}
         as='div'
         variant='body'
         size={CAPTION_SIZE[layoutType]}
         weight={WEIGHT.thin}
         className={styles.description}
       >
-        <RichText content={description} />
+        <RichText data-test-id={TEST_IDS.statItemRichText} content={description} />
       </Typography>
     </div>
   );

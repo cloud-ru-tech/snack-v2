@@ -12,6 +12,9 @@ export const VALIDATION_STATE = {
 } as const;
 
 export const TEST_IDS = {
+  fieldDecoratorLabel: 'field-decorator-label',
+  fieldDecoratorHint: 'field-decorator-hint',
+  hintTextTruncateString: 'hint-text-truncate-string',
   fieldDecorator: 'field-decorator',
   label: 'field-decorator__label',
   required: 'field-decorator__required-sign',

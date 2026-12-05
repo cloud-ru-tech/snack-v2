@@ -4,6 +4,7 @@ import cn from 'classnames';
 import { RefObject, useContext, useRef } from 'react';
 
 import { ELEMENT_TYPE, ITEM_RENDER_MODE } from '../../constants';
+import { TEST_IDS } from '../../constants/testIds';
 import { BreadcrumbsContext } from '../../context';
 import { BreadcrumbsConfigChain, InnerItem } from '../../types';
 import { getTestId } from '../../utils';
@@ -25,7 +26,8 @@ export function Collapse({ currentConfig, className }: CollapseProps) {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       (node: { element: typeof ELEMENT_TYPE.Item; width: number; item: InnerItem }) => ({
-        content: { label: node.item.label },
+        'data-test-id': TEST_IDS.collapsedCrumb(node.item.id),
+        content: { 'data-test-id': TEST_IDS.collapseOptionContent(node.item.id), label: node.item.label },
         ...(node.item.href
           ? {
               itemWrapRender: crumb => (
@@ -49,6 +51,7 @@ export function Collapse({ currentConfig, className }: CollapseProps) {
     >
       <BreadcrumbsContext.Provider value={{ ...ctx, testId: `${testId}-collapsed` }}>
         <Droplist
+          data-test-id={TEST_IDS.collapseDroplist}
           triggerClassName={styles.triggerClassName}
           trigger='hoverAndFocusVisible'
           size='s'

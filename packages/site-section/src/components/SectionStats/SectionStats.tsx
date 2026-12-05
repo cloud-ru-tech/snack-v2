@@ -67,7 +67,13 @@ export function SectionStats({
       <div className={styles.content} data-layout-type={layoutType}>
         <div className={styles.card} data-layout-type={layoutType} data-count={visibleItems.length}>
           {title && (
-            <Typography as='h2' weight={WEIGHT.thin} className={styles.title} {...titleProps}>
+            <Typography
+              data-test-id={TEST_IDS.sectionStatsTitleTypography}
+              as='h2'
+              weight={WEIGHT.thin}
+              className={styles.title}
+              {...titleProps}
+            >
               {title}
             </Typography>
           )}

@@ -1,13 +1,12 @@
 import { TruncateString } from '@ds/truncate-string';
-import { extractSupportProps } from '@ds/utils';
+import { DataTestIdProps, extractSupportProps } from '@ds/utils';
 
 import { useAttachmentContext } from '../../context';
 
-export type TextProps = {
+export type TextProps = DataTestIdProps & {
   text?: string;
   className?: string;
   maxLines?: number;
-  'data-test-id'?: string;
   /** Только на wrapper-div для typography token-mapping; в TruncateString не пробрасывается. */
   'data-size'?: string;
 };

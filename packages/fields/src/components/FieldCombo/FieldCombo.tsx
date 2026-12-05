@@ -426,7 +426,7 @@ export const FieldCombo = forwardRef<HTMLInputElement, FieldComboProps>(function
         <div className={fieldStyles.elementWrapperBefore}>
           {renderElement(elementBefore, 'before')}
           <div className={fieldStyles.lineWrapper} data-outline={outline}>
-            <Divider orientation='vertical' variant='regular' />
+            <Divider data-test-id={TEST_IDS.fieldComboDivider} orientation='vertical' variant='regular' />
           </div>
         </div>
       )}
@@ -463,7 +463,7 @@ export const FieldCombo = forwardRef<HTMLInputElement, FieldComboProps>(function
       {elementAfter && (
         <div className={fieldStyles.elementWrapperAfter}>
           <div className={fieldStyles.lineWrapper} data-outline={outline}>
-            <Divider orientation='vertical' variant='regular' />
+            <Divider data-test-id={TEST_IDS.fieldComboDivider} orientation='vertical' variant='regular' />
           </div>
           {renderElement(elementAfter, 'after')}
         </div>

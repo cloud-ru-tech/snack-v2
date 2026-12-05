@@ -168,7 +168,12 @@ export function NotificationPanel({
           {loading && (
             <SkeletonContextProvider loading={Boolean(loading)}>
               {skeletons.map(skeleton => (
-                <WithSkeleton key={skeleton} skeleton={<NotificationCardSkeleton />} />
+                <WithSkeleton
+                  key={skeleton}
+                  skeleton={
+                    <NotificationCardSkeleton data-test-id={TEST_IDS.notificationPanelNotificationCardSkeleton} />
+                  }
+                />
               ))}
             </SkeletonContextProvider>
           )}

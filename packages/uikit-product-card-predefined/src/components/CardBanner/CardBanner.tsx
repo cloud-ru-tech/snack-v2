@@ -3,7 +3,7 @@ import { Card, PolymorphicRef } from '@ds/card';
 import { CrossSVG } from '@ds/icons/interface/system';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { ComponentPropsWithoutRef, ElementType, MouseEventHandler, ReactElement, useCallback } from 'react';
 
@@ -11,7 +11,7 @@ import { TEST_IDS } from '../../constants';
 import { CardAction } from '../../helperComponents';
 import styles from './styles.module.scss';
 
-type BaseCardBannerProps = {
+type BaseCardBannerProps = DataTestIdProps & {
   /** Заголовок карточки */
   title: string;
   /** Описание */
@@ -29,8 +29,6 @@ type BaseCardBannerProps = {
   disabled?: boolean;
   /** CSS-класс корневого элемента */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
 };
 
 export type CardBannerProps<T extends ElementType = 'div'> = BaseCardBannerProps & {
@@ -86,11 +84,29 @@ export function CardBanner<T extends ElementType = 'div'>({
 
       <div className={styles.content}>
         <div className={styles.left}>
-          <Typography as='p' variant='title' size='m' className={styles.title}>
-            <TruncateString key={title} text={title} maxLines={2} variant='end' />
+          <Typography
+            data-test-id={TEST_IDS.cardBannerTitleTypography}
+            as='p'
+            variant='title'
+            size='m'
+            className={styles.title}
+          >
+            <TruncateString
+              data-test-id={TEST_IDS.cardBannerTitleTruncateString(title)}
+              key={title}
+              text={title}
+              maxLines={2}
+              variant='end'
+            />
           </Typography>
 
-          <Typography as='p' variant='body' size='m' className={styles.description}>
+          <Typography
+            data-test-id={TEST_IDS.cardBannerDescriptionTypography}
+            as='p'
+            variant='body'
+            size='m'
+            className={styles.description}
+          >
             <TruncateString
               key={content}
               text={content}

@@ -32,7 +32,7 @@ import { InputPrivate, useClearButton, useButtonNavigation } from '@ds/input-pri
 | `autoComplete` | `string \| boolean` | `false` | Включен ли автокомплит для поля |
 | `autoFocus` | `boolean` | `false` | Включен ли авто-фокус для поля |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Является ли поле деактивированным |
 | `id` | `string` | — | Значение html-атрибута id |
 | `inputMode` | `"decimal"` \| `"email"` \| `"none"` \| `"numeric"` \| `"search"` \| `"tel"` \| `"text"` \| `"url"` | `text` | Режим работы экранной клавиатуры |

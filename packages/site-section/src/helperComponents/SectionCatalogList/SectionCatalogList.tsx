@@ -48,8 +48,8 @@ export function SectionCatalogList({
     <div
       className={cn(styles.list, className)}
       data-layout-type={layoutType}
-      data-test-id={CATALOG_TEST_IDS.list}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? CATALOG_TEST_IDS.list}
     >
       {title && (
         <div className={styles.categoryHeader} data-layout-type={layoutType}>

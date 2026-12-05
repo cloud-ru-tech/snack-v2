@@ -1,6 +1,7 @@
 import { WithSupportProps } from '@ds/utils';
 import { JSXElementConstructor, PropsWithChildren } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import styled from './styles.module.scss';
 
 export type ContainerProps = PropsWithChildren<
@@ -24,7 +25,7 @@ export type IconComponentProps = {
 export const getPlatformIconComponent = (Icon: JSXElementConstructor<{ size: number }>) =>
   function IconComponent(props: IconComponentProps) {
     return (
-      <Container {...props}>
+      <Container data-test-id={TEST_IDS.container} {...props}>
         <Icon size={24} />
       </Container>
     );

@@ -28,7 +28,7 @@ import { ButtonFilledAi } from '@ds/site-button';
 |------|------|---------|-------------|
 | `appearance` | `"gradient"` \| `"neutral"` | `gradient` | Градиентная заливка или нейтральная с градиентной иконкой. По умолчанию gradient. |
 | `className` | `string` | — | CSS-класс корневого элемента. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | `button-filled-ai` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Запрещает взаимодействие с кнопкой или ссылкой. |
 | `fullWidth` | `boolean` | `false` | Растягивает кнопку на ширину родителя. |
 | `href` | `string` | — | Ссылка на помощника. Без ссылки используется button. |

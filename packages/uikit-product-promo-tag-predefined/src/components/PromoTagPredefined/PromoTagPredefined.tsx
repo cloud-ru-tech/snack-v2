@@ -115,6 +115,7 @@ export function PromoTagPredefined(props: PromoTagPredefinedProps) {
 
   return (
     <Tooltip
+      data-test-id={TEST_IDS.promoTagPredefinedTooltip}
       placement={tooltip?.placement}
       open={tooltip?.open}
       onOpenChange={tooltip?.onOpenChange}

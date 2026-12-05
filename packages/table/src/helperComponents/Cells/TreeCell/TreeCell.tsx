@@ -64,7 +64,7 @@ type TreeColDefProps<TData> = TreeColumnDefinitionProps<TData> & {
 
 function renderTreeHeaderLabel(headerContent: ReactNode) {
   if (typeof headerContent === 'string') {
-    return <TruncateString text={headerContent} />;
+    return <TruncateString data-test-id={TEST_IDS.treeCellHeaderContentTruncateString} text={headerContent} />;
   }
 
   return headerContent;
@@ -347,7 +347,11 @@ export function getTreeColumnDef<TData>({
               {!isExpandable && icon}
             </div>
             <div role='presentation' className={styles.userContent}>
-              {renderCell ? renderCell(ctx) : <TruncateString text={String(value ?? '')} />}
+              {renderCell ? (
+                renderCell(ctx)
+              ) : (
+                <TruncateString data-test-id={TEST_IDS.treeCellTruncateString} text={String(value ?? '')} />
+              )}
             </div>
           </div>
         </div>

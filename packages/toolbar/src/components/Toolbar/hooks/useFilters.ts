@@ -5,6 +5,7 @@ import cn from 'classnames';
 import { useMemo } from 'react';
 
 import { FilterButtonProps } from '../../../helperComponents';
+import { TEST_IDS } from '../../../testIds';
 import styles from '../styles.module.scss';
 import { FilterRow } from '../types';
 
@@ -68,7 +69,14 @@ export function useFilters<TState extends FiltersState>({
   );
 
   return {
-    filterButton: filterRow ? { open: filtersOpen, onOpenChange: setFiltersOpen, numberOfFilters } : undefined,
+    filterButton: filterRow
+      ? {
+          'data-test-id': TEST_IDS.useFiltersFilterButton,
+          open: filtersOpen,
+          onOpenChange: setFiltersOpen,
+          numberOfFilters,
+        }
+      : undefined,
     filterRow:
       filtersOpen && filterRow
         ? {

@@ -76,6 +76,7 @@ export function SearchActionList({
 
   return (
     <ActionListPanel
+      data-test-id={TEST_IDS.actionList}
       items={listItems}
       padding
       emptyLabel={t('nothingFound')}

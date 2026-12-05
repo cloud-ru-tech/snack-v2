@@ -1,3 +1,5 @@
+import { extractSupportProps } from '@ds/utils';
+
 import { Separator } from '../../../helperComponents';
 import { useGroupItemSelection, useRenderItems } from '../hooks';
 import { CommonFlattenProps, FlattenGroupSelectListItem } from '../types';
@@ -15,6 +17,7 @@ export function GroupSelectItem({
   itemRef,
   allChildIds,
   selectButtonLabel,
+  ...rest
 }: GroupSelectItemProps) {
   const { indeterminate, checked, handleOnSelect } = useGroupItemSelection({
     items,
@@ -28,6 +31,7 @@ export function GroupSelectItem({
   return (
     <>
       <Separator
+        {...extractSupportProps(rest)}
         label={label}
         beforeContent={beforeContent}
         truncate={truncate}

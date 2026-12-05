@@ -2,6 +2,8 @@ import { Button, ButtonProps } from '@ds/button';
 import { Tooltip } from '@ds/tooltip';
 import { ReactElement } from 'react';
 
+import { TEST_IDS } from '../../constants';
+
 type ToolbarButtonProps = {
   label: string;
   icon: ReactElement;
@@ -36,7 +38,7 @@ export function ToolbarButton({
 
   if (showTooltip) {
     return (
-      <Tooltip tip={label} hoverDelayOpen={TOOLTIP_OPEN_DELAY}>
+      <Tooltip data-test-id={TEST_IDS.toolbarButtonTooltip} tip={label} hoverDelayOpen={TOOLTIP_OPEN_DELAY}>
         {button}
       </Tooltip>
     );

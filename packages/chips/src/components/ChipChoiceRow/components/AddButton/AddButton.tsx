@@ -47,7 +47,14 @@ export function AddButton({ open, onOpenChange, items, size }: AddButtonProps) {
   }
 
   return (
-    <Droplist open={open} onOpenChange={onOpenChange} items={items} size={size} trigger='clickAndFocusVisible'>
+    <Droplist
+      data-test-id={CHIP_CHOICE_ROW_TEST_IDS.addButtonDroplist}
+      open={open}
+      onOpenChange={onOpenChange}
+      items={items}
+      size={size}
+      trigger='clickAndFocusVisible'
+    >
       {button}
     </Droplist>
   );

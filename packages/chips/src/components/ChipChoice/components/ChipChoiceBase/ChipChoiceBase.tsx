@@ -115,7 +115,11 @@ export const ChipChoiceBase = forwardRef<HTMLDivElement, ChipChoiceBaseProps>(
     const content = (valueToRender ?? value ?? '') as ReactNode;
     const valueNode =
       typeof content === 'string' || typeof content === 'number' || typeof content === 'boolean' ? (
-        <TruncateString text={String(content)} variant={truncateVariant} />
+        <TruncateString
+          data-test-id={CHIP_CHOICE_TEST_IDS.truncatedLabel}
+          text={String(content)}
+          variant={truncateVariant}
+        />
       ) : (
         content
       );
@@ -153,7 +157,7 @@ export const ChipChoiceBase = forwardRef<HTMLDivElement, ChipChoiceBaseProps>(
 
           {loading ? (
             <span className={styles.spinner} data-test-id={CHIP_CHOICE_TEST_IDS.spinner}>
-              <Sun size={spinnerSize} />
+              <Sun data-test-id={CHIP_CHOICE_TEST_IDS.loader} size={spinnerSize} />
             </span>
           ) : (
             <span className={styles.value} data-test-id={CHIP_CHOICE_TEST_IDS.value}>

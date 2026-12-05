@@ -1,9 +1,9 @@
 import { ChevronLeftSVG } from '@ds/icons/interface/system';
-import { ITEM_TYPE, ItemProps } from '@ds/list';
+import { getBaseItemTestId, ITEM_TYPE, ItemProps } from '@ds/list';
 import { Tooltip } from '@ds/tooltip';
 import { MouseEvent, ReactNode, useMemo } from 'react';
 
-import { SIDEBAR_HEADER_TYPE, SIDEBAR_ITEM_TYPE } from '../../../constants';
+import { SIDEBAR_HEADER_TYPE, SIDEBAR_ITEM_TYPE, TEST_IDS } from '../../../constants';
 import { pageLayoutLocale } from '../../../locale';
 import { useSearchContext } from '../contexts';
 import { SidebarSearch } from '../helperComponents/SidebarSearch';
@@ -27,6 +27,7 @@ export function useTopPinnedContent(
         return {
           pinTop: [
             {
+              'data-test-id': TEST_IDS.useItemsCreatorPinTop,
               // Кнопка поиска живёт в `content` рядом с заголовком/полем, а не в `afterContent`:
               // отдельный слот `afterContent` центрируется по-своему и ломает вертикальное
               // выравнивание кнопки с полем.
@@ -53,7 +54,11 @@ export function useTopPinnedContent(
         return {
           pinTop: [
             {
-              content: { label: `${t('PageSidebar.backTo')} ${header.label}` },
+              'data-test-id': TEST_IDS.useItemsCreatorPinTop,
+              content: {
+                'data-test-id': TEST_IDS.useItemsCreatorContent,
+                label: `${t('PageSidebar.backTo')} ${header.label}`,
+              },
               beforeContent: <ChevronLeftSVG />,
               onClick: header.href ? undefined : header.onClick,
               itemWrapRender: header.href
@@ -110,8 +115,9 @@ export function useItemsContent(items: SidebarItem[], onSelect?: (id: string | n
           }
 
           const newItem = {
+            'data-test-id': getBaseItemTestId(id),
             id,
-            content: { label: label },
+            content: { 'data-test-id': TEST_IDS.sidebarItemLabel(id), label: label },
             itemWrapRender: (item: ReactNode) => {
               if (!disabledReason) {
                 return href ? (
@@ -125,6 +131,7 @@ export function useItemsContent(items: SidebarItem[], onSelect?: (id: string | n
 
               return (
                 <Tooltip
+                  data-test-id={TEST_IDS.sidebarDisabledTooltip(id)}
                   hoverDelayOpen={500}
                   open={disabledReason ? undefined : false}
                   tip={disabledReason}

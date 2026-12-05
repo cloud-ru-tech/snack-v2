@@ -85,8 +85,8 @@ export function SectionBasic({
       background={background}
       containerBackground={containerBackground}
       className={className}
-      data-test-id={TEST_IDS.root}
       {...rest}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.root}
     >
       {hasTitle && (
         <SectionTitle

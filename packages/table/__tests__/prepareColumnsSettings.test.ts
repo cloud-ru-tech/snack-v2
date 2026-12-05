@@ -104,8 +104,9 @@ describe('prepareColumnsSettings', () => {
     const [option] = asGroup(section.items?.[0]).items;
 
     expect(option).toEqual({
+      'data-test-id': 'list__base-item_pinned-a',
       id: 'pinned-a',
-      content: { label: 'Pinned A' },
+      content: { 'data-test-id': 'column-settings-label-pinned-a', label: 'Pinned A' },
       switch: true,
       showSwitchIcon: true,
       disabled: false,

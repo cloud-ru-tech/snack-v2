@@ -70,6 +70,7 @@ export function LinkModal({ open, initial, onClose, onSubmit }: LinkModalProps) 
       }
       footer={
         <ButtonGroup
+          data-test-id={TEST_IDS.linkModalButtonGroup}
           size='m'
           primaryAction={{
             label: t('add'),

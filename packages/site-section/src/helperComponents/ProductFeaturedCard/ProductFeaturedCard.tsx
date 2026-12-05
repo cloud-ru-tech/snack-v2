@@ -40,8 +40,8 @@ export function ProductFeaturedCard({
         radius='l'
         interactive={false}
         className={cn(styles.card, className)}
-        data-test-id={PRODUCTS_TEST_IDS.featured}
         {...extractSupportProps(rest)}
+        data-test-id={rest['data-test-id'] ?? PRODUCTS_TEST_IDS.featured}
       >
         <div className={styles.body} data-layout-type={layoutType}>
           <div className={styles.header} data-layout-type={layoutType}>

@@ -4,6 +4,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import styles from './styles.module.scss';
 
 export type FooterCallToActionProps = WithSupportProps<{
@@ -20,7 +21,13 @@ export function FooterCallToAction({ label, icon, className, ...rest }: FooterCa
 
   return (
     <div className={cn(styles.callToAction, className)} data-size={radius} {...extractSupportProps(rest)}>
-      <Typography as='span' variant={VARIANT.label} size='l' className={styles.label}>
+      <Typography
+        data-test-id={TEST_IDS.callToActionTypography}
+        as='span'
+        variant={VARIANT.label}
+        size='l'
+        className={styles.label}
+      >
         {label}
       </Typography>
       {icon && <span className={styles.icon}>{icon}</span>}

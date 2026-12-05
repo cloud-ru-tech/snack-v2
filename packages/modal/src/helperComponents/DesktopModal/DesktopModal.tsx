@@ -94,9 +94,9 @@ export function DesktopModal({
     >
       {media}
 
-      <ModalCustom.Header {...headerProps} />
+      <ModalCustom.Header data-test-id={TEST_IDS.header} {...headerProps} />
 
-      <ModalCustom.Body content={bodyContent} />
+      <ModalCustom.Body data-test-id={TEST_IDS.body} content={bodyContent} />
 
       {/* Без футера нижнюю safe-area рисовать некому — слот её и несёт. */}
       {!hasFooter && <div className={slotStyles.safeAreaBottom} />}

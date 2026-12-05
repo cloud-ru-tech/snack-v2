@@ -130,17 +130,7 @@ export const TreeNode = forwardRef<HTMLDivElement, TreeNodeComponentProps>(
     }, [showIcons, isExpandable, isExpanded, iconProp, expandedIconProp, collapsedIconProp]);
 
     const handleClick: TreeNodeProps['onClick'] = e => {
-      onNodeClick(
-        {
-          id,
-          title,
-          disabled,
-          nested,
-          onClick,
-          href,
-        },
-        e,
-      );
+      onNodeClick({ 'data-test-id': rest['data-test-id'], id, title, disabled, nested, onClick, href }, e);
     };
 
     const handleAnchorClick = (e: MouseEvent<Element>) => {
@@ -298,7 +288,11 @@ export const TreeNode = forwardRef<HTMLDivElement, TreeNodeComponentProps>(
                     aria-hidden
                     data-state='emptyNeutralOnBackground'
                   />
-                  {loading ? <Spinner size={SPINNER_SIZE_BY_TREE_SIZE[size]} /> : <ChevronRightSVG />}
+                  {loading ? (
+                    <Spinner data-test-id={TEST_IDS.treeNodeSpinner} size={SPINNER_SIZE_BY_TREE_SIZE[size]} />
+                  ) : (
+                    <ChevronRightSVG />
+                  )}
                 </button>
                 <TreeLine visible={isExpanded && showLines} />
               </>
@@ -367,13 +361,20 @@ export const TreeNode = forwardRef<HTMLDivElement, TreeNodeComponentProps>(
               </div>
             )}
 
-            <Typography variant='body' size={size} as='div' className={styles.treeNodeTitle}>
+            <Typography
+              data-test-id={TEST_IDS.treeNodeTreeNodeTitleTypography}
+              variant='body'
+              size={size}
+              as='div'
+              className={styles.treeNodeTitle}
+            >
               <div className={styles.treeNodeTextContent}>
                 <TreeNodeHref href={href} onClick={handleAnchorClick} ref={anchorRef}>
                   {typeof title === 'string' && (
                     <TruncateString text={title} maxLines={titleMaxLines} data-test-id={TEST_IDS.title} />
                   )}
-                  {typeof title !== 'string' && title({ id, disabled, nested } as TreeNodeProps)}
+                  {typeof title !== 'string' &&
+                    title({ 'data-test-id': rest['data-test-id'], id, disabled, nested } as TreeNodeProps)}
                 </TreeNodeHref>
               </div>
             </Typography>
@@ -382,12 +383,7 @@ export const TreeNode = forwardRef<HTMLDivElement, TreeNodeComponentProps>(
           {getNodeActions && (
             <TreeNodeActions
               getNodeActions={getNodeActions}
-              node={{
-                id,
-                title,
-                disabled,
-                nested,
-              }}
+              node={{ 'data-test-id': rest['data-test-id'], id, title, disabled, nested }}
               focusNode={handleFocus}
               onBlurActions={handleBlurActions}
               isDroplistTriggerFocused={isDroplistTriggerFocused}

@@ -77,7 +77,7 @@ export function TruncateMultiline() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `hideTooltip` | `boolean` | — | Скрывать ли тултип с полным текстом |
 | `maxLines` | `number` | — | Максимальное кол-во строк, до которого может сворачиваться текст. |
 | `placement` | `"bottom"` \| `"bottom-end"` \| `"bottom-start"` \| `"left"` \| `"left-end"` \| `"left-start"` \| `"right"` \| `"right-end"` \| `"right-start"` \| `"top"` \| `"top-end"` \| `"top-start"` | — | Положение тултипа относительно обрезанного текста. |

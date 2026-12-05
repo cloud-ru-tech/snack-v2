@@ -165,7 +165,7 @@ export function Queue() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `layoutPresets` | `AiFieldBannerLayoutDefaults` \| `LayoutPresets` | — | Override mobile-дефолтов адаптива баннера для этого инстанса (deep-merge поверх `AI_FIELD_BANNER_LAYOUT_PRESETS`). |
 | `onActionClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Обработчик клика по кнопке действия. Не используется при `variant='queue'`. |
 | `queue` | `AiQueueProps` | — | Пропсы `AiQueue`. Только при `variant='queue'`. |

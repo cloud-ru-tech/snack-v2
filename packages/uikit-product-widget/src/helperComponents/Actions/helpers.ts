@@ -1,6 +1,7 @@
+import { extractSupportProps } from '@ds/utils';
 import { MouseEvent } from 'react';
 
-import { BUTTON_TYPE } from '../../constants';
+import { BUTTON_TYPE, TEST_IDS } from '../../constants';
 import { WidgetAction, WidgetActionListEntry } from '../../types';
 
 export function isVisibleAction(action: WidgetAction) {
@@ -13,6 +14,7 @@ export function hasVisibleActions(actions: WidgetAction[]) {
 
 export function actionToListItem(action: WidgetAction, close?: () => void) {
   const {
+    'data-test-id': testId,
     label = '',
     icon,
     onClick,
@@ -31,7 +33,9 @@ export function actionToListItem(action: WidgetAction, close?: () => void) {
   >;
 
   return {
-    content: { label: label },
+    ...extractSupportProps(action),
+    'data-test-id': testId,
+    content: { label, 'data-test-id': testId && TEST_IDS.actionContent(testId) },
     beforeContent: icon,
     tooltip,
     disabled,
@@ -67,8 +71,10 @@ export function buildKebabItems(items: WidgetAction[], primaryActionIndex: numbe
     if (action.variant === BUTTON_TYPE.Droplist || action.variant === BUTTON_TYPE.Kebab) {
       acc.push({
         type: 'group',
+        ...extractSupportProps(action.button ?? {}),
+        'data-test-id': action.button?.['data-test-id'] ?? TEST_IDS.widgetActionGroup,
         label: action.variant === BUTTON_TYPE.Droplist ? action.button.label : undefined,
-        items: action.list.items.flatMap(item => ('type' in item ? item.items : [item])),
+        items: action.list.items,
         divider: acc.length > 0,
       });
 

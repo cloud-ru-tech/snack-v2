@@ -91,6 +91,7 @@ export function BulkActionsControls({
 
       {hiddenItems.length > 0 && (
         <Droplist
+          data-test-id={TEST_IDS.bulkActionsControlsDroplist}
           label={isSheet ? t('multipleActions') : undefined}
           slotAfterTitle={
             isSheet ? (

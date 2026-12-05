@@ -37,7 +37,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "icon": {
         "type": "JSXElementConstructor<{ size?: number | undefined; className?: string | undefined; }>",

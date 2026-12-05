@@ -3,6 +3,7 @@ import { PopoverPrivate } from '@ds/popover-private';
 import { excludeSupportProps, extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 
+import { TEST_IDS } from '../../constants';
 import styles from '../../styles.module.scss';
 import { DropdownProps } from '../../types';
 import { DropdownBody } from '../DropdownBody';
@@ -39,6 +40,7 @@ export function DesktopDropdown({
 
   return (
     <PopoverPrivate
+      data-test-id={TEST_IDS.desktopDropdownAcrylicPopoverPrivate}
       placement={placement}
       popoverContent={
         <div
@@ -60,11 +62,15 @@ export function DesktopDropdown({
                 {search}
               </div>
             )}
-            {hasTopBar && headerDivider && <Divider className={styles.headerDivider} />}
+            {hasTopBar && headerDivider && (
+              <Divider data-test-id={TEST_IDS.desktopDropdownHeaderDivider} className={styles.headerDivider} />
+            )}
             <DropdownBody state={state} bodyPadding={bodyPadding}>
               {content}
             </DropdownBody>
-            {footer && footerDivider && <Divider className={styles.footerDivider} />}
+            {footer && footerDivider && (
+              <Divider data-test-id={TEST_IDS.desktopDropdownFooterDivider} className={styles.footerDivider} />
+            )}
             {footer && <div className={styles.bottomBar}>{footer}</div>}
           </div>
         </div>

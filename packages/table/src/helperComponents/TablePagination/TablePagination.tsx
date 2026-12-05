@@ -6,7 +6,7 @@ import { Pagination } from '@ds/pagination';
 import { Table } from '@tanstack/react-table';
 import { useCallback, useMemo } from 'react';
 
-import { View } from '../../constants';
+import { TEST_IDS, View } from '../../constants';
 import { tableLocale } from '../../locale';
 import styles from './styles.module.scss';
 
@@ -66,6 +66,7 @@ export function TablePagination<TData>({
       (optionsProp?.length ? Array.from(new Set([...optionsProp, tablePaginationState.pageSize])) : undefined)
         ?.sort((a, b) => a - b)
         .map((value, idx) => ({
+          'data-test-id': TEST_IDS.pageSizeOption(value),
           label: String(optionsRender ? optionsRender(value, idx) : value),
           value: String(value),
         })),
@@ -83,7 +84,7 @@ export function TablePagination<TData>({
       showPagePicker
         ? Array.from({ length: pageCount }, (_, index) => {
             const page = String(index + 1);
-            return { label: page, value: page };
+            return { label: page, 'data-test-id': TEST_IDS.pageOption(page), value: page };
           })
         : [],
     [showPagePicker, pageCount],
@@ -98,6 +99,7 @@ export function TablePagination<TData>({
       {showPagination && useCompactPagination && (
         <nav className={styles.mobilePagination} aria-label={t('pagination')}>
           <Button
+            data-test-id={TEST_IDS.tablePaginationPreviousPageButton}
             size='s'
             view='outline'
             appearance='neutral'
@@ -108,6 +110,7 @@ export function TablePagination<TData>({
           />
           {showPagePicker && (
             <ChipChoice.Single
+              data-test-id={TEST_IDS.tablePagePicker}
               label={t('page')}
               value={String(currentPage)}
               options={pageOptions}
@@ -118,6 +121,7 @@ export function TablePagination<TData>({
             />
           )}
           <Button
+            data-test-id={TEST_IDS.tablePaginationNextPageButton}
             size='s'
             view='outline'
             appearance='neutral'
@@ -131,6 +135,7 @@ export function TablePagination<TData>({
 
       {showPagination && !useCompactPagination && (
         <Pagination
+          data-test-id={TEST_IDS.tablePagination}
           total={pageCount}
           page={currentPage}
           onChange={handlePaginationOnChange}
@@ -141,6 +146,7 @@ export function TablePagination<TData>({
 
       {options && options.length > 0 && (mobile || table.getRowCount() >= Number(options[0].value)) && (
         <ChipChoice.Single
+          data-test-id={TEST_IDS.tablePageSizePicker}
           value={String(tablePaginationState.pageSize)}
           onChange={value => handleRowsVolumeOnChange(String(value))}
           placement='top-end'

@@ -3,7 +3,7 @@ import { UpdateSVG } from '@ds/icons/interface/system';
 import { InfoBlock } from '@ds/info-block';
 import { Spinner } from '@ds/loader';
 
-import { STATE } from '../../constants';
+import { STATE, TEST_IDS } from '../../constants';
 import { dropdownLocale } from '../../locale';
 import styles from '../../styles.module.scss';
 import { DropdownProps } from '../../types';
@@ -23,19 +23,22 @@ export function DropdownBody({
     case STATE.Loading:
       return (
         <div className={styles.loaderWrapper}>
-          <Spinner size='m' />
+          <Spinner data-test-id={TEST_IDS.dropdownBodySpinner} size='m' />
         </div>
       );
     case STATE.NotFound:
       return (
         <InfoBlock
+          data-test-id={TEST_IDS.dropdownBodyInfoBlockInfoBlock}
           className={styles.infoBlock}
           content={state.content || t('states.notFound.title')}
           footer={
             state.onActionClick ? (
               <ButtonGroup
+                data-test-id={TEST_IDS.dropdownBodyButtonGroup}
                 size='s'
                 tertiaryAction={{
+                  'data-test-id': TEST_IDS.dropdownBodyTertiaryAction,
                   label: state.actionLabel || t('states.notFound.action'),
                   view: 'simple',
                   appearance: 'neutral',
@@ -52,14 +55,17 @@ export function DropdownBody({
     case STATE.NoData:
       return (
         <InfoBlock
+          data-test-id={TEST_IDS.dropdownBodyInfoBlockInfoBlock}
           className={styles.infoBlock}
           content={state.content || t('states.noData.title')}
           icon={state.icon}
           footer={
             state.onActionClick ? (
               <ButtonGroup
+                data-test-id={TEST_IDS.dropdownBodyButtonGroup}
                 size='s'
                 tertiaryAction={{
+                  'data-test-id': TEST_IDS.dropdownBodyTertiaryAction,
                   label: state.actionLabel || t('states.noData.action'),
                   view: 'simple',
                   appearance: 'neutral',
@@ -76,14 +82,17 @@ export function DropdownBody({
     case STATE.DataError:
       return (
         <InfoBlock
+          data-test-id={TEST_IDS.dropdownBodyInfoBlockInfoBlock}
           className={styles.infoBlock}
           content={state.content || t('states.dataError.title')}
           icon={state.icon}
           footer={
             state.onActionClick ? (
               <ButtonGroup
+                data-test-id={TEST_IDS.dropdownBodyButtonGroup}
                 size='s'
                 tertiaryAction={{
+                  'data-test-id': TEST_IDS.dropdownBodyTertiaryAction,
                   label: state.actionLabel || t('states.dataError.action'),
                   view: 'simple',
                   appearance: 'neutral',

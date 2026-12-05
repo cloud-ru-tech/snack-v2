@@ -28,7 +28,12 @@ export function renderExportToolbarButton({
   }
 
   return (
-    <Tooltip tip={ariaLabel} triggerClassName={tooltipStyles.trigger} placement='bottom'>
+    <Tooltip
+      data-test-id={TEST_IDS.renderExportToolbarButtonAriaLabelTooltip}
+      tip={ariaLabel}
+      triggerClassName={tooltipStyles.trigger}
+      placement='bottom'
+    >
       <Button
         view={BUTTON_VIEW.Function}
         appearance={APPEARANCE.Neutral}

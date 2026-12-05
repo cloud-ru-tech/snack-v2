@@ -34,6 +34,7 @@ export function TagBase({
     >
       <span className={styles.textWrapper}>
         <TruncateString
+          data-test-id={TEST_IDS.tagBaseTruncateString}
           className={styles.label}
           text={label}
           variant={truncateVariant}

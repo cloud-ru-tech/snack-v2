@@ -15,6 +15,7 @@ export const ICON_POSITION = {
 } as const;
 
 export const TEST_IDS = {
+  segmentTruncateString: 'segment-truncate-string',
   root: 'segment-control',
 } as const;
 

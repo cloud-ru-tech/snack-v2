@@ -1,4 +1,5 @@
 import { StarFilledSVG } from '@ds/icons/interface/system';
+import { DataTestIdProps } from '@ds/utils';
 import cn from 'classnames';
 import { KeyboardEventHandler } from 'react';
 
@@ -8,7 +9,7 @@ import { VALUE } from './constants';
 import styles from './styles.module.scss';
 import { Value } from './types';
 
-export type RatingStarProps = {
+export type RatingStarProps = DataTestIdProps & {
   /** Значение */
   value?: Value;
   /** Размер */
@@ -27,8 +28,6 @@ export type RatingStarProps = {
   handleKeyDown?: KeyboardEventHandler<HTMLDivElement>;
   /** Действие при клике части звезды мышью */
   handleClick?(value: Value): void;
-  /** Стабильный идентификатор для e2e */
-  'data-test-id'?: string;
 };
 
 /**

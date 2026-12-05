@@ -6,6 +6,7 @@ import mergeRefs from 'merge-refs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { MODE, NATIVE_INPUT_SUFFIX, SIZE } from '../../constants';
+import { TEST_IDS } from '../../constants/testIds';
 import { ToggleProps } from '../../types';
 import { getIconSize, getVisualStateAttributes } from '../../utils';
 import styles from './styles.module.scss';
@@ -29,7 +30,7 @@ function Icon({
   loading,
 }: Required<Pick<CheckboxProps, 'checked' | 'indeterminate' | 'loading' | 'size'>>) {
   if (loading) {
-    return <Spinner size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />;
+    return <Spinner data-test-id={TEST_IDS.checkboxSpinner} size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />;
   }
 
   const iconSize = getIconSize(size);

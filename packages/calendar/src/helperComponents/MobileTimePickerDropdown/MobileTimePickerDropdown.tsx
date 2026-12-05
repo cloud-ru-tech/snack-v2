@@ -105,15 +105,26 @@ export function MobileTimePickerDropdown({
         onBackButtonClick={handleClose}
         title={t('time')}
         closeOnPopstate={closeOnPopstate}
-        approveButton={{ label: t('apply'), disabled: !isTimeFilled(), onClick: handleApply }}
+        approveButton={{
+          'data-test-id': TEST_IDS.timePickerMobileApply,
+          label: t('apply'),
+          disabled: !isTimeFilled(),
+          onClick: handleApply,
+        }}
         additionalButton={
           footerMode === TIME_PICKER_FOOTER_MODE.CurrentTimeAndApply
-            ? { label: t('current'), view: 'function', onClick: handleCurrent }
+            ? {
+                'data-test-id': TEST_IDS.timePickerMobileCurrent,
+                label: t('current'),
+                view: 'function',
+                onClick: handleCurrent,
+              }
             : undefined
         }
         footerTestIds={{ approve: TEST_IDS.timePickerMobileApply, additional: TEST_IDS.timePickerMobileCurrent }}
         content={
           <TimePickerDrum
+            data-test-id={TEST_IDS.timePickerDrum}
             ref={drumRef}
             size={size}
             showSeconds={showSeconds}

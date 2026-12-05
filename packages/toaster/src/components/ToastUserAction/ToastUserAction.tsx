@@ -31,7 +31,7 @@ export function ToastUserAction({
   } else if (loading) {
     leadingSlot = (
       <span className={styles.loader} data-test-id={TEST_IDS.userActionLoader}>
-        <Sun size='s' />
+        <Sun data-test-id={TEST_IDS.toastUserActionSun} size='s' />
       </span>
     );
   } else if (icon) {

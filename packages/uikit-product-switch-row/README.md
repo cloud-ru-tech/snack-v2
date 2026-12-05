@@ -153,7 +153,7 @@ export function Loading() {
 |------|------|---------|-------------|
 | `checked` | `boolean` | — | Состояние переключателя (controlled) |
 | `className` | `string` | — | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultChecked` | `boolean` | — | Начальное состояние переключателя (uncontrolled) |
 | `description` | `string` | — | Дополнительное описание под заголовком |
 | `disableTitleTruncate` | `boolean` | `false` | Отключить truncation заголовка |

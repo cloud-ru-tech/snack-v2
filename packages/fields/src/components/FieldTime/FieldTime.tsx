@@ -370,6 +370,7 @@ export const FieldTime = forwardRef<HTMLInputElement, FieldTimeProps>(function F
 
   return (
     <FieldDecorator
+      data-test-id={TEST_IDS.fieldTimeFieldDecorator}
       className={className}
       label={label}
       labelTooltip={labelTooltip}

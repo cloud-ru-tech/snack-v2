@@ -83,6 +83,7 @@ export function TruncateStringMiddle({
     <span className={cn(styles.wrapper, className)} {...extractSupportProps(rest)}>
       {showTooltip && !hideTooltip ? (
         <Tooltip
+          data-test-id={TEST_IDS.truncateStringMiddleTooltip}
           tip={text}
           placement={placement}
           hoverDelayOpen={500}

@@ -49,7 +49,7 @@ export function AiHistoryLineCheckpoint<T extends ElementType = 'div'>({
         </span>
         <TruncateString className={styles.title} text={title} data-test-id={TEST_IDS.checkpointTitle} />
       </div>
-      <AiCodeDiff added={added} removed={removed} />
+      <AiCodeDiff data-test-id={TEST_IDS.aiHistoryLineCheckpointAiCodeDiff} added={added} removed={removed} />
     </Component>
   );
 }

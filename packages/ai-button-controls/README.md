@@ -116,7 +116,7 @@ export function CustomLabel() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-button-controls` |  |
+| `data-test-id` | `string` | `ai-button-controls` | Идентификатор для поиска элемента в автотестах. |
 | `direction` | `"down"` \| `"left"` \| `"right"` | — | Направление стрелки (ось Way в Figma). |
 | `disabled` | `boolean` | `false` | Блокирует нажатие. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Нажатие на стрелку. Содержимое двигает потребитель. |

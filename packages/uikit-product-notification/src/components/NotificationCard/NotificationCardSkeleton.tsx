@@ -11,29 +11,55 @@ export type NotificationCardSkeletonProps = WithSupportProps<{
 }>;
 
 /** Скелетон карточки уведомления для состояния загрузки */
-export function NotificationCardSkeleton({ className, ...rest }: NotificationCardSkeletonProps = {}) {
+export function NotificationCardSkeleton(
+  { className, ...rest }: NotificationCardSkeletonProps = { 'data-test-id': TEST_IDS.card.skeleton },
+) {
   return (
     <div
       className={cn(styles.notificationCard, className)}
-      data-test-id={TEST_IDS.card.skeleton}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.card.skeleton}
     >
-      <SkeletonText width={140} variant='body' size='s' lines={1} />
+      <SkeletonText data-test-id={TEST_IDS.notificationDateSkeleton} width={140} variant='body' size='s' lines={1} />
 
       <div className={styles.notificationCardTitle}>
         <div className={styles.notificationCardTitleIcon}>
-          <SkeletonText width={16} variant='label' size='l' lines={1} />
+          <SkeletonText
+            data-test-id={TEST_IDS.notificationIconSkeleton}
+            width={16}
+            variant='label'
+            size='l'
+            lines={1}
+          />
         </div>
-        <SkeletonText width={140} variant='label' size='l' lines={1} />
+        <SkeletonText
+          data-test-id={TEST_IDS.notificationTitleSkeleton}
+          width={140}
+          variant='label'
+          size='l'
+          lines={1}
+        />
       </div>
 
       <div className={styles.notificationCardContent}>
-        <SkeletonText lines={3} variant='body' size='s' />
+        <SkeletonText data-test-id={TEST_IDS.notificationBodySkeleton} lines={3} variant='body' size='s' />
       </div>
 
       <div className={styles.notificationCardFooter}>
-        <SkeletonText width={140} variant='body' size='s' lines={1} />
-        <SkeletonText width={140} variant='body' size='s' lines={1} />
+        <SkeletonText
+          data-test-id={TEST_IDS.notificationActionSkeleton}
+          width={140}
+          variant='body'
+          size='s'
+          lines={1}
+        />
+        <SkeletonText
+          data-test-id={TEST_IDS.notificationStatusSkeleton}
+          width={140}
+          variant='body'
+          size='s'
+          lines={1}
+        />
       </div>
     </div>
   );

@@ -173,7 +173,7 @@ export function WithClose() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корня. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `docsUrl` | `string` | `https://cloud.ru/docs/ai_assistant_cloudia/ug/index` | Ссылка «Документация» в тултипе кнопки Giga. |
 | `innerRef` | `Ref<HTMLDivElement>` | — | Ссылка на корневой элемент. |
 | `items` | `AiSuggestionPanelItem` | — | Вопросы полосы. Те, что не помещаются по ширине, компонент переносит в сегмент «+N» <br/> со списком. |

@@ -68,6 +68,6 @@ export function CustomExportAction() {
 |------|------|---------|-------------|
 | `actions` | `Action` \| `ButtonDropdownDroplistConfig` \| `ButtonDroplistProps` \| `ButtonKebabProps` \| `CustomAction` \| `QuotaWidgetPropsBase` | `[]` | Действия в порядке приоритета. При нехватке ширины скрываются в меню, начиная с конца. |
 | `children` | `ReactNode` | — | Содержимое под шапкой. |
-| `data-test-id` | `string` | — | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `maxVisibleActionsItems` | `number` | `1` | Только mobile: максимальное число действий в строке. |
 | `title` | `string` | — | Заголовок секции. Переносится на несколько строк без обрезания. |

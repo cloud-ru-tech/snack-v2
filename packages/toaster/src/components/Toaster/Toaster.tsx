@@ -289,7 +289,12 @@ export function ToasterContainer(rawProps: ToasterProps) {
           из @ds/scroll даёт прокрутить хвост, оставаясь в paddingVertical
           контейнера. Flex-раскладка живёт на `.stackInner` (DOM-порядок
           [Main, Buttons, Upload] переворачивается в column-reverse для top-*). */}
-      <Scroll className={styles.scrollHost} barHideStrategy='scroll' size='s'>
+      <Scroll
+        data-test-id={TEST_IDS.toasterScrollHostScroll}
+        className={styles.scrollHost}
+        barHideStrategy='scroll'
+        size='s'
+      >
         <div className={cn(styles.stackInner, styles[POSITION_CLASS_NAME[position]])}>
           {mainBlockToasts.length > 0 && (
             <div

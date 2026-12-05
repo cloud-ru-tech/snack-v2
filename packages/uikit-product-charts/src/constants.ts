@@ -48,6 +48,10 @@ export const X_AXIS_POSITION = {
 } as const;
 
 export const TEST_IDS = {
+  heatMapChartDivider: 'heat-map-chart-divider',
+  pieChartScroll: 'pie-chart-scroll',
+  legendTypography: 'legend-typography',
+  legendDivider: 'legend-divider',
   bagelChart: {
     title: 'bagel-chart__title',
     value: 'bagel-chart__value',

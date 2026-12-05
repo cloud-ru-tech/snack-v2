@@ -72,6 +72,7 @@ export function AiToolDetails({
       data-test-id={dataTestId}
     >
       <AiToolDetailsLabel
+        data-test-id={TEST_IDS.detailsLabel}
         className={styles.header}
         label={label}
         state={state}
@@ -83,7 +84,12 @@ export function AiToolDetails({
         onToggleSecret={onToggleSecret}
       />
       <AiToolContentContext.Provider value={{ mono: true, error: state === AI_TOOL_DETAILS_STATE.Error }}>
-        <Scroll className={cn(scroll && styles.scroll)} size='s' overflow={{ x: 'hidden' }}>
+        <Scroll
+          data-test-id={TEST_IDS.aiToolDetailsScroll}
+          className={cn(scroll && styles.scroll)}
+          size='s'
+          overflow={{ x: 'hidden' }}
+        >
           <div className={styles.content}>{children}</div>
         </Scroll>
       </AiToolContentContext.Provider>

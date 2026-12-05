@@ -25,7 +25,11 @@ function ControlBlockComponent({ actions, actionsChildren, segmentControl, wide,
 
   const content =
     state === 'loading' ? (
-      <Skeleton loading className={styles.skeletonControl} />
+      <Skeleton
+        data-test-id={TEST_IDS.controlBlockSkeletonControlSkeleton}
+        loading
+        className={styles.skeletonControl}
+      />
     ) : (
       segmentControl && <SegmentControl {...segmentControl} />
     );

@@ -6,6 +6,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 
 type EmptyBlockAdaptiveFieldProps = {
@@ -74,6 +75,7 @@ export function EmptyBlock({
     >
       <div className={styles.inner}>
         <InfoBlock
+          data-test-id={TEST_IDS.emptyBlockInfoBlockInfoBlock}
           className={styles.infoBlock}
           title={title}
           content={content}

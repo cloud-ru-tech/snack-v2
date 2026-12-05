@@ -58,25 +58,42 @@ export const LoadStatus = forwardRef<HTMLDivElement, LoadStatusProps>(function L
     <div
       className={cn(styles.loadStatus, className)}
       ref={ref}
-      data-test-id={TEST_IDS.root}
       {...extractSupportProps(props)}
+      data-test-id={props['data-test-id'] ?? TEST_IDS.root}
     >
       {isShowHeader && (
         <div className={styles.header} data-test-id={TEST_IDS.header}>
-          <Typography className={styles.labelRow} variant={VARIANT.body} size={SIZE.s} weight={WEIGHT.regular}>
+          <Typography
+            data-test-id={TEST_IDS.loadStatusLabelRowTypography}
+            className={styles.labelRow}
+            variant={VARIANT.body}
+            size={SIZE.s}
+            weight={WEIGHT.regular}
+          >
             {label}
 
             {value && <span className={styles.labelValue}>{value}</span>}
           </Typography>
 
           {symbol && (
-            <Typography className={styles.valueSymbol} variant={VARIANT.body} size={SIZE.s} weight={WEIGHT.regular}>
+            <Typography
+              data-test-id={TEST_IDS.loadStatusValueSymbolTypography}
+              className={styles.valueSymbol}
+              variant={VARIANT.body}
+              size={SIZE.s}
+              weight={WEIGHT.regular}
+            >
               {progressSymbolValue}
             </Typography>
           )}
         </div>
       )}
-      <ProgressBar progress={progress} size={size} appearance={progressAppearance} />
+      <ProgressBar
+        data-test-id={TEST_IDS.loadStatusProgressBar}
+        progress={progress}
+        size={size}
+        appearance={progressAppearance}
+      />
 
       {hint && (
         <div className={styles.hintWrapper} data-test-id={TEST_IDS.hint}>
@@ -84,7 +101,13 @@ export const LoadStatus = forwardRef<HTMLDivElement, LoadStatusProps>(function L
             <NotifierCriticalFilledSVG className={styles.errorIcon} size={16} data-test-id={TEST_IDS.errorIcon} />
           )}
 
-          <Typography className={styles.hint} variant={VARIANT.body} size={SIZE.s} weight={WEIGHT.regular}>
+          <Typography
+            data-test-id={TEST_IDS.loadStatusHintTypography}
+            className={styles.hint}
+            variant={VARIANT.body}
+            size={SIZE.s}
+            weight={WEIGHT.regular}
+          >
             {hint}
           </Typography>
         </div>

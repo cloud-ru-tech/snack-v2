@@ -1,5 +1,6 @@
 import { TruncateString } from '@ds/truncate-string';
 
+import { TEST_IDS } from '../../constants';
 import { quotaLocale } from '../../locale';
 import styles from './styles.module.scss';
 
@@ -11,7 +12,11 @@ export function QuotaMobileHeader({ projectName }: { projectName: string }) {
     <div className={styles.mobileHeader}>
       <h2 className={styles.mobileTitle}>{t('quotas')}</h2>
       <div className={styles.mobileSubtitle}>
-        <TruncateString maxLines={1} text={projectName} />
+        <TruncateString
+          data-test-id={TEST_IDS.quotaMobileHeaderProjectNameTruncateString}
+          maxLines={1}
+          text={projectName}
+        />
       </div>
     </div>
   );

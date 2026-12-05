@@ -1,6 +1,6 @@
-import { SimpleItem } from '@ds/list';
+import { getBaseItemTestId, SimpleItem } from '@ds/list';
 
-import { DefaultColumns } from '../../../../../constants';
+import { DefaultColumns, TEST_IDS } from '../../../../../constants';
 import { ColumnDefinition } from '../../../../../types';
 import { getColumnIdentifier, sortColumnDefinitions } from '../../../utils';
 import { isFilterableColumn } from './isFilterableColumn';
@@ -47,11 +47,11 @@ export function createColumnsSettingsOption<TData extends object>(
   columnDefinition: ColumnDefinition<TData>,
 ): SimpleItem {
   const configurable = isFilterableColumn(columnDefinition);
+  const id = getColumnIdentifier(columnDefinition);
   const option: SimpleItem = {
-    id: getColumnIdentifier(columnDefinition),
-    content: {
-      label: getColumnsSettingsOptionLabel(columnDefinition),
-    },
+    'data-test-id': getBaseItemTestId(id),
+    id,
+    content: { 'data-test-id': TEST_IDS.columnOptionLabel(id), label: getColumnsSettingsOptionLabel(columnDefinition) },
     switch: true,
     showSwitchIcon: true,
     disabled: !configurable,

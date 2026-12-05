@@ -1,6 +1,7 @@
-import { List, ListProps } from '@ds/list';
+import { getBaseItemTestId, List, ListProps } from '@ds/list';
 import { useMemo } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { useCalendarContext } from '../../hooks';
 import { PresetItem, Range } from '../../types';
 
@@ -19,10 +20,9 @@ export function PeriodPresetsList({ items, onChange, className }: PresetsListPro
   const listItems: ListProps['items'] = useMemo(
     () =>
       items.map(item => ({
+        'data-test-id': getBaseItemTestId(item.id),
         id: item.id,
-        content: {
-          label: item.label,
-        },
+        content: { 'data-test-id': TEST_IDS.periodPresetsListOptionContent(item.id), label: item.label },
         onClick() {
           onChange(item.range);
         },
@@ -33,6 +33,7 @@ export function PeriodPresetsList({ items, onChange, className }: PresetsListPro
 
   return (
     <List
+      data-test-id={TEST_IDS.periodPresetsList}
       className={className}
       size={size}
       items={listItems}

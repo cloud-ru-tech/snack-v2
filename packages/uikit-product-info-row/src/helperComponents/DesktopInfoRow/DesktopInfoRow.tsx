@@ -3,6 +3,7 @@ import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ComponentPropsWithoutRef } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import sharedStyles from '../shared/styles.module.scss';
 import styles from './styles.module.scss';
 import { DesktopInfoRowProps } from './types';
@@ -56,7 +57,11 @@ export function DesktopInfoRow({
       data-max-width={maxWidth || undefined}
     >
       {topDivider && (
-        <Divider className={cn(sharedStyles.divider, sharedStyles.dividerTop)} variant={DIVIDER_VARIANT.Regular} />
+        <Divider
+          data-test-id={TEST_IDS.desktopInfoRowDivider}
+          className={cn(sharedStyles.divider, sharedStyles.dividerTop)}
+          variant={DIVIDER_VARIANT.Regular}
+        />
       )}
 
       <div className={cn(styles.infoRow, rowClassName)} data-row-actions={hasRowActions || undefined}>
@@ -105,7 +110,11 @@ export function DesktopInfoRow({
       </div>
 
       {bottomDivider && (
-        <Divider className={cn(sharedStyles.divider, sharedStyles.dividerBottom)} variant={DIVIDER_VARIANT.Regular} />
+        <Divider
+          data-test-id={TEST_IDS.desktopInfoRowDivider}
+          className={cn(sharedStyles.divider, sharedStyles.dividerBottom)}
+          variant={DIVIDER_VARIANT.Regular}
+        />
       )}
     </div>
   );

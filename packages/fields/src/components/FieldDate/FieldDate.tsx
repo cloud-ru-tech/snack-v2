@@ -614,6 +614,7 @@ export const FieldDate = forwardRef<HTMLInputElement, FieldDateProps>(function F
 
   return (
     <FieldDecorator
+      data-test-id={TEST_IDS.fieldDateFieldDecorator}
       className={className}
       label={label}
       labelTooltip={labelTooltip}

@@ -27,8 +27,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool"
+        "required": true,
+        "defaultValue": "ai-tool",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultOpen": {
         "type": "boolean",
@@ -149,8 +150,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-array"
+        "required": true,
+        "defaultValue": "ai-tool-array",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "error": {
         "type": "boolean",
@@ -214,8 +216,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-badge"
+        "required": true,
+        "defaultValue": "ai-tool-badge",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "any",
@@ -268,8 +271,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-details"
+        "required": true,
+        "defaultValue": "ai-tool-details",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "height": {
         "type": "enum",
@@ -372,8 +376,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-details-label"
+        "required": true,
+        "defaultValue": "ai-tool-details-label",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "label": {
         "type": "ReactNode",
@@ -444,8 +449,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-icon"
+        "required": true,
+        "defaultValue": "ai-tool-icon",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "variant": {
         "type": "enum",
@@ -494,8 +500,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-key-value"
+        "required": true,
+        "defaultValue": "ai-tool-key-value",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "error": {
         "type": "boolean",
@@ -558,8 +565,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-object"
+        "required": true,
+        "defaultValue": "ai-tool-object",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "error": {
         "type": "boolean",
@@ -639,8 +647,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-simple"
+        "required": true,
+        "defaultValue": "ai-tool-simple",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultOpen": {
         "type": "boolean",
@@ -740,8 +749,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-status"
+        "required": true,
+        "defaultValue": "ai-tool-status",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "state": {
         "type": "enum",
@@ -787,8 +797,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-tool-text"
+        "required": true,
+        "defaultValue": "ai-tool-text",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "error": {
         "type": "boolean",

@@ -54,7 +54,7 @@ export function ButtonHeading({ api }: ButtonHeadingProps) {
   const items: BaseItemProps[] = [
     {
       id: 'paragraph',
-      content: { label: 'Paragraph' },
+      content: { 'data-test-id': TEST_IDS.buttonHeadingParagraphContent, label: 'Paragraph' },
       checked: activeLevel == null,
       onClick: () => selectLevel(null),
       'data-test-id': headingOptionTestId('paragraph'),
@@ -64,7 +64,7 @@ export function ButtonHeading({ api }: ButtonHeadingProps) {
       return {
         id: `heading-${lvl}`,
         beforeContent: <Icon />,
-        content: { label: `Heading ${lvl}` },
+        content: { 'data-test-id': TEST_IDS.buttonHeadingContent(lvl), label: `Heading ${lvl}` },
         checked: activeLevel === lvl,
         onClick: () => selectLevel(lvl),
         'data-test-id': headingOptionTestId(lvl),

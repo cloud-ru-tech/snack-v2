@@ -36,6 +36,7 @@ export function MobileFooter({ onApply, onCurrent, applyDisabled }: MobileFooter
         </div>
       )}
       <ButtonGroup
+        data-test-id={TEST_IDS.mobileFooterButtonGroup}
         break
         size={SIZE.L}
         primaryAction={{

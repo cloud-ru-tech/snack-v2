@@ -5,6 +5,7 @@ import cn from 'classnames';
 import { KeyboardEventHandler, useState } from 'react';
 
 import { FAVOURITE_ICON, MODE, NATIVE_INPUT_SUFFIX, SIZE } from '../../constants';
+import { TEST_IDS } from '../../constants/testIds';
 import { FavouriteIcon, ToggleProps } from '../../types';
 import { getIconSize } from '../../utils';
 import styles from './styles.module.scss';
@@ -34,7 +35,9 @@ function Icon({
   disabled,
 }: Required<Pick<FavouriteProps, 'checked' | 'loading' | 'size' | 'disabled'>> & { variant: FavouriteIcon }) {
   if (loading) {
-    return <Spinner size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />;
+    return (
+      <Spinner data-test-id={TEST_IDS.favouriteSpinner} size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />
+    );
   }
 
   const iconSize = getIconSize(size);

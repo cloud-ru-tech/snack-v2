@@ -10,6 +10,7 @@ export const SIZE = {
 } as const;
 
 export const TEST_IDS = {
+  hiddenDropZoneDropZonePrivateDropZone: 'hidden-drop-zone-drop-zone-private-drop-zone',
   dropzone: {
     nativeInput: 'file-input',
   },

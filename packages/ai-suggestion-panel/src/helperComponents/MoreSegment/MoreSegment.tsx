@@ -23,7 +23,7 @@ export function MoreSegment({ items, size, mobile, onItemClick }: MoreSegmentPro
     () =>
       items.map(({ value, label, disabled, loading }) => ({
         id: value,
-        content: { label },
+        content: { 'data-test-id': TEST_IDS.moreSegmentOptionContent(value), label },
         // У пункта списка нет вида Loading, а повторно отправлять вопрос нельзя.
         disabled: disabled || loading,
         onClick: () => onItemClick(value),

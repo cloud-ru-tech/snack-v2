@@ -90,8 +90,8 @@ export function CtaAccentCard({
       disabled={disabled}
       aria-disabled={disabled || undefined}
       onClick={handleClick}
-      data-test-id={TEST_IDS.root}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.root}
     >
       <div className={styles.body} data-size={size}>
         {expanded && value != null && <span className={styles.value}>{value}</span>}

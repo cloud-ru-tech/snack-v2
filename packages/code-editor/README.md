@@ -63,7 +63,7 @@ import { CodeEditor, LazyCodeEditor, AsyncCodeEditor } from '@ds/code-editor'
 | `background` | `boolean` | — | Включение/отключение псевдобекграунда. |
 | `beforeMount` | `BeforeMount` | — | Signature: function(monaco: Monaco) => void <br/> An event is emitted before the editor is mounted <br/> It gets the monaco instance as a first argument <br/> Defaults to "noop" |
 | `className` | `string` | — | Class name for the editor container |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultLanguage` | `string` | — | Default language of the current model |
 | `defaultPath` | `string` | — | Default path of the current model <br/> Will be passed as the third argument to `.createModel` method <br/> `monaco.editor.createModel(..., ..., monaco.Uri.parse(defaultPath))` |
 | `defaultValue` | `string` | — | Default value of the current model |
@@ -328,7 +328,7 @@ export function LazyLoaded() {
 | `background` | `boolean` | — | Включение/отключение псевдобекграунда. |
 | `beforeMount` | `BeforeMount` | — | Signature: function(monaco: Monaco) => void <br/> An event is emitted before the editor is mounted <br/> It gets the monaco instance as a first argument <br/> Defaults to "noop" |
 | `className` | `string` | — | Class name for the editor container |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultLanguage` | `string` | — | Default language of the current model |
 | `defaultPath` | `string` | — | Default path of the current model <br/> Will be passed as the third argument to `.createModel` method <br/> `monaco.editor.createModel(..., ..., monaco.Uri.parse(defaultPath))` |
 | `defaultValue` | `string` | — | Default value of the current model |

@@ -100,7 +100,9 @@ export type NextListItem = BaseItemWithoutNonGroup &
     listClassName?: string;
   };
 
-export type CommonGroupItem = {
+export type ListItemSupportProps = Partial<WithSupportProps<object>>;
+
+export type CommonGroupItem = ListItemSupportProps & {
   /** Заголовок группы */
   label?: string;
   /** Слот иконки слева от label. */

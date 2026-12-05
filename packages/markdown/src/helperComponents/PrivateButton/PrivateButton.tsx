@@ -4,6 +4,7 @@ import { WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 
 const PrivateChevronIcon = (
@@ -17,11 +18,23 @@ type TipContentProps = { title: string; caption?: string };
 function TipContent({ title, caption }: TipContentProps) {
   return (
     <>
-      <Typography variant='body' size='s' weight='regular' className={styles.tipTitle}>
+      <Typography
+        data-test-id={TEST_IDS.privateButtonTipTitleTypography}
+        variant='body'
+        size='s'
+        weight='regular'
+        className={styles.tipTitle}
+      >
         {title}
       </Typography>
       {caption && (
-        <Typography variant='body' size='s' weight='regular' className={styles.tipCaption}>
+        <Typography
+          data-test-id={TEST_IDS.privateButtonTipCaptionTypography}
+          variant='body'
+          size='s'
+          weight='regular'
+          className={styles.tipCaption}
+        >
           {caption}
         </Typography>
       )}
@@ -58,6 +71,7 @@ export function PrivateButton({
   return WithTooltip({
     tooltip: tip
       ? {
+          'data-test-id': TEST_IDS.privateButtonTooltip,
           tip: <TipContent {...tip} />,
           triggerClassName: styles.tooltipTrigger,
         }

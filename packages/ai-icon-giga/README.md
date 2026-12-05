@@ -94,7 +94,7 @@ export function Sizes() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-icon-giga` |  |
+| `data-test-id` | `string` | `ai-icon-giga` | Идентификатор для поиска элемента в автотестах. |
 | `size` | `number` | `80` | Размер иконки в px (квадрат). По умолчанию `80`. |
 | `variant` | `"logoDark"` \| `"logoLight"` \| `"neutral"` | `neutral` | Вариант логотипа GigaChat: <br/> - `neutral` — монохром (`currentColor`, по умолчанию вторичный текстовый токен); <br/> - `logoDark` — брендовый градиент для тёмного фона; <br/> - `logoLight` — брендовый градиент для светлого фона. <br/> По умолчанию `neutral`. |
 

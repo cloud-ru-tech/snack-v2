@@ -3,6 +3,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../constants/testIds';
 import styles from './styles.module.scss';
 
 export type HeaderLayoutProps = WithSupportProps<{
@@ -41,14 +42,14 @@ export function HeaderLayout({
 
           {!isMobile && select && (
             <>
-              <Divider orientation='vertical' />
+              <Divider data-test-id={TEST_IDS.selectDivider} orientation='vertical' />
               {select}
             </>
           )}
 
           {!isMobile && breadcrumbs && (
             <>
-              <Divider orientation='vertical' />
+              <Divider data-test-id={TEST_IDS.breadcrumbsLeadingDivider} orientation='vertical' />
               {breadcrumbs}
             </>
           )}
@@ -57,12 +58,12 @@ export function HeaderLayout({
         <div className={styles.right}>{toolbar}</div>
       </div>
 
-      <Divider orientation='horizontal' />
+      <Divider data-test-id={TEST_IDS.headerDivider} orientation='horizontal' />
 
       {isMobile && Boolean(breadcrumbs) && (
         <>
           <div className={styles.bottom}>{breadcrumbs}</div>
-          <Divider orientation='horizontal' />
+          <Divider data-test-id={TEST_IDS.breadcrumbsBottomDivider} orientation='horizontal' />
         </>
       )}
     </header>

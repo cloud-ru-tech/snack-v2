@@ -1,6 +1,7 @@
 import { SkeletonText } from '@ds/skeleton';
 import { PropsWithChildren } from 'react';
 
+import { TEST_IDS } from '../../../../../../constants';
 import styles from './styles.module.scss';
 
 type QuotaWidgetCardsSkeletonProps = PropsWithChildren<{
@@ -25,9 +26,16 @@ export function QuotaWidgetCardsSkeleton({
 
     return [...Array(cardCount)].map((_, index) => (
       <div className={styles.card} key={index}>
-        <SkeletonText loading lines={1} variant='body' size='m' width='50%' />
-        <SkeletonText loading lines={1} variant='body' size='m' />
-        <SkeletonText loading lines={1} variant='body' size='l' />
+        <SkeletonText
+          data-test-id={TEST_IDS.quotaCardsSkeletonText}
+          loading
+          lines={1}
+          variant='body'
+          size='m'
+          width='50%'
+        />
+        <SkeletonText data-test-id={TEST_IDS.quotaCardsSkeletonText} loading lines={1} variant='body' size='m' />
+        <SkeletonText data-test-id={TEST_IDS.quotaCardsSkeletonText} loading lines={1} variant='body' size='l' />
       </div>
     ));
   }

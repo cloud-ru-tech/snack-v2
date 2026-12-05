@@ -1,4 +1,4 @@
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 
 import { ToastSystemEventProps } from './components/ToastSystemEvent/types';
 import { ToastUploadProps } from './components/ToastUpload/types';
@@ -34,7 +34,11 @@ export type ToastOptions = {
   containerId?: string;
 };
 
-type CommonToasterContainerProps = {
+/**
+ * Корень контейнера получает `TEST_IDS.toasterContainer` по умолчанию.
+ * Задайте свой `data-test-id`, чтобы различать контейнеры одного типа в тестах.
+ */
+type CommonToasterContainerProps = DataTestIdProps & {
   /**
    * Идентификатор контейнера — ключ маршрутизации тостов. Вызов
    * `toaster.<type>.open({ containerId })` находит контейнер по этому id и
@@ -55,12 +59,6 @@ type CommonToasterContainerProps = {
   stacked?: boolean;
   draggable?: boolean;
   draggableDirection?: DraggableDirection;
-  /**
-   * Override `data-test-id` корня контейнера. Если не задан — используется
-   * `TEST_IDS.toasterContainer`. Имеет смысл, если на странице несколько
-   * контейнеров одного типа и e2e-тестам нужно адресовать конкретный.
-   */
-  'data-test-id'?: string;
 };
 
 export type SystemEventToasterContainerProps = CommonToasterContainerProps & {
@@ -85,9 +83,7 @@ export type UploadToasterContainerProps = CommonToasterContainerProps & {
 };
 
 export type ToasterContainerProps =
-  | SystemEventToasterContainerProps
-  | UserActionToasterContainerProps
-  | UploadToasterContainerProps;
+  SystemEventToasterContainerProps | UserActionToasterContainerProps | UploadToasterContainerProps;
 
 export type ToasterContainerDefaults = Required<
   Pick<

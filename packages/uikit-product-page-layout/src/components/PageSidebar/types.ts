@@ -1,14 +1,14 @@
 import { IconPredefinedProps } from '@ds/icon-predefined';
 import { TooltipProps } from '@ds/tooltip';
+import { DataTestIdProps } from '@ds/utils';
 import { AnchorHTMLAttributes, MouseEvent, MouseEventHandler, ReactNode } from 'react';
 
 import { SIDEBAR_HEADER_TYPE } from '../../constants';
 import { SidebarItemType } from '../../types';
 
-export type SidebarItemBase = {
+export type SidebarItemBase = DataTestIdProps & {
   id: string | number;
   label: string;
-  'data-test-id'?: string;
   onClick?(e: MouseEvent<HTMLElement>): void;
   afterContent?: ReactNode;
   disabledReason?: ReactNode;

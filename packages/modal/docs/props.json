@@ -41,7 +41,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footer": {
         "type": "ReactNode",
@@ -108,7 +109,7 @@
       },
       "open": {
         "type": "boolean",
-        "required": false,
+        "required": true,
         "defaultValue": "false",
         "description": "Управление состоянием показан/не показан"
       },
@@ -185,7 +186,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLElement>",
@@ -222,7 +224,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footerActionsOrientation": {
         "type": "enum",
@@ -253,7 +256,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onBackButtonClick": {
         "type": "(() => void)",
@@ -340,7 +344,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footer": {
         "type": "ReactNode",
@@ -407,7 +412,7 @@
       },
       "open": {
         "type": "boolean",
-        "required": false,
+        "required": true,
         "defaultValue": "false",
         "description": "Управление состоянием показан/не показан"
       },
@@ -515,7 +520,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footer": {
         "type": "ReactNode",
@@ -702,7 +708,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLElement>",
@@ -742,7 +749,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "heightAuto": {
         "type": "boolean",
@@ -883,7 +891,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "Ref<HTMLElement>",
@@ -919,7 +928,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footerActionsOrientation": {
         "type": "enum",
@@ -949,7 +959,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onBackButtonClick": {
         "type": "(() => void)",

@@ -138,7 +138,7 @@ export function Thresholds() {
 |------|------|---------|-------------|
 | `appearanceByProgress` | `ProgressLimitList` | `[   { appearance: 'green', condition: PROGRESS_LIMIT_CONDITION.Lte, limit: 70 },   { appearance: 'yellow', condition: PROGRESS_LIMIT_CONDITION.Lte, limit: 90 },   { appearance: 'red', condition: PROGRESS_LIMIT_CONDITION.Lte, limit: 100 }, ] satisfies ProgressLimitList` | Правила смены цвета полосы в зависимости от `progress`; при `showError` игнорируются |
 | `className` | `string` | — | CSS-класс корневого элемента |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `hint` | `string` | — | Подсказка под полосой прогресса |
 | `label` | `string` | — | Заголовок строки загрузки |
 | `progress` | `number` | — | Процент загрузки от 0 до 100 |

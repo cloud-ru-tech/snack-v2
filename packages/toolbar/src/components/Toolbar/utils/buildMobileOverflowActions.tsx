@@ -97,7 +97,10 @@ function mapSlotButtonToAction(element: ReactElement): MoreAction | null {
   }
 
   return {
-    content: optionLabel ? { label: optionLabel } : { label: '' },
+    'data-test-id': TEST_IDS.buildMobileOverflowActionsItem,
+    content: optionLabel
+      ? { 'data-test-id': TEST_IDS.buildMobileOverflowActionsContent, label: optionLabel }
+      : { 'data-test-id': TEST_IDS.buildMobileOverflowActionsContent, label: '' },
     icon,
     onClick,
     disabled,
@@ -114,7 +117,7 @@ export function buildMobileOverflowActions({
 
   if (onRefresh) {
     actions.push({
-      content: { label: refreshLabel },
+      content: { 'data-test-id': TEST_IDS.buildMobileOverflowActionsContent, label: refreshLabel },
       icon: <UpdateSVG />,
       onClick: onRefresh,
       'data-test-id': TEST_IDS.refreshOption,

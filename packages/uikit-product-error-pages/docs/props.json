@@ -19,7 +19,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "errorType": {
         "type": "enum",
@@ -149,7 +150,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       }
     },
     "relatedTypes": {}

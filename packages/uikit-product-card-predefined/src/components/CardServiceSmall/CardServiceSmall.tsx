@@ -3,7 +3,7 @@ import { PromoTag, PromoTagProps } from '@ds/promo-tag';
 import { Favourite } from '@ds/toggles';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { useValueControl, withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, useValueControl, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import mergeRefs from 'merge-refs';
 import {
@@ -21,7 +21,7 @@ import { TEST_IDS, VISIBILITY_STRATEGY } from '../../constants';
 import { FavoriteProps, VisibilityStrategy } from '../../types';
 import styles from './styles.module.scss';
 
-type BaseCardServiceSmallProps = {
+type BaseCardServiceSmallProps = DataTestIdProps & {
   /** Заголовок карточки */
   title: string;
   /**
@@ -53,8 +53,6 @@ type BaseCardServiceSmallProps = {
   actionsVisibility?: VisibilityStrategy;
   /** CSS-класс корневого элемента */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
 };
 
 export type CardServiceSmallProps<T extends ElementType = 'div'> = BaseCardServiceSmallProps & {
@@ -151,7 +149,12 @@ export function CardServiceSmall<T extends ElementType = 'div'>({
               className={styles.title}
               data-test-id={TEST_IDS.cardServiceSmallTitle}
             >
-              <TruncateString text={title} maxLines={truncate?.title} variant='end' />
+              <TruncateString
+                data-test-id={TEST_IDS.cardServiceSmallTitleTruncateString}
+                text={title}
+                maxLines={truncate?.title}
+                variant='end'
+              />
             </Typography>
           </div>
 

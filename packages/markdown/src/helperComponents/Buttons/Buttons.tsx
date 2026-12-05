@@ -26,5 +26,5 @@ export function ButtonsGroup({ children }: ButtonsGroupProps) {
 }
 
 export function ButtonsDivider() {
-  return <Divider orientation='vertical' className={styles.divider} />;
+  return <Divider data-test-id={TEST_IDS.buttonsDivider} orientation='vertical' className={styles.divider} />;
 }

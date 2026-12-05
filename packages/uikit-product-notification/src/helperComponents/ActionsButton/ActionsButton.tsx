@@ -4,6 +4,7 @@ import { Tag } from '@ds/tag';
 import cn from 'classnames';
 import { Dispatch, ReactElement, SetStateAction } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { Action } from '../../types';
 import { stopPropagationClick } from '../../utils';
 import styles from './styles.module.scss';
@@ -48,17 +49,19 @@ export function ActionsButton({
         placement='bottom-end'
         scroll
         data-test-id={testIds.droplist}
-        items={actions.map(({ onClick, disabled, content, tagLabel, icon: itemIcon }, index) => ({
-          onClick: e => {
-            setDroplistOpen(false);
-            onClick?.(e);
-          },
-          disabled,
-          content,
-          beforeContent: itemIcon,
-          afterContent: tagLabel ? <Tag label={tagLabel} /> : undefined,
-          'data-test-id': `${testIds.droplistAction}-${index}`,
-        }))}
+        items={actions.map(
+          ({ onClick, disabled, content, 'data-test-id': actionId, tagLabel, icon: itemIcon }, index) => ({
+            onClick: e => {
+              setDroplistOpen(false);
+              onClick?.(e);
+            },
+            disabled,
+            content,
+            beforeContent: itemIcon,
+            afterContent: tagLabel ? <Tag data-test-id={TEST_IDS.actionTag(actionId)} label={tagLabel} /> : undefined,
+            'data-test-id': actionId ?? `${testIds.droplistAction}-${index}`,
+          }),
+        )}
         triggerClassName={styles.inlineFlex}
         itemRender={itemRender}
         groupItemRender={groupItemRender}

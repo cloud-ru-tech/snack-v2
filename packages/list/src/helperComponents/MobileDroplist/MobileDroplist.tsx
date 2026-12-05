@@ -211,6 +211,7 @@ export function MobileDroplist({
           >
             {reorderRoot && onItemsReorder ? (
               <ReorderableList
+                data-test-id={TEST_IDS.mobileDroplistReorderableList}
                 {...listCommonProps}
                 items={items as ReorderItem[]}
                 onItemsReorder={onItemsReorder}
@@ -218,6 +219,7 @@ export function MobileDroplist({
               />
             ) : (
               <List
+                data-test-id={TEST_IDS.mobileDroplistList}
                 {...listCommonProps}
                 items={levelItems ?? []}
                 virtualized={isRoot && virtualized}
@@ -235,6 +237,7 @@ export function MobileDroplist({
 
         return (
           <BottomSheet
+            data-test-id={TEST_IDS.mobileDroplistBottomSheet}
             key={isRoot ? 'root' : String(item?.id ?? levelIndex)}
             // Потребительский `container` (portal-override) приоритетнее `PortalContext` — как на desktop.
             container={container?.current ?? containerRef}

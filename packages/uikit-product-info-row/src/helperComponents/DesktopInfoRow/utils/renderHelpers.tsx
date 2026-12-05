@@ -7,12 +7,12 @@ import { TruncateString } from '@ds/truncate-string';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
+import { TEST_IDS } from '../../../constants';
 import styles from '../styles.module.scss';
 import { DesktopInfoRowProps, RowActionButton, RowActionsPair } from '../types';
 
 type LabelTooltipProp =
-  | Pick<QuestionTooltipProps, 'trigger' | 'tip' | 'placement' | 'disableMaxWidth' | 'open' | 'onOpenChange'>
-  | string;
+  Pick<QuestionTooltipProps, 'trigger' | 'tip' | 'placement' | 'disableMaxWidth' | 'open' | 'onOpenChange'> | string;
 
 export function LabelBlock({
   text,
@@ -29,24 +29,43 @@ export function LabelBlock({
 }) {
   return (
     <div className={cn(styles.labelLayout, layoutClassName)} data-label-width={labelWidth}>
-      <TruncateString className={styles.label} text={text} maxLines={truncate} />
+      <TruncateString
+        data-test-id={TEST_IDS.renderHelpersTruncateString}
+        className={styles.label}
+        text={text}
+        maxLines={truncate}
+      />
 
       {tooltip &&
         (typeof tooltip === 'string' ? (
-          <QuestionTooltip tip={tooltip} placement={PLACEMENT.Top} trigger={TRIGGER.Hover} tabIndex={-1} />
+          <QuestionTooltip
+            data-test-id={TEST_IDS.renderHelpersTooltipQuestionTooltip}
+            tip={tooltip}
+            placement={PLACEMENT.Top}
+            trigger={TRIGGER.Hover}
+            tabIndex={-1}
+          />
         ) : (
-          <QuestionTooltip {...tooltip} />
+          <QuestionTooltip data-test-id={TEST_IDS.renderHelpersQuestionTooltip} {...tooltip} />
         ))}
     </div>
   );
 }
 
-export function withTip(children: ReactNode, tip?: TooltipProps | string) {
+export function withTip(children: ReactNode, tip?: Omit<TooltipProps, 'data-test-id'> | string) {
   if (!tip) {
     return children;
   }
 
-  return typeof tip === 'string' ? <Tooltip tip={tip}>{children}</Tooltip> : <Tooltip {...tip}>{children}</Tooltip>;
+  return typeof tip === 'string' ? (
+    <Tooltip data-test-id={TEST_IDS.renderHelpersTipTooltip} tip={tip}>
+      {children}
+    </Tooltip>
+  ) : (
+    <Tooltip data-test-id={TEST_IDS.renderHelpersTipTooltip} {...tip}>
+      {children}
+    </Tooltip>
+  );
 }
 
 /** Legacy `ButtonTonal` + `appearance="neutral"` / Figma `buttonTonalNeutral` → `@ds/button`. */
@@ -54,6 +73,7 @@ function renderRowActionButton(action: RowActionButton, loading: boolean) {
   const { tip, ...buttonProps } = action;
   return withTip(
     <Button
+      data-test-id={TEST_IDS.renderHelpersButton}
       {...buttonProps}
       disabled={loading || buttonProps.disabled}
       appearance='neutral'
@@ -92,7 +112,9 @@ export function ValueColumn({
   return (
     <div className={styles.valueColumn}>
       <SkeletonContextProvider loading={loading}>
-        <WithSkeleton skeleton={<SkeletonText width='100%' lines={1} />}>
+        <WithSkeleton
+          skeleton={<SkeletonText data-test-id={TEST_IDS.renderHelpersSkeletonText} width='100%' lines={1} />}
+        >
           <div className={styles.content}>{body}</div>
         </WithSkeleton>
       </SkeletonContextProvider>

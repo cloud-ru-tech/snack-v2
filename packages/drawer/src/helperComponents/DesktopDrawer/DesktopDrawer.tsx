@@ -42,6 +42,7 @@ export function DesktopDrawer({
 
       {showHeader && (
         <DrawerCustom.Header
+          data-test-id={TEST_IDS.header}
           title={title}
           truncate={truncate}
           slotAfterTitle={slotAfterTitle}

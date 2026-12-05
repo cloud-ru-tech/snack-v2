@@ -239,7 +239,7 @@ export function Controlled() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс контейнера. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `IdType` | — | ID выбранного по умолчанию сегмента (uncontrolled). |
 | `items` | `Segment` | — | Набор сегментов. |
 | `name` | `string` | — | Имя поля (hidden input для формы). |
@@ -271,7 +271,7 @@ export function Controlled() {
 |------|------|---------|-------------|
 | `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Внешний вид |
 | `className` | `string \| undefined` | — | Дополнительный CSS-класс |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `Ref<HTMLDivElement> \| undefined` | — | Ref на корневой DOM-элемент. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `plusLimit` | `number \| undefined` | — | Порог сокращения значения для варианта `count-plus` |
 | `roleAppearance` | `"accent"` \| `"decor"` | — | Роль, в которой применяется `appearance`: акцентная заливка или декоративная |

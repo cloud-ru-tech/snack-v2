@@ -25,7 +25,13 @@ export function TimelinePreview({ position, frame }: TimelinePreviewProps) {
           }}
         />
       )}
-      <Typography as='span' variant='label' size='s' className={styles.tipTime}>
+      <Typography
+        data-test-id={TEST_IDS.timelinePreviewTipTimeTypography}
+        as='span'
+        variant='label'
+        size='s'
+        className={styles.tipTime}
+      >
         {formatTime(position.time)}
       </Typography>
     </div>

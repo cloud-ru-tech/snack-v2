@@ -5,6 +5,7 @@ import { TitleClickable } from '@ds/uikit-product-title-clickable';
 import { stopEventPropagation } from '@ds/utils';
 import { memo, MouseEvent, useCallback, useMemo, useRef } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../../../../../constants';
 import { getLinkEmblem } from '../../../../../../utils';
 import { GridServiceCard, GridServiceCardProps } from '../../../../../ServiceCard';
 import { useCardsContext } from '../../../../cardsContext';
@@ -81,7 +82,11 @@ function SubCategoryTitleBase({ groupId, service, groupFavoritesEnabled, expanda
             innerRef={titleRef}
             content={
               <div className={styles.titleContent}>
-                <TitleClickable.SimpleTitle title={service.label} icon={emblem} />
+                <TitleClickable.SimpleTitle
+                  data-test-id={COMPONENT_TEST_IDS.subCategoryTitleClickableSimpleTitle}
+                  title={service.label}
+                  icon={emblem}
+                />
                 {service.badge && <PromoTagPredefined {...service.badge} />}
               </div>
             }

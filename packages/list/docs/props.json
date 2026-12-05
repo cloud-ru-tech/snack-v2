@@ -34,7 +34,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -48,7 +49,7 @@
       },
       "id": {
         "type": "ItemId",
-        "required": false,
+        "required": true,
         "description": "Уникальный идентификатор"
       },
       "itemRef": {
@@ -129,7 +130,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -152,7 +154,7 @@
       },
       "id": {
         "type": "ItemId",
-        "required": false,
+        "required": true,
         "description": "Уникальный идентификатор"
       },
       "inactive": {
@@ -252,7 +254,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "expanded": {
         "type": "boolean",
@@ -325,7 +328,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -640,7 +644,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -706,7 +711,6 @@
         "description": "Основные элементы списка",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -787,7 +791,6 @@
         "description": "Элементы списка, закрепленные снизу",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -798,7 +801,6 @@
         "description": "Элементы списка, закрепленные сверху",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -995,8 +997,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -1103,46 +1106,6 @@
         ],
         "own": true
       },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
-          }
-        },
-        "own": true
-      },
       "DroplistLayoutDefaults": {
         "kind": "interface",
         "props": {
@@ -1181,8 +1144,9 @@
             "description": "Подзаголовок"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -1217,8 +1181,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -1268,6 +1233,11 @@
           }
         },
         "own": false
+      },
+      "OnChangeHandler": {
+        "kind": "alias",
+        "type": "(value: T) => void",
+        "own": true
       },
       "Placement": {
         "kind": "union",
@@ -1481,6 +1451,11 @@
         "required": false,
         "description": "Слот иконки слева от label."
       },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
       "divider": {
         "type": "boolean",
         "required": false,
@@ -1502,7 +1477,7 @@
       },
       "id": {
         "type": "ItemId",
-        "required": false
+        "required": true
       },
       "itemRef": {
         "type": "RefObject<HTMLElement>",
@@ -1558,7 +1533,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -1639,7 +1615,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -1699,7 +1676,7 @@
       },
       "items": {
         "type": "Item[]",
-        "required": false,
+        "required": true,
         "defaultValue": "[]",
         "description": "Основные элементы списка"
       },
@@ -1877,8 +1854,9 @@
             "description": "Подзаголовок"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -1929,8 +1907,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "icon": {
             "type": "((props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => ReactNode) | (new (props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => Component<any, any>)",
@@ -2017,7 +1996,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -2275,7 +2255,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -2572,7 +2553,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -2602,7 +2584,7 @@
       },
       "id": {
         "type": "ItemId",
-        "required": false,
+        "required": true,
         "description": "Уникальный идентификатор"
       },
       "itemRef": {
@@ -2797,7 +2779,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -2862,7 +2845,6 @@
         "required": true,
         "description": "Основные элементы списка: строки `SimpleItem` и/или группы с заголовком `SimpleGroupItem`\n(`type: 'group'` + `label` + сортируемые `items`).",
         "typeRefs": [
-          "CommonGroupItem",
           "ReorderItem"
         ]
       },
@@ -2947,7 +2929,6 @@
         "description": "Элементы списка, закрепленные снизу",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -2958,7 +2939,6 @@
         "description": "Элементы списка, закрепленные сверху",
         "typeRefs": [
           "BaseItemWithoutNonGroup",
-          "CommonGroupItem",
           "Item",
           "ScrollProps"
         ]
@@ -3136,8 +3116,9 @@
             ]
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -3244,46 +3225,6 @@
         ],
         "own": true
       },
-      "CommonGroupItem": {
-        "kind": "interface",
-        "props": {
-          "beforeContent": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Слот иконки слева от label."
-          },
-          "divider": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать разделитель над группой"
-          },
-          "groupVariant": {
-            "type": "\"subtitle\" | \"subtitleTertiary\" | undefined",
-            "required": false,
-            "values": [
-              "subtitle",
-              "subtitleTertiary"
-            ],
-            "description": "Визуальный стиль заголовка группы"
-          },
-          "hidden": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Скрыть группу из списка"
-          },
-          "label": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок группы"
-          },
-          "truncate": {
-            "type": "{ variant?: TruncateStringProps[\"variant\"]; } | undefined",
-            "required": false,
-            "description": "Настройки усечения длинного заголовка группы"
-          }
-        },
-        "own": true
-      },
       "DroplistLayoutDefaults": {
         "kind": "interface",
         "props": {
@@ -3322,8 +3263,9 @@
             "description": "Подзаголовок"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -3358,8 +3300,9 @@
             "required": false
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -3409,6 +3352,11 @@
           }
         },
         "own": false
+      },
+      "OnChangeHandler": {
+        "kind": "alias",
+        "type": "(value: T) => void",
+        "own": true
       },
       "Placement": {
         "kind": "union",
@@ -3643,7 +3591,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -3703,7 +3652,7 @@
       },
       "items": {
         "type": "ReorderItem[]",
-        "required": false,
+        "required": true,
         "defaultValue": "[]",
         "description": "Основные элементы списка: строки `SimpleItem` и/или группы с заголовком `SimpleGroupItem`\n(`type: 'group'` + `label` + сортируемые `items`)."
       },
@@ -3926,6 +3875,11 @@
         "required": false,
         "description": "Слот иконки слева от label."
       },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
       "divider": {
         "type": "boolean",
         "required": false
@@ -3969,6 +3923,11 @@
         "required": true,
         "description": "Отрисованные строки группы (`SimpleItem`)."
       },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
       "divider": {
         "type": "boolean",
         "required": false
@@ -4011,6 +3970,11 @@
         "type": "ReactNode",
         "required": false,
         "description": "Слот иконки слева от label."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "divider": {
         "type": "boolean",
@@ -4086,7 +4050,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -4105,7 +4070,7 @@
       },
       "id": {
         "type": "ItemId",
-        "required": false,
+        "required": true,
         "description": "Уникальный идентификатор"
       },
       "inactive": {
@@ -4206,7 +4171,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -4220,7 +4186,7 @@
       },
       "id": {
         "type": "ItemId",
-        "required": false,
+        "required": true,
         "description": "Уникальный идентификатор"
       },
       "inactive": {
@@ -4342,7 +4308,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",

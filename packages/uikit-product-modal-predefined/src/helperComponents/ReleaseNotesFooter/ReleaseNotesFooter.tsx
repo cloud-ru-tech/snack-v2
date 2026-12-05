@@ -67,7 +67,11 @@ export function ReleaseNotesFooter({
 
       {isModal && hasPagination && (
         <div className={styles.slider}>
-          <Skeleton loading={loading} className={styles.sliderSkeleton}>
+          <Skeleton
+            data-test-id={TEST_IDS.releaseNotesFooterSliderSkeleton}
+            loading={loading}
+            className={styles.sliderSkeleton}
+          >
             <PaginationSlider
               size={PAGINATION_SLIDER_SIZE.Xs}
               total={total}

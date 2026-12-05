@@ -83,8 +83,8 @@ export function BenefitsCardPromoDecor({
       aria-describedby={(isButton || disabled) && description ? descriptionId : undefined}
       onClick={link && !disabled ? undefined : handleClick}
       onKeyDown={handleKeyDown}
-      data-test-id={TEST_IDS.card}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.card}
     >
       <div
         className={styles.pattern}
@@ -92,7 +92,14 @@ export function BenefitsCardPromoDecor({
         data-test-id={TEST_IDS.background}
         aria-hidden
       >
-        {background && <SiteImage src={background} alt='' className={styles.backgroundImage} />}
+        {background && (
+          <SiteImage
+            data-test-id={TEST_IDS.backgroundImage}
+            src={background}
+            alt=''
+            className={styles.backgroundImage}
+          />
+        )}
       </div>
       <div className={styles.stateLayer} aria-hidden />
       <div
@@ -144,7 +151,11 @@ export function BenefitsCardPromoDecor({
                   {title}
                 </a>
               )}
-              <RichText content={description} className={styles.descriptionContent} />
+              <RichText
+                data-test-id={TEST_IDS.descriptionContent}
+                content={description}
+                className={styles.descriptionContent}
+              />
             </div>
           </div>
         </div>

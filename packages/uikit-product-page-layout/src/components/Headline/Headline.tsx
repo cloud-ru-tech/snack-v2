@@ -3,6 +3,7 @@ import { TruncateString } from '@ds/truncate-string';
 import { SIZE, Typography, VARIANT } from '@ds/typography';
 import { extractSupportProps } from '@ds/utils';
 
+import { TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 import { HeadlineProps } from './types';
 
@@ -27,8 +28,23 @@ export function Headline({
       <div className={styles.headlineLayout}>
         <div className={styles.titleLayout}>
           {slotBeforeTitle && <div className={styles.prefixButtonWrapper}>{slotBeforeTitle}</div>}
-          <Typography variant={VARIANT.headline} size={SIZE.s} as='h1' className={styles.title}>
-            {truncateTitle ? <TruncateString variant='end' text={title} maxLines={1} /> : title}
+          <Typography
+            data-test-id={TEST_IDS.headlineTitleTypography}
+            variant={VARIANT.headline}
+            size={SIZE.s}
+            as='h1'
+            className={styles.title}
+          >
+            {truncateTitle ? (
+              <TruncateString
+                data-test-id={TEST_IDS.headlineTitleTruncateString}
+                variant='end'
+                text={title}
+                maxLines={1}
+              />
+            ) : (
+              title
+            )}
           </Typography>
 
           {slotAfterTitle && !isMobile && <div className={styles.statusWrapper}>{slotAfterTitle}</div>}

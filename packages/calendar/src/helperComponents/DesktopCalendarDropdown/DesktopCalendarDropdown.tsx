@@ -5,6 +5,7 @@ import { useCallback, useMemo } from 'react';
 
 import { Calendar, CalendarDropdownProps } from '../../components';
 import styles from '../../components/CalendarDropdown/styles.module.scss';
+import { TEST_IDS } from '../../constants';
 import { getTestIdBuilder } from '../../utils';
 import { Footer } from '../Footer';
 import { getAlignedFallbackPlacements } from './utils';
@@ -50,7 +51,11 @@ export function DesktopCalendarDropdown({
 
   const content = (
     <div className={cn(styles.calendarDropdownContent, className)} data-test-id={getTestId('content')}>
-      <Calendar {...calendarProps} bottomSlot={<Footer inline onApply={handleFooterApply} onCurrent={onCurrent} />} />
+      <Calendar
+        data-test-id={TEST_IDS.desktopCalendarDropdownCalendar}
+        {...calendarProps}
+        bottomSlot={<Footer inline onApply={handleFooterApply} onCurrent={onCurrent} />}
+      />
     </div>
   );
 

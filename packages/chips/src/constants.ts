@@ -18,6 +18,8 @@ export const SPINNER_SIZE_MAP: Record<(typeof SIZE)[keyof typeof SIZE], SunProps
 };
 
 export const CHIP_ASSIST_TEST_IDS = {
+  truncatedLabel: 'chip-assist-truncate-string',
+  loader: 'chip-assist-sun',
   icon: 'chip-assist__icon',
   spinner: 'chip-assist__spinner',
   label: 'chip-assist__label',
@@ -26,6 +28,9 @@ export const CHIP_ASSIST_TEST_IDS = {
 // TODO: копипаста из текущего снека
 // Но кажется такая константа должна быть своя для каждого вида chip-choice?
 export const CHIP_CHOICE_TEST_IDS = {
+  optionContent: (parentId: string) => `${parentId}-content`,
+  loader: 'chip-choice-base-sun',
+  truncatedLabel: 'chip-choice-base-truncate-string',
   icon: 'chip-choice__icon',
   spinner: 'chip-choice__spinner',
   label: 'chip-choice__label',
@@ -40,6 +45,8 @@ export const CHIP_CHOICE_TEST_IDS = {
 } as const;
 
 export const CHIP_CHOICE_ROW_TEST_IDS = {
+  addButtonDroplist: 'add-button-droplist',
+  optionContent: (id: string | number) => `chip-choice-row-content-${id}`,
   divider: 'chip-choice-row__divider',
   addButton: 'chip-choice-row__add-button',
   addButtonTooltip: 'chip-choice-row__add-button-tooltip',
@@ -48,6 +55,8 @@ export const CHIP_CHOICE_ROW_TEST_IDS = {
 } as const;
 
 export const CHIP_TOGGLE_TEST_IDS = {
+  truncatedLabel: 'chip-toggle-truncate-string',
+  loader: 'chip-toggle-sun',
   input: 'chip-toggle__input',
   icon: 'chip-toggle__icon',
   spinner: 'chip-toggle__spinner',

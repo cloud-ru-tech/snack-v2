@@ -2,7 +2,7 @@ import { APPEARANCE, ButtonGroup, Size, VIEW } from '@ds/button';
 import cn from 'classnames';
 import { ReactNode } from 'react';
 
-import { FOOTER_ACTIONS_ORIENTATION } from '../../constants';
+import { FOOTER_ACTIONS_ORIENTATION, TEST_IDS } from '../../constants';
 import { SurfaceTokenSegment } from '../../context/overlaySurface';
 import { BottomSheetActionButton, FooterActionsOrientation } from '../../types';
 import styles from './styles.module.scss';
@@ -85,6 +85,7 @@ export function FooterActions({
 
   return (
     <ButtonGroup
+      data-test-id={TEST_IDS.footerActionsButtonGroup}
       className={cn(
         styles.actions,
         isSingle && styles.single,

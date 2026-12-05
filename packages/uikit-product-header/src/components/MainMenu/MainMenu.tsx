@@ -58,7 +58,7 @@ export function MainMenu({
   return (
     <>
       <HeaderButton
-        tooltip={open ? undefined : { tip: t('services') }}
+        tooltip={open ? undefined : { 'data-test-id': TEST_IDS.mainMenuTooltip, tip: t('services') }}
         isMobile={isMobile}
         disabled={disabled}
         icon={<MainMenuSVG />}

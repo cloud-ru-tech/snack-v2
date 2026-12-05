@@ -3,7 +3,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 
-import { NATIVE_INPUT_SUFFIX } from '../../constants';
+import { TEST_IDS } from '../../constants';
 import { Size } from '../../types';
 import styles from './styles.module.scss';
 
@@ -54,7 +54,7 @@ export function FieldPrivate({
   };
 
   // Test-id для адресации нативного <input> в play/e2e: `<field-id>-native-input`.
-  const inputTestId = dataTestId ? `${dataTestId}${NATIVE_INPUT_SUFFIX}` : undefined;
+  const inputTestId = TEST_IDS.fieldInput(dataTestId ?? TEST_IDS.field);
 
   const handleBlur = () => {
     // Коммит уже произошёл на вводе — на blur только нормализуем отображение к актуальному

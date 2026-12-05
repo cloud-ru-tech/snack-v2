@@ -156,7 +156,7 @@ export function ToolCallTree() {
 | `callLabel` | `ReactNode` | `Запрос` | Заголовок блока запроса. |
 | `className` | `string` | — | Доп. класс корня. |
 | `connector` | `boolean` | `false` | Линия-коннектор к следующему инструменту в таймлайне. Линия выходит <br/> на 8px ниже корня — рассчитана на вертикальный список с `gap: 8px`. |
-| `data-test-id` | `string` | `ai-tool` |  |
+| `data-test-id` | `string` | `ai-tool` | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | Начальное раскрытое состояние (uncontrolled). |
 | `duration` | `number` | — | Длительность выполнения в секундах. Форматируется компонентом в д/ч/м/с <br/> (ведущие нулевые единицы опускаются, секунды показываются всегда). |
 | `icon` | `"act"` \| `"edit"` \| `"read"` \| `"reasoning"` \| `"search"` \| `"security"` \| `"wait"` \| `"write"` | — | Тип инструмента — глиф `AiToolIcon` в заголовке. |
@@ -246,7 +246,7 @@ export function ToolSimpleBadges() {
 | `children` | `ReactNode` | — | Контент раскрытия под описанием — например, ряд `AiToolBadge` <br/> с задействованными ресурсами. Выкладывается в строку с переносом. |
 | `className` | `string` | — | Доп. класс корня. |
 | `connector` | `boolean` | `false` | Линия-коннектор к следующему инструменту в таймлайне. Линия выходит <br/> на 8px ниже корня — рассчитана на вертикальный список с `gap: 8px`. |
-| `data-test-id` | `string` | `ai-tool-simple` |  |
+| `data-test-id` | `string` | `ai-tool-simple` | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | Начальное раскрытое состояние (uncontrolled). |
 | `description` | `ReactNode` | — | Текстовое описание под заголовком в раскрытом состоянии. |
 | `icon` | `"act"` \| `"edit"` \| `"read"` \| `"reasoning"` \| `"search"` \| `"security"` \| `"wait"` \| `"write"` | — | Тип инструмента — глиф `AiToolIcon` слева от заголовка. |
@@ -312,7 +312,7 @@ export function IconSet() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-icon` |  |
+| `data-test-id` | `string` | `ai-tool-icon` | Идентификатор для поиска элемента в автотестах. |
 | `variant` | `"act"` \| `"edit"` \| `"read"` \| `"reasoning"` \| `"search"` \| `"security"` \| `"wait"` \| `"write"` | — | Тип инструмента — определяет глиф (reasoning / search / read / act / security / wait / edit / write). |
 
 ##### Related types
@@ -367,7 +367,7 @@ export function StatusRow() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-status` |  |
+| `data-test-id` | `string` | `ai-tool-status` | Идентификатор для поиска элемента в автотестах. |
 | `state` | `"error"` \| `"loading"` \| `"pending"` \| `"success"` | — | Состояние выполнения инструмента: success / error / loading / pending. |
 
 ##### Related types
@@ -424,7 +424,7 @@ export function TextBlock() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | — | Текст блока. |
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-text` |  |
+| `data-test-id` | `string` | `ai-tool-text` | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | Состояние ошибки: текст красный. По умолчанию наследуется от `AiToolDetails`. |
 | `mono` | `boolean` | — | Моноширинный режим: шрифт mono/body вместо label. По умолчанию наследуется от `AiToolDetails`. |
 
@@ -476,7 +476,7 @@ export function KeyValuePair() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-key-value` |  |
+| `data-test-id` | `string` | `ai-tool-key-value` | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | Состояние ошибки: ключ и значение красные. По умолчанию наследуется от `AiToolDetails`. |
 | `label` | `ReactNode` | — | Ключ (левая / верхняя часть пары). |
 | `mono` | `boolean` | — | Моноширинный режим ключа и значения. По умолчанию наследуется от `AiToolDetails`. |
@@ -544,7 +544,7 @@ export function ToolCallTree() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | — | Вложенное дерево (только для раскрытого `complex`). |
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-object` |  |
+| `data-test-id` | `string` | `ai-tool-object` | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | Состояние ошибки: имя и значение красные. По умолчанию наследуется от `AiToolDetails`. |
 | `mono` | `boolean` | — | Моноширинный режим имени и значения. По умолчанию наследуется от `AiToolDetails`. |
 | `name` | `ReactNode` | — | Имя узла (`Key[ObjectName]`). |
@@ -621,7 +621,7 @@ export function ArrayList() {
 | `children` | `ReactNode` | — | Вложенные элементы (при раскрытии). |
 | `className` | `string` | — | Доп. класс корня. |
 | `count` | `number` | — | Количество элементов — рендерится как `[ N ]` (или `[ N unit ]`). |
-| `data-test-id` | `string` | `ai-tool-array` |  |
+| `data-test-id` | `string` | `ai-tool-array` | Идентификатор для поиска элемента в автотестах. |
 | `error` | `boolean` | — | Состояние ошибки: имя и счётчик красные. По умолчанию наследуется от `AiToolDetails`. |
 | `mono` | `boolean` | — | Моноширинный режим имени и счётчика. По умолчанию наследуется от `AiToolDetails`. |
 | `name` | `ReactNode` | — | Имя узла (`Key[ArrayName]`). |
@@ -676,7 +676,7 @@ export function Badges() {
 | `as` | `ElementType` | — | Полиморфный тег корня (`'a'` для ссылки и т.д.). По умолчанию `'span'`. |
 | `badgeType` | `"cloud-ru"` \| `"other"` | — | Тип бейджа — определяет встроенную иконку (`cloud-ru` / `other`). Без него иконка не рендерится. |
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-tool-badge` |  |
+| `data-test-id` | `string` | `ai-tool-badge` | Идентификатор для поиска элемента в автотестах. |
 | `innerRef` | `PolymorphicRef` | — | Ref на корневой элемент (вместо `forwardRef`). |
 | `label` | `ReactNode` | — | Текст бейджа (одна строка с ellipsis). |
 
@@ -752,7 +752,7 @@ export function DetailsCard() {
 | `children` | `ReactNode` | — | Контент блока деталей (текст, key-value, дерево). |
 | `className` | `string` | — | Доп. класс корня. |
 | `copyValue` | `string` | — | Сериализованное содержимое `ToolDetails` для копирования. |
-| `data-test-id` | `string` | `ai-tool-details` |  |
+| `data-test-id` | `string` | `ai-tool-details` | Идентификатор для поиска элемента в автотестах. |
 | `height` | `"large"` \| `"small"` | `small` | Максимальная высота прокручиваемого контента. По умолчанию `small`. |
 | `label` | `ReactNode` | — | Текст заголовка-лейбла. |
 | `onCopyClick` | `((value: string) => void)` | — | Вызывается после копирования содержимого. |
@@ -830,7 +830,7 @@ export function DetailsLabelSecret() {
 |------|------|---------|-------------|
 | `className` | `string` | — | Доп. класс корня. |
 | `copyValue` | `string` | — | Содержимое связанного `ToolDetails` для копирования. |
-| `data-test-id` | `string` | `ai-tool-details-label` |  |
+| `data-test-id` | `string` | `ai-tool-details-label` | Идентификатор для поиска элемента в автотестах. |
 | `label` | `ReactNode` | — | Текст лейбла (заголовок блока деталей). |
 | `onCopyClick` | `((value: string) => void)` | — | Вызывается после копирования содержимого. |
 | `onToggleSecret` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Клик по кнопке-«глаз». Не вызывается, если `showEyeButton` не задан. |

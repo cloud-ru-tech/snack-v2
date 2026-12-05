@@ -1,4 +1,4 @@
-import { List } from '@ds/list';
+import { getBaseItemTestId, List } from '@ds/list';
 import { extractSupportProps, useValueControl } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, useMemo } from 'react';
@@ -48,6 +48,7 @@ export function ToastUpload({
   const listItems = useMemo(
     () =>
       files.map(item => ({
+        'data-test-id': getBaseItemTestId(item.id ?? `${item.title}__${item.formattedSize}`),
         id: item.id ?? `${item.title}__${item.formattedSize}`,
         content: <ToastUploadFileLine item={item} />,
         inactive: true,
@@ -83,6 +84,7 @@ export function ToastUpload({
         // viewport через `useThemeContext()`. Требует ThemeProvider в дереве.
         <div className={styles.listWrapper} data-test-id={TEST_IDS.uploadList}>
           <List
+            data-test-id={TEST_IDS.toastUploadList}
             items={listItems}
             size='s'
             className={styles.list}

@@ -4,6 +4,7 @@ import cn from 'classnames';
 import { useState } from 'react';
 
 import { MODE, NATIVE_INPUT_SUFFIX, SIZE } from '../../constants';
+import { TEST_IDS } from '../../constants/testIds';
 import { ToggleProps } from '../../types';
 import { getVisualStateAttributes } from '../../utils';
 import styles from './styles.module.scss';
@@ -51,7 +52,7 @@ export function Radio({
           <div className={styles.backgroundStateLayer} data-state='emptyNeutralOnBackground' />
           <div className={styles.flag}>
             {loading ? (
-              <Spinner size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />
+              <Spinner data-test-id={TEST_IDS.radioSpinner} size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />
             ) : (
               <div className={styles.surface} {...stateDataAttributes} data-text-opacity={checked || undefined} />
             )}

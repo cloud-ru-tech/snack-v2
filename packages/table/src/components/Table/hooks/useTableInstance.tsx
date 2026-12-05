@@ -18,7 +18,7 @@ import {
 } from '@tanstack/react-table';
 import { useCallback, useEffect, useMemo } from 'react';
 
-import { DEFAULT_PAGE_SIZE } from '../../../constants';
+import { DEFAULT_PAGE_SIZE, TEST_IDS } from '../../../constants';
 import { getColumnId, MasterSelectionOptions, toggleMasterSelection } from '../../../helpers';
 import { ColumnDefinition } from '../../../types';
 import { fuzzyFilter } from '../../../utils';
@@ -149,7 +149,13 @@ export function useTableInstance<TData extends object>({
           return cell.getValue();
         }
 
-        return <TruncateString text={String(cell.getValue() ?? '')} maxLines={1} />;
+        return (
+          <TruncateString
+            data-test-id={TEST_IDS.useTableInstanceTruncateString}
+            text={String(cell.getValue() ?? '')}
+            maxLines={1}
+          />
+        );
       },
     },
     onColumnOrderChange: enableColumnsOrderSortByDrag ? setColumnOrder : undefined,

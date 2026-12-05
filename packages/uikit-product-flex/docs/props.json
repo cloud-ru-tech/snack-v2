@@ -78,8 +78,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Стабильный идентификатор для e2e/tests."
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "direction": {
         "type": "enum",

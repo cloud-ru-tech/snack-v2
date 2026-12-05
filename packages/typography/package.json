@@ -33,6 +33,7 @@
     "**/*.css"
   ],
   "dependencies": {
+    "@ds/utils": "workspace:^",
     "classnames": "catalog:"
   },
   "publishConfig": {

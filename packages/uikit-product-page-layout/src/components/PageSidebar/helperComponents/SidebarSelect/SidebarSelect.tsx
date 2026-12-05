@@ -58,6 +58,7 @@ function SidebarSelectBase({
 
   return (
     <Droplist
+      data-test-id={TEST_IDS.sidebarSelectDroplist}
       size='m'
       selection={{ mode: 'single', value: selected, onChange: handleSelect }}
       items={allItems}
@@ -71,10 +72,14 @@ function SidebarSelectBase({
         role='button'
         tabIndex={0}
         className={cn(styles.wrapper, className)}
-        data-test-id={TEST_IDS.sidebarSelect.trigger}
         {...extractSupportProps(otherProps)}
+        data-test-id={otherProps['data-test-id'] ?? TEST_IDS.sidebarSelect.trigger}
       >
-        <TruncateString className={styles.triggerText} text={selectedItem.item?.label || ''} />
+        <TruncateString
+          data-test-id={TEST_IDS.sidebarSelectTriggerTextTruncateString}
+          className={styles.triggerText}
+          text={selectedItem.item?.label || ''}
+        />
 
         {selectedItem.item?.afterContent}
 

@@ -3,6 +3,7 @@ import { BACKGROUND_PREDEFINED_FILL, backgroundPredefinedFillToAcrylic } from '@
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 
+import { TEST_IDS } from '../../constants';
 import { priceSummaryLocale } from '../../locale';
 import { DiscountDetails, InvoiceDetails } from '../../types';
 import { ContentBlock, ContentBlockProps } from '../ContentBlock';
@@ -101,6 +102,7 @@ export function PriceSummary({
 
           {docsLink?.href && (
             <Link
+              data-test-id={TEST_IDS.priceSummaryDocsLink}
               label={docsLink.label || t('docsLink')}
               href={docsLink.href}
               target='_blank'

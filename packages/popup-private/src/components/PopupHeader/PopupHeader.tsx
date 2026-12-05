@@ -31,13 +31,17 @@ export function PopupHeader({
   // Мобильный sheet — крупный `title-l`; desktop window (modal/drawer) — `headline-s`.
   const titleContent =
     truncate?.title !== undefined && typeof title === 'string' ? (
-      <TruncateString maxLines={truncate.title} text={title} />
+      <TruncateString data-test-id={TEST_IDS.popupHeaderTitleTruncateString} maxLines={truncate.title} text={title} />
     ) : (
       title
     );
   const subtitleContent =
     truncate?.subtitle !== undefined && typeof subtitle === 'string' ? (
-      <TruncateString maxLines={truncate.subtitle} text={subtitle} />
+      <TruncateString
+        data-test-id={TEST_IDS.popupHeaderSubtitleTruncateString}
+        maxLines={truncate.subtitle}
+        text={subtitle}
+      />
     ) : (
       subtitle
     );
@@ -108,7 +112,12 @@ export function PopupHeader({
 
       {subtitle && (
         <div className={styles.subtitleWrapper} data-test-id={ids.subtitle}>
-          <Typography variant='body' size='m' className={styles.subtitle}>
+          <Typography
+            data-test-id={TEST_IDS.popupHeaderSubtitleTypography}
+            variant='body'
+            size='m'
+            className={styles.subtitle}
+          >
             {subtitleContent}
           </Typography>
         </div>

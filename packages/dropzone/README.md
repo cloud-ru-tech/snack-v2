@@ -136,7 +136,7 @@ export function DropzoneDisabled() {
 | `capture` | `boolean \| "user" \| "environment"` | — | Нативный `capture` скрытого input — источник захвата на мобильных (камера/микрофон). |
 | `children` | `ReactNode` | — | Контент dropzone |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Деактивирован ли компонент |
 | `form` | `string` | — | Нативный `form` скрытого input — привязка к форме по `id`. |
 | `id` | `string` | — | Нативный `id` скрытого input — для связи с `<label htmlFor>`. |
@@ -268,7 +268,7 @@ export function FileUploadFormField() {
 |------|------|---------|-------------|
 | `accept` | `AcceptInput` | — | Разрешённые типы файлов: MIME-тип (`image/png`), шаблон (`image/*`) или расширение (`.pdf`). <br/> Строка (через запятую, как нативный `accept`) или массив. Задаёт нативный `accept` и валидацию. |
 | `children` | `ReactElement<any, string \| JSXElementConstructor<any>>` | — | Триггер открытия диалога выбора файлов (кнопка / лейбл). Клонируется, к нему добавляется `onClick`. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Деактивирует триггер и input. |
 | `innerRef` | `Ref<HTMLInputElement>` | — | Ссылка на нативный `<input type="file">` — для интеграции с формами (react-hook-form `ref`). |
 | `maxSize` | `number` | — | Максимальный размер одного файла в байтах. Превысившие уходят в `onFilesReject`. |
@@ -333,7 +333,7 @@ export function HiddenDropZoneBasic() {
 | `children` | `ReactNode` | — | Дочерний контент, поверх которого отображается dropzone при drag |
 | `className` | `string` | — | CSS-класс |
 | `content` | `ReactNode` | — | Контент dropzone при drag (overlay) |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Деактивирован ли компонент |
 | `form` | `string` | — | Нативный `form` скрытого input — привязка к форме по `id`. |
 | `id` | `string` | — | Нативный `id` скрытого input — для связи с `<label htmlFor>`. |

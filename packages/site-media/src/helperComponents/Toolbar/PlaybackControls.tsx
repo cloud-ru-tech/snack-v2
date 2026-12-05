@@ -55,6 +55,7 @@ export function PlaybackControls({
         <>
           <div className={styles.volume} data-test-id={TEST_IDS.volume}>
             <Slider
+              data-test-id={TEST_IDS.playbackControlsSlider}
               value={isMuted ? 0 : volume}
               min={0}
               max={100}

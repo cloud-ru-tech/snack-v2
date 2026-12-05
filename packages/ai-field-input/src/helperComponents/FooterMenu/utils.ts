@@ -16,7 +16,7 @@ export function filterMenuItems(items: AiFieldInputFooterMenuItem[], query: stri
 export function toDroplistItems(items: AiFieldInputFooterMenuItem[], onSelect?: (id: string) => void): ItemProps[] {
   return items.map(({ id, label, description }) => ({
     id,
-    content: { label, description },
+    content: { 'data-test-id': TEST_IDS.utilsOptionContent(id), label, description },
     'data-test-id': TEST_IDS.menuItem,
     onClick: () => onSelect?.(id),
   }));

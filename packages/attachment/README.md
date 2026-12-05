@@ -183,7 +183,7 @@ export function AttachmentSelectable() {
 |------|------|---------|-------------|
 | `checked` | `boolean` | — | Состояние «выбран» (множественный выбор) |
 | `className` | `string` | — | CSS-класс корня |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | `fileExtension` | Описание |
 | `disabled` | `boolean` | — | Заблокировано |
 | `error` | `string` | — | Сообщение об ошибке |
@@ -293,7 +293,7 @@ export function AttachmentSquareImage() {
 |------|------|---------|-------------|
 | `checked` | `boolean` | — | Состояние «выбран» (множественный выбор) |
 | `className` | `string` | — | CSS-класс корня |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | `fileExtension` | Описание |
 | `disabled` | `boolean` | — | Заблокировано |
 | `error` | `string` | — | Сообщение об ошибке |

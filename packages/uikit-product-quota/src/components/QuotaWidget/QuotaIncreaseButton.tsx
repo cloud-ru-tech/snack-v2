@@ -1,5 +1,6 @@
 import { Button } from '@ds/button';
 
+import { TEST_IDS } from '../../constants';
 import { quotaLocale } from '../../locale';
 import styles from './styles.module.scss';
 
@@ -9,6 +10,7 @@ export function QuotaIncreaseButton({ onClick }: { onClick?: () => void }) {
 
   return (
     <Button
+      data-test-id={TEST_IDS.quotaIncreaseButtonIncreaseButton}
       className={styles.increaseButton}
       view='outline'
       appearance='neutral'

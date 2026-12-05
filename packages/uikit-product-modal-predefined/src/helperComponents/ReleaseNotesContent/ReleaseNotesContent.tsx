@@ -43,7 +43,7 @@ export type ReleaseNotesContentProps = {
 
 function InfoBlockDescription({ children }: { children: ReactNode }) {
   return (
-    <Typography variant='body' size='m'>
+    <Typography data-test-id={TEST_IDS.releaseNotesContentTypography} variant='body' size='m'>
       {children}
     </Typography>
   );
@@ -102,7 +102,12 @@ export function ReleaseNotesContent({
           size='l'
           title={errorTitle}
           content={<InfoBlockDescription>{errorDescription}</InfoBlockDescription>}
-          icon={{ icon: CrossSVG, appearance: 'neutral', background: true }}
+          icon={{
+            'data-test-id': TEST_IDS.releaseNotesContentCrossIcon,
+            icon: CrossSVG,
+            appearance: 'neutral',
+            background: true,
+          }}
           data-test-id={TEST_IDS.releaseNotesError}
           footer={
             <Button
@@ -136,6 +141,7 @@ export function ReleaseNotesContent({
   return (
     <div className={cn(styles.root, styles[surface])}>
       <Carousel
+        data-test-id={TEST_IDS.releaseNotesContentCarousel}
         arrows={false}
         pagination={false}
         swipe

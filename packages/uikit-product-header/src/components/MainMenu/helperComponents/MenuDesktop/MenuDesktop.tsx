@@ -97,12 +97,12 @@ export function MenuDesktop({
 
         {isNeedRightBlock && search && (
           <>
-            <Divider orientation='vertical' />
+            <Divider data-test-id={TEST_IDS.menuDesktopDivider} orientation='vertical' />
             <Search {...search} ref={searchRef} />
           </>
         )}
       </div>
-      <Divider />
+      <Divider data-test-id={TEST_IDS.menuDesktopDivider} />
 
       <div className={styles.menuBody}>
         <MountAnimation className={styles.left} data-test-id={TEST_IDS.mainMenu.left} type='slide-right'>
@@ -114,14 +114,15 @@ export function MenuDesktop({
 
         {isNeedRightBlock && (
           <>
-            <MountAnimation type='fade-in'>
-              <Divider orientation='vertical' />
+            <MountAnimation data-test-id={TEST_IDS.menuDesktopMountAnimation} type='fade-in'>
+              <Divider data-test-id={TEST_IDS.menuDesktopDivider} orientation='vertical' />
             </MountAnimation>
 
             {/* Анимация появления перенесена с панели на группы (см. `SortableGroup`, `appear`): transform
                 на обёртке с сотнями карточек делает её отдельным слоем и рвёт анимацию тяжёлым маунтом. */}
             <div className={styles.right} data-test-id={TEST_IDS.mainMenu.right}>
               <Scroll
+                data-test-id={TEST_IDS.menuDesktopScroll}
                 paddingAbsolute
                 className={styles.scroll}
                 ref={scrollRef}

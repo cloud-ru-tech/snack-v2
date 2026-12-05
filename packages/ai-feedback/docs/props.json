@@ -15,9 +15,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
+        "required": true,
         "defaultValue": "ai-feedback-dislike",
-        "description": "Идентификатор для тестов."
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultChecked": {
         "type": "boolean",
@@ -171,9 +171,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
+        "required": true,
         "defaultValue": "ai-feedback-dislike-form",
-        "description": "Идентификатор для тестов."
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultComment": {
         "type": "string",

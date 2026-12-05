@@ -50,7 +50,12 @@ export const InputConfirm = forwardRef<HTMLInputElement, InputConfirmProps>(func
     <div className={styles.root}>
       {confirmLabel && <span className={styles.confirmLabel}>{confirmLabel}</span>}
       <div className={styles.confirmText} data-align={copyLineAlign}>
-        <TruncateString className={styles.confirmValue} variant='middle' text={confirmText} />
+        <TruncateString
+          data-test-id={TEST_IDS.inputConfirmValueTruncateString}
+          className={styles.confirmValue}
+          variant='middle'
+          text={confirmText}
+        />
         {!hideConfirmCopyButton && <CopyButton valueToCopy={confirmText} data-test-id={TEST_IDS.confirmCopyButton} />}
       </div>
 

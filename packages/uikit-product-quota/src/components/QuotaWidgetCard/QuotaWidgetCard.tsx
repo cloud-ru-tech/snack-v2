@@ -8,6 +8,7 @@ import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
 import { WithSupportProps } from '@ds/utils';
 
+import { TEST_IDS } from '../../constants';
 import { quotaLocale } from '../../locale';
 import { QuotaItem } from '../../types';
 import { checkIsExceeded, formatNumber, getPercent } from '../../utils';
@@ -48,16 +49,23 @@ export function QuotaWidgetCard({ quota, noData = false, loading = false, onRefr
   if (noData) {
     return (
       <div className={styles.card} data-no-data {...props}>
-        <Typography variant='body' size='m' className={styles.noDataTitle}>
+        <Typography
+          data-test-id={TEST_IDS.quotaWidgetCardNoDataTitleTypography}
+          variant='body'
+          size='m'
+          className={styles.noDataTitle}
+        >
           {quota.name}
         </Typography>
         <InfoBlock
+          data-test-id={TEST_IDS.quotaWidgetCardErrorButtonInfoBlock}
           size='s'
           align='vertical'
           content={t('errorText')}
           footer={
             onRefresh ? (
               <Button
+                data-test-id={TEST_IDS.quotaWidgetCardErrorButton}
                 view='simple'
                 appearance='neutral'
                 size='s'
@@ -76,9 +84,16 @@ export function QuotaWidgetCard({ quota, noData = false, loading = false, onRefr
   if (loading) {
     return (
       <div className={styles.card} data-loading {...props}>
-        <SkeletonText loading lines={1} variant='body' size='m' width='50%' />
-        <SkeletonText loading lines={1} variant='body' size='m' />
-        <SkeletonText loading lines={1} variant='body' size='l' />
+        <SkeletonText
+          data-test-id={TEST_IDS.quotaWidgetCardSkeletonText}
+          loading
+          lines={1}
+          variant='body'
+          size='m'
+          width='50%'
+        />
+        <SkeletonText data-test-id={TEST_IDS.quotaWidgetCardSkeletonText} loading lines={1} variant='body' size='m' />
+        <SkeletonText data-test-id={TEST_IDS.quotaWidgetCardSkeletonText} loading lines={1} variant='body' size='l' />
       </div>
     );
   }
@@ -97,17 +112,28 @@ export function QuotaWidgetCard({ quota, noData = false, loading = false, onRefr
   ];
 
   return (
-    <Tooltip triggerClassName={styles.tooltip} hoverDelayOpen={500} tip={<QuotaTooltip quota={quota} />}>
+    <Tooltip
+      data-test-id={TEST_IDS.quotaWidgetCardTooltip}
+      triggerClassName={styles.tooltip}
+      hoverDelayOpen={500}
+      tip={<QuotaTooltip quota={quota} />}
+    >
       <div className={styles.card} data-exhausted={checkIsExceeded(quota)} {...props}>
         <div className={styles.header}>
-          <Typography variant='body' size='m' className={styles.title}>
-            <TruncateString maxLines={2} text={quota.name} />
+          <Typography
+            data-test-id={TEST_IDS.quotaWidgetCardTitleTypography}
+            variant='body'
+            size='m'
+            className={styles.title}
+          >
+            <TruncateString data-test-id={TEST_IDS.quotaWidgetCardNameTruncateString} maxLines={2} text={quota.name} />
           </Typography>
 
           <span className={styles.percent}>{Math.round(percent)}%</span>
         </div>
 
         <ProgressBar
+          data-test-id={TEST_IDS.quotaWidgetCardProgressBarProgressBar}
           className={styles.progressBar}
           progress={percent}
           size='xs'

@@ -88,6 +88,7 @@ export function BottomSheet({
         <div className={styles.contentBlock}>
           {hasHeader && (
             <BottomSheetCustom.Header
+              data-test-id={TEST_IDS.header}
               title={title}
               titleId={titleId}
               slotAfterTitle={slotAfterTitle}
@@ -102,13 +103,17 @@ export function BottomSheet({
             <div className={styles.divider} data-test-id={TEST_IDS.dividerTop} aria-hidden />
           )}
 
-          <BottomSheetCustom.Body bodyPadding={bodyPadding}>{content}</BottomSheetCustom.Body>
+          <BottomSheetCustom.Body data-test-id={TEST_IDS.body} bodyPadding={bodyPadding}>
+            {content}
+          </BottomSheetCustom.Body>
 
           {withFooterDivider && hasFooter && (
             <div className={styles.divider} data-test-id={TEST_IDS.dividerBottom} aria-hidden />
           )}
 
-          {hasFooter && <BottomSheetCustom.Footer>{footerContent}</BottomSheetCustom.Footer>}
+          {hasFooter && (
+            <BottomSheetCustom.Footer data-test-id={TEST_IDS.footer}>{footerContent}</BottomSheetCustom.Footer>
+          )}
         </div>
       </div>
     </BottomSheetCustom>

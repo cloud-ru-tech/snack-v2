@@ -4,7 +4,7 @@ import { useThemeClassnames } from '@ds/theme';
 import { TooltipProps } from '@ds/tooltip';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { getLinkElementProps, useValueControl, withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, getLinkElementProps, useValueControl, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import mergeRefs from 'merge-refs';
 import {
@@ -28,7 +28,7 @@ const { appearance: ACRYLIC_APPEARANCE, level: ACRYLIC_LEVEL } = backgroundPrede
   BACKGROUND_PREDEFINED_FILL.NeutralBackground1Level,
 );
 
-type BaseCardNavigationProps = {
+type BaseCardNavigationProps = DataTestIdProps & {
   /** Иконка сервиса */
   icon?: ReactElement;
   /** Заголовок карточки */
@@ -63,8 +63,6 @@ type BaseCardNavigationProps = {
   disabled?: boolean;
   /** CSS-класс корневого элемента */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
   /** Настройки кнопки раскрытия */
   expandable?: {
     value: boolean;
@@ -218,7 +216,12 @@ export function CardNavigation<T extends ElementType = 'button'>({
               className={styles.title}
               data-test-id={TEST_IDS.cardNavigationTitle}
             >
-              <TruncateString text={title} maxLines={isDetailed ? 1 : truncate?.title} variant='end' />
+              <TruncateString
+                data-test-id={TEST_IDS.cardNavigationTitleTruncateString}
+                text={title}
+                maxLines={isDetailed ? 1 : truncate?.title}
+                variant='end'
+              />
             </Typography>
 
             {promoTag && (
@@ -240,7 +243,12 @@ export function CardNavigation<T extends ElementType = 'button'>({
               className={styles.description}
               data-test-id={TEST_IDS.cardNavigationDescription}
             >
-              <TruncateString text={description} maxLines={2} variant='end' />
+              <TruncateString
+                data-test-id={TEST_IDS.cardNavigationDescriptionTruncateString}
+                text={description}
+                maxLines={2}
+                variant='end'
+              />
             </Typography>
           )}
         </div>

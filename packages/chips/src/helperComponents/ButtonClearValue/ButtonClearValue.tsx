@@ -1,16 +1,16 @@
 import { Button } from '@ds/button';
 import { CrossSVG } from '@ds/icons/interface/system';
+import { DataTestIdProps } from '@ds/utils';
 import { forwardRef, KeyboardEventHandler, MouseEventHandler } from 'react';
 
 import { ButtonSize } from '../../types';
 import styles from './styles.module.scss';
 
-type ButtonClearValueProps = {
+type ButtonClearValueProps = DataTestIdProps & {
   size: ButtonSize;
   onClick: MouseEventHandler<HTMLButtonElement>;
   onKeyDown?: KeyboardEventHandler<HTMLButtonElement>;
   tabIndex?: number;
-  'data-test-id'?: string;
 };
 
 export const ButtonClearValue = forwardRef<HTMLButtonElement, ButtonClearValueProps>(

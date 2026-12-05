@@ -2,6 +2,7 @@ import { Avatar } from '@ds/avatar';
 import { CardServiceLightProps } from '@ds/uikit-product-card-predefined';
 import { createElement, JSXElementConstructor, ReactNode } from 'react';
 
+import { TEST_IDS } from '../../../constants/testIds';
 import { InnerLink } from '../types';
 import { getAvatarNameFromLabel } from './getAvatarNameFromLabel';
 
@@ -13,7 +14,15 @@ type IconComponent = JSXElementConstructor<{
 function createAvatarIcon(displayName: string): IconComponent {
   return function LinkAvatarIcon({ className }: { className?: string }) {
     return (
-      <Avatar name={displayName} showTwoSymbols shape='squared' appearance='neutral' size='xs' className={className} />
+      <Avatar
+        data-test-id={TEST_IDS.getLinkEmblemAvatar}
+        name={displayName}
+        showTwoSymbols
+        shape='squared'
+        appearance='neutral'
+        size='xs'
+        className={className}
+      />
     );
   };
 }
@@ -29,7 +38,14 @@ export function getLinkEmblem(link: InnerLink): CardServiceLightProps['icon'] {
 export function renderLinkBeforeContent(link: InnerLink): ReactNode {
   if (!link.icon) {
     return (
-      <Avatar name={getAvatarNameFromLabel(link.label)} showTwoSymbols shape='squared' appearance='neutral' size='xs' />
+      <Avatar
+        data-test-id={TEST_IDS.getLinkEmblemAvatar}
+        name={getAvatarNameFromLabel(link.label)}
+        showTwoSymbols
+        shape='squared'
+        appearance='neutral'
+        size='xs'
+      />
     );
   }
 

@@ -6,6 +6,10 @@ import { TEST_IDS as PACKAGE_TEST_IDS } from '../src/constants';
 // используемых в stories и e2e. Слоты компонентов берутся из публичного
 // `TEST_IDS` пакета, чтобы рассинхрон с реализацией был невозможен.
 export const TEST_IDS = {
+  sheet: {
+    backdrop: 'bottom-sheet__backdrop',
+    handle: 'bottom-sheet__handle',
+  },
   modal: {
     ...PACKAGE_TEST_IDS,
     root: 'modal',

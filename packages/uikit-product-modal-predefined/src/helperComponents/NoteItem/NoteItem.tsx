@@ -76,7 +76,7 @@ function NoteItemMedia({ image, video }: Pick<NoteItemProps, 'image' | 'video'>)
 
       {status === MEDIA_STATUS.Pending && (
         <div className={styles.mediaOverlay} aria-hidden>
-          <Skeleton loading width='100%' height='100%' />
+          <Skeleton data-test-id={TEST_IDS.noteItemSkeleton} loading width='100%' height='100%' />
         </div>
       )}
 
@@ -94,21 +94,38 @@ function NoteItemMedia({ image, video }: Pick<NoteItemProps, 'image' | 'video'>)
   );
 }
 
-export function NoteItem({ title, description, image, video, surface = SURFACE.Modal, active = true }: NoteItemComponentProps) {
+export function NoteItem({
+  title,
+  description,
+  image,
+  video,
+  surface = SURFACE.Modal,
+  active = true,
+}: NoteItemComponentProps) {
   return (
-    <article className={styles.root} data-surface={surface} data-active={active} data-test-id={TEST_IDS.releaseNotesItem}>
+    <article
+      className={styles.root}
+      data-surface={surface}
+      data-active={active}
+      data-test-id={TEST_IDS.releaseNotesItem}
+    >
       {/* `key` по источнику: карусель переиспользует слайд, а состояние загрузки относится к файлу. */}
       <NoteItemMedia key={`${video ?? ''}|${image.src}`} image={image} video={video} />
 
       <div className={styles.content}>
         <div className={styles.titleWrapper}>
-          <Typography className={styles.title} variant='title' size='l'>
+          <Typography data-test-id={TEST_IDS.noteItemTitleTypography} className={styles.title} variant='title' size='l'>
             {title}
           </Typography>
         </div>
 
-        <Scroll className={styles.description} size={SCROLL_SIZE.S} barHideStrategy={BAR_HIDE_STRATEGY.Leave}>
-          <Markdown value={description} className={styles.markdown} />
+        <Scroll
+          data-test-id={TEST_IDS.noteItemDescriptionScroll}
+          className={styles.description}
+          size={SCROLL_SIZE.S}
+          barHideStrategy={BAR_HIDE_STRATEGY.Leave}
+        >
+          <Markdown data-test-id={TEST_IDS.noteItemMarkdownMarkdown} value={description} className={styles.markdown} />
         </Scroll>
       </div>
     </article>

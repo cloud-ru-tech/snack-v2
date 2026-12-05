@@ -2,7 +2,7 @@ import { useAdaptiveLayout } from '@ds/adaptive';
 import { WithSupportProps } from '@ds/utils';
 import { ReactNode, useId } from 'react';
 
-import { CATALOG_TEST_IDS } from '../../constants';
+import { CATALOG_TEST_IDS, TEST_IDS } from '../../constants';
 import { CatalogAction, SectionCatalogFilter, SectionCatalogList } from '../../helperComponents';
 import { siteSectionLocale } from '../../locale';
 import { getNestedHeadingTag } from '../../utils';
@@ -56,6 +56,7 @@ export function SectionCatalogBlock({
   const hasFilter = showFilter && categories.length > 0;
   const layoutProps = { 'data-layout-type': layoutType, 'data-with-filter': hasFilter || undefined };
   const filterItems = categories.map(({ id, label, disabled }) => ({
+    'data-test-id': TEST_IDS.categoryTab(id),
     value: id,
     label,
     disabled,
@@ -72,7 +73,12 @@ export function SectionCatalogBlock({
       <div className={styles.content} {...layoutProps}>
         {hasFilter && (
           <div className={styles.filter} {...layoutProps}>
-            <SectionCatalogFilter items={filterItems} value={selectedCategory?.id ?? ''} onChange={onCategorySelect} />
+            <SectionCatalogFilter
+              data-test-id={CATALOG_TEST_IDS.filter}
+              items={filterItems}
+              value={selectedCategory?.id ?? ''}
+              onChange={onCategorySelect}
+            />
           </div>
         )}
         <div
@@ -84,6 +90,7 @@ export function SectionCatalogBlock({
           {...layoutProps}
         >
           <SectionCatalogList
+            data-test-id={CATALOG_TEST_IDS.list}
             title={selectedCategory?.label}
             titleTag={getNestedHeadingTag(titleTag)}
             list={selectedCategory?.list ?? []}

@@ -144,7 +144,7 @@ export function WithInvoice() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный класс корневого контейнера. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — |  |
 | `discount` | `DiscountDetails` | — | Блок базовой цены и скидок. |
 | `docsLink` | `{ href?: string; label?: string; } \| undefined` | — | Ссылка «Подробнее о расчёте». |
@@ -188,6 +188,7 @@ export function WithInvoice() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `percent` | `number \| undefined` | — | Процент скидки для бейджа `−N%`. |
 | `tooltip` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Контент тултипа-пояснения к скидке. |
 | `value` | `number` | — | Сумма скидки в валюте (в UI выводится со знаком «−»). |
@@ -399,7 +400,7 @@ export function SmallError() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный класс корневого контейнера. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dataError` | `boolean` | — |  |
 | `docsLink` | `{ href?: string; label?: string; } \| undefined` | — | Function-ссылка внизу блока. |
 | `hintTooltipText` | `ReactNode` | — | Контент подсказки для иконки рядом с итоговой суммой. |

@@ -139,7 +139,7 @@ export function Group() {
 | `availableTip` | `ReactNode` | — | Тултип для доступной опции |
 | `checked` | `boolean` | — | Отмечен ли компонент |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Деактивирован ли компонент |
 | `disabledTip` | `ReactNode` | — | Тултип для деактивированного компонента |
 | `label` | `string` | — | Лейбл |

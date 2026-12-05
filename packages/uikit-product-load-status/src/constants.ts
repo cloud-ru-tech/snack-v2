@@ -20,6 +20,10 @@ export const SYMBOL_BY_TYPE = {
 } as const;
 
 export const TEST_IDS = {
+  loadStatusLabelRowTypography: 'load-status-label-row-typography',
+  loadStatusValueSymbolTypography: 'load-status-value-symbol-typography',
+  loadStatusProgressBar: 'load-status-progress-bar',
+  loadStatusHintTypography: 'load-status-hint-typography',
   root: 'load-status',
   header: 'load-status__header',
   hint: 'load-status__hint',

@@ -203,7 +203,7 @@ export function WithBottomContent() {
 | `bottomContent` | `ReactNode` | — | Дополнительный слот под основной строкой. Не рендерится, если не задан. |
 | `className` | `string` | — | Доп. класс корня. |
 | `content` | `ReactNode` | — | Текст или контент основной строки. Не рендерится, если не задан. |
-| `data-test-id` | `string` | `ai-field-banner` |  |
+| `data-test-id` | `string` | `ai-field-banner` | Идентификатор для поиска элемента в автотестах. |
 | `icon` | `ReactNode` | — | Иконка слева от текста |
 | `layoutPresets` | `AiFieldBannerLayoutDefaults` \| `LayoutPresets` | — | Override mobile-дефолтов адаптива для этого инстанса (deep-merge поверх `AI_FIELD_BANNER_LAYOUT_PRESETS`). <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `onActionClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Обработчик клика по кнопке действия. |

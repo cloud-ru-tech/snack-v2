@@ -47,8 +47,8 @@ export function SectionLeading({
       description={description}
       titleTag={titleTag}
       data-section-background={backgroundColor}
-      data-test-id={TEST_IDS.root}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.root}
     >
       {(items.length > 0 || footerDescription) && (
         <div className={styles.content} data-layout-type={layoutType}>

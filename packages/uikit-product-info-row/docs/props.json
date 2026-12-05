@@ -22,7 +22,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "formatBoolean": {
         "type": "((value: boolean) => string)",
@@ -80,7 +81,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "label": {
         "type": "string",
@@ -213,7 +215,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "formatBoolean": {
         "type": "((value: boolean) => string)",
@@ -388,7 +391,7 @@
       },
       "InfoGroupItem": {
         "kind": "alias",
-        "type": "PropsWithRender<T> | PropsWithAccessorKey<T>",
+        "type": "{ 'data-test-id': string; } & (PropsWithRender<T> | PropsWithAccessorKey<T>)",
         "own": true
       },
       "InfoRowColumn": {
@@ -420,8 +423,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -554,7 +558,7 @@
         "kind": "interface",
         "props": {
           "first": {
-            "type": "{ tip?: Pick<TooltipProps, \"trigger\" | \"tip\" | \"placement\" | \"disableMaxWidth\" | \"open\" | \"onOpenChange\"> | string; } & Omit<{ 'data-test-id'?: string; } & AriaAttributes & { label?: string; truncate?: { variant: Variant; }; icon?: ReactNode; iconPosition?: IconPosition; appearance?: Appearance; size?: Size; disabled?: boolean; loading?: boolean; fullWidth?: boolean; minWidth?: boolean; className?: string; view?: View; counter?: Omit<CounterProps, \"size\">; } & { as?: ElementType | undefined; innerRef?: any; } & Omit<Omit<any, \"ref\">, \"data-test-id\" | keyof AriaAttributes | \"className\" | \"view\" | \"loading\" | \"icon\" | \"label\" | \"ref\" | \"disabled\" | \"size\" | \"appearance\" | \"iconPosition\" | \"truncate\" | \"as\" | \"fullWidth\" | \"minWidth\" | \"counter\">, \"view\" | \"size\" | \"appearance\">",
+            "type": "{ tip?: Pick<TooltipProps, \"trigger\" | \"tip\" | \"placement\" | \"disableMaxWidth\" | \"open\" | \"onOpenChange\"> | string; } & Omit<{ 'data-test-id': string; } & AriaAttributes & { label?: string; truncate?: { variant: Variant; }; icon?: ReactNode; iconPosition?: IconPosition; appearance?: Appearance; size?: Size; disabled?: boolean; loading?: boolean; fullWidth?: boolean; minWidth?: boolean; className?: string; view?: View; counter?: Omit<CounterProps, \"size\">; } & { as?: ElementType | undefined; innerRef?: any; } & Omit<Omit<any, \"ref\">, \"data-test-id\" | keyof AriaAttributes | \"className\" | \"view\" | \"loading\" | \"icon\" | \"label\" | \"ref\" | \"disabled\" | \"size\" | \"appearance\" | \"iconPosition\" | \"truncate\" | \"as\" | \"fullWidth\" | \"minWidth\" | \"counter\">, \"view\" | \"size\" | \"appearance\">",
             "required": true,
             "typeRefs": [
               "RowActionButton"
@@ -604,7 +608,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "label": {
         "type": "string",
@@ -794,8 +799,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -941,7 +947,7 @@
         "kind": "interface",
         "props": {
           "first": {
-            "type": "{ tip?: Pick<TooltipProps, \"trigger\" | \"tip\" | \"placement\" | \"disableMaxWidth\" | \"open\" | \"onOpenChange\"> | string; } & Omit<{ 'data-test-id'?: string; } & AriaAttributes & { label?: string; truncate?: { variant: Variant; }; icon?: ReactNode; iconPosition?: IconPosition; appearance?: Appearance; size?: Size; disabled?: boolean; loading?: boolean; fullWidth?: boolean; minWidth?: boolean; className?: string; view?: View; counter?: Omit<CounterProps, \"size\">; } & { as?: ElementType | undefined; innerRef?: any; } & Omit<Omit<any, \"ref\">, \"data-test-id\" | keyof AriaAttributes | \"className\" | \"view\" | \"loading\" | \"icon\" | \"label\" | \"ref\" | \"disabled\" | \"size\" | \"appearance\" | \"iconPosition\" | \"truncate\" | \"as\" | \"fullWidth\" | \"minWidth\" | \"counter\">, \"view\" | \"size\" | \"appearance\">",
+            "type": "{ tip?: Pick<TooltipProps, \"trigger\" | \"tip\" | \"placement\" | \"disableMaxWidth\" | \"open\" | \"onOpenChange\"> | string; } & Omit<{ 'data-test-id': string; } & AriaAttributes & { label?: string; truncate?: { variant: Variant; }; icon?: ReactNode; iconPosition?: IconPosition; appearance?: Appearance; size?: Size; disabled?: boolean; loading?: boolean; fullWidth?: boolean; minWidth?: boolean; className?: string; view?: View; counter?: Omit<CounterProps, \"size\">; } & { as?: ElementType | undefined; innerRef?: any; } & Omit<Omit<any, \"ref\">, \"data-test-id\" | keyof AriaAttributes | \"className\" | \"view\" | \"loading\" | \"icon\" | \"label\" | \"ref\" | \"disabled\" | \"size\" | \"appearance\" | \"iconPosition\" | \"truncate\" | \"as\" | \"fullWidth\" | \"minWidth\" | \"counter\">, \"view\" | \"size\" | \"appearance\">",
             "required": true,
             "typeRefs": [
               "RowActionButton"
@@ -1032,7 +1038,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "formatBoolean": {
         "type": "((value: boolean) => string)",
@@ -1068,7 +1075,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "label": {
         "type": "string",

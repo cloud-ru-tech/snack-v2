@@ -14,6 +14,11 @@ export const TRANSITION_TIMING = {
 } as const;
 
 export const TEST_IDS = {
+  nodeContent: (id: string) => `tree-node-content-${id}`,
+  treeNode: 'tree-node',
+  treeNodeActionsDroplist: 'tree-node-actions-droplist',
+  treeNodeSpinner: 'tree-node-spinner',
+  treeNodeTreeNodeTitleTypography: 'tree-node-tree-node-title-typography',
   node: 'tree__node',
   line: 'tree__node__line',
   item: 'tree__node__item',

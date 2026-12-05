@@ -111,7 +111,7 @@ export function HeatMapChart({ data, options, className, ...rest }: WithSupportP
 
       {isLegendEnabled && colors && (
         <div className={styles.legend} data-test-id={TEST_IDS.heatMapChart.legend}>
-          <Divider />
+          <Divider data-test-id={TEST_IDS.heatMapChartDivider} />
           <div
             className={styles.gradient}
             style={{ '--gradient': `linear-gradient(90deg, ${colors.rangeStart} 0%, ${colors.rangeEnd} 100%)` }}

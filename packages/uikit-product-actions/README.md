@@ -151,7 +151,7 @@ export function ActionTypes() {
 |------|------|---------|-------------|
 | `className` | `string` | — | Класс контейнера действий. |
 | `collapse` | `boolean` | `true` | Только desktop: сворачивать действия при нехватке ширины. |
-| `data-test-id` | `string` | — | Тестовый идентификатор панели. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `groupDividers` | `boolean` | `true` | Разделять группы пунктов меню. |
 | `items` | `Action` \| `ButtonDropdownDroplistConfig` \| `ButtonDroplistProps` \| `ButtonKebabProps` \| `CustomAction` \| `QuotaWidgetPropsBase` | — | Действия в порядке приоритета: первое остаётся видимым дольше остальных. |
 | `maxVisibleItems` | `number` | — | Максимальное число видимых действий. Остальные доступны в меню. |

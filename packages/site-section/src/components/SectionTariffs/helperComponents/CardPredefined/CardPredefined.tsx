@@ -4,7 +4,7 @@ import { ButtonFilledAi, ButtonFilledAiProps } from '@ds/site-button';
 import { QuestionTooltip, QuestionTooltipProps } from '@ds/tooltip';
 import { MouseEvent } from 'react';
 
-import { CardTariff, CardTariffProps } from '../CardTariff';
+import { CardTariff, CardTariffProps, TEST_IDS } from '../CardTariff';
 import styles from './styles.module.scss';
 
 export type CardPredefinedPromoTag = Pick<PromoTagProps<'span'>, 'appearance'> & {
@@ -32,6 +32,7 @@ export type CardPredefinedProps = Omit<CardTariffProps, 'tag' | 'footer'> & {
 };
 
 export function CardPredefined({ promoTag, button, aiButton, loading = false, ...card }: CardPredefinedProps) {
+  const dataTestId = card['data-test-id'] ?? TEST_IDS.root;
   const { href, target, ...buttonProps } = button ?? {};
   const buttonDisabled = Boolean(button?.disabled || loading);
   const aiButtonDisabled = Boolean(aiButton?.disabled || loading);
@@ -39,6 +40,7 @@ export function CardPredefined({ promoTag, button, aiButton, loading = false, ..
 
   const tag = promoTag && (
     <PromoTag
+      data-test-id={TEST_IDS.promoTag(dataTestId)}
       as='span'
       appearance={promoTag.appearance ?? 'blue'}
       roleAppearance='decor'
@@ -47,7 +49,13 @@ export function CardPredefined({ promoTag, button, aiButton, loading = false, ..
       truncate={{ variant: 'end' }}
       afterContent={
         promoTag.tooltip && (
-          <QuestionTooltip {...promoTag.tooltip} trigger='hoverAndFocusVisible' size='xs' className={styles.question} />
+          <QuestionTooltip
+            data-test-id={TEST_IDS.promoTooltip(dataTestId)}
+            {...promoTag.tooltip}
+            trigger='hoverAndFocusVisible'
+            size='xs'
+            className={styles.question}
+          />
         )
       }
     />
@@ -59,6 +67,7 @@ export function CardPredefined({ promoTag, button, aiButton, loading = false, ..
         <Button
           {...buttonProps}
           {...actionProps}
+          data-test-id={button['data-test-id'] ?? TEST_IDS.button(dataTestId)}
           view={card.type === 'promo' ? 'filled' : 'outline'}
           appearance='neutral'
           fullWidth

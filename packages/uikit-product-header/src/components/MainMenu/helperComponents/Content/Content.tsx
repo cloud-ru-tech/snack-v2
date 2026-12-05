@@ -6,6 +6,7 @@ import { useEventHandler, useValueControl } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, ReactNode, useCallback, useDeferredValue, useMemo } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../../../constants';
 import { headerLocale } from '../../../../locale';
 import { EMPTY_ARRAY } from '../../../../utils/emptyArray';
 import { noop } from '../../../../utils/noop';
@@ -293,6 +294,7 @@ export function Content({
       <InfoBlock
         size='m'
         icon={{
+          'data-test-id': COMPONENT_TEST_IDS.contentIcon,
           icon: isSearching ? SearchSVG : CrossSVG,
           appearance: 'neutral',
         }}
@@ -315,7 +317,11 @@ export function Content({
       >
         {!isSearching && (
           <>
-            <MountAnimation type={mountAnimationType} className={styles.top}>
+            <MountAnimation
+              data-test-id={COMPONENT_TEST_IDS.contentTopMountAnimation}
+              type={mountAnimationType}
+              className={styles.top}
+            >
               <ContentToolbar
                 segment={segmentId}
                 onSegmentChange={setSegmentId}

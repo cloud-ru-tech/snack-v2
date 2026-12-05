@@ -89,7 +89,7 @@ export function Alternate() {
 | `alternate` | `boolean` | — | Перемешать положение контента |
 | `className` | `string` | — | CSS-класс для элемента с контентом |
 | `contentPosition` | `"left"` \| `"right"` | `right` | Положение контента |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `fullWidth` | `boolean` | — | Сделать таймлайн во всю ширину |
 | `items` | `TimelineItem` | — | Пункты таймлайна |
 
@@ -108,7 +108,7 @@ export function Alternate() {
 | `alternateMode` | `boolean \| undefined` | — | Перемешать положение контента |
 | `content` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Контент |
 | `contentPosition` | `"left"` \| `"right"` | — | Положение контента |
-| `data-test-id` | `string \| undefined` | — | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dotAppearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Семантический цвет маркера |
 | `dotVariant` | `"default"` \| `"subEvent"` | — | Вид маркера |
 | `key` | `string \| undefined` | — | Уникальный ключ |
@@ -161,7 +161,7 @@ export function Alternate() {
 | `alternateMode` | `boolean` | — | Перемешать положение контента |
 | `content` | `ReactNode` | — | Контент |
 | `contentPosition` | `"left"` \| `"right"` | `right` | Положение контента |
-| `data-test-id` | `string` | — | Стабильный идентификатор для e2e/tests |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `dotAppearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Семантический цвет маркера |
 | `dotVariant` | `"default"` \| `"subEvent"` | — | Вид маркера |
 | `key` | `string` | — | Уникальный ключ |

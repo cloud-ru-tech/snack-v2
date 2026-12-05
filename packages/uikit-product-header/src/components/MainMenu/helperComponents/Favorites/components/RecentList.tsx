@@ -2,6 +2,7 @@ import { Scroll } from '@ds/scroll';
 import { CardNavigation } from '@ds/uikit-product-card-predefined';
 import { memo, MouseEvent, useMemo } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import { FavoriteProps, InnerLink } from '../../../types';
 import { FAVORITES_TEST_IDS } from '../constants';
 import styles from '../styles.module.scss';
@@ -35,6 +36,7 @@ function RecentListBase({ favoriteIds, onFavoriteChange, items, onServiceClick, 
   return (
     <div className={styles.listScroll}>
       <Scroll
+        data-test-id={TEST_IDS.recentListScrollInnerScroll}
         className={styles.listScrollInner}
         data-segment='recent'
         data-mobile={isMobile || undefined}

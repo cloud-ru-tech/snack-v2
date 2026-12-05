@@ -81,8 +81,8 @@ export function SectionContentTabs({
       background={background}
       containerBackground={containerBackground}
       className={className}
-      data-test-id={TEST_IDS.sectionContentTabs}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.sectionContentTabs}
     >
       {items.length > 0 && (
         <SectionContentLayout

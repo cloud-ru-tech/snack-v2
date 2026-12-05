@@ -15,7 +15,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "size": {
         "type": "enum",
@@ -75,10 +76,11 @@
         "description": "Кнопка раскрытия"
       },
       "favorite": {
-        "type": "(FavoriteProps & { buttonRef?: RefObject<HTMLButtonElement>; 'data-test-id'?: string; }) | undefined",
+        "type": "(FavoriteProps & { 'data-test-id': string; } & { buttonRef?: RefObject<HTMLButtonElement>; })",
         "required": false,
         "description": "Кнопка «Избранное»",
         "typeRefs": [
+          "DataTestIdProps",
           "FavoriteProps"
         ]
       },
@@ -88,10 +90,11 @@
         "description": "Callback, вызываемый при открытии тултипа"
       },
       "tooltip": {
-        "type": "(Omit<TooltipProps, \"children\"> & { buttonRef?: RefObject<HTMLButtonElement>; 'data-test-id'?: string; }) | undefined",
+        "type": "(Omit<TooltipProps, \"children\"> & { 'data-test-id': string; } & { buttonRef?: RefObject<HTMLButtonElement>; })",
         "required": false,
         "description": "Кнопка info с тултипом",
         "typeRefs": [
+          "DataTestIdProps",
           "TooltipProps"
         ]
       }
@@ -100,6 +103,17 @@
       "ChildrenFunction": {
         "kind": "alias",
         "type": "(params: { getReferenceProps: GetReferencePropsFunc; ref: (node: ReferenceType | null) => void; }) => ReactNode",
+        "own": false
+      },
+      "DataTestIdProps": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          }
+        },
         "own": false
       },
       "FavoriteProps": {
@@ -162,8 +176,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -314,8 +329,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -384,8 +399,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -533,8 +548,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -670,8 +686,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "innerRef": {
         "type": "RefObject<HTMLElement>",
@@ -727,8 +743,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -791,8 +807,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -921,8 +937,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1065,8 +1081,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -1225,8 +1242,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1452,8 +1469,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "PolymorphicRef<T> | undefined",
@@ -1594,8 +1612,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Support prop для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -1803,8 +1821,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "PolymorphicRef<T> | undefined",
@@ -2014,7 +2033,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "secondaryButton": {
         "type": "Pick<ButtonProps, \"loading\" | \"icon\" | \"onClick\" | \"label\">",
@@ -2035,7 +2055,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "icon": {
         "type": "ReactNode",
@@ -2066,7 +2087,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "size": {
         "type": "enum",
@@ -2131,7 +2153,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -2183,7 +2206,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "hideFading": {
         "type": "boolean",

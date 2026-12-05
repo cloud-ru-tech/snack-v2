@@ -59,10 +59,21 @@ export function QuotaWidgetMini({
           title={t('quotas')}
           afterTitle={
             !error && !loading && exhaustedCount > 0 ? (
-              <Counter value={exhaustedCount} size='xs' appearance='red' />
+              <Counter
+                data-test-id={TEST_IDS.quotaWidgetMiniExhaustedCountCounter}
+                value={exhaustedCount}
+                size='xs'
+                appearance='red'
+              />
             ) : undefined
           }
-          subTitle={<TruncateString maxLines={1} text={projectName} />}
+          subTitle={
+            <TruncateString
+              data-test-id={TEST_IDS.quotaWidgetMiniProjectNameTruncateString}
+              maxLines={1}
+              text={projectName}
+            />
+          }
         >
           <div className={styles.body} data-test-id={TEST_IDS.quotaWidgetMini.content}>
             <QuotaCardsGrid
@@ -77,6 +88,7 @@ export function QuotaWidgetMini({
 
             {!error && canEditQuota && (
               <Button
+                data-test-id={TEST_IDS.quotaWidgetMiniButton}
                 className={styles.button}
                 fullWidth
                 view='outline'

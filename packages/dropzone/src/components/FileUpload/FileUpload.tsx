@@ -137,8 +137,8 @@ export function FileUpload({
         accept={buildAcceptAttribute(accept)}
         disabled={disabled}
         onClick={handleClick}
-        data-test-id={TEST_IDS.fileUpload.nativeInput}
         {...extractDataTestProps(rest)}
+        data-test-id={rest['data-test-id'] ?? TEST_IDS.fileUpload.nativeInput}
       />
     </>
   );

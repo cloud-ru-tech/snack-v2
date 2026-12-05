@@ -1,6 +1,6 @@
 import { ChevronDownSVG, ChevronUpSVG } from '@ds/icons/interface/system';
 
-import { GRID_SIZE, SIZE, VIEW_MODE } from '../../constants';
+import { GRID_SIZE, SIZE, TEST_IDS, VIEW_MODE } from '../../constants';
 import { useCalendarContext } from '../../hooks';
 import { calendarLocale } from '../../locale';
 import { stringifyAddress } from '../../utils';
@@ -80,7 +80,7 @@ export function Header() {
           setViewMode(VIEW_MODE_MAP[viewMode]);
         }}
         label={periodName}
-        data-test-id={getTestId('period-level')}
+        data-test-id={getTestId('period-level') ?? TEST_IDS.calendarPeriodLevel}
         focusName={LEVEL_BUTTON_FOCUS_NAME}
         tabIndex={levelButtonDisabled || isArrowButtonFocused ? -1 : 0}
         icon={viewMode !== VIEW_MODE.Decade ? ICONS.DOWN[size] : undefined}
@@ -92,7 +92,7 @@ export function Header() {
         <NavButton
           onClick={() => setViewShift(viewShift - 1)}
           aria-label={prevPeriodAriaLabel}
-          data-test-id={getTestId('period-prev')}
+          data-test-id={getTestId('period-prev') ?? TEST_IDS.calendarPeriodPrev}
           focusName={PREV_PERIOD_BUTTON_FOCUS_NAME}
           tabIndex={
             focus === PREV_PERIOD_BUTTON_FOCUS_NAME || (levelButtonDisabled && focus !== NEXT_PERIOD_BUTTON_FOCUS_NAME)
@@ -110,7 +110,7 @@ export function Header() {
         <NavButton
           onClick={() => setViewShift(viewShift + 1)}
           aria-label={nextPeriodAriaLabel}
-          data-test-id={getTestId('period-next')}
+          data-test-id={getTestId('period-next') ?? TEST_IDS.calendarPeriodNext}
           focusName={NEXT_PERIOD_BUTTON_FOCUS_NAME}
           tabIndex={focus === NEXT_PERIOD_BUTTON_FOCUS_NAME ? 0 : -1}
           icon={ICONS.DOWN[size]}

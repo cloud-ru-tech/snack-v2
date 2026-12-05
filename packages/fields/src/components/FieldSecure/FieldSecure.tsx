@@ -354,7 +354,7 @@ export const FieldSecure = forwardRef<HTMLInputElement, FieldSecureProps>(functi
       {showHideUi && (
         <div className={fieldStyles.elementWrapperAfter}>
           <div className={fieldStyles.lineWrapper} data-outline={true}>
-            <Divider orientation='vertical' variant='regular' />
+            <Divider data-test-id={TEST_IDS.fieldSecureDivider} orientation='vertical' variant='regular' />
           </div>
           <FieldElementButton
             ref={hideButtonRef}

@@ -683,7 +683,7 @@ export function NonModal() {
 | `closeOnPopstate` | `boolean` | `true` | Закрывать sheet при `popstate` (browser-back на mobile). |
 | `container` | `string \| HTMLElement` | — | Контейнер для портала. По дефолту — `body` либо контекст-провайдер `@ds/portal-context`. |
 | `content` | `ReactNode` | — | Основное содержимое (рендерится в `BottomSheetCustom.Body`). |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultSnapIndex` | `number` | `0` | Индекс snap'а, на котором sheet открывается по дефолту. Игнорируется при controlled `snapIndex`. |
 | `footer` | `ReactNode` | — | Произвольный футер. Если задан — имеет приоритет над <br/> `approveButton` / `cancelButton` / `additionalButton`. |
 | `footerActionsOrientation` | `"horizontal"` \| `"vertical"` | `'horizontal'` | Ориентация кнопок футера, собранных из `approveButton` / `cancelButton` / `additionalButton`. <br/> Применяется **только при ровно двух** кнопках (canonical cancel/confirm): <br/> - `'horizontal'` — кнопки в ряд через space-between: secondary слева, primary справа, <br/> ширина по контенту. Точное соответствие Figma `bottomBar.buttonGroup`. <br/> - `'vertical'` — кнопки в столбик, full-width (primary сверху). <br/> Одна кнопка всегда рендерится full-width (одиночный CTA); три кнопки не помещаются в ряд на <br/> mobile-вьюпорте и всегда идут в столбик — для них значение игнорируется. <br/> Игнорируется при заданном `footer` (произвольная разметка футера). |
@@ -952,7 +952,7 @@ export function CustomDisableMotions() {
 | `className` | `string` | — | CSS-класс самого sheet-контейнера. |
 | `closeOnPopstate` | `boolean` | `true` | Закрывать sheet при `popstate` (browser-back на mobile). |
 | `container` | `string \| HTMLElement` | — | Контейнер для портала. По дефолту — `body` либо контекст-провайдер `@ds/portal-context`. |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultSnapIndex` | `number` | `0` | Индекс snap'а, на котором sheet открывается по дефолту. Игнорируется при controlled `snapIndex`. |
 | `disableMotions` | `boolean` | `false` | Отключить анимации открытия / закрытия и перехода между snap-точками. |
 | `lockScroll` | `boolean` | `true` | Блокировать ли скролл фона на время открытия (`react-remove-scroll`). При `false` страница <br/> под sheet'ом остаётся прокручиваемой — для non-modal сценариев (sheet поверх контента, с <br/> которым продолжают взаимодействовать). Обычно используется вместе с `showBackdrop={false}`. |

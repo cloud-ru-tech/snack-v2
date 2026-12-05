@@ -4,6 +4,7 @@ import { NO_DRAG_ATTRIBUTE } from '@ds/bottom-sheet';
 import { DRAG_MODE, DragGhost } from '@ds/drag-and-drop';
 import { CSSProperties, MouseEvent, ReactNode } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import { Separator } from '../../../../../helperComponents';
 import { stopPropagation } from '../../../../../utils';
 import { useNewListContext } from '../../../../Lists/contexts';
@@ -54,7 +55,13 @@ export function SimpleGroupBlock({ id, rowIds, children, ...separatorProps }: Si
 
   // Динамический перенос — тот же, что у строк (`SimpleItem`).
   return (
-    <DragGhost innerRef={setNodeRef} style={style} dragging={isDragging} mode={DRAG_MODE.Dynamic}>
+    <DragGhost
+      data-test-id={TEST_IDS.simpleGroupBlockDragGhost}
+      innerRef={setNodeRef}
+      style={style}
+      dragging={isDragging}
+      mode={DRAG_MODE.Dynamic}
+    >
       <div className={styles.groupHeader} data-size={size}>
         <DragHandle
           // Pointer-жест не доходит до BottomSheet: иначе vertical drag одновременно закрывает sheet.

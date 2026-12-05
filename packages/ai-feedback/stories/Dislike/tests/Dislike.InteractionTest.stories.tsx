@@ -1,5 +1,4 @@
 import { Dislike } from '@ds/ai-feedback';
-import { TEST_IDS as FIELD_TEST_IDS } from '@ds/fields';
 import { Meta, StoryObj } from '@storybook/react';
 import { expect, fireEvent, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 
@@ -117,7 +116,7 @@ export const InteractionTest: Story = {
     });
 
     await step('comment: typing submits the text with the selected reason', async () => {
-      const input = screen.getByTestId(FIELD_TEST_IDS.fieldTextAreaInput);
+      const input = screen.getByTestId(TEST_IDS.fieldTextAreaInput);
       await userEvent.click(input);
       // userEvent.type меняет DOM textarea, но не вызывает React onChange у autosize-поля в портале.
       fireEvent.change(input, { target: { value: 'x' } });

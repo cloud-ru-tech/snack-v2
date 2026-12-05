@@ -25,8 +25,8 @@ export function TabContent({ children, value, className, ...rest }: TabContentPr
       role='tabpanel'
       id={getTabContentId(value)}
       aria-labelledby={value}
-      data-test-id={`tabs__tab-content-${value}`}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? `tabs__tab-content-${value}`}
     >
       {children}
     </div>

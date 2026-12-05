@@ -2,7 +2,7 @@ import { BottomSheet, SNAP_POINTS_PRESET } from '@ds/bottom-sheet';
 import { Button } from '@ds/button';
 import { ChevronDownSVG, FunctionSettingsSVG, WatchSVG } from '@ds/icons/interface/system';
 import { ListProps } from '@ds/list';
-import { useLayoutEffect, useUncontrolledProp } from '@ds/utils';
+import { DataTestIdProps, useLayoutEffect, useUncontrolledProp } from '@ds/utils';
 import { MutableRefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { CALENDAR_MODE, SIZE, TEST_IDS, VIEW_MODE } from '../../constants';
@@ -35,7 +35,7 @@ const INITIAL_LEVEL: Record<CalendarMode, ViewMode> = {
   [CALENDAR_MODE.YearRange]: VIEW_MODE.Decade,
 };
 
-export type MobileCalendarProps = {
+export type MobileCalendarProps = DataTestIdProps & {
   open: boolean;
   onClose(): void;
   mode: CalendarMode;
@@ -53,7 +53,6 @@ export type MobileCalendarProps = {
   onCurrent?(): void;
   closeOnApply?: boolean;
   closeOnPopstate?: boolean;
-  'data-test-id'?: string;
 };
 
 const noop = () => {};
@@ -497,14 +496,20 @@ export function MobileCalendar({
           НЕ коммитит). Оверлей/свайп/Esc/стрелка назад (`handleBack`) — откат: время возвращается к снапшоту
           входа, шаг назад на календарь без применения (время применяется только кнопкой Apply, FF-8654 #4). */}
       <BottomSheet
+        data-test-id={TEST_IDS.mobileCalendarBottomSheet}
         withDividers={false}
         open={open && isTimeScreen}
         onClose={handleBack}
         closeOnPopstate={closeOnPopstate}
         title={t('time')}
         onBackButtonClick={handleBack}
-        approveButton={{ label: t('apply'), onClick: handleTimeApply }}
-        additionalButton={{ label: t('current'), view: 'function', onClick: handleCurrent }}
+        approveButton={{ 'data-test-id': TEST_IDS.calendarMobileApply, label: t('apply'), onClick: handleTimeApply }}
+        additionalButton={{
+          'data-test-id': TEST_IDS.calendarMobileCurrent,
+          label: t('current'),
+          view: 'function',
+          onClick: handleCurrent,
+        }}
         footerTestIds={{ approve: TEST_IDS.calendarMobileApply, additional: TEST_IDS.calendarMobileCurrent }}
         content={<MobileTimeScreen size={size} drumRef={drumRef} />}
       />

@@ -5,6 +5,7 @@ import cn from 'classnames';
 import { useState } from 'react';
 
 import { MODE, NATIVE_INPUT_SUFFIX, SIZE } from '../../constants';
+import { TEST_IDS } from '../../constants/testIds';
 import { ToggleProps } from '../../types';
 import { getIconSize, getVisualStateAttributes } from '../../utils';
 import styles from './styles.module.scss';
@@ -21,7 +22,7 @@ const SPINNER_SIZE_MAP = {
 
 function Icon({ size, loading }: Required<Pick<SwitchProps, 'loading' | 'size'>>) {
   if (loading) {
-    return <Spinner size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />;
+    return <Spinner data-test-id={TEST_IDS.switchSpinner} size={SPINNER_SIZE_MAP[size]} className={styles.spinner} />;
   }
 
   const iconSize = getIconSize(size);

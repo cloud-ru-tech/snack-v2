@@ -274,6 +274,7 @@ export function MarkdownEditor({
           onBlur={handlePreviewBlur}
         >
           <Scroll
+            data-test-id={TEST_IDS.markdownEditorResizeBoxScroll}
             className={styles.resizeBox}
             size='s'
             resize={resizable ? 'vertical' : 'none'}

@@ -130,7 +130,7 @@ export function HeadlineStates() {
 | `brokenMessage` | `ReactNode` | — | Текст сообщения о прерванном потоке (показывается при `broken`). |
 | `children` | `ReactNode` | — | Контент-цепочка рассуждения — строки `AiTool` / `AiToolSimple`. Рендерится <br/> под заголовком в раскрытом состоянии. |
 | `className` | `string` | — | Доп. класс корня. |
-| `data-test-id` | `string` | `ai-chain-of-thoughts` |  |
+| `data-test-id` | `string` | `ai-chain-of-thoughts` | Идентификатор для поиска элемента в автотестах. |
 | `defaultOpen` | `boolean` | `false` | Начальное раскрытое состояние (uncontrolled). По умолчанию `false`. |
 | `duration` | `number` | — | Длительность рассуждения в секундах. Форматируется в д/ч/м/с. |
 | `icon` | `ReactNode` | — | Иконка слева от подписи в активном состоянии. По умолчанию — GigaChat, `null` скрывает. <br/> Ожидается SVG-иконка: из `@ds/icons`, `AiIconGiga` или `Sun`; при включённом `shimmer` <br/> она заливается волной вместе с подписью. |
@@ -150,7 +150,7 @@ export function HeadlineStates() {
 | `brokenMessage` | `ReactNode` | — | Текст сообщения о прерванном потоке (показывается при `broken`). |
 | `className` | `string` | — | Доп. класс корня. |
 | `collapsible` | `boolean` | `false` | Рендерить ли chevron-кнопку раскрытия. Управляется родителем <br/> (`AiChainOfThoughts` ставит `true`, когда есть раскрываемый контент). <br/> В состоянии `broken` chevron не рендерится. По умолчанию `false`. |
-| `data-test-id` | `string` | `ai-chain-of-thoughts-headline` |  |
+| `data-test-id` | `string` | `ai-chain-of-thoughts-headline` | Идентификатор для поиска элемента в автотестах. |
 | `duration` | `number` | — | Длительность рассуждения в секундах. Форматируется в д/ч/м/с (ведущие <br/> нулевые единицы опускаются, секунды показываются всегда). |
 | `icon` | `ReactNode` | — | Иконка слева от подписи в активном состоянии. По умолчанию — GigaChat, `null` скрывает. <br/> Ожидается SVG-иконка: из `@ds/icons`, `AiIconGiga` или `Sun`; при включённом `shimmer` <br/> она заливается волной вместе с подписью. |
 | `inProgress` | `boolean` | `true` | Идёт ли рассуждение прямо сейчас. `true` — слева иконка GigaChat и подпись <br/> «Размышляю» (настоящее время); `false` — без иконки и «Размышлял» <br/> (прошедшее время). По умолчанию `true`. |

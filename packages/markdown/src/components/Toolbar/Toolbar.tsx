@@ -84,6 +84,7 @@ export function Toolbar({ api, items }: ToolbarProps) {
   const toolbarTableItems = useMemo<DroplistProps['items']>(
     () => [
       {
+        'data-test-id': TEST_IDS.toolbarItem,
         content: (
           <TableSelectSettingsGrid
             onPick={(rows, cols) => {
@@ -101,6 +102,7 @@ export function Toolbar({ api, items }: ToolbarProps) {
         items: [
           {
             content: {
+              'data-test-id': TEST_IDS.toolbarTableCustomizeContent,
               label: t('table.customize'),
               className: styles.tableCustomizeOption,
             },
@@ -148,6 +150,7 @@ export function Toolbar({ api, items }: ToolbarProps) {
     if (id === TOOLBAR_ITEM.Table && spec) {
       return (
         <Droplist
+          data-test-id={TEST_IDS.toolbarDroplist(id)}
           size='m'
           container={portalContext}
           key={id}
@@ -212,7 +215,7 @@ export function Toolbar({ api, items }: ToolbarProps) {
     const base = {
       id,
       beforeContent: spec?.icon,
-      content: { label: t(spec.nameKey), caption: spec.hotkey },
+      content: { 'data-test-id': TEST_IDS.toolbarContent(id), label: t(spec.nameKey), caption: spec.hotkey },
       onClick: () => handleMoreSelect(id),
       'data-test-id': toolbarButtonTestId(id),
     };
@@ -231,7 +234,7 @@ export function Toolbar({ api, items }: ToolbarProps) {
       {
         ...base,
         beforeContent: spec.icon,
-        content: { label: t(spec.nameKey), caption: spec.hotkey },
+        content: { 'data-test-id': TEST_IDS.toolbarContent(id), label: t(spec.nameKey), caption: spec.hotkey },
         checked: api.isActive(id),
       },
     ];

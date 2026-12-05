@@ -3,7 +3,7 @@ import { Sun, SUN_SIZE } from '@ds/loader';
 import cn from 'classnames';
 import { ReactElement } from 'react';
 
-import { AI_QUEUE_STEP_STATE } from './constants';
+import { AI_QUEUE_STEP_STATE, TEST_IDS } from './constants';
 import styles from './styles.module.scss';
 import { AiQueueStepState } from './types';
 
@@ -20,7 +20,13 @@ export function AiQueueStepStatus({ state }: AiQueueStepStatusProps): ReactEleme
     case AI_QUEUE_STEP_STATE.Error:
       return <CrossSVG size={STEP_STATUS_ICON_SIZE} className={cn(styles.stepStatusIcon, styles.stepStatusError)} />;
     case AI_QUEUE_STEP_STATE.Progress:
-      return <Sun size={SUN_SIZE.XS} className={cn(styles.stepStatusIcon, styles.stepStatusProgress)} />;
+      return (
+        <Sun
+          data-test-id={TEST_IDS.aiQueueStepStatusSun}
+          size={SUN_SIZE.XS}
+          className={cn(styles.stepStatusIcon, styles.stepStatusProgress)}
+        />
+      );
     default:
       return <span className={styles.stepStatusPending} />;
   }

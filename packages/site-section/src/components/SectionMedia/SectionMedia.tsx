@@ -14,7 +14,7 @@ export type SectionMediaProps = Omit<SectionBasicProps, 'children'> &
 /** Секция сайта с заголовком и изображением или видео; раскладка наследуется от AdaptiveProvider. */
 export function SectionMedia({ media, onPlay, onError, ...props }: SectionMediaProps) {
   return (
-    <SectionBasic data-test-id={TEST_IDS.section} {...props}>
+    <SectionBasic {...props} data-test-id={props['data-test-id'] ?? TEST_IDS.section}>
       <MediaContent media={media} onPlay={onPlay} onError={onError} />
     </SectionBasic>
   );

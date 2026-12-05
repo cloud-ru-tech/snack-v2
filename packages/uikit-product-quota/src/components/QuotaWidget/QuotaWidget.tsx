@@ -99,7 +99,11 @@ export function QuotaWidget({
         appearance='neutral'
         iconPosition='after'
         icon={isOpen ? <ChevronUpSVG /> : <ChevronDownSVG />}
-        counter={exhaustedCount > 0 ? { value: exhaustedCount, appearance: 'red' } : undefined}
+        counter={
+          exhaustedCount > 0
+            ? { 'data-test-id': TEST_IDS.quotaWidgetCounter, value: exhaustedCount, appearance: 'red' }
+            : undefined
+        }
         size='m'
         data-test-id={triggerTestId}
         {...buttonProps}

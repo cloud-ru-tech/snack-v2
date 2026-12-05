@@ -6,7 +6,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "fill": {
         "type": "enum",
@@ -46,7 +47,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -111,7 +113,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -177,7 +180,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "ReactNode",
@@ -272,7 +276,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "defaultValue": "card-tariff",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "ReactNode",
@@ -369,7 +375,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "href": {
         "type": "string",
@@ -461,7 +468,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "image": {
         "type": "string",
@@ -598,7 +606,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -664,7 +673,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -758,7 +768,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "load": {
         "type": "string",
@@ -820,7 +831,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -929,7 +941,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultTabBarValue": {
         "type": "string",
@@ -1148,8 +1161,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -1229,8 +1243,9 @@
             "description": "CSS класснейм"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "hrefFormatter": {
             "type": "((page: number) => string) | undefined",
@@ -1448,9 +1463,9 @@
             "description": "CSS-класс кнопки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -1514,8 +1529,9 @@
             "description": "CSS-класс вкладки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -1690,7 +1706,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultTabBarValue": {
         "type": "string",
@@ -1923,9 +1940,9 @@
             "description": "CSS-класс кнопки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -1964,8 +1981,9 @@
             "description": "CSS-класс вкладки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -2154,7 +2172,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultTabBarValue": {
         "type": "string",
@@ -2393,8 +2412,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -2474,8 +2494,9 @@
             "description": "CSS класснейм"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "hrefFormatter": {
             "type": "((page: number) => string) | undefined",
@@ -2667,8 +2688,9 @@
             "description": "CSS-класс карточки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string",
@@ -2729,9 +2751,9 @@
             "description": "CSS-класс кнопки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -2795,8 +2817,9 @@
             "description": "CSS-класс вкладки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -2957,7 +2980,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -3167,8 +3191,9 @@
             "description": "Число в скобках после текста. Остаётся видимым, даже если длинный текст обрезается."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -3316,7 +3341,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -3357,7 +3383,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "emptyState": {
         "type": "ReactNode",
@@ -3448,7 +3475,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -3592,9 +3620,9 @@
         "kind": "interface",
         "props": {
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -3822,7 +3850,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "id": {
         "type": "string",
@@ -3964,6 +3993,11 @@
       "SectionContentListItem": {
         "kind": "interface",
         "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
           "description": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": false,
@@ -4151,7 +4185,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -4285,9 +4320,9 @@
         "kind": "interface",
         "props": {
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.actionButton`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -4311,8 +4346,9 @@
         "kind": "interface",
         "props": {
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -4501,7 +4537,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "id": {
         "type": "string",
@@ -4747,7 +4784,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -4809,8 +4847,9 @@
         "kind": "interface",
         "props": {
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string",
@@ -4917,7 +4956,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultTabBarValue": {
         "type": "string",
@@ -5155,8 +5195,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -5236,8 +5277,9 @@
             "description": "CSS класснейм"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "hrefFormatter": {
             "type": "((page: number) => string) | undefined",
@@ -5442,9 +5484,9 @@
             "description": "CSS-класс кнопки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -5508,8 +5550,9 @@
             "description": "CSS-класс вкладки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -5620,7 +5663,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -5890,8 +5934,9 @@
             "description": "Альтернативный текст; пустая строка — для декоративного изображения."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "src": {
             "type": "string",
@@ -6023,7 +6068,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -6162,8 +6208,9 @@
         "kind": "interface",
         "props": {
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -6262,8 +6309,9 @@
             "description": "Подпись над content, например «Доступные тарифы». Показывается только вместе с content."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -6310,8 +6358,9 @@
             "description": "Короткий заголовок для планшета и телефона. Если не задан, используется title."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -6546,7 +6595,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "footnote": {
         "type": "string",
@@ -6794,7 +6844,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultTabBarValue": {
         "type": "string",
@@ -7048,8 +7099,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -7129,8 +7181,9 @@
             "description": "CSS класснейм"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "hrefFormatter": {
             "type": "((page: number) => string) | undefined",
@@ -7330,9 +7383,9 @@
             "description": "CSS-класс кнопки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id кнопки. По умолчанию — `TEST_IDS.moreButton`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -7396,8 +7449,9 @@
             "description": "CSS-класс вкладки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -7485,7 +7539,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "defaultValue": "section-tariffs",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",
@@ -7581,8 +7637,9 @@
             "description": "CSS-класс корневого элемента."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -7631,8 +7688,9 @@
         "kind": "interface",
         "props": {
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -7938,8 +7996,9 @@
             "description": "CSS-класс карточки. Ширина определяется родительским контейнером."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -8028,9 +8087,9 @@
         "kind": "interface",
         "props": {
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Тестовый id ссылки. По умолчанию — `TEST_IDS.itemLink`."
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "href": {
             "type": "string | undefined",
@@ -8132,8 +8191,9 @@
             "description": "CSS-класс вкладки."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "description": {
             "type": "string | undefined",
@@ -8213,7 +8273,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "id": {
         "type": "string",
@@ -8229,8 +8290,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Стабильный идентификатор для e2e."
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "description": {
         "type": "string",

@@ -111,7 +111,7 @@ export function Sizes() {
 |------|------|---------|-------------|
 | `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Внешний вид |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `progress` | `number` | — | Процент загрузки от 0 до 100 |
 | `size` | `"s"` \| `"xs"` | `s` | Размер |
 
@@ -178,7 +178,7 @@ export function CircleAppearances() {
 |------|------|---------|-------------|
 | `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | `primary` | Внешний вид |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `progress` | `number` | — | Процент загрузки от 0 до 100 |
 | `size` | `"s"` \| `"xs"` | `s` | Размер |
 
@@ -232,7 +232,7 @@ export function PageToggle() {
 | `animationDuration` | `number` | `200` | Скорость анимации |
 | `appearance` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"primary"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Внешний вид |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `inProgress` | `boolean` | — | Включен/выключен |
 | `incrementDuration` | `number` | `800` | Время между прогрессом |
 | `minimum` | `number` | — | Минимальное значение прогресс бара от 0 до 1 |

@@ -1,6 +1,7 @@
 import { Spinner } from '@ds/loader';
 import { lazy, Suspense } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { AsyncCodeEditor } from '../AsyncCodeEditor';
 import { CodeEditorProps } from '../CodeEditor';
 import styles from './styles.module.scss';
@@ -15,7 +16,7 @@ function Loader({ width, height }: { width?: number | string; height?: number | 
   // не «схлопывался» в min-height и не было layout-прыжка при появлении monaco.
   return (
     <div className={styles.fallback} style={{ width, height }}>
-      <Spinner />
+      <Spinner data-test-id={TEST_IDS.lazyCodeEditorSpinner} />
     </div>
   );
 }

@@ -1,4 +1,3 @@
-import { TEST_IDS as MODAL_TEST_IDS } from '@ds/modal';
 import { Action, Actions, TEST_IDS as ACTION_TEST_IDS } from '@ds/uikit-product-actions';
 import { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
@@ -6,10 +5,11 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { DemoPage, DemoPanel, LayoutScope } from '#storybook/components';
 
-import { TEST_IDS as LIST_TEST_IDS } from '../../../../list/src/constants';
-import { TEST_IDS as QUOTA_TEST_IDS } from '../../../../uikit-product-quota/src/constants';
-
 const TEST_IDS = {
+  listBaseItem: 'list__base-item',
+  quotaProjectHeader: 'quota-widget__project-header',
+  modalCloseButton: 'modal__close-button',
+  modalOverlay: 'modal__overlay',
   overflow: 'actions-quota-overflow',
   widget: 'actions-quota-widget',
   widgetTrigger: 'trigger-actions-quota-widget',
@@ -85,22 +85,22 @@ export const QuotaInteractionTest: StoryObj<typeof Actions> = {
     });
     await step('Квота из меню открывает модальное окно и сохраняется при перестановке', async () => {
       await userEvent.click(canvas.getByTestId(TEST_IDS.overflow));
-      await waitFor(() => expect(body.getByTestId(new RegExp(`^${LIST_TEST_IDS.baseItem}_`))).toBeVisible());
-      await userEvent.click(body.getByTestId(new RegExp(`^${LIST_TEST_IDS.baseItem}_`)));
+      await waitFor(() => expect(body.getByTestId(new RegExp(`^${TEST_IDS.listBaseItem}_`))).toBeVisible());
+      await userEvent.click(body.getByTestId(new RegExp(`^${TEST_IDS.listBaseItem}_`)));
       await waitFor(() => expect(body.getByTestId(ACTION_TEST_IDS.quotaModal)).toHaveTextContent('Тестовый проект'));
       const modal = body.getByTestId(ACTION_TEST_IDS.quotaModal);
-      const content = body.getByTestId(QUOTA_TEST_IDS.quotaWidget.content);
+      const content = body.getByTestId(ACTION_TEST_IDS.quotaWidgetContent);
       await expect(content).toHaveTextContent('vCPU');
       await expect(modal.textContent?.match(/Тестовый проект/g)).toHaveLength(1);
-      await expect(within(modal).queryByTestId(QUOTA_TEST_IDS.quotaWidget.projectHeader)).not.toBeInTheDocument();
+      await expect(within(modal).queryByTestId(TEST_IDS.quotaProjectHeader)).not.toBeInTheDocument();
       const quotaLink = within(modal).getByTestId(ACTION_TEST_IDS.quotaLink);
       await expect(quotaLink).toHaveAttribute('href', '#quotas');
       quotaLink.addEventListener('click', event => event.preventDefault(), { once: true });
       await userEvent.click(quotaLink);
       await expect(openQuotas).toHaveBeenCalledOnce();
       await expect(opened).toHaveBeenCalledTimes(2);
-      await userEvent.click(body.getByTestId(MODAL_TEST_IDS.closeButton));
-      await waitFor(() => expect(body.queryByTestId(MODAL_TEST_IDS.overlay)).not.toBeInTheDocument());
+      await userEvent.click(body.getByTestId(TEST_IDS.modalCloseButton));
+      await waitFor(() => expect(body.queryByTestId(TEST_IDS.modalOverlay)).not.toBeInTheDocument());
     });
   },
 };

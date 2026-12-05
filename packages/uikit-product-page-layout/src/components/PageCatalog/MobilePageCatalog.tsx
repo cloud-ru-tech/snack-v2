@@ -2,6 +2,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { PropsWithChildren } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { ActionsProps, MobileActions } from '../Actions';
 import { Headline, HeadlineProps } from '../Headline';
 import styles from './mobileStyles.module.scss';
@@ -26,7 +27,7 @@ export function MobilePageCatalog({
 }: MobilePageCatalogProps) {
   return (
     <div className={cn(styles.catalog, className)} {...extractSupportProps(rest)}>
-      <Headline title={title} />
+      <Headline data-test-id={TEST_IDS.mobilePageCatalogHeadline} title={title} />
 
       {actions.length > 0 && <MobileActions items={actions} maxVisibleItems={maxVisibleActionsItems} />}
 

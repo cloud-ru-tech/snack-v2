@@ -141,7 +141,7 @@ export function WithAfterContent() {
 | `afterContent` | `ReactNode` | — | Слот справа от строки ввода — после кнопки очистки, внутри поля. <br/> Типовое наполнение — иконочная кнопка того же размера, что поле: <br/> `<Button size={size} view='function' appearance='neutral' icon={…} />`. |
 | `background` | `boolean` | `true` | Наличие фона |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Деактивирован ли компонент |
 | `inputMode` | `"decimal"` \| `"email"` \| `"none"` \| `"numeric"` \| `"search"` \| `"tel"` \| `"text"` \| `"url"` | — | Режим работы экранной клавиатуры |
 | `loading` | `boolean` | — | Состояние загрузки |

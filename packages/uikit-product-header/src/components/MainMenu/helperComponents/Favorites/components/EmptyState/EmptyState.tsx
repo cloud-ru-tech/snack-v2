@@ -1,6 +1,7 @@
 import { Typography } from '@ds/typography';
 import { memo } from 'react';
 
+import { TEST_IDS } from '../../../../../../constants';
 import { headerLocale } from '../../../../../../locale';
 import { FAVORITES_TEST_IDS } from '../../constants';
 import { EmptyFavoriteSVG } from './EmptyFavoriteSVG';
@@ -22,14 +23,24 @@ function EmptyStateBase({ isFavoritesSegment, isMobile }: EmptyStateProps) {
       {isFavoritesSegment ? (
         <>
           <EmptyFavoriteSVG className={styles.emptyIcon} />
-          <Typography variant='body' size='s' className={styles.emptyText}>
+          <Typography
+            data-test-id={TEST_IDS.emptyStateEmptyTextTypography}
+            variant='body'
+            size='s'
+            className={styles.emptyText}
+          >
             {isMobile ? t('favorite.emptyMobile') : t('favorite.emptyDesktop')}
           </Typography>
         </>
       ) : (
         <>
           <EmptyRecentSVG className={styles.emptyIcon} />
-          <Typography variant='body' size='s' className={styles.emptyText}>
+          <Typography
+            data-test-id={TEST_IDS.emptyStateEmptyTextTypography}
+            variant='body'
+            size='s'
+            className={styles.emptyText}
+          >
             {t('recent.empty')}
           </Typography>
         </>

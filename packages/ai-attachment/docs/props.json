@@ -10,8 +10,9 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "defaultValue": "ai-attachment"
+        "required": true,
+        "defaultValue": "ai-attachment",
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "fileName": {
         "type": "string",

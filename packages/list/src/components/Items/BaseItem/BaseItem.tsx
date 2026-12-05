@@ -3,7 +3,7 @@ import { extractSupportProps, ValueOf } from '@ds/utils';
 import cn from 'classnames';
 import { FocusEvent, KeyboardEvent, MouseEvent, ReactNode, RefObject } from 'react';
 
-import { DEFAULT_SIZE, MODE, TEST_IDS } from '../../../constants';
+import { DEFAULT_SIZE, getBaseItemTestId, MODE, TEST_IDS } from '../../../constants';
 import { ItemContent } from '../../../helperComponents';
 import {
   useCollapseLevelContext,
@@ -191,9 +191,9 @@ export function BaseItem({
   } else if (isPrimitiveContent(content)) {
     // Примитивный content — шорткат `{ label: content }`: рендерим через ItemContent,
     // чтобы строка получила размерную высоту, а не схлопывалась до высоты текста.
-    const primitiveContent = { label: content };
+    const primitiveContent = { label: content, 'data-test-id': TEST_IDS.baseItemContentItemContent };
     contentNode = contentRender?.({ id, content: primitiveContent, disabled }) ?? (
-      <ItemContent disabled={disabled} label={content} />
+      <ItemContent {...primitiveContent} disabled={disabled} />
     );
   } else {
     contentNode = contentRender?.({ id, content, disabled }) ?? <div className={styles.content}> {content} </div>;
@@ -206,7 +206,7 @@ export function BaseItem({
       ? 'activatedOnBackground'
       : 'emptyNeutralOnBackground';
 
-  const dataTestId = typeof props['data-test-id'] === 'string' ? props['data-test-id'] : `${TEST_IDS.baseItem}_${id}`;
+  const dataTestId = typeof props['data-test-id'] === 'string' ? props['data-test-id'] : getBaseItemTestId(id);
   const tabIndex = firstItemId && id === focusFlattenItems[firstItemId]?.originalId ? 0 : -1;
 
   const dragHandleNode = dragHandle ? <div className={styles.dragHandle}>{dragHandle}</div> : undefined;
@@ -282,6 +282,7 @@ export function BaseItem({
 
   const itemJSX = itemRender ? (
     itemRender({
+      ...props,
       id,
       content,
       contentNode,
@@ -322,6 +323,7 @@ export function BaseItem({
     >
       <span className={commonStyles.stateLayer} aria-hidden data-state={stateLayerState} />
       <li
+        {...props}
         data-type='outside'
         role={'menuitem'}
         data-test-id={dataTestId}
@@ -334,7 +336,7 @@ export function BaseItem({
         data-non-pointer={(inactive && !onClick) || undefined}
         data-variant={mode || undefined}
         data-open={open || undefined}
-        aria-expanded={isParentNode ? Boolean(open) : undefined}
+        aria-expanded={isParentNode ? Boolean(open) : props['aria-expanded']}
         onKeyDown={handleItemKeyDown}
         onFocus={handleItemFocus}
         style={{ '--level': level }}

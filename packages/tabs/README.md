@@ -149,7 +149,7 @@ export function Disabled() {
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
 | `counter` | `Appearance` \| `RoleAppearance` | — | Счетчик, отображающийся внутри кнопки переключения |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Деактивирована ли вкладка |
 | `label` | `string` | — | Заголовок вкладки |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | — | Колбек клика по кнопке переключения |
@@ -229,7 +229,7 @@ export function Vertical() {
 | `afterContent` | `ReactNode` | — | Слот действия: контент после списка табов — справа при горизонтальной <br/> ориентации, снизу при вертикальной. Разделитель проходит вдоль всей панели. |
 | `children` | `TabProps` | — | Контент (элементы Tabs.Tab) |
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `divider` | `boolean` | `true` | Показывать разделитель под/рядом с панелью табов |
 | `markerPosition` | `"after"` \| `"before"` | `after` | Позиция маркера относительно таб-бара. <br/> Значения ориентационно-нейтральны, в Figma та же ось названа сторонами: <br/> `before` = Figma `top` (horizontal) / `left` (vertical), <br/> `after` = Figma `bottom` (horizontal) / `right` (vertical). |
 | `variant` | `"primary"` \| `"secondary"` | `primary` | Вариант панели: primary — верхнеуровневый, secondary — на уровне контента |
@@ -244,7 +244,7 @@ export function Vertical() {
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | CSS-класс |
 | `counter` | `Appearance` \| `RoleAppearance` | — | Счетчик, отображающийся внутри кнопки переключения |
-| `data-test-id` | `string \| undefined` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Деактивирована ли вкладка |
 | `label` | `string` | — | Заголовок вкладки |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement>) => void) \| undefined` | — | Колбек клика по кнопке переключения |
@@ -296,5 +296,5 @@ export function WithContent() {
 |------|------|---------|-------------|
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `value` | `string` | — | Значение таба |

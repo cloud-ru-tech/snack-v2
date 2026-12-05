@@ -38,7 +38,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disableSpanWrapper": {
         "type": "boolean",
@@ -109,7 +110,7 @@
       },
       "placement": {
         "type": "enum",
-        "required": false,
+        "required": true,
         "values": [
           "bottom",
           "bottom-end",
@@ -141,7 +142,7 @@
       },
       "trigger": {
         "type": "enum",
-        "required": false,
+        "required": true,
         "values": [
           "click",
           "clickAndFocusVisible",

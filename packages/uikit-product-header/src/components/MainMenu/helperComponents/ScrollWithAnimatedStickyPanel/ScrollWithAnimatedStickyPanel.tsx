@@ -1,6 +1,7 @@
 import { Scroll } from '@ds/scroll';
 import { PropsWithChildren, ReactNode, useCallback, useRef, useState } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import styles from './styles.module.scss';
 
 type ScrollWithAnimatedStickyPanelProps = PropsWithChildren<{
@@ -55,7 +56,12 @@ export function ScrollWithAnimatedStickyPanel({ panel, children }: ScrollWithAni
 
   return (
     <div className={styles.container} style={{ '--snack-autohide-panel-height': `${panelHeight}px` }}>
-      <Scroll barHideStrategy='never' overflow={{ x: 'hidden' }} onScroll={handleScroll}>
+      <Scroll
+        data-test-id={TEST_IDS.scrollWithAnimatedStickyPanelScroll}
+        barHideStrategy='never'
+        overflow={{ x: 'hidden' }}
+        onScroll={handleScroll}
+      >
         {children}
       </Scroll>
       <div className={styles.panel} ref={setPanelRef} style={{ top: positions.panelTopShift }}>

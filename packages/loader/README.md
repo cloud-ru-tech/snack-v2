@@ -66,7 +66,7 @@ export function SunMedium() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `size` | `"2xs"` \| `"l"` \| `"m"` \| `"s"` \| `"xs"` | `s` | Размер |
 
 #### Related types
@@ -80,7 +80,7 @@ export function SunMedium() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `size` | `"l"` \| `"m"` \| `"s"` \| `"xs"` | `s` | Размер |
 
 #### Related types

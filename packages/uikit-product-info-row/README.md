@@ -61,7 +61,7 @@ export function InfoGroupBasic() {
 | `className` | `string` | — |  |
 | `columns` | `"double"` \| `"single"` | — |  |
 | `data` | `DataType \| undefined` | — |  |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `formatBoolean` | `((value: boolean) => string)` | — | Локализация булевых значений при выводе по `accessorKey` |
 | `items` | `DesktopInfoRowPropsBase` \| `InfoGroupItem` | — |  |
 | `loading` | `boolean` | — |  |
@@ -97,7 +97,7 @@ export function InfoGroupBasic() {
 | `topDivider` | `boolean \| undefined` | — | Разделитель над строкой |
 | `width` | `"fixed"` \| `"full"` | — | Ширина строки относительно контейнера |
 
-- `InfoGroupItem` = `PropsWithRender<T> | PropsWithAccessorKey<T>`
+- `InfoGroupItem` = `{ 'data-test-id': string; } & (PropsWithRender<T> | PropsWithAccessorKey<T>)`
 
 - `InfoRowColumn` = `"1"` \| `"2"`
 
@@ -173,7 +173,7 @@ export function DataListExample() {
 | `className` | `string` | — |  |
 | `column` | `"1"` \| `"2"` | — | Ось Figma `column`: одна или две колонки значений |
 | `content` | `ReactNode` | — | Первая колонка значений (ось Figma `column=1` или левая при `column=2`) |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `label` | `string` | — | Текст метки |
 | `labelClassName` | `string` | — |  |
 | `labelTooltip` | `QuestionTooltipProps` | — | Подсказка у метки: строка или пропсы QuestionTooltip |

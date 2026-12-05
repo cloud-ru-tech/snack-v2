@@ -10,8 +10,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "data-test-id"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "hideTailLine": {
         "type": "boolean",
@@ -48,8 +48,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "data-test-id"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultCurrentStepIndex": {
         "type": "number",
@@ -86,8 +86,8 @@
     "props": {
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "data-test-id"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "step": {
         "type": "StepViewData",
@@ -119,8 +119,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "data-test-id"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultCurrentStepIndex": {
         "type": "number",
@@ -205,8 +205,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "data-test-id"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultCurrentStepIndex": {
         "type": "number",

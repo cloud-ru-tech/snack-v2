@@ -3,7 +3,7 @@ import { withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { ElementType, ReactElement } from 'react';
 
-import { APPEARANCE, ROLE_APPEARANCE, SIZE } from '../constants';
+import { APPEARANCE, ROLE_APPEARANCE, SIZE, TEST_IDS } from '../constants';
 import styles from './styles.module.scss';
 import { PromoTagProps } from './types';
 import { getSpreadProps } from './utils';
@@ -46,6 +46,7 @@ export function PromoTag<T extends ElementType = 'button'>({
         <span className={styles.labelWrapper}>
           {truncate ? (
             <TruncateString
+              data-test-id={TEST_IDS.promoTagTruncateString}
               variant={truncate.variant}
               text={label}
               placement={truncate.tooltipPlacement}

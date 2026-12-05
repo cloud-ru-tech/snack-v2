@@ -39,7 +39,8 @@ export function HeaderLayout({
     <header
       className={cn(styles.header, className)}
       data-mobile={isMobile || undefined}
-      {...extractSupportProps({ 'data-test-id': TEST_IDS.headerLayout.root, ...rest })}
+      {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.headerLayout.root}
     >
       <div className={styles.top}>
         <div className={styles.left}>
@@ -47,30 +48,30 @@ export function HeaderLayout({
 
           {menu && (
             <>
-              <Divider orientation='vertical' />
+              <Divider data-test-id={TEST_IDS.menuLeadingDivider} orientation='vertical' />
               {menu}
-              {isMobile && !search && <Divider orientation='vertical' />}
+              {isMobile && !search && <Divider data-test-id={TEST_IDS.menuTrailingDivider} orientation='vertical' />}
             </>
           )}
 
           {!isMobile && select && (
             <>
-              <Divider orientation='vertical' />
+              <Divider data-test-id={TEST_IDS.selectDivider} orientation='vertical' />
               {select}
             </>
           )}
 
           {search && (
             <>
-              <Divider orientation='vertical' />
+              <Divider data-test-id={TEST_IDS.searchLeadingDivider} orientation='vertical' />
               {search}
-              {isMobile && <Divider orientation='vertical' />}
+              {isMobile && <Divider data-test-id={TEST_IDS.searchTrailingDivider} orientation='vertical' />}
             </>
           )}
 
           {!isMobile && breadcrumbs && (
             <>
-              <Divider orientation='vertical' />
+              <Divider data-test-id={TEST_IDS.breadcrumbsLeadingDivider} orientation='vertical' />
               <div className={styles.breadcrumbs}>{breadcrumbs}</div>
             </>
           )}
@@ -78,12 +79,12 @@ export function HeaderLayout({
 
         <div className={styles.right}>{toolbar}</div>
       </div>
-      <Divider orientation='horizontal' />
+      <Divider data-test-id={TEST_IDS.headerDivider} orientation='horizontal' />
 
       {isMobile && breadcrumbs && (
         <>
           <div className={styles.breadcrumbs}>{breadcrumbs}</div>
-          <Divider orientation='horizontal' />
+          <Divider data-test-id={TEST_IDS.breadcrumbsBottomDivider} orientation='horizontal' />
         </>
       )}
     </header>

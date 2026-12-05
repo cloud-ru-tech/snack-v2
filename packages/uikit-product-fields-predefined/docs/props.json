@@ -129,7 +129,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -353,8 +354,9 @@
             "description": "Триггер открытия диалога выбора файлов (кнопка / лейбл). Клонируется, к нему добавляется `onClick`."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -445,8 +447,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -637,7 +640,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "disabled": {
         "type": "boolean",
@@ -805,7 +809,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -1081,8 +1086,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -1297,7 +1303,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -1568,8 +1575,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -1780,7 +1788,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -1798,7 +1807,6 @@
         "required": false,
         "description": "Слот справа (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -1807,7 +1815,6 @@
         "required": false,
         "description": "Слот слева (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -2107,9 +2114,50 @@
         "type": "(params: { getReferenceProps: GetReferencePropsFunc; ref: (node: ReferenceType | null) => void; }) => ReactNode",
         "own": false
       },
+      "DroplistAdaptiveProps": {
+        "kind": "interface",
+        "props": {
+          "layoutPresets": {
+            "type": "Partial<Record<LayoutType, Partial<DroplistLayoutDefaults>>> | undefined",
+            "required": false,
+            "description": "Переопределение размера списка и видимости поиска по раскладке. На mobile по умолчанию `l`.",
+            "typeRefs": [
+              "DroplistLayoutDefaults",
+              "LayoutPresets"
+            ]
+          }
+        },
+        "own": false
+      },
       "DroplistListProps": {
         "kind": "alias",
         "type": "{ [P in Exclude<keyof T, \"tabIndex\" | \"onKeyDown\" | \"keyboardNavigationRef\" | \"hasListInFocusChain\">]: T[P]; }",
+        "own": false
+      },
+      "DroplistMobileSlots": {
+        "kind": "interface",
+        "props": {
+          "actionButton": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): action-кнопка справа в шапке."
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): заголовок шапки."
+          },
+          "onBackButtonClick": {
+            "type": "(() => void) | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): callback back-кнопки."
+          },
+          "slotAfterTitle": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Только mobile (`BottomSheet`): slot справа от заголовка."
+          }
+        },
         "own": false
       },
       "EmptyState": {
@@ -2152,87 +2200,6 @@
         },
         "own": false
       },
-      "FieldElementButtonProps": {
-        "kind": "interface",
-        "props": {
-          "action": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": true,
-            "description": "Содержимое (иконка и т.д.)"
-          },
-          "className": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
-          },
-          "disabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Деактивировано"
-          },
-          "loading": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Состояние загрузки"
-          },
-          "onClick": {
-            "type": "(() => void) | undefined",
-            "required": false,
-            "description": "Обработчик клика"
-          },
-          "onKeyDown": {
-            "type": "((event: KeyboardEvent<HTMLButtonElement>) => void) | undefined",
-            "required": false,
-            "description": "Обработчик нажатия клавиш (передаётся обёрткой `Droplist` для ArrowDown/ArrowUp)"
-          },
-          "open": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Контролируемое состояние раскрытия (используется обёрткой `FieldElementButtonList`).\nЕсли задано — шеврон отражает это значение; иначе кнопка управляет шевроном сама."
-          },
-          "size": {
-            "type": "ButtonSize | undefined",
-            "required": false,
-            "values": [
-              "l",
-              "m",
-              "s"
-            ],
-            "description": "Размер (совпадает с размером поля)",
-            "typeRefs": [
-              "ButtonSize"
-            ]
-          },
-          "tabIndex": {
-            "type": "number | undefined",
-            "required": false,
-            "description": "HTML tabIndex (`-1` — исключить кнопку из tab-order, фокус по Tab уходит в поле)"
-          },
-          "variant": {
-            "type": "\"before\" | \"after\"",
-            "required": true,
-            "values": [
-              "after",
-              "before"
-            ],
-            "description": "Положение относительно поля",
-            "typeRefs": [
-              "Variant"
-            ]
-          },
-          "withDropdownList": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Показать шеврон раскрытия"
-          }
-        },
-        "own": false
-      },
       "FieldElementSlot": {
         "kind": "interface",
         "props": {
@@ -2247,9 +2214,9 @@
             "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -2439,8 +2406,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -2680,14 +2648,6 @@
           "warning"
         ],
         "own": false
-      },
-      "Variant": {
-        "kind": "union",
-        "values": [
-          "after",
-          "before"
-        ],
-        "own": false
       }
     }
   },
@@ -2732,7 +2692,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -2750,7 +2711,6 @@
         "required": false,
         "description": "Слот справа (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -2759,7 +2719,6 @@
         "required": false,
         "description": "Слот слева (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -3107,83 +3066,120 @@
         },
         "own": false
       },
-      "FieldElementButtonProps": {
+      "FieldElementDroplistProps": {
         "kind": "interface",
         "props": {
-          "action": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+          "closeDroplistOnItemClick": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Закрывать выпадающий список после клика на базовый айтем.\n\nРаботает в режимах selection: 'none' | 'single'"
+          },
+          "items": {
+            "type": "Item[]",
             "required": true,
-            "description": "Содержимое (иконка и т.д.)"
+            "description": "Основные элементы списка",
+            "typeRefs": [
+              "BaseItemWithoutNonGroup",
+              "Item",
+              "ScrollProps"
+            ]
           },
-          "className": {
-            "type": "string | undefined",
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
             "required": false,
-            "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
-          },
-          "disabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Деактивировано"
-          },
-          "loading": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Состояние загрузки"
-          },
-          "onClick": {
-            "type": "(() => void) | undefined",
-            "required": false,
-            "description": "Обработчик клика"
-          },
-          "onKeyDown": {
-            "type": "((event: KeyboardEvent<HTMLButtonElement>) => void) | undefined",
-            "required": false,
-            "description": "Обработчик нажатия клавиш (передаётся обёрткой `Droplist` для ArrowDown/ArrowUp)"
+            "description": "Колбек смены состояния раскрытия"
           },
           "open": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Контролируемое состояние раскрытия (используется обёрткой `FieldElementButtonList`).\nЕсли задано — шеврон отражает это значение; иначе кнопка управляет шевроном сама."
+            "description": "Контролируемое состояние раскрытия"
           },
-          "size": {
-            "type": "ButtonSize | undefined",
+          "pinBottom": {
+            "type": "Item[] | undefined",
             "required": false,
-            "values": [
-              "l",
-              "m",
-              "s"
-            ],
-            "description": "Размер (совпадает с размером поля)",
+            "description": "Элементы списка, закрепленные снизу",
             "typeRefs": [
-              "ButtonSize"
+              "BaseItemWithoutNonGroup",
+              "Item",
+              "ScrollProps"
             ]
           },
-          "tabIndex": {
-            "type": "number | undefined",
+          "pinTop": {
+            "type": "Item[] | undefined",
             "required": false,
-            "description": "HTML tabIndex (`-1` — исключить кнопку из tab-order, фокус по Tab уходит в поле)"
-          },
-          "variant": {
-            "type": "\"before\" | \"after\"",
-            "required": true,
-            "values": [
-              "after",
-              "before"
-            ],
-            "description": "Положение относительно поля",
+            "description": "Элементы списка, закрепленные сверху",
             "typeRefs": [
-              "Variant"
+              "BaseItemWithoutNonGroup",
+              "Item",
+              "ScrollProps"
             ]
           },
-          "withDropdownList": {
+          "placement": {
+            "type": "Placement | undefined",
+            "required": false,
+            "values": [
+              "bottom",
+              "bottom-end",
+              "bottom-start",
+              "left",
+              "left-end",
+              "left-start",
+              "right",
+              "right-end",
+              "right-start",
+              "top",
+              "top-end",
+              "top-start"
+            ],
+            "description": "Положение поповера относительно своего триггера (children).",
+            "typeRefs": [
+              "Placement"
+            ]
+          },
+          "scroll": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Показать шеврон раскрытия"
+            "description": "Включить ли скролл для основной части списка"
+          },
+          "scrollToSelectedItem": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Флаг, отвечающий за прокручивание до выбранного элемента"
+          },
+          "search": {
+            "type": "SearchState | undefined",
+            "required": false,
+            "description": "Настройки поисковой строки",
+            "typeRefs": [
+              "SearchState"
+            ]
+          },
+          "selection": {
+            "type": "SelectionMultipleState | SelectionSingleState | undefined",
+            "required": false,
+            "description": "Настройки выбора элементов. `mode: 'single'` — один выбранный элемент (`value: ItemId`),\n`mode: 'multiple'` — множественный выбор (`value: ItemId[]`). Без `selection` выбора нет —\nклик вызывает только `onClick` элемента.",
+            "typeRefs": [
+              "SelectionMultipleState",
+              "SelectionSingleState"
+            ]
+          },
+          "virtualized": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Включить виртуализацию элементов списка. Рекомендуется при количестве элементов от 1000."
+          },
+          "widthStrategy": {
+            "type": "PopoverWidthStrategy | undefined",
+            "required": false,
+            "values": [
+              "auto",
+              "eq",
+              "gte"
+            ],
+            "description": "Стратегия управления шириной контейнера поповера\n<br/> - `auto` - соответствует ширине контента,\n<br/> - `gte` - Great Than or Equal, равен ширине таргета или больше ее, если контент в поповере шире,\n<br/> - `eq` - Equal, строго равен ширине таргета.",
+            "typeRefs": [
+              "PopoverWidthStrategy"
+            ]
           }
         },
         "own": false
@@ -3202,9 +3198,9 @@
             "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -3382,8 +3378,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -3611,14 +3608,6 @@
           "warning"
         ],
         "own": false
-      },
-      "Variant": {
-        "kind": "union",
-        "values": [
-          "after",
-          "before"
-        ],
-        "own": false
       }
     }
   },
@@ -3668,7 +3657,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -3686,7 +3676,6 @@
         "required": false,
         "description": "Слот справа (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -3695,7 +3684,6 @@
         "required": false,
         "description": "Слот слева (кнопка / селект с опциональным выпадающим списком)",
         "typeRefs": [
-          "FieldElementButtonProps",
           "FieldElementSlot"
         ]
       },
@@ -4038,83 +4026,120 @@
         },
         "own": false
       },
-      "FieldElementButtonProps": {
+      "FieldElementDroplistProps": {
         "kind": "interface",
         "props": {
-          "action": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+          "closeDroplistOnItemClick": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Закрывать выпадающий список после клика на базовый айтем.\n\nРаботает в режимах selection: 'none' | 'single'"
+          },
+          "items": {
+            "type": "Item[]",
             "required": true,
-            "description": "Содержимое (иконка и т.д.)"
+            "description": "Основные элементы списка",
+            "typeRefs": [
+              "BaseItemWithoutNonGroup",
+              "Item",
+              "ScrollProps"
+            ]
           },
-          "className": {
-            "type": "string | undefined",
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
             "required": false,
-            "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
-          },
-          "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
-          },
-          "disabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Деактивировано"
-          },
-          "loading": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Состояние загрузки"
-          },
-          "onClick": {
-            "type": "(() => void) | undefined",
-            "required": false,
-            "description": "Обработчик клика"
-          },
-          "onKeyDown": {
-            "type": "((event: KeyboardEvent<HTMLButtonElement>) => void) | undefined",
-            "required": false,
-            "description": "Обработчик нажатия клавиш (передаётся обёрткой `Droplist` для ArrowDown/ArrowUp)"
+            "description": "Колбек смены состояния раскрытия"
           },
           "open": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Контролируемое состояние раскрытия (используется обёрткой `FieldElementButtonList`).\nЕсли задано — шеврон отражает это значение; иначе кнопка управляет шевроном сама."
+            "description": "Контролируемое состояние раскрытия"
           },
-          "size": {
-            "type": "ButtonSize | undefined",
+          "pinBottom": {
+            "type": "Item[] | undefined",
             "required": false,
-            "values": [
-              "l",
-              "m",
-              "s"
-            ],
-            "description": "Размер (совпадает с размером поля)",
+            "description": "Элементы списка, закрепленные снизу",
             "typeRefs": [
-              "ButtonSize"
+              "BaseItemWithoutNonGroup",
+              "Item",
+              "ScrollProps"
             ]
           },
-          "tabIndex": {
-            "type": "number | undefined",
+          "pinTop": {
+            "type": "Item[] | undefined",
             "required": false,
-            "description": "HTML tabIndex (`-1` — исключить кнопку из tab-order, фокус по Tab уходит в поле)"
-          },
-          "variant": {
-            "type": "\"before\" | \"after\"",
-            "required": true,
-            "values": [
-              "after",
-              "before"
-            ],
-            "description": "Положение относительно поля",
+            "description": "Элементы списка, закрепленные сверху",
             "typeRefs": [
-              "Variant"
+              "BaseItemWithoutNonGroup",
+              "Item",
+              "ScrollProps"
             ]
           },
-          "withDropdownList": {
+          "placement": {
+            "type": "Placement | undefined",
+            "required": false,
+            "values": [
+              "bottom",
+              "bottom-end",
+              "bottom-start",
+              "left",
+              "left-end",
+              "left-start",
+              "right",
+              "right-end",
+              "right-start",
+              "top",
+              "top-end",
+              "top-start"
+            ],
+            "description": "Положение поповера относительно своего триггера (children).",
+            "typeRefs": [
+              "Placement"
+            ]
+          },
+          "scroll": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Показать шеврон раскрытия"
+            "description": "Включить ли скролл для основной части списка"
+          },
+          "scrollToSelectedItem": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Флаг, отвечающий за прокручивание до выбранного элемента"
+          },
+          "search": {
+            "type": "SearchState | undefined",
+            "required": false,
+            "description": "Настройки поисковой строки",
+            "typeRefs": [
+              "SearchState"
+            ]
+          },
+          "selection": {
+            "type": "SelectionMultipleState | SelectionSingleState | undefined",
+            "required": false,
+            "description": "Настройки выбора элементов. `mode: 'single'` — один выбранный элемент (`value: ItemId`),\n`mode: 'multiple'` — множественный выбор (`value: ItemId[]`). Без `selection` выбора нет —\nклик вызывает только `onClick` элемента.",
+            "typeRefs": [
+              "SelectionMultipleState",
+              "SelectionSingleState"
+            ]
+          },
+          "virtualized": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Включить виртуализацию элементов списка. Рекомендуется при количестве элементов от 1000."
+          },
+          "widthStrategy": {
+            "type": "PopoverWidthStrategy | undefined",
+            "required": false,
+            "values": [
+              "auto",
+              "eq",
+              "gte"
+            ],
+            "description": "Стратегия управления шириной контейнера поповера\n<br/> - `auto` - соответствует ширине контента,\n<br/> - `gte` - Great Than or Equal, равен ширине таргета или больше ее, если контент в поповере шире,\n<br/> - `eq` - Equal, строго равен ширине таргета.",
+            "typeRefs": [
+              "PopoverWidthStrategy"
+            ]
           }
         },
         "own": false
@@ -4133,9 +4158,9 @@
             "description": "CSS-класс (передаётся обёрткой `Droplist` / `PopoverPrivate` на триггер)"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "data-test-id кнопки-слота"
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -4313,8 +4338,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -4542,14 +4568,6 @@
           "warning"
         ],
         "own": false
-      },
-      "Variant": {
-        "kind": "union",
-        "values": [
-          "after",
-          "before"
-        ],
-        "own": false
       }
     }
   },
@@ -4587,7 +4605,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "defaultValue": {
         "type": "string",
@@ -4954,8 +4973,9 @@
             "description": "Закрывать ли поповер при переходе по истории браузера"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disableMaxWidth": {
             "type": "boolean | undefined",
@@ -5174,7 +5194,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "entityIcon": {
         "type": "JSXElementConstructor<{ size?: number; className?: string; }> | undefined",
@@ -5377,8 +5398,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "disabled": {
             "type": "boolean | undefined",
@@ -5527,8 +5549,9 @@
             "description": "Содержимое body (альтернатива `children`)."
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
@@ -5796,8 +5819,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false,
-        "description": "Идентификатор для тестов"
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "fullWidth": {
         "type": "boolean",

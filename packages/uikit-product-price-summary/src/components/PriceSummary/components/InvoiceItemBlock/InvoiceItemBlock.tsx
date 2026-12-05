@@ -1,5 +1,6 @@
 import { SIZE, Typography, VARIANT } from '@ds/typography';
 
+import { TEST_IDS } from '../../../../constants';
 import { formatCurrency } from '../../../../helpers';
 import { priceSummaryLocale } from '../../../../locale';
 import { InvoiceItem } from '../../../../types';
@@ -45,6 +46,7 @@ export function InvoiceItemBlock({ item, index, showCoveredByGrantLabel }: Invoi
             </div>
 
             <Typography
+              data-test-id={TEST_IDS.invoiceItemBlockPriceCellTypography}
               variant={VARIANT.body}
               size={SIZE.s}
               as='div'
@@ -64,6 +66,7 @@ export function InvoiceItemBlock({ item, index, showCoveredByGrantLabel }: Invoi
             </div>
 
             <Typography
+              data-test-id={TEST_IDS.invoiceItemBlockDiscountCellTypography}
               variant={VARIANT.body}
               size={SIZE.s}
               as='div'

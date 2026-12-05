@@ -5,6 +5,7 @@ import { getPolymorphicButtonProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { ElementType, ReactElement } from 'react';
 
+import { TEST_IDS } from '../constants/testIds';
 import { ICON_POSITION } from './constants';
 import styles from './styles.module.scss';
 import { ButtonProps } from './types';
@@ -50,9 +51,18 @@ export function Button<T extends ElementType = 'button'>({
     </span>
   );
 
-  const iconNode = loading ? <Sun /> : icon;
+  const iconNode = loading ? <Sun data-test-id={TEST_IDS.buttonSun} /> : icon;
   const labelContent =
-    label && hasTruncate ? <TruncateString text={label} variant={truncate.variant} hideTooltip /> : label;
+    label && hasTruncate ? (
+      <TruncateString
+        data-test-id={TEST_IDS.buttonTruncateString}
+        text={label}
+        variant={truncate.variant}
+        hideTooltip
+      />
+    ) : (
+      label
+    );
 
   return (
     <Component
@@ -92,7 +102,7 @@ export function Button<T extends ElementType = 'button'>({
 
             {label && (
               <span className={styles.label} data-text-opacity>
-                {variant === 'label-only' && loading ? <Sun /> : labelContent}
+                {variant === 'label-only' && loading ? <Sun data-test-id={TEST_IDS.buttonSun} /> : labelContent}
               </span>
             )}
 

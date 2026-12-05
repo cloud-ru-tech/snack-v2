@@ -3,6 +3,7 @@ import { useCardContext } from '@ds/card';
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 
+import { TEST_IDS } from '../../../../../constants';
 import styles from './styles.module.scss';
 
 export type FooterActionProps = WithSupportProps<{
@@ -19,9 +20,17 @@ export function FooterAction({ button, secondaryButton, className, ...rest }: Fo
 
   return (
     <div className={cn(styles.action, className)} data-size={radius} {...extractSupportProps(rest)}>
-      <Button {...button} view={VIEW.Filled} appearance={APPEARANCE.Primary} size={SIZE.M} disabled={disabled} />
+      <Button
+        data-test-id={TEST_IDS.actionButton}
+        {...button}
+        view={VIEW.Filled}
+        appearance={APPEARANCE.Primary}
+        size={SIZE.M}
+        disabled={disabled}
+      />
       {secondaryButton && (
         <Button
+          data-test-id={TEST_IDS.actionButton}
           {...secondaryButton}
           view={VIEW.Tonal}
           appearance={APPEARANCE.Neutral}

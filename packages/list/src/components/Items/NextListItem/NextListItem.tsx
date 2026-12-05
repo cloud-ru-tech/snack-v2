@@ -2,7 +2,7 @@ import { Dropdown } from '@ds/dropdown';
 import { ChevronRightSVG } from '@ds/icons/interface/system';
 import { KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { ITEM_PREFIXES } from '../../../constants';
+import { ITEM_PREFIXES, TEST_IDS } from '../../../constants';
 import { useCollapseContext, useFocusListContext, useNewListContext, useSelectionContext } from '../../Lists/contexts';
 import { ListPrivate } from '../../Lists/ListPrivate';
 import { BaseItem } from '../BaseItem';
@@ -107,12 +107,14 @@ export function NextListItem({
 
   return (
     <Dropdown
+      data-test-id={TEST_IDS.nextListItemDropdown}
       outsideClick={handleOutsideClick}
       fallbackPlacements={FALLBACK_PLACEMENTS}
       bodyPadding={false}
       className={listClassName}
       content={
         <ListPrivate
+          data-test-id={TEST_IDS.nextListItemListPrivate}
           onKeyDown={handleListKeyDown}
           items={items}
           nested

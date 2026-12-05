@@ -91,7 +91,7 @@ export function Toolbar<TState extends FiltersState = Record<string, unknown>>({
 
           {hasLeftSideElements && <Separator />}
 
-          <div className={styles.searchWrapper}>{search && <Search {...search} />}</div>
+          <div className={styles.searchWrapper}>{search && <Search data-test-id={TEST_IDS.search} {...search} />}</div>
 
           {hasRightSideElements && (
             <>
@@ -109,6 +109,7 @@ export function Toolbar<TState extends FiltersState = Record<string, unknown>>({
               {showDataView && dataView && (
                 <div data-test-id={TEST_IDS.dataView} className={styles.slot}>
                   <DataView
+                    data-test-id={dataView['data-test-id']}
                     value={dataView.value}
                     defaultValue={dataView.defaultValue}
                     onChange={dataView.onChange}
@@ -125,7 +126,7 @@ export function Toolbar<TState extends FiltersState = Record<string, unknown>>({
 
               {showMoreActionsMenu && effectiveMoreActions && (
                 <div className={styles.slot}>
-                  <MoreActions moreActions={effectiveMoreActions} />
+                  <MoreActions data-test-id={TEST_IDS.droplist} moreActions={effectiveMoreActions} />
                 </div>
               )}
             </>
@@ -136,7 +137,11 @@ export function Toolbar<TState extends FiltersState = Record<string, unknown>>({
       {filterRow && <ChipChoiceRow<TState> {...filterRow} size='s' data-test-id={TEST_IDS.filterRow} />}
 
       {needsBulkActions && (
-        <BulkActions {...extractBulkActionsProps(rest)} resizingContainerRef={containerWrapperRef} />
+        <BulkActions
+          data-test-id={TEST_IDS.toolbarBulkActions}
+          {...extractBulkActionsProps(rest)}
+          resizingContainerRef={containerWrapperRef}
+        />
       )}
     </div>
   );

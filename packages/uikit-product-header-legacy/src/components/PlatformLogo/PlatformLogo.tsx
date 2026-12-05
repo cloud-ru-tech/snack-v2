@@ -4,6 +4,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ComponentType } from 'react';
 
+import { TEST_IDS as COMPONENT_TEST_IDS } from '../../constants/testIds';
 import { headerLegacyLocale } from '../../locale';
 import { ICON_SIZE, TEST_IDS, VARIANT } from './constants';
 import styles from './styles.module.scss';
@@ -60,10 +61,11 @@ export function PlatformLogo({
         className={className}
         data-variant={variant}
         data-compact={compact || undefined}
-        data-test-id={TEST_IDS.root}
         {...supportProps}
+        data-test-id={supportProps['data-test-id'] ?? TEST_IDS.root}
       >
         <Avatar
+          data-test-id={COMPONENT_TEST_IDS.platformLogoAvatar}
           name={avatarName}
           size={compact ? SIZE.S : SIZE.M}
           shape={SHAPE.Squared}
@@ -80,10 +82,11 @@ export function PlatformLogo({
         className={className}
         data-variant={variant}
         data-compact={compact || undefined}
-        data-test-id={TEST_IDS.root}
         {...supportProps}
+        data-test-id={supportProps['data-test-id'] ?? TEST_IDS.root}
       >
         <Avatar
+          data-test-id={COMPONENT_TEST_IDS.platformLogoAvatar}
           name={
             variant === VARIANT.Partner
               ? t('platformLogo.avatarName.partner')
@@ -105,8 +108,8 @@ export function PlatformLogo({
       className={cn(styles.root, className)}
       data-variant={variant}
       data-compact={compact || undefined}
-      data-test-id={TEST_IDS.root}
       {...supportProps}
+      data-test-id={supportProps['data-test-id'] ?? TEST_IDS.root}
     >
       {Icon ? <Icon size={ICON_SIZE} /> : null}
     </div>

@@ -44,7 +44,13 @@ export function PersonalManagerCard({ title, description, tags, image, titleTag:
           {tags && tags.length > 0 && (
             <div className={styles.tags} data-layout-type={layoutType} data-test-id={PERSONAL_MANAGER_TEST_IDS.tags}>
               {tags.map((label, index) => (
-                <Tag key={`${index}-${label}`} label={label} size='m' appearance='neutral' />
+                <Tag
+                  data-test-id={PERSONAL_MANAGER_TEST_IDS.tag}
+                  key={`${index}-${label}`}
+                  label={label}
+                  size='m'
+                  appearance='neutral'
+                />
               ))}
             </div>
           )}

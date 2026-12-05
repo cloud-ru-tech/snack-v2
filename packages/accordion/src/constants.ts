@@ -15,6 +15,7 @@ export const SELECTION_MODE = {
 } as const;
 
 export const TEST_IDS = {
+  collapseBlockTitleTruncateString: 'collapse-block-title-truncate-string',
   collapseBlock: 'accordion__collapse-block',
   chevron: 'accordion__collapse-block__chevron',
   title: 'accordion__collapse-block__title',

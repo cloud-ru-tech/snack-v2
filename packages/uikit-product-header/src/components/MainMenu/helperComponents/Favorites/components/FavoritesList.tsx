@@ -2,6 +2,7 @@ import { Scroll } from '@ds/scroll';
 import { CardNavigation } from '@ds/uikit-product-card-predefined';
 import { memo, MouseEvent } from 'react';
 
+import { TEST_IDS } from '../../../../../constants';
 import { FavoriteProps, InnerLink } from '../../../types';
 import { FAVORITES_TEST_IDS } from '../constants';
 import styles from '../styles.module.scss';
@@ -30,7 +31,13 @@ function FavoritesListBase({ onFavoriteChange, items, onServiceClick }: Favorite
 
   return (
     <div className={styles.listScroll}>
-      <Scroll className={styles.listScrollInner} data-mobile overflow={{ x: 'hidden' }} barHideStrategy='never'>
+      <Scroll
+        data-test-id={TEST_IDS.favoritesListScrollInnerScroll}
+        className={styles.listScrollInner}
+        data-mobile
+        overflow={{ x: 'hidden' }}
+        barHideStrategy='never'
+      >
         <div className={styles.list} data-test-id={FAVORITES_TEST_IDS.list}>
           {isEmpty ? (
             <EmptyState isFavoritesSegment isMobile />

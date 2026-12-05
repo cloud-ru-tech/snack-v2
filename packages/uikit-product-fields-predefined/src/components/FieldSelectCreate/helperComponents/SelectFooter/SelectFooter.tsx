@@ -33,7 +33,13 @@ export function SelectFooter({ onClick, createButtonLabel, canCreate, size }: Se
 
   return (
     <div className={styles.footerWrapper}>
-      {canCreate ? button : <Tooltip tip={t('FieldSelectCreate.noPermission')}>{button}</Tooltip>}
+      {canCreate ? (
+        button
+      ) : (
+        <Tooltip data-test-id={TEST_IDS.selectFooterNoPermissionTooltip} tip={t('FieldSelectCreate.noPermission')}>
+          {button}
+        </Tooltip>
+      )}
     </div>
   );
 }

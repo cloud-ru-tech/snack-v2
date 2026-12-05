@@ -16,6 +16,10 @@ export const GAP = {
 } as const;
 
 export const TEST_IDS = {
+  toggleCardPromoTag: 'toggle-card-promo-tag',
+  toggleCardIconPredefined: 'toggle-card-icon-predefined',
+  toggleCardTitleTruncateString: 'toggle-card-title-truncate-string',
+  toggleCardDescriptionTruncateString: 'toggle-card-description-truncate-string',
   card: 'toggle-card',
   cardEmblem: 'toggle-card__emblem',
   cardTitle: 'toggle-card__title',

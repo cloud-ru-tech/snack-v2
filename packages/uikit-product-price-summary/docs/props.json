@@ -188,7 +188,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -379,7 +380,7 @@
         "kind": "interface",
         "props": {
           "discount": {
-            "type": "{ value: number; percent?: number; tooltip?: QuestionTooltipProps[\"tip\"]; }",
+            "type": "{ 'data-test-id': string; } & { value: number; percent?: number; tooltip?: QuestionTooltipProps[\"tip\"]; }",
             "required": true,
             "description": "Скидка без собственной цены.",
             "typeRefs": [
@@ -392,6 +393,11 @@
       "DiscountItem": {
         "kind": "interface",
         "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
           "percent": {
             "type": "number | undefined",
             "required": false,
@@ -627,8 +633,9 @@
             "description": "CSS-класс"
           },
           "data-test-id": {
-            "type": "string | undefined",
-            "required": false
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
           },
           "innerRef": {
             "type": "PolymorphicRef<T> | undefined",
@@ -767,7 +774,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "dataError": {
         "type": "boolean",
@@ -793,7 +801,7 @@
       },
       "value": {
         "type": "number",
-        "required": false,
+        "required": true,
         "defaultValue": "0",
         "description": "Итоговая сумма."
       }

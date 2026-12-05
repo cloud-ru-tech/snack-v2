@@ -14,9 +14,8 @@ export function PopupFooter({ children, className, ...rest }: PopupFooterProps) 
     <div
       className={cn(styles.root, className)}
       data-surface={surface}
-      // Дефолтный id идёт до spread — потребитель-обёртка (drawer) может переопределить своим.
-      data-test-id={TEST_IDS.footer}
       {...extractSupportProps(rest)}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.footer}
     >
       <div className={styles.contentWrapper}>{children}</div>
     </div>

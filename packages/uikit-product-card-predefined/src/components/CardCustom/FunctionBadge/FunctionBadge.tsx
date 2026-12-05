@@ -13,7 +13,7 @@ import styles from './styles.module.scss';
 type Option = {
   tagLabel?: string;
   icon?: ReactElement;
-} & Pick<BaseItemProps, 'onClick' | 'content' | 'disabled'>;
+} & Pick<BaseItemProps, 'onClick' | 'content' | 'disabled' | 'data-test-id'>;
 
 export type FunctionBadgeProps = {
   /** Иконка */
@@ -54,7 +54,12 @@ function FunctionBadgeButton({ icon, options }: Pick<FunctionBadgeProps, 'icon' 
           ...item,
           className: styles.item,
           beforeContent: optionIcon,
-          afterContent: tagLabel ? <Tag label={tagLabel} /> : undefined,
+          afterContent: tagLabel ? (
+            <Tag
+              data-test-id={TEST_IDS.functionBadgeTagLabelTag(item['data-test-id'] ?? TEST_IDS.cardCustomFunctionBadge)}
+              label={tagLabel}
+            />
+          ) : undefined,
           onClick: e => {
             e.stopPropagation();
             setIsOpen(false);

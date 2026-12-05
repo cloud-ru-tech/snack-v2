@@ -1,7 +1,7 @@
-import { useHierarchicalSelection } from '@ds/utils';
+import { extractSupportProps, useHierarchicalSelection } from '@ds/utils';
 import { createRef, RefObject, useMemo } from 'react';
 
-import { ITEM_PREFIXES } from '../../constants';
+import { getBaseItemTestId, ITEM_PREFIXES } from '../../constants';
 import { Separator } from '../../helperComponents';
 import { getFooterItemId } from '../../utils';
 import { useNewListContext, useSelectionContext } from '../Lists/contexts';
@@ -79,6 +79,7 @@ function getRenderItems({
       if (isSortableGroup) {
         return (
           <SimpleGroupBlock
+            {...extractSupportProps(flattenItem)}
             id={originalId}
             label={flattenItem.label}
             beforeContent={flattenItem.beforeContent}
@@ -95,6 +96,7 @@ function getRenderItems({
 
       return [
         <Separator
+          {...extractSupportProps(flattenItem)}
           label={flattenItem.label}
           beforeContent={flattenItem.beforeContent}
           truncate={flattenItem.truncate}
@@ -118,7 +120,15 @@ function getRenderItems({
       return <SimpleItem {...flattenItem} items={items} itemRef={itemRef} groupId={groupId} key={key} />;
     }
 
-    return <BaseItem {...flattenItem} itemRef={itemRef} key={key} />;
+    const itemTestId = 'data-test-id' in flattenItem ? flattenItem['data-test-id'] : undefined;
+    return (
+      <BaseItem
+        {...flattenItem}
+        data-test-id={typeof itemTestId === 'string' ? itemTestId : getBaseItemTestId(flattenItem.id)}
+        itemRef={itemRef}
+        key={key}
+      />
+    );
   });
 }
 
@@ -144,6 +154,7 @@ export function useCreateBaseItems({ footerActiveElementsRefs }: UseCreateBaseIt
   return useMemo(
     () => ({
       searchItem: {
+        'data-test-id': getBaseItemTestId(ITEM_PREFIXES.search),
         itemRef: createRef<HTMLInputElement>(),
         id: ITEM_PREFIXES.search,
         parentId: ITEM_PREFIXES.default,
@@ -153,6 +164,7 @@ export function useCreateBaseItems({ footerActiveElementsRefs }: UseCreateBaseIt
       footerItems:
         footerActiveElementsRefs?.map((itemRef, idx) => ({
           id: getFooterItemId(idx),
+          'data-test-id': getBaseItemTestId(getFooterItemId(idx)),
           itemRef,
           parentId: ITEM_PREFIXES.default,
           items: [],

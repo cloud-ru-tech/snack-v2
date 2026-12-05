@@ -752,6 +752,7 @@ export const FieldSelect = forwardRef<HTMLInputElement, FieldSelectProps>(functi
               <div className={styles.chipsRow} ref={contentRef} data-test-id={TEST_IDS.fieldSelectChips}>
                 {selectedPairs.map(pair => (
                   <Tag
+                    data-test-id={TEST_IDS.fieldSelectTag(pair.id)}
                     key={String(pair.id)}
                     label={formatPair(pair)}
                     size={TAG_SIZE_MAP[size]}
@@ -793,6 +794,7 @@ export const FieldSelect = forwardRef<HTMLInputElement, FieldSelectProps>(functi
 
   return (
     <FieldDecorator
+      data-test-id={TEST_IDS.fieldSelectFieldDecorator}
       className={className}
       label={label}
       labelTooltip={labelTooltip}

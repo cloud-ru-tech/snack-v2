@@ -1,13 +1,13 @@
 import { ChevronRightSVG } from '@ds/icons/interface/system';
+import { DataTestIdProps } from '@ds/utils';
 import { MouseEvent } from 'react';
 
 import styles from './styles.module.scss';
 
-export type TreeChevronButtonProps = {
+export type TreeChevronButtonProps = DataTestIdProps & {
   /** Раскрыта ли ветка: шеврон повёрнут вниз */
   expanded: boolean;
   onClick(event: MouseEvent<HTMLButtonElement>): void;
-  'data-test-id'?: string;
 };
 
 /** Шеврон раскрытия ветки дерева в ячейке таблицы — Figma `buttonChevronTable`. */

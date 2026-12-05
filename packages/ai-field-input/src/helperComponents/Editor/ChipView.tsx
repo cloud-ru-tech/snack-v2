@@ -53,7 +53,12 @@ export function ChipView({ node, deleteNode, editor, selected }: NodeViewProps) 
   return (
     <NodeViewWrapper as='span' className={styles.chip} data-type={type}>
       {meta?.tooltip ? (
-        <Tooltip tip={meta.tooltip} hoverDelayOpen={TOOLTIP_HOVER_DELAY_OPEN} disableSpanWrapper>
+        <Tooltip
+          data-test-id={TEST_IDS.chipViewTooltip}
+          tip={meta.tooltip}
+          hoverDelayOpen={TOOLTIP_HOVER_DELAY_OPEN}
+          disableSpanWrapper
+        >
           {body}
         </Tooltip>
       ) : (

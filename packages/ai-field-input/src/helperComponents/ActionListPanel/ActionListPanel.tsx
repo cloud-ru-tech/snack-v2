@@ -113,6 +113,7 @@ export function ActionListPanel({
     <div {...rest} className={cn(styles.root, className)} data-padding={padding || undefined} data-test-id={dataTestId}>
       {flatItems.length > 0 && (
         <List
+          data-test-id={TEST_IDS.actionListPanelList}
           items={listItems}
           size='m'
           scroll

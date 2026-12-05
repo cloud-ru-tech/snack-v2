@@ -58,21 +58,32 @@ export function DeleteModal({
       mode={mode}
       closeOnPopstate={closeOnPopstate}
       width={WIDTH.S}
-      data-test-id={TEST_IDS.deleteModal}
       {...rest}
+      data-test-id={rest['data-test-id'] ?? TEST_IDS.deleteModal}
     >
       <ModalCustom.Header
+        data-test-id={TEST_IDS.deleteModalTitleTooltipModalCustomHeader}
         title={title}
         subtitle={subtitle}
-        slotAfterTitle={titleTooltip ? <QuestionTooltip size='s' tip={titleTooltip} /> : undefined}
+        slotAfterTitle={
+          titleTooltip ? (
+            <QuestionTooltip
+              data-test-id={TEST_IDS.deleteModalTitleTooltipQuestionTooltip}
+              size='s'
+              tip={titleTooltip}
+            />
+          ) : undefined
+        }
       />
       <ModalCustom.Body
+        data-test-id={TEST_IDS.deleteModalBodyModalCustomBody}
         className={styles.body}
         content={
           <div className={styles.content}>
             {content ?? t('deleteModal.content')}
             {shouldShowConfirm && (
               <InputConfirm
+                data-test-id={TEST_IDS.deleteModalInputConfirm}
                 ref={inputRef}
                 confirmText={confirmText ?? ''}
                 hideConfirmCopyButton={hideConfirmCopyButton}
@@ -89,8 +100,14 @@ export function DeleteModal({
         }
       />
       <ModalCustom.Footer
-        cancelButton={{ label: t('deleteModal.cancel'), onClick: handleClose }}
+        data-test-id={TEST_IDS.deleteModalModalCustomFooter}
+        cancelButton={{
+          'data-test-id': TEST_IDS.cancelButton,
+          label: t('deleteModal.cancel'),
+          onClick: handleClose,
+        }}
         approveButton={{
+          'data-test-id': TEST_IDS.approveButton,
           label: t('deleteModal.approve'),
           appearance: APPEARANCE.Critical,
           loading: deleting,

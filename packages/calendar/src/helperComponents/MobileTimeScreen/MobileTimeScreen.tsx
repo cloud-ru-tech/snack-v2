@@ -1,5 +1,6 @@
 import { Ref } from 'react';
 
+import { TEST_IDS } from '../../constants';
 import { useCalendarContext, useTimeDrumHandlers } from '../../hooks';
 import { Size } from '../../types';
 import { TimePickerDrum, TimePickerDrumHandle } from '../TimePickerDrum';
@@ -25,6 +26,7 @@ export function MobileTimeScreen({ size, drumRef }: MobileTimeScreenProps) {
 
   return (
     <TimePickerDrum
+      data-test-id={TEST_IDS.timePickerDrum}
       ref={drumRef}
       size={size}
       showSeconds={showSeconds}

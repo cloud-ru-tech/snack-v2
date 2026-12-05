@@ -1,7 +1,7 @@
 import { ModalCustom, WIDTH } from '@ds/modal';
 import { extractSupportProps } from '@ds/utils';
 
-import { CONTENT_STATE } from '../../constants';
+import { CONTENT_STATE, TEST_IDS } from '../../constants';
 import { useReleaseNotesNavigation } from '../../hooks';
 import { modalPredefinedLocale } from '../../locale';
 import { ReleaseNotesProps } from '../../types';
@@ -43,8 +43,12 @@ export function DesktopReleaseNotes({
       data-surface='modal'
       {...extractSupportProps(rest)}
     >
-      <ModalCustom.Header title={t('releaseNotes.title')} />
+      <ModalCustom.Header
+        data-test-id={TEST_IDS.desktopReleaseNotesModalCustomHeader}
+        title={t('releaseNotes.title')}
+      />
       <ModalCustom.Body
+        data-test-id={TEST_IDS.desktopReleaseNotesBodyModalCustomBody}
         className={styles.body}
         content={
           <ReleaseNotesContent
@@ -64,7 +68,7 @@ export function DesktopReleaseNotes({
         }
       />
       {shouldShowFooter ? (
-        <ModalCustom.Footer>
+        <ModalCustom.Footer data-test-id={TEST_IDS.desktopReleaseNotesModalCustomFooter}>
           <ReleaseNotesFooter
             surface='modal'
             loading={loading}

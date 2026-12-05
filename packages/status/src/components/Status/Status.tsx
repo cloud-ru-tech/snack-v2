@@ -56,12 +56,24 @@ export function Status({
 
   if (loading) {
     appearance = APPEARANCE.Neutral;
-    marker = <Spinner size='xs' className={styles.spinner} />;
+    marker = <Spinner data-test-id={TEST_IDS.statusSpinner} size='xs' className={styles.spinner} />;
   } else if (progress !== undefined) {
-    marker = <ProgressBarCircle progress={progress} appearance={appearance} size='xs' />;
+    marker = (
+      <ProgressBarCircle
+        data-test-id={TEST_IDS.statusProgressBarCircle}
+        progress={progress}
+        appearance={appearance}
+        size='xs'
+      />
+    );
   } else {
     marker = (
-      <StatusIndicator size={MAP_SIZE_TO_INDICATOR_SIZE[size]} appearance={appearance} className={styles.indicator} />
+      <StatusIndicator
+        data-test-id={TEST_IDS.statusIndicatorStatusIndicator}
+        size={MAP_SIZE_TO_INDICATOR_SIZE[size]}
+        appearance={appearance}
+        className={styles.indicator}
+      />
     );
   }
 
@@ -77,7 +89,7 @@ export function Status({
     >
       <div className={styles.centeredWrapper}>{marker}</div>
       <span className={styles.label} data-test-id={TEST_IDS.status.label}>
-        <TruncateString text={label} variant={truncateVariant} />
+        <TruncateString data-test-id={TEST_IDS.statusTruncateString} text={label} variant={truncateVariant} />
       </span>
     </div>
   );

@@ -2,6 +2,7 @@ import { Divider, VARIANT } from '@ds/divider';
 import { GroupItemRenderProps } from '@ds/list';
 import { CSSProperties } from 'react';
 
+import { TEST_IDS } from '../../../../constants';
 import { ContentWrapperCustom } from '../ContentWrapperCustom';
 import styles from './styles.module.scss';
 
@@ -38,7 +39,11 @@ export function ListItemGroupCustom({
         />
 
         {divider && (
-          <Divider className={styles.divider} variant={groupVariant === 'subtitle' ? VARIANT.Regular : VARIANT.Thin} />
+          <Divider
+            data-test-id={TEST_IDS.listItemGroupCustomDividerDivider}
+            className={styles.divider}
+            variant={groupVariant === 'subtitle' ? VARIANT.Regular : VARIANT.Thin}
+          />
         )}
       </div>
     );
@@ -47,7 +52,7 @@ export function ListItemGroupCustom({
   if (divider) {
     return (
       <div className={styles.dividerOnly}>
-        <Divider variant={VARIANT.Regular} />
+        <Divider data-test-id={TEST_IDS.listItemGroupCustomDivider} variant={VARIANT.Regular} />
       </div>
     );
   }

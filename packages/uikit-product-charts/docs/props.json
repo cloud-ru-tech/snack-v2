@@ -10,7 +10,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "title": {
         "type": "ReactNode",
@@ -46,7 +47,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "options": {
         "type": "HeatMapChartOptions",
@@ -72,7 +74,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "options": {
         "type": "Partial<Options>",
@@ -102,7 +105,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": true
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "itemTestId": {
         "type": "string",
@@ -188,7 +192,8 @@
       },
       "data-test-id": {
         "type": "string",
-        "required": false
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
       },
       "onLegendItemClick": {
         "type": "((item: PieChartLegendItem) => void)",

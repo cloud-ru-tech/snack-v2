@@ -65,6 +65,7 @@ export function CustomizeTableModal({ open, onClose, onSubmit }: CustomizeTableM
       }
       footer={
         <ButtonGroup
+          data-test-id={TEST_IDS.customizeTableModalButtonsButtonGroup}
           size='m'
           primaryAction={{ label: t('add'), onClick: handleAdd, 'data-test-id': TEST_IDS.customizeAdd }}
           secondaryAction={{

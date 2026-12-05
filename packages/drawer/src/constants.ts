@@ -1,4 +1,5 @@
 export const TEST_IDS = {
+  useDrawerResizeDraggerTooltip: 'use-drawer-resize-dragger-tooltip',
   closeButton: 'drawer__close-button',
   header: 'drawer__header',
   title: 'drawer__title',

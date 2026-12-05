@@ -2,7 +2,7 @@ import { Card, PolymorphicRef } from '@ds/card';
 import { PromoTag, PromoTagProps } from '@ds/promo-tag';
 import { TruncateString } from '@ds/truncate-string';
 import { Typography } from '@ds/typography';
-import { withInnerRefSupport } from '@ds/utils';
+import { DataTestIdProps, withInnerRefSupport } from '@ds/utils';
 import cn from 'classnames';
 import { ComponentPropsWithoutRef, ElementType, ReactElement } from 'react';
 
@@ -10,7 +10,7 @@ import { CARD_SIZE, CARD_SUGGEST_TRUNCATE_DEFAULTS, TEST_IDS } from '../../const
 import { CardSize } from '../../types';
 import styles from './styles.module.scss';
 
-type BaseCardSuggestProps = {
+type BaseCardSuggestProps = DataTestIdProps & {
   /** Заголовок */
   title: string;
   /** Описание */
@@ -38,8 +38,6 @@ type BaseCardSuggestProps = {
   promoBadge?: PromoTagProps;
   /** CSS-класс корневого элемента */
   className?: string;
-  /** Support prop для тестов */
-  'data-test-id'?: string;
 };
 
 export type CardSuggestProps<T extends ElementType = 'div'> = BaseCardSuggestProps & {
@@ -82,11 +80,28 @@ export function CardSuggest<T extends ElementType = 'div'>({
           </div>
         )}
 
-        <Typography as='p' variant='title' size={size} className={styles.title}>
-          <TruncateString text={title} maxLines={truncateLines.title} variant='end' />
+        <Typography
+          data-test-id={TEST_IDS.cardSuggestTitleTypography}
+          as='p'
+          variant='title'
+          size={size}
+          className={styles.title}
+        >
+          <TruncateString
+            data-test-id={TEST_IDS.cardSuggestTitleTruncateString}
+            text={title}
+            maxLines={truncateLines.title}
+            variant='end'
+          />
         </Typography>
 
-        <Typography as='p' variant='body' size={size} className={styles.description}>
+        <Typography
+          data-test-id={TEST_IDS.cardSuggestDescriptionTypography}
+          as='p'
+          variant='body'
+          size={size}
+          className={styles.description}
+        >
           <TruncateString
             text={content}
             maxLines={truncateLines.content}

@@ -91,7 +91,7 @@ export function DeleteConfirmable() {
 | `confirmText` | `string` | — | Текст, который нужно ввести для подтверждения. Если передан — модалка показывает поле подтверждения |
 | `confirmTextVariant` | `"name"` \| `"text"` | `name` | Тип текста подтверждения |
 | `content` | `ReactNode` | — | Основной текст модалки |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `deleting` | `boolean` | — | Состояние загрузки кнопки удаления |
 | `hideConfirmCopyButton` | `boolean` | — | Скрыть кнопку копирования текста подтверждения |
 | `mode` | `"aggressive"` \| `"forced"` \| `"regular"` | `MODE.Regular` | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. <br/> Aggressive и Forced размывают фон под подложкой. <br/> На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |
@@ -166,7 +166,7 @@ export function RecallConfirmable() {
 | `closeOnPopstate` | `boolean` | — | Закрытие при навигации по истории |
 | `confirmText` | `string` | — | Текст, который нужно ввести для подтверждения. Если передан — модалка показывает поле подтверждения |
 | `content` | `ReactNode` | — | Основной текст модалки |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `hideConfirmCopyButton` | `boolean` | — | Скрыть кнопку копирования текста подтверждения |
 | `loading` | `boolean` | — | Состояние загрузки кнопки отзыва |
 | `mode` | `"aggressive"` \| `"forced"` \| `"regular"` | `MODE.Regular` | Режим закрытия: Regular — overlay/Esc/кнопка; Aggressive — только кнопка; Forced — без кнопки и overlay/Esc. <br/> Aggressive и Forced размывают фон под подложкой. <br/> На mobile Aggressive запрещает закрытие кликом по подложке, Forced также отключает свайп. |
@@ -291,7 +291,7 @@ export function ReleaseNotesVideo() {
 |------|------|---------|-------------|
 | `closeOnPopstate` | `boolean` | — | Закрытие при навигации по истории |
 | `contentState` | `"data"` \| `"error"` \| `"noData"` | — | Визуальное состояние контента по Figma |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `items` | `NoteItemProps` | — | Массив новостей |
 | `loading` | `boolean` | — | Состояние загрузки контента |
 | `onClose` | `() => void` | — | Колбэк закрытия |

@@ -165,7 +165,7 @@ export function NestedParent() {
 |------|------|---------|-------------|
 | `appearance` | `"neutral"` \| `"primary"` | `neutral` | Внешний вид (Figma: Primary On/Off) |
 | `className` | `string` | — | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Блокирует взаимодействие |
 | `icon` | `ReactNode` | — | Иконка слева от текста |
 | `label` | `string` | `Label text` | Текст подсказки |
@@ -184,7 +184,7 @@ export function NestedParent() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Дополнительный CSS-класс |
-| `data-test-id` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultExpanded` | `boolean` | `false` | Uncontrolled — initial expanded |
 | `disabled` | `boolean` | `false` | Блокирует взаимодействие |
 | `expanded` | `boolean` | — | Controlled — раскрыт (Figma: Activated=On) |
