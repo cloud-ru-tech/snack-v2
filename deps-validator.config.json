@@ -1,6 +1,6 @@
 {
   "rootPackagesFolderPattern": "packages/*",
-  "ignoredPackagesFolderFiles": ["packages/tsconfig.cjs.json", "packages/tsconfig.esm.json"],
+  "ignoredPackagesFolderFiles": ["packages/tsconfig.cjs.json", "packages/tsconfig.esm.json", "packages/tsconfig.tsbuildinfo", "packages/tsconfig.json"],
   "ignoreFilePatterns": ["__tests__", "__test__", "dist", "demos", "docs", "stories", "scripts"],
   "ignorePackagePatterns": [
     "react",
