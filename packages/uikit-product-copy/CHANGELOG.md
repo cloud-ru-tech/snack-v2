@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.2.0 (2026-12-05)
+
+### Features
+
+- **FF-9490:** add buttonSize prop to CopyLine ([a5d08f0](https://github.com/cloud-ru-tech/snack-v2/commit/a5d08f0ee0ba8747c63d9e0d5f1b4ebdacfb397b))
+
 ## 1.1.27 (2026-12-02)
 
 **Note:** Version bump only for package @ds/uikit-product-copy

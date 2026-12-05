@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.1.9 (2026-12-05)
+
+### Bug Fixes
+
+- **FF-9490:** center table selection controls in header and body cells ([cf257ed](https://github.com/cloud-ru-tech/snack-v2/commit/cf257ed242c5deb956ba62afb5a9ff071b797a80))
+
 ## 3.1.8 (2026-12-03)
 
 **Note:** Version bump only for package @ds/table

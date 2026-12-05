@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.5.1 (2026-12-05)
+
+### Bug Fixes
+
+- **FF-9490:** prevent activation of loading buttons and disabled card links ([a221e56](https://github.com/cloud-ru-tech/snack-v2/commit/a221e563a5eb4cb2215212773af79c6ded47c4e1))
+
 # 1.5.0 (2026-11-27)
 
 ### Bug Fixes

@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.2.7 (2026-12-05)
+
+**Note:** Version bump only for package @ds/list
+
 ## 3.2.6 (2026-12-02)
 
 **Note:** Version bump only for package @ds/list

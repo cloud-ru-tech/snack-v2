@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.2.12 (2026-12-05)
+
+### Bug Fixes
+
+- **FF-9490:** preserve fractional widths in tag row layout ([cbee5f8](https://github.com/cloud-ru-tech/snack-v2/commit/cbee5f82d8fa22d384c131b5377782159988482b))
+
 ## 1.2.11 (2026-12-02)
 
 **Note:** Version bump only for package @ds/tag

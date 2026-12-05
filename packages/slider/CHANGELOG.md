@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.24 (2026-12-05)
+
+### Bug Fixes
+
+- **FF-9490:** prevent slider mark labels from overflowing or overlapping ([a51412e](https://github.com/cloud-ru-tech/snack-v2/commit/a51412e3da4c1864b97f73341c92653f1ce98ae5))
+
 ## 1.0.23 (2026-11-27)
 
 **Note:** Version bump only for package @ds/slider

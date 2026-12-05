@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.2.0 (2026-12-05)
+
+### Features
+
+- **SITE-12465:** add SectionLeading ([12a4fbf](https://github.com/cloud-ru-tech/snack-v2/commit/12a4fbf303518d602c76ddf981a3c2e066865013))
+
 # 1.1.0 (2026-12-02)
 
 ### Features
