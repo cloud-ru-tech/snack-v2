@@ -29,7 +29,7 @@ export type MarkdownEditorProps = WithSupportProps<{
   value?: string;
   /** Uncontrolled */
   defaultValue?: string;
-  /** Колбэк изменения markdown. Вызывается с дебаунсом `ON_CHANGE_DEBOUNCE_MS` после остановки ввода. */
+  /** Колбэк вызывается сразу при изменении Markdown в редакторе. */
   onChange?(markdown: string): void;
   /** Controlled preview-режим: показывает форматированный WYSIWYG с активным тулбаром. Выключен — редактирование «сырого» markdown-текста в textarea */
   preview?: boolean;

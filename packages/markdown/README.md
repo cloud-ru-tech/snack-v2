@@ -258,7 +258,7 @@ export function EditorCustomToolbar() {
 | `defaultValue` | `string` | — | Uncontrolled |
 | `hideHeader` | `boolean` | `false` | Скрыть шапку с тоглом Preview и подписью |
 | `label` | `string \| false` | `Markdown field` | Подпись в шапке справа. По умолчанию — `Markdown field`. `false` — без подписи. |
-| `onChange` | `((markdown: string) => void)` | — | Колбэк изменения markdown. Вызывается с дебаунсом `ON_CHANGE_DEBOUNCE_MS` после остановки ввода. |
+| `onChange` | `((markdown: string) => void)` | — | Колбэк вызывается сразу при изменении Markdown в редакторе. |
 | `onPreviewChange` | `((preview: boolean) => void)` | — | Колбэк переключения Preview-тогла в шапке |
 | `placeholder` | `string` | — | Placeholder пустого редактора. |
 | `preview` | `boolean` | — | Controlled preview-режим: показывает форматированный WYSIWYG с активным тулбаром. Выключен — редактирование «сырого» markdown-текста в textarea |

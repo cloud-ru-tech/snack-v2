@@ -192,7 +192,7 @@
       "onChange": {
         "type": "((markdown: string) => void)",
         "required": false,
-        "description": "Колбэк изменения markdown. Вызывается с дебаунсом `ON_CHANGE_DEBOUNCE_MS` после остановки ввода."
+        "description": "Колбэк вызывается сразу при изменении Markdown в редакторе."
       },
       "onPreviewChange": {
         "type": "((preview: boolean) => void)",

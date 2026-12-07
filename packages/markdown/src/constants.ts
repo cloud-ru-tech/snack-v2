@@ -15,6 +15,7 @@ export const TOOLBAR_ITEM = {
 
 export const HEADING_LEVEL = { H1: 1, H2: 2, H3: 3, H4: 4, H5: 5 } as const;
 
+/** @deprecated MarkdownEditor вызывает onChange сразу. */
 export const ON_CHANGE_DEBOUNCE_MS = 150;
 
 export const TEST_IDS = {

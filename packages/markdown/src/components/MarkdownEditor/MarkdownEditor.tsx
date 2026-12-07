@@ -3,7 +3,7 @@ import { FieldShell } from '@ds/fields';
 import { CrossSVG } from '@ds/icons/interface/system';
 import { Scroll } from '@ds/scroll';
 import { Switch } from '@ds/toggles';
-import { extractSupportProps, isBrowser, useDebounce, useValueControl } from '@ds/utils';
+import { extractSupportProps, isBrowser, useValueControl } from '@ds/utils';
 import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight';
 import { Image } from '@tiptap/extension-image';
 import Placeholder from '@tiptap/extension-placeholder';
@@ -18,7 +18,7 @@ import cn from 'classnames';
 import { ChangeEvent, FocusEvent, MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import TextareaAutosize from 'react-textarea-autosize';
 
-import { ON_CHANGE_DEBOUNCE_MS, TEST_IDS } from '../../constants';
+import { TEST_IDS } from '../../constants';
 import { markdownLocale } from '../../locale';
 import { lowlight } from '../../lowlight';
 import { RawEdit } from '../../rawMarkdownCommands';
@@ -49,15 +49,10 @@ export function MarkdownEditor({
   const supportProps = extractSupportProps(rest);
   const { t } = markdownLocale.useTranslations();
 
-  // onChange не передаём в useValueControl: внутреннее значение обновляется сразу (uncontrolled
-  // рендер, видимость clear), а наружу onChange уходит с дебаунсом ON_CHANGE_DEBOUNCE_MS.
-  const [currentValue, setValue] = useValueControl<string>({ value, defaultValue });
-
-  const latestMarkdown = useRef(currentValue ?? '');
+  const [currentValue, setValue] = useValueControl<string>({ value, defaultValue, onChange });
+  const markdown = currentValue ?? '';
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const editorContentRef = useRef<HTMLDivElement>(null);
-
-  const emitChange = useDebounce(() => onChange?.(latestMarkdown.current), ON_CHANGE_DEBOUNCE_MS);
 
   const [previewMode, setPreview] = useValueControl<boolean>({
     value: preview,
@@ -91,51 +86,22 @@ export function MarkdownEditor({
   const editor = useEditor(
     {
       extensions,
-      content: currentValue ?? '',
+      content: markdown,
       // Начальное значение — markdown-строка, парсим её в rich-узлы (а не как HTML/text).
       contentType: 'markdown',
       immediatelyRender: false,
       onUpdate({ editor }) {
-        const markdown = editor.getMarkdown();
-        latestMarkdown.current = markdown;
-        setValue(markdown);
-        emitChange();
+        setValue(editor.getMarkdown());
       },
     },
     [extensions],
   );
 
   useEffect(() => {
-    if (!editor || value === undefined) {
-      return;
+    if (editor && previewMode && editor.getMarkdown() !== markdown) {
+      editor.commands.setContent(markdown, { contentType: 'markdown', emitUpdate: false });
     }
-    // Во время ввода не перетираем контент (иначе курсор прыгает на конец) —
-    // синхронизируем только внешние изменения value, пока редактор не в фокусе.
-    if (editor.isFocused) {
-      return;
-    }
-
-    if (editor.getMarkdown() === value) {
-      return;
-    }
-    editor.commands.setContent(value, { contentType: 'markdown' });
-  }, [editor, value]);
-
-  useEffect(() => {
-    // При переходе raw → preview подтягиваем в TipTap последний markdown,
-    // набранный в textarea (latestMarkdown держит актуальное значение обоих режимов).
-    if (!editor || !previewMode) {
-      return;
-    }
-
-    const markdown = latestMarkdown.current;
-
-    if (editor.getMarkdown() === markdown) {
-      return;
-    }
-
-    editor.commands.setContent(markdown, { contentType: 'markdown' });
-  }, [editor, previewMode]);
+  }, [editor, previewMode, markdown]);
 
   // Toolbar форматирует WYSIWYG в preview-режиме; в raw-режиме (textarea) он виден, но
   // кнопки вставляют markdown-разметку. `toolbar === false` прячет тулбар целиком.
@@ -144,21 +110,14 @@ export function MarkdownEditor({
   const hasValue = Boolean(currentValue && currentValue.length > 0);
 
   const handleRawValueChange = useCallback(
-    (e: ChangeEvent<HTMLTextAreaElement>) => {
-      const markdown = e.target.value;
-      latestMarkdown.current = markdown;
-      setValue(markdown);
-      emitChange();
-    },
-    [emitChange, setValue],
+    (event: ChangeEvent<HTMLTextAreaElement>) => setValue(event.target.value),
+    [setValue],
   );
 
   // Применяет результат raw-команды тулбара к textarea: новый текст + восстановление выделения.
   const applyRawEdit = useCallback(
     (edit: RawEdit) => {
-      latestMarkdown.current = edit.text;
       setValue(edit.text);
-      emitChange();
 
       // Восстанавливаем фокус и выделение после того, как React применит новое значение textarea.
       if (isBrowser()) {
@@ -173,7 +132,7 @@ export function MarkdownEditor({
         });
       }
     },
-    [setValue, emitChange],
+    [setValue],
   );
 
   // Тулбар работает в обоих режимах: WYSIWYG (TipTap) в preview, markdown-исходник (textarea) — в raw.
@@ -189,12 +148,9 @@ export function MarkdownEditor({
   }, [previewMode, editor, applyRawEdit, t]);
 
   const handleClearButtonClick = useCallback(() => {
-    latestMarkdown.current = '';
     setValue('');
-    emitChange();
-    editor?.commands.clearContent(true);
     textareaRef.current?.focus();
-  }, [editor, emitChange, setValue]);
+  }, [setValue]);
 
   const handlePreviewFocus = useCallback((event: FocusEvent<HTMLDivElement>) => {
     setPreviewFocusVisible(event.target.matches(':focus-visible'));
@@ -294,7 +250,7 @@ export function MarkdownEditor({
                   ref={textareaRef}
                   className={styles.rawInput}
                   data-test-id={TEST_IDS.editorRawInput}
-                  value={currentValue ?? ''}
+                  value={markdown}
                   onChange={handleRawValueChange}
                   placeholder={placeholder}
                   spellCheck={spellCheck}
