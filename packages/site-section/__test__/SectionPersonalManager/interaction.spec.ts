@@ -34,6 +34,7 @@ test('keeps benefit icons when editing content in Playground Controls', async ({
 
   const benefits = page.frameLocator('#storybook-preview-iframe').getByTestId(TEST_IDS.benefits);
   const first = benefits.getByTestId(`${TEST_IDS.item}-experts`);
+  await expect(benefits).toBeVisible({ timeout: 15_000 });
   await expect(benefits.locator('svg')).toHaveCount(3);
 
   const row = page.getByRole('row', { name: /^items/ });
