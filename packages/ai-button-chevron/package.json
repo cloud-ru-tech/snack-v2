@@ -1,6 +1,6 @@
 {
   "name": "@ds/ai-button-chevron",
-  "version": "2.0.19",
+  "version": "2.0.20",
   "description": "Кнопка-шеврон 16×16 для раскрытия и сворачивания в составных AI-компонентах стриминга.",
   "repository": {
     "type": "git",

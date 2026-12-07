@@ -1,6 +1,6 @@
 {
   "name": "@ds/ai-pager",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Переключатель шагов и версий содержимого.",
   "repository": {
     "type": "git",

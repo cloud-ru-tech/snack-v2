@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.0.0 (2026-12-07)
+
+### Features
+
+- **FF-9352:** add AgentsSpace service icon ([f0d2245](https://github.com/cloud-ru-tech/snack-v2/commit/f0d2245cb95a332411f70e77fb455e3a09a4e718))
+
+### BREAKING CHANGES
+
+- **FF-9352:** update icon libraries and rename SVG assets ([a4562fc](https://github.com/cloud-ru-tech/snack-v2/commit/a4562fc646c2fe80da54063bedaf9c039ce9b560))
+
 ## 1.8.2 (2026-12-05)
 
 **Note:** Version bump only for package @ds/icons
