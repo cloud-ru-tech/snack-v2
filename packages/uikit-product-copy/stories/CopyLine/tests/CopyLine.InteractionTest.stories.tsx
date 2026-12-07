@@ -66,3 +66,14 @@ export const InteractionTest: Story = {
     });
   },
 };
+
+export const KeyboardNavigation: Story = {
+  tags: ['test', 'dev'],
+  args: { content: 'plain-value' },
+  render: args => (
+    <DemoActions block>
+      <CopyLine {...args} />
+      <CopyLine content={<a href='#resource'>Resource</a>} valueToCopy='resource-id' />
+    </DemoActions>
+  ),
+};

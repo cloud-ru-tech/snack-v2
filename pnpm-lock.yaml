@@ -3300,6 +3300,9 @@ importers:
 
   packages/uikit-product-copy:
     dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
       '@ds/button':
         specifier: workspace:^
         version: link:../button

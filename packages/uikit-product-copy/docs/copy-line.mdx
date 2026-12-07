@@ -38,11 +38,11 @@ import componentDoc from './props.json'
 
 ## Анатомия
 
-### CopyButtonHideStrategy (default `hover`)
+### Видимость кнопки копирования
 
-Управляет видимостью встроенной кнопки копирования. Значение прокидывается в DOM как `data-copy-button-hide-strategy` на корневом элементе:
+Проп `copyButtonHideStrategy` задаёт режим показа кнопки.
 
-- `hover` — кнопка показывается только при наведении на строку.
+- `hover` — кнопка появляется при наведении на строку или при переходе клавишей Tab на её содержимое или саму кнопку.
 - `never` — кнопка видна всегда.
 
 ### Content
@@ -51,6 +51,20 @@ import componentDoc from './props.json'
 
 - `string` или `number` — автоматически оборачивается в `TruncateString` (одна строка, троеточие при переполнении) и используется как `valueToCopy` по умолчанию.
 - Произвольный JSX — truncate не применяется, `valueToCopy` нужно задавать явно.
+
+## Адаптивность
+
+`CopyLine` выбирает режим по раскладке из [`AdaptiveProvider`](/components/adaptive).
+
+| Проп | `mobile` | Остальные раскладки |
+| --- | --- | --- |
+| `copyButtonHideStrategy` | `never` | `hover` |
+
+Мобильный пресет действует и при явном `copyButtonHideStrategy='hover'`. Чтобы изменить режим на мобильной раскладке для отдельной строки, передайте свой пресет.
+
+```tsx
+<CopyLine content='resource-id' layoutPresets={{ mobile: { copyButtonHideStrategy: 'hover' } }} />
+```
 
 ## Установка
 ```bash
@@ -63,7 +77,7 @@ import { CopyLine } from '@ds/uikit-product-copy'
 
 ## Примеры использования
 
-<Example title='Базовый случай' description='UUID, кнопка появляется по hover' code={CopyLineBasicSrc}>
+<Example title='Базовый случай' description='Копирование UUID' code={CopyLineBasicSrc}>
   <CopyLineBasic client:visible />
 </Example>
 

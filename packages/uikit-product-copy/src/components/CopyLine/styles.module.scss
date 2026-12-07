@@ -16,10 +16,18 @@
   color: base.$sn-theme-color-available-version-textMain;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  &:focus-within {
+    // Расширяем область обрезки на толщину рамки, сохраняя ширину строки.
+    margin: calc(-1 * #{base.$sn-primitive-strokeWeight-strokeSemiBold});
+    padding: base.$sn-primitive-strokeWeight-strokeSemiBold;
+  }
 }
 
 .copyLine {
   cursor: pointer;
+
+  position: relative;
 
   display: inline-flex;
   flex-shrink: 0;
@@ -36,17 +44,9 @@
     }
   }
 
-  &[data-copy-button-hide-strategy='hover'] {
-    .copyButton {
-      display: none;
-    }
-
-    // `:has(:focus-visible)`, а не `:focus-within` — клик по кнопке копирования оставляет
-    // на ней обычный `:focus` (не `:focus-visible`), и `:focus-within` держал кнопку
-    // видимой даже после того, как курсор уходит со строки.
-    &:hover .copyButton,
-    &:has(:focus-visible) .copyButton {
-      display: inline-flex;
-    }
+  &[data-copy-button-hide-strategy='hover']:not(:hover, :has(:focus-visible)) .copyButton {
+    // Скрытая кнопка остаётся в порядке Tab и не занимает места в строке.
+    position: absolute;
+    transform: scale(0);
   }
 }

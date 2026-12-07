@@ -24,8 +24,9 @@ const meta: Meta<typeof CopyLine> = {
     copyButtonHideStrategy: {
       control: 'radio',
       options: Object.values(COPY_BUTTON_HIDE_STRATEGY),
-      description: 'Стратегия показа кнопки копирования',
+      if: { global: 'layoutType', neq: 'mobile' },
     },
+    layoutPresets: { control: 'object' },
     className: { control: 'text' },
   },
 };

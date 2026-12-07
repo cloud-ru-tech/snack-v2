@@ -144,11 +144,11 @@ export function CopyButtonWithHandler() {
 
 ### Анатомия
 
-#### CopyButtonHideStrategy (default `hover`)
+#### Видимость кнопки копирования
 
-Управляет видимостью встроенной кнопки копирования. Значение прокидывается в DOM как `data-copy-button-hide-strategy` на корневом элементе:
+Проп `copyButtonHideStrategy` задаёт режим показа кнопки.
 
-- `hover` — кнопка показывается только при наведении на строку.
+- `hover` — кнопка появляется при наведении на строку или при переходе клавишей Tab на её содержимое или саму кнопку.
 - `never` — кнопка видна всегда.
 
 #### Content
@@ -162,7 +162,7 @@ export function CopyButtonWithHandler() {
 
 #### Базовый случай
 
-UUID, кнопка появляется по hover
+Копирование UUID
 
 ```tsx
 import { CopyLine } from '@ds/uikit-product-copy';
@@ -241,8 +241,9 @@ export function CopyLineRichContent() {
 | `buttonSize` | `"l"` \| `"m"` \| `"s"` | `s` | Размер встроенной кнопки копирования. По умолчанию s. |
 | `className` | `string` | — | Дополнительный класс корневого элемента. |
 | `content` | `ReactNode` | — | Отображаемое содержимое. Если это строка/число — автоматически truncated и используется как значение для копирования по-умолчанию. |
-| `copyButtonHideStrategy` | `"hover"` \| `"never"` | `hover` | Стратегия показа кнопки копирования: hover — только по наведению, never — всегда. |
+| `copyButtonHideStrategy` | `"hover"` \| `"never"` | — | В режиме hover кнопка видна при наведении или клавиатурном фокусе внутри строки. В режиме never кнопка видна всегда. <br/> По умолчанию на мобильной раскладке действует never, на остальных — hover. |
 | `data-test-id` | `string` | — |  |
+| `layoutPresets` | `CopyLineLayoutDefaults` \| `LayoutPresets` | — | Переопределяет режим показа кнопки для выбранной раскладки. |
 | `onClick` | `MouseEventHandler<HTMLDivElement>` | — | Обработчик клика по строке. |
 | `valueToCopy` | `string \| number` | — | Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number. |
 
@@ -250,6 +251,25 @@ export function CopyLineRichContent() {
 
 - `CopyButtonHideStrategy` = `"hover"` \| `"never"`
 
+**CopyLineLayoutDefaults**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `copyButtonHideStrategy` | `"hover"` \| `"never"` | — | В режиме hover кнопка видна при наведении или клавиатурном фокусе внутри строки. В режиме never кнопка видна всегда. <br/> По умолчанию на мобильной раскладке действует never, на остальных — hover. |
+
 ### Смотри также
 - **CopyButton** — только кнопка, без контента.
 - **TruncateString** — нижележащий примитив усечения.
+### Адаптивность
+
+`CopyLine` выбирает режим по раскладке из **`AdaptiveProvider`**.
+
+| Проп | `mobile` | Остальные раскладки |
+| --- | --- | --- |
+| `copyButtonHideStrategy` | `never` | `hover` |
+
+Мобильный пресет действует и при явном `copyButtonHideStrategy='hover'`. Чтобы изменить режим на мобильной раскладке для отдельной строки, передайте свой пресет.
+
+```tsx
+<CopyLine content='resource-id' layoutPresets={{ mobile: { copyButtonHideStrategy: 'hover' } }} />
+```

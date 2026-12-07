@@ -59,6 +59,19 @@ test.describe('CopyLine — rendering', () => {
   });
 
   test.describe('states', () => {
+    test('shows the button on mobile until the mobile preset is overridden', async ({
+      gotoStory,
+      getByTestId,
+      setStoryArgs,
+    }) => {
+      await gotoStory({ ...buildStoryOptions(), globals: { layoutType: 'mobile' } });
+      const button = getByTestId(TEST_IDS.copyLine.copyButton);
+      await expect(button).toBeVisible();
+
+      await setStoryArgs({ layoutPresets: { mobile: { copyButtonHideStrategy: 'hover' } } });
+      await expect(button).toBeHidden();
+    });
+
     for (const buttonSize of ['s', 'm', 'l']) {
       test(`keeps the line height when hovering a ${buttonSize} copy button`, async ({
         page,

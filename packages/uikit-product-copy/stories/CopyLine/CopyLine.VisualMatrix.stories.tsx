@@ -1,7 +1,8 @@
-import { COPY_BUTTON_HIDE_STRATEGY, CopyLine } from '@ds/uikit-product-copy';
+import { LAYOUT_TYPE } from '@ds/adaptive';
+import { CopyLine } from '@ds/uikit-product-copy';
 import { Meta, StoryObj } from '@storybook/react';
 
-import { StoryTable } from '#storybook/components';
+import { LayoutScope, StoryTable } from '#storybook/components';
 
 import styles from './styles.module.scss';
 
@@ -14,7 +15,7 @@ const meta: Meta<typeof CopyLine> = {
 export default meta;
 type Story = StoryObj<typeof CopyLine>;
 
-const strategies = [COPY_BUTTON_HIDE_STRATEGY.Never, COPY_BUTTON_HIDE_STRATEGY.Hover] as const;
+const layouts = [LAYOUT_TYPE.Desktop, LAYOUT_TYPE.Mobile] as const;
 const contentVariants = [
   { label: 'Short', content: 'copy-me-42' as const, truncated: false },
   {
@@ -31,15 +32,17 @@ export const VisualMatrix: Story = {
   render: () => (
     <StoryTable
       cellAlign='start'
-      sectionTitle='CopyButtonHideStrategy × Content'
-      firstColumnHeader='Strategy'
+      sectionTitle='Layout × Content'
+      firstColumnHeader='Layout'
       columnHeaders={contentVariants.map(v => v.label)}
-      rows={strategies.map(strategy => ({
-        variantLabel: strategy,
+      rows={layouts.map(layoutType => ({
+        variantLabel: layoutType,
         cells: contentVariants.map(v => (
-          <div key={`${strategy}-${v.label}`} className={v.truncated ? styles.truncatedCell : undefined}>
-            <CopyLine copyButtonHideStrategy={strategy} content={v.content} />
-          </div>
+          <LayoutScope key={v.label} layoutType={layoutType}>
+            <div className={v.truncated ? styles.truncatedCell : undefined}>
+              <CopyLine content={v.content} />
+            </div>
+          </LayoutScope>
         )),
       }))}
     />

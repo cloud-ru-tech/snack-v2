@@ -94,8 +94,7 @@
           "hover",
           "never"
         ],
-        "defaultValue": "hover",
-        "description": "Стратегия показа кнопки копирования: hover — только по наведению, never — всегда.",
+        "description": "В режиме hover кнопка видна при наведении или клавиатурном фокусе внутри строки. В режиме never кнопка видна всегда.\nПо умолчанию на мобильной раскладке действует never, на остальных — hover.",
         "typeRefs": [
           "CopyButtonHideStrategy"
         ]
@@ -103,6 +102,15 @@
       "data-test-id": {
         "type": "string",
         "required": false
+      },
+      "layoutPresets": {
+        "type": "Partial<Record<LayoutType, Partial<CopyLineLayoutDefaults>>>",
+        "required": false,
+        "description": "Переопределяет режим показа кнопки для выбранной раскладки.",
+        "typeRefs": [
+          "CopyLineLayoutDefaults",
+          "LayoutPresets"
+        ]
       },
       "onClick": {
         "type": "MouseEventHandler<HTMLDivElement>",
@@ -123,6 +131,46 @@
           "never"
         ],
         "own": true
+      },
+      "CopyLineLayoutDefaults": {
+        "kind": "interface",
+        "props": {
+          "copyButtonHideStrategy": {
+            "type": "CopyButtonHideStrategy | undefined",
+            "required": false,
+            "values": [
+              "hover",
+              "never"
+            ],
+            "description": "В режиме hover кнопка видна при наведении или клавиатурном фокусе внутри строки. В режиме never кнопка видна всегда.\nПо умолчанию на мобильной раскладке действует never, на остальных — hover.",
+            "typeRefs": [
+              "CopyButtonHideStrategy"
+            ]
+          }
+        },
+        "own": true
+      },
+      "LayoutPresets": {
+        "kind": "interface",
+        "props": {
+          "desktop": {
+            "type": "any",
+            "required": false
+          },
+          "desktopSmall": {
+            "type": "any",
+            "required": false
+          },
+          "mobile": {
+            "type": "any",
+            "required": false
+          },
+          "tablet": {
+            "type": "any",
+            "required": false
+          }
+        },
+        "own": false
       },
       "Size": {
         "kind": "union",
