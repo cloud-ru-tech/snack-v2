@@ -1,0 +1,75 @@
+---
+title: SectionPartners
+package: '@ds/site-section'
+description: Секция с историями партнёров. По логотипу посетитель выбирает цитату, изображение и ссылку на кейс.
+order: 11
+---
+
+import { Partners } from '../demos/examples/Partners';
+import PartnersSrc from '../demos/examples/Partners.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# SectionPartners
+
+Посетитель выбирает логотип партнёра, чтобы увидеть его цитату и изображение. Из выбранной истории можно перейти к полному кейсу. Ссылка на все кейсы общая для секции.
+
+## Содержимое
+
+Передайте истории в порядке показа через `items`. Для каждой истории задайте поля `SectionPartnersItem`.
+
+- `value` — уникальный идентификатор партнёра.
+- `logo` — логотип для тёмного фона. В `logo.alt` укажите название партнёра, чтобы его можно было выбрать с помощью программы экранного доступа.
+- `image` — иллюстрация истории с адресом `src` и текстовым описанием `alt`. Для декоративной иллюстрации передайте пустую строку в `alt`.
+- `quote` — цитата до 150 видимых символов с пробелами. Оберните фрагмент в `<mark>…</mark>`, чтобы выделить его зелёным в теме сайта. В карточке видно до шести строк.
+- `caseLink` — необязательная ссылка на полный кейс. Подпись зависит от языка интерфейса. В русской локали кнопка показывает «Смотреть кейс».
+
+```ts
+import type { SectionPartnersItem } from '@ds/site-section';
+
+const partner: SectionPartnersItem = {
+  value: 'sever',
+  logo: { src: '/partners/sever/logo.svg', alt: 'Север' },
+  image: { src: '/partners/sever/warehouse.webp', alt: 'Распределительный центр компании «Север»' },
+  quote: 'Теперь склад получает заказы из всех магазинов <mark>в одной системе</mark>.',
+  caseLink: { href: '/cases/sever' },
+};
+```
+
+Для перехода к списку кейсов передайте `allCasesLink` с адресом `href` и подписью `title`. При пустом `items` секция показывает заданные заголовок, описание и ссылку на все кейсы.
+
+Ширина и отступы зависят от `container`. Для страницы после редизайна используйте `new`, для совместимости с прежней сеткой — `old`. Размеры для каждой раскладки приведены в документации [SectionBasic](/components/site-section/).
+
+## Выбор партнёра
+
+По умолчанию секция показывает первого партнёра. Чтобы открыть другую историю при первом показе, передайте её `value` в `defaultValue`. Если выбранного партнёра хранит родительский компонент, передайте его идентификатор в `value`. При ручном и автоматическом переходе `onChange` получает идентификатор следующего партнёра.
+
+Секция автоматически переходит к следующей истории каждые шесть секунд. Посетитель может остановить и возобновить переключение кнопкой паузы или выбрать историю по логотипу. При включённой системной настройке уменьшения движения истории переключаются вручную.
+
+`autoPlayInterval` задаёт интервал в миллисекундах. Значение `0` отключает автоматическое переключение.
+
+## Адаптивность
+
+На десктопе цитата и изображение стоят рядом. Под ними в одном ряду расположены логотипы и ссылка на все кейсы. На планшете ссылка переходит под логотипы. На телефоне изображение располагается над цитатой, а логотипы занимают до трёх колонок.
+
+## Примеры использования
+
+<Example title='Выбор истории партнёра' code={PartnersSrc}>
+  <Partners client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={sectionDoc.SectionPartners} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectionpartners--playground' height={800} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-partners')} />

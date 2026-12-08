@@ -12,6 +12,10 @@ const SITE_SECTION_MESSAGES = defineMessages({
     catalogEmpty: 'Nothing found',
     catalogSearchResults: 'Search results',
     productsAvailableTariffs: 'Available plans:',
+    partnersCases: 'Partner case studies',
+    partnersViewCase: 'View case study',
+    partnersPause: 'Pause automatic switching',
+    partnersResume: 'Resume automatic switching',
   },
   'ru-RU': {
     showMore: 'Показать еще',
@@ -24,6 +28,10 @@ const SITE_SECTION_MESSAGES = defineMessages({
     catalogEmpty: 'Ничего не найдено',
     catalogSearchResults: 'Результаты поиска',
     productsAvailableTariffs: 'Доступные тарифы:',
+    partnersCases: 'Кейсы партнёров',
+    partnersViewCase: 'Смотреть кейс',
+    partnersPause: 'Приостановить смену кейсов',
+    partnersResume: 'Продолжить смену кейсов',
   },
 });
 

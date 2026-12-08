@@ -528,6 +528,48 @@
     },
     "relatedTypes": {}
   },
+  "PartnerLogos": {
+    "displayName": "PartnerLogos",
+    "propsTypeName": null,
+    "props": {
+      "interval": {
+        "type": "number",
+        "required": true
+      },
+      "items": {
+        "type": "SectionPartnersItem[]",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(value: string) => void",
+        "required": true
+      },
+      "panelId": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
+  "PartnerTestimonial": {
+    "displayName": "PartnerTestimonial",
+    "propsTypeName": null,
+    "props": {
+      "announce": {
+        "type": "boolean",
+        "required": true
+      },
+      "item": {
+        "type": "SectionPartnersItem",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
   "PersonalManagerBenefit": {
     "displayName": "PersonalManagerBenefit",
     "propsTypeName": null,
@@ -5618,6 +5660,324 @@
             "type": "string",
             "required": true,
             "description": "URL файла MP4, плейлиста HLS, ролика YouTube или Rutube."
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "SectionPartners": {
+    "displayName": "SectionPartners",
+    "propsTypeName": "SectionPartnersProps",
+    "props": {
+      "allCasesLink": {
+        "type": "{ title: string; href: string; target?: string; }",
+        "required": false,
+        "description": "Акцентная ссылка на страницу со всеми кейсами."
+      },
+      "autoPlayInterval": {
+        "type": "number",
+        "required": false,
+        "defaultValue": "6000",
+        "description": "Интервал смены кейсов в миллисекундах. По умолчанию 6000. Значение 0 отключает автопоказ."
+      },
+      "background": {
+        "type": "SectionBackground",
+        "required": false,
+        "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
+        "typeRefs": [
+          "SectionBackground"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
+      "containerBackground": {
+        "type": "SectionContainerBackground",
+        "required": false,
+        "description": "Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка —\nподложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя.",
+        "typeRefs": [
+          "SectionContainerBackground"
+        ]
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "defaultValue": "section-partners",
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false,
+        "description": "Изначально выбранный кейс. По умолчанию показывается первый в списке."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` секции — якорь для навигации по странице."
+      },
+      "items": {
+        "type": "SectionPartnersItem[]",
+        "required": true,
+        "description": "Кейсы в порядке показа. При пустом списке остаются заголовок и ссылка на все кейсы.",
+        "typeRefs": [
+          "SectionPartnersItem"
+        ]
+      },
+      "onChange": {
+        "type": "((value: string) => void)",
+        "required": false,
+        "description": "Получает идентификатор нового кейса при ручном или автоматическом переходе."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      },
+      "value": {
+        "type": "string",
+        "required": false,
+        "description": "Выбранный кейс, если выбором управляет родитель."
+      }
+    },
+    "relatedTypes": {
+      "SectionBackground": {
+        "kind": "interface",
+        "props": {
+          "fill": {
+            "type": "SectionBackgroundFill | undefined",
+            "required": false,
+            "values": [
+              "blueBackground",
+              "decorTransparent",
+              "greenBackground",
+              "neutralBackground",
+              "neutralBackground1Level",
+              "orangeBackground",
+              "pinkBackground",
+              "primaryBackground",
+              "redBackground",
+              "transparent",
+              "violetBackground",
+              "yellowBackground"
+            ],
+            "description": "Заливка. По умолчанию `neutralBackground`.",
+            "typeRefs": [
+              "SectionBackgroundFill"
+            ]
+          },
+          "theme": {
+            "type": "Partial<ThemeAppearance> | undefined",
+            "required": false,
+            "description": "Тема слоя. Не задана — тема страницы.",
+            "typeRefs": [
+              "ThemeAppearance"
+            ]
+          }
+        },
+        "own": true
+      },
+      "SectionBackgroundFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": true
+      },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionContainerBackground": {
+        "kind": "alias",
+        "type": "SectionContainerFill & { theme?: Partial<ThemeAppearance>; }",
+        "own": true
+      },
+      "SectionPartnersItem": {
+        "kind": "interface",
+        "props": {
+          "caseLink": {
+            "type": "{ href: string; target?: string; } | undefined",
+            "required": false,
+            "description": "Ссылка «Смотреть кейс» под цитатой. Подпись зависит от языка интерфейса."
+          },
+          "image": {
+            "type": "{ src: string; alt: string; }",
+            "required": true,
+            "description": "Иллюстрация кейса. Для декоративного изображения передайте пустой alt.",
+            "typeRefs": [
+              "SiteImageProps"
+            ]
+          },
+          "logo": {
+            "type": "{ src: string; alt: string; }",
+            "required": true,
+            "description": "Логотип на тёмном фоне. В alt передайте название партнёра для кнопки выбора.",
+            "typeRefs": [
+              "SiteImageProps"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "required": true,
+            "description": "Цитата партнёра до 150 видимых символов с пробелами. Тег `<mark>` выделяет фрагмент акцентным цветом."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Уникальный идентификатор кейса для выбора по логотипу."
+          }
+        },
+        "own": true
+      },
+      "SectionTitleTag": {
+        "kind": "union",
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "own": false
+      },
+      "SiteImageProps": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string",
+            "required": true,
+            "description": "Альтернативный текст; пустая строка — для декоративного изображения."
+          },
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "URL изображения."
+          }
+        },
+        "own": false
+      },
+      "ThemeAppearance": {
+        "kind": "interface",
+        "props": {
+          "acrylic": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Акрил (blur-материал) — `sn-yes` при `true`, иначе `sn-no`."
+          },
+          "brand": {
+            "type": "Brand | undefined",
+            "required": false,
+            "values": [
+              "agents-space",
+              "cloudConsole",
+              "giga-id",
+              "gitverse",
+              "hrBlue",
+              "hrGraphite",
+              "hrGreen",
+              "hrPurple",
+              "hrYellow",
+              "siteBlue",
+              "siteGraphite",
+              "siteGreen",
+              "sitePurple",
+              "siteYellow",
+              "snackUI"
+            ],
+            "description": "Бренд — `sn-cloudConsole` / `sn-hrBlue` …",
+            "typeRefs": [
+              "Brand"
+            ]
+          },
+          "colorScheme": {
+            "type": "ColorScheme | undefined",
+            "required": false,
+            "values": [
+              "dark",
+              "light"
+            ],
+            "description": "Цветовая схема — `sn-light` / `sn-dark`.",
+            "typeRefs": [
+              "ColorScheme"
+            ]
+          },
+          "density": {
+            "type": "Density | undefined",
+            "required": false,
+            "values": [
+              "comfort",
+              "compact",
+              "spacious"
+            ],
+            "description": "Плотность — `sn-comfort` / `sn-compact` / `sn-spacious`.",
+            "typeRefs": [
+              "Density"
+            ]
+          },
+          "platform": {
+            "type": "Platform | undefined",
+            "required": false,
+            "values": [
+              "webDesktop",
+              "webMobile"
+            ],
+            "description": "Платформа — `sn-webDesktop` / `sn-webMobile`. Без значения — `webDesktop`. Раскладку `@ds/adaptive`\nтема не читает: потребитель передаёт согласованные значения и в `AdaptiveProvider`, и сюда.",
+            "typeRefs": [
+              "Platform"
+            ]
           }
         },
         "own": false

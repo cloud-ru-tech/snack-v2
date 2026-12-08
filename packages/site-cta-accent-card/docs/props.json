@@ -1,4 +1,23 @@
 {
+  "ArrowLink": {
+    "displayName": "ArrowLink",
+    "propsTypeName": null,
+    "props": {
+      "className": {
+        "type": "string",
+        "required": false
+      },
+      "size": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "24",
+          "48"
+        ]
+      }
+    },
+    "relatedTypes": {}
+  },
   "CtaAccentCard": {
     "displayName": "CtaAccentCard",
     "propsTypeName": "CtaAccentCardProps",

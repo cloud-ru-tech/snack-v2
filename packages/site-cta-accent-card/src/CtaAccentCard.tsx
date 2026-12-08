@@ -1,13 +1,12 @@
 import { LayoutPresets, mergePresets, useLayoutDefaults } from '@ds/adaptive';
 import { Card } from '@ds/card';
-import { ArrowLinksSVG } from '@ds/icons/interface/system';
 import { BACKGROUND_PREDEFINED_FILL } from '@ds/materials';
 import { extractSupportProps, ValueOf, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEvent, ReactNode, useCallback } from 'react';
 
 import { CTA_ACCENT_CARD_SIZE, TEST_IDS } from './constants';
-import { ARROW_SIZE } from './shared/constants';
+import { ArrowLink } from './helperComponents/ArrowLink';
 import styles from './styles.module.scss';
 
 type CtaAccentCardLayoutDefaults = { size: ValueOf<typeof CTA_ACCENT_CARD_SIZE> };
@@ -63,6 +62,7 @@ export function CtaAccentCard({
     { size: sizeProp },
   );
   const expanded = size === CTA_ACCENT_CARD_SIZE.L || size === CTA_ACCENT_CARD_SIZE.Xl;
+  const arrowSize = size === CTA_ACCENT_CARD_SIZE.Xs || size === CTA_ACCENT_CARD_SIZE.S ? 24 : 48;
   const element = onClick ? 'button' : 'article';
   const cardProps = href
     ? ({ as: 'a', href, target } as const)
@@ -105,7 +105,7 @@ export function CtaAccentCard({
             {expanded ? title : compactTitle}
           </span>
         </div>
-        <ArrowLinksSVG className={styles.arrow} size={ARROW_SIZE[size]} aria-hidden />
+        <ArrowLink className={styles.arrow} size={arrowSize} />
       </div>
     </Card>
   );

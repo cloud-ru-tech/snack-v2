@@ -34,7 +34,6 @@
   "dependencies": {
     "@ds/adaptive": "workspace:^",
     "@ds/card": "workspace:^",
-    "@ds/icons": "workspace:^",
     "@ds/materials": "workspace:^",
     "@ds/utils": "workspace:^",
     "classnames": "catalog:"

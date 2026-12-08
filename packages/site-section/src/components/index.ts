@@ -12,5 +12,6 @@ export * from './SectionCatalogBlock';
 export * from './SectionProducts';
 export * from './SectionLeading';
 export * from './SectionPersonalManager';
+export * from './SectionPartners';
 export * from './SectionCardsBenefitsPromo';
 export * from './SectionTariffs';

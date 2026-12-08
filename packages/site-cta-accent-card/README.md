@@ -58,3 +58,12 @@ export function CtaAccentCardDemo() {
 | `size` | `"l"` \| `"m"` \| `"s"` \| `"xl"` \| `"xs"` | — |  |
 
 Матрица `VisualMatrix` показывает пять размеров. Скриншотные тесты проверяют default, hover, pressed и focus реальными действиями браузера. Тема и плотность переключаются в тулбаре Storybook.
+
+## ArrowLink
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | — |  |
+| `size` | `"24"` \| `"48"` | — |  |

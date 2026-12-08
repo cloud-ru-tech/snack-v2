@@ -2527,9 +2527,6 @@ importers:
       '@ds/card':
         specifier: workspace:^
         version: link:../card
-      '@ds/icons':
-        specifier: workspace:^
-        version: link:../icons
       '@ds/materials':
         specifier: workspace:^
         version: link:../materials

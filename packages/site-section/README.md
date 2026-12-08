@@ -337,6 +337,7 @@ export function OldContainer() {
 - **SectionContentList** — список пунктов рядом с медиа.
 - **SectionContentTabs** — вкладки с изображением или видео для каждого пункта.
 - **SectionExperts** — карусель карточек экспертов.
+- **SectionPartners** — истории партнёров с выбором по логотипу.
 ## Адаптивность
 
 Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет.
@@ -2442,3 +2443,120 @@ export function SectionLeadingDemo() {
 Заголовки карточек по умолчанию используют `h3`. Для вложенной секции укажите уровень через `itemTitleTag`. Иллюстрации выводит `SiteImage`.
 
 В макете основной заголовок использует `thin/display/m` на desktop, `thin/headline/l` на tablet и `thin/headline/m` на mobile. Заголовки карточек — `thin/headline/l` на desktop и `thin/title/l` на tablet/mobile. Подпись карточки — `thin/body/l`, сноска — `thin/body/s`. Численные размеры зависят от платформы и плотности темы.
+
+## SectionPartners
+
+Секция с историями партнёров. По логотипу посетитель выбирает цитату, изображение и ссылку на кейс.
+
+Посетитель выбирает логотип партнёра, чтобы увидеть его цитату и изображение. Из выбранной истории можно перейти к полному кейсу. Ссылка на все кейсы общая для секции.
+
+### Примеры использования
+
+#### Выбор истории партнёра
+
+```tsx
+import { SectionPartners } from '@ds/site-section';
+import { useState } from 'react';
+
+import { ALL_CASES_LINK, PARTNERS } from '../../stories/SectionPartners/fixtures';
+
+export function Partners() {
+  const [partner, setPartner] = useState(PARTNERS[0].value);
+
+  return (
+    <SectionPartners
+      container='new'
+      title='Истории партнёров'
+      items={PARTNERS}
+      value={partner}
+      onChange={setPartner}
+      allCasesLink={ALL_CASES_LINK}
+    />
+  );
+}
+```
+
+### Props
+
+**SectionPartnersProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `allCasesLink` | `{ title: string; href: string; target?: string; }` | — | Акцентная ссылка на страницу со всеми кейсами. |
+| `autoPlayInterval` | `number` | `6000` | Интервал смены кейсов в миллисекундах. По умолчанию 6000. Значение 0 отключает автопоказ. |
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | `section-partners` | Идентификатор для поиска элемента в автотестах. |
+| `defaultValue` | `string` | — | Изначально выбранный кейс. По умолчанию показывается первый в списке. |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionPartnersItem` | — | Кейсы в порядке показа. При пустом списке остаются заголовок и ссылка на все кейсы. |
+| `onChange` | `((value: string) => void)` | — | Получает идентификатор нового кейса при ручном или автоматическом переходе. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+| `value` | `string` | — | Выбранный кейс, если выбором управляет родитель. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+**SectionPartnersItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `caseLink` | `{ href: string; target?: string; } \| undefined` | — | Ссылка «Смотреть кейс» под цитатой. Подпись зависит от языка интерфейса. |
+| `image` | `SiteImageProps` | — | Иллюстрация кейса. Для декоративного изображения передайте пустой alt. |
+| `logo` | `SiteImageProps` | — | Логотип на тёмном фоне. В alt передайте название партнёра для кнопки выбора. |
+| `quote` | `string` | — | Цитата партнёра до 150 видимых символов с пробелами. Тег `<mark>` выделяет фрагмент акцентным цветом. |
+| `value` | `string` | — | Уникальный идентификатор кейса для выбора по логотипу. |
+
+### Содержимое
+
+Передайте истории в порядке показа через `items`. Для каждой истории задайте поля `SectionPartnersItem`.
+
+- `value` — уникальный идентификатор партнёра.
+- `logo` — логотип для тёмного фона. В `logo.alt` укажите название партнёра, чтобы его можно было выбрать с помощью программы экранного доступа.
+- `image` — иллюстрация истории с адресом `src` и текстовым описанием `alt`. Для декоративной иллюстрации передайте пустую строку в `alt`.
+- `quote` — цитата до 150 видимых символов с пробелами. Оберните фрагмент в `<mark>…</mark>`, чтобы выделить его зелёным в теме сайта. В карточке видно до шести строк.
+- `caseLink` — необязательная ссылка на полный кейс. Подпись зависит от языка интерфейса. В русской локали кнопка показывает «Смотреть кейс».
+
+```ts
+import type { SectionPartnersItem } from '@ds/site-section';
+
+const partner: SectionPartnersItem = {
+  value: 'sever',
+  logo: { src: '/partners/sever/logo.svg', alt: 'Север' },
+  image: { src: '/partners/sever/warehouse.webp', alt: 'Распределительный центр компании «Север»' },
+  quote: 'Теперь склад получает заказы из всех магазинов <mark>в одной системе</mark>.',
+  caseLink: { href: '/cases/sever' },
+};
+```
+
+Для перехода к списку кейсов передайте `allCasesLink` с адресом `href` и подписью `title`. При пустом `items` секция показывает заданные заголовок, описание и ссылку на все кейсы.
+
+Ширина и отступы зависят от `container`. Для страницы после редизайна используйте `new`, для совместимости с прежней сеткой — `old`. Размеры для каждой раскладки приведены в документации **SectionBasic**.
+
+### Выбор партнёра
+
+По умолчанию секция показывает первого партнёра. Чтобы открыть другую историю при первом показе, передайте её `value` в `defaultValue`. Если выбранного партнёра хранит родительский компонент, передайте его идентификатор в `value`. При ручном и автоматическом переходе `onChange` получает идентификатор следующего партнёра.
+
+Секция автоматически переходит к следующей истории каждые шесть секунд. Посетитель может остановить и возобновить переключение кнопкой паузы или выбрать историю по логотипу. При включённой системной настройке уменьшения движения истории переключаются вручную.
+
+`autoPlayInterval` задаёт интервал в миллисекундах. Значение `0` отключает автоматическое переключение.
+
+### Адаптивность
+
+На десктопе цитата и изображение стоят рядом. Под ними в одном ряду расположены логотипы и ссылка на все кейсы. На планшете ссылка переходит под логотипы. На телефоне изображение располагается над цитатой, а логотипы занимают до трёх колонок.
