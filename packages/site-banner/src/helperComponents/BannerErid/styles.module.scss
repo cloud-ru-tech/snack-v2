@@ -1,0 +1,31 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Figma `tagAd`: вплотную к правому верхнему углу баннера (constraints right / top).
+// Кнопка-триггер подсказки без собственного оформления: вид даёт `Tag` внутри.
+.erid {
+  cursor: default;
+
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  display: flex;
+
+  max-width: var(--site-banner-erid-width);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+
+  font: inherit;
+  color: inherit;
+
+  background: none;
+}
+
+// Корень баннера обрезает всё за своими границами (`overflow: hidden`), тег стоит вплотную к углу —
+// рамка фокуса рисуется внутрь.
+.erid:focus-visible {
+  outline: base.$sn-primitive-strokeWeight-strokeSemiBold solid base.$sn-theme-color-available-complementary;
+  outline-offset: calc(-1 * #{base.$sn-primitive-strokeWeight-strokeSemiBold});
+}

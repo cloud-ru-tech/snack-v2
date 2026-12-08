@@ -1,0 +1,76 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Figma `content` / `infoWrapper` по раскладке. desktopSmall использует значения desktop.
+$layouts: (
+  'desktop': 'desktop',
+  'desktopSmall': 'desktop',
+  'tablet': 'tablet',
+  'mobile': 'mobile',
+);
+
+$padding: (
+  'desktop': base.$sn-primitive-dimension-32,
+  'tablet': base.$sn-primitive-dimension-24,
+  'mobile': base.$sn-primitive-dimension-16,
+);
+
+// Шаг между блоком текста и кнопками.
+$gap: (
+  'primary': (
+    'desktop': base.$sn-primitive-dimension-32,
+    'tablet': base.$sn-primitive-dimension-32,
+    'mobile': base.$sn-primitive-dimension-24,
+  ),
+  'secondary': (
+    'desktop': base.$sn-primitive-dimension-24,
+    'tablet': base.$sn-primitive-dimension-32,
+    'mobile': base.$sn-primitive-dimension-24,
+  ),
+);
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-16;
+  align-items: flex-start;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.content[data-layout-type='desktop'],
+.content[data-layout-type='desktopSmall'] {
+  flex: 1 1 0;
+}
+
+.content[data-layout-type='desktop'][data-type='primary'],
+.content[data-layout-type='desktopSmall'][data-type='primary'] {
+  // В узком контейнере оставляем изображению четверть ширины, до 128 px.
+  min-width: min(774px, calc(100% - min(25%, #{base.$sn-primitive-dimension-128})));
+}
+
+.content[data-layout-type='desktop'][data-type='primary'] .info,
+.content[data-layout-type='desktopSmall'][data-type='primary'] .info {
+  min-height: base.$sn-primitive-dimension-128;
+}
+
+.content[data-layout-type='desktop'][data-type='secondary'],
+.content[data-layout-type='desktopSmall'][data-type='secondary'] {
+  min-width: min(100%, var(--site-banner-content-min-width));
+}
+
+@each $layout, $key in $layouts {
+  .content[data-layout-type='#{$layout}'] {
+    padding: base.simple-var($padding, $key);
+  }
+
+  @each $type, $byLayout in $gap {
+    .content[data-type='#{$type}'][data-layout-type='#{$layout}'] {
+      gap: base.simple-var($byLayout, $key);
+    }
+  }
+}

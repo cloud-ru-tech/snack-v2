@@ -1,0 +1,103 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+@use '@ds/materials' as m;
+
+// Раскладки, на которых баннер выстраивается в строку (Figma `device`); на остальных — колонка.
+$row-layouts: (
+  'primary': (
+    'desktop',
+    'desktopSmall',
+  ),
+  'secondary': (
+    'desktop',
+    'desktopSmall',
+  ),
+  'tertiary': (
+    'desktop',
+    'desktopSmall',
+    'tablet',
+  ),
+);
+
+// Заливка корня по appearance. `decor` рисуется слоем `.background` (backgroundPredefined).
+$fills: (
+  'brand': base.$sn-theme-color-primary-accent,
+  'dark': base.$sn-theme-color-neutral-background,
+);
+
+// Обёртка темы ChildThemeProvider не участвует в раскладке: классы `sn-*` только задают переменные.
+.theme {
+  display: contents;
+}
+
+.root {
+  isolation: isolate;
+  position: relative;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: base.$sn-brand-anatomy-radius-block-m;
+}
+
+@each $appearance, $fill in $fills {
+  .root[data-appearance='#{$appearance}'] {
+    background-color: $fill;
+  }
+}
+
+.root[data-type='tertiary'] {
+  gap: base.$sn-primitive-dimension-16;
+  align-items: center;
+  padding: base.$sn-primitive-dimension-16;
+}
+
+.root[data-type='tertiary']:not([data-layout-type='mobile']) {
+  flex-wrap: wrap;
+  min-height: base.$sn-primitive-dimension-104;
+}
+
+.root[data-has-erid] {
+  --site-banner-erid-width: #{base.$sn-primitive-dimension-64};
+}
+
+.root[data-has-erid][data-layout-type='mobile'],
+.root[data-has-erid][data-type='tertiary'] {
+  // Контент начинается на 16 px от края, метка занимает верхние 24 px.
+  --site-banner-erid-inset: calc(var(--site-banner-erid-width) - #{base.$sn-primitive-dimension-16});
+  --site-banner-erid-overlap: #{base.$sn-primitive-dimension-8};
+}
+
+@each $type, $layouts in $row-layouts {
+  @each $layout in $layouts {
+    .root[data-type='#{$type}'][data-layout-type='#{$layout}'] {
+      flex-direction: row;
+
+      @if $type == 'secondary' {
+        --site-banner-content-min-width: 416px;
+
+        flex-wrap: wrap;
+      }
+    }
+  }
+}
+
+.background {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  border-radius: inherit;
+
+  @include m.with-material('acrylic', #{acrylic});
+}
+
+.acrylic {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}

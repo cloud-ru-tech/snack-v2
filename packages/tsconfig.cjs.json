@@ -293,6 +293,9 @@
       "path": "./markdown/tsconfig.cjs.json"
     },
     {
+      "path": "./site-banner/tsconfig.cjs.json"
+    },
+    {
       "path": "./site-card-feature/tsconfig.cjs.json"
     },
     {

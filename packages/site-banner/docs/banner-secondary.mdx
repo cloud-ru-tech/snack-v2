@@ -1,0 +1,28 @@
+---
+title: BannerSecondary
+package: '@ds/site-banner'
+description: Средний баннер сайта — заголовок, описание, до двух кнопок, медиа и тег «Реклама». Без тегов.
+order: 1
+---
+
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteBannerDoc from './props.json';
+
+# BannerSecondary
+
+Средний баннер. Анатомия, `appearance`, `background` и адаптивность — как у `BannerPrimary`, без тегов. Отступы меньше, медиа ниже.
+
+## Props
+
+<PropsTable data={siteBannerDoc.BannerSecondary} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-banner-bannersecondary--playground' height={560} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-banner', 'banner-secondary')} />

@@ -1,0 +1,70 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Размеры изображения в макете Figma. На desktop ширина уменьшается вместе с баннером.
+$widths: (
+  'primary': (
+    'desktop': 422px,
+    'tablet': 454px,
+  ),
+  'secondary': (
+    'desktop': 346px,
+    'tablet': 352px,
+  ),
+);
+
+.media {
+  position: relative;
+
+  overflow: hidden;
+  flex-shrink: 0;
+  align-self: center;
+
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  border-radius: base.$sn-primitive-dimension-4;
+}
+
+@each $type, $byLayout in $widths {
+  .media[data-type='#{$type}'][data-layout-type='desktop'],
+  .media[data-type='#{$type}'][data-layout-type='desktopSmall'] {
+    flex-shrink: 1;
+    align-self: stretch;
+
+    width: base.simple-var($byLayout, 'desktop');
+    min-width: 0;
+    max-height: 364px;
+
+    @if $type == 'secondary' {
+      // Изображение занимает остаток строки. Если для него мало места, оно переходит под текст.
+      flex-basis: max(#{base.$sn-primitive-dimension-64}, 100% - var(--site-banner-content-min-width));
+      flex-grow: 1;
+      max-width: min(100%, #{base.simple-var($byLayout, 'desktop')});
+      margin-inline: auto;
+    }
+  }
+
+  .media[data-type='#{$type}'][data-layout-type='tablet'] {
+    width: base.simple-var($byLayout, 'tablet');
+  }
+
+  .media[data-type='#{$type}'][data-layout-type='mobile'] {
+    width: 582px;
+  }
+}
+
+// Figma: 102×64 — высота из токена, ширина из пропорции 16:10.
+.media[data-type='tertiary'] {
+  height: base.$sn-primitive-dimension-64;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}

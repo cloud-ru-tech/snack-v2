@@ -1,0 +1,15 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.info {
+  flex: 1 1 base.$sn-primitive-dimension-128;
+  min-width: 0;
+}
+
+.info[data-layout-type='mobile'] {
+  flex: none;
+  align-self: stretch;
+}
+
+.info[data-layout-type='mobile'][data-has-media] {
+  --site-banner-erid-inset: 0px;
+}

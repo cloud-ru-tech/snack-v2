@@ -1,0 +1,797 @@
+{
+  "BannerActionButton": {
+    "displayName": "BannerActionButton",
+    "propsTypeName": null,
+    "props": {
+      "button": {
+        "type": "BannerButton",
+        "required": true,
+        "description": "Данные кнопки."
+      },
+      "fullWidth": {
+        "type": "boolean",
+        "required": true,
+        "description": "На всю ширину контейнера."
+      },
+      "testId": {
+        "type": "string",
+        "required": true,
+        "description": "`data-test-id` кнопки."
+      },
+      "view": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "elevated",
+          "filled",
+          "function",
+          "outline",
+          "simple",
+          "tonal"
+        ],
+        "description": "Вид: основная — filled, дополнительная — outline."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "BannerBody": {
+    "displayName": "BannerBody",
+    "propsTypeName": null,
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "description": "Оформление баннера."
+      },
+      "buttons": {
+        "type": "[BannerButton, (BannerButton)?]",
+        "required": false,
+        "description": "Кнопки: основная и дополнительная."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание."
+      },
+      "img": {
+        "type": "string",
+        "required": false,
+        "description": "Ссылка на изображение."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок."
+      },
+      "top": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Слот над заголовком (теги)."
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "primary",
+          "secondary",
+          "tertiary"
+        ],
+        "description": "Тип баннера."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "BannerButtons": {
+    "displayName": "BannerButtons",
+    "propsTypeName": null,
+    "props": {
+      "fullWidth": {
+        "type": "boolean",
+        "required": true,
+        "description": "Кнопки на всю ширину, столбиком."
+      },
+      "primary": {
+        "type": "BannerButton",
+        "required": true,
+        "description": "Основная кнопка (filled)."
+      },
+      "secondary": {
+        "type": "BannerButton",
+        "required": false,
+        "description": "Дополнительная кнопка (outline)."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "BannerErid": {
+    "displayName": "BannerErid",
+    "propsTypeName": null,
+    "props": {
+      "tip": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Содержимое подсказки."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "BannerMedia": {
+    "displayName": "BannerMedia",
+    "propsTypeName": null,
+    "props": {
+      "src": {
+        "type": "string",
+        "required": true,
+        "description": "Ссылка на изображение."
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "primary",
+          "secondary",
+          "tertiary"
+        ],
+        "description": "Тип баннера: размер блока медиа."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "BannerPrimary": {
+    "displayName": "BannerPrimary",
+    "propsTypeName": "BannerPrimaryProps",
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "defaultValue": "decor",
+        "description": "Оформление.",
+        "typeRefs": [
+          "BannerAppearance"
+        ]
+      },
+      "background": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "defaultValue": "neutralBackground",
+        "description": "Подложка. Действует только при `appearance='decor'`.",
+        "typeRefs": [
+          "BackgroundPredefinedFill"
+        ]
+      },
+      "buttons": {
+        "type": "[BannerButton, (BannerButton)?]",
+        "required": false,
+        "description": "Кнопки: первая — основная (filled), вторая — дополнительная (outline).",
+        "typeRefs": [
+          "BannerButton"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Допускает HTML-разметку из CMS."
+      },
+      "erid": {
+        "type": "BannerErid",
+        "required": false,
+        "description": "Тег «Реклама» с подсказкой в правом верхнем углу.",
+        "typeRefs": [
+          "BannerErid"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` корня."
+      },
+      "img": {
+        "type": "string",
+        "required": false,
+        "description": "Ссылка на изображение. Без него блок медиа не отображается."
+      },
+      "tags": {
+        "type": "BannerTag[]",
+        "required": false,
+        "description": "Теги над заголовком.",
+        "typeRefs": [
+          "BannerTag"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок. Допускает текст и строчную HTML-разметку, например `strong`, `em`, `a` и `br`."
+      }
+    },
+    "relatedTypes": {
+      "BackgroundPredefinedFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": false
+      },
+      "BannerAppearance": {
+        "kind": "union",
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "own": true
+      },
+      "BannerButton": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Относительная ссылка или адрес с протоколом http, https, mailto, tel. Без ссылки кнопке нужен onClick."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст кнопки."
+          },
+          "onClick": {
+            "type": "MouseEventHandler<HTMLElement> | undefined",
+            "required": false,
+            "description": "Обработчик клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. По умолчанию `_self`. При `target='_blank'` добавляется `rel='noopener noreferrer'`."
+          }
+        },
+        "own": true
+      },
+      "BannerErid": {
+        "kind": "interface",
+        "props": {
+          "tip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": true,
+            "description": "Содержимое подсказки (рекламодатель, erid)."
+          }
+        },
+        "own": true
+      },
+      "BannerTag": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "\"neutral\" | \"green\" | \"orange\" | \"red\" | \"yellow\" | \"blue\" | \"violet\" | \"pink\" | undefined",
+            "required": false,
+            "values": [
+              "blue",
+              "green",
+              "neutral",
+              "orange",
+              "pink",
+              "red",
+              "violet",
+              "yellow"
+            ],
+            "description": "Цвет тега. По умолчанию `neutral`.",
+            "typeRefs": [
+              "PromoTagAppearance"
+            ]
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст тега. Можно опустить, если задана подсказка."
+          },
+          "tip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Содержимое подсказки. Кнопка «?» доступна и без подписи."
+          }
+        },
+        "own": true
+      },
+      "PromoTagAppearance": {
+        "kind": "union",
+        "values": [
+          "blue",
+          "green",
+          "neutral",
+          "orange",
+          "pink",
+          "primary",
+          "red",
+          "violet",
+          "yellow"
+        ],
+        "own": false
+      }
+    }
+  },
+  "BannerSecondary": {
+    "displayName": "BannerSecondary",
+    "propsTypeName": "BannerSecondaryProps",
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "defaultValue": "decor",
+        "description": "Оформление.",
+        "typeRefs": [
+          "BannerAppearance"
+        ]
+      },
+      "background": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "defaultValue": "neutralBackground",
+        "description": "Подложка. Действует только при `appearance='decor'`.",
+        "typeRefs": [
+          "BackgroundPredefinedFill"
+        ]
+      },
+      "buttons": {
+        "type": "[BannerButton, (BannerButton)?]",
+        "required": false,
+        "description": "Кнопки: первая — основная (filled), вторая — дополнительная (outline).",
+        "typeRefs": [
+          "BannerButton"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Допускает HTML-разметку из CMS."
+      },
+      "erid": {
+        "type": "BannerErid",
+        "required": false,
+        "description": "Тег «Реклама» с подсказкой в правом верхнем углу.",
+        "typeRefs": [
+          "BannerErid"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` корня."
+      },
+      "img": {
+        "type": "string",
+        "required": false,
+        "description": "Ссылка на изображение. Без него блок медиа не отображается."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок. Допускает текст и строчную HTML-разметку, например `strong`, `em`, `a` и `br`."
+      }
+    },
+    "relatedTypes": {
+      "BackgroundPredefinedFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": false
+      },
+      "BannerAppearance": {
+        "kind": "union",
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "own": true
+      },
+      "BannerButton": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Относительная ссылка или адрес с протоколом http, https, mailto, tel. Без ссылки кнопке нужен onClick."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст кнопки."
+          },
+          "onClick": {
+            "type": "MouseEventHandler<HTMLElement> | undefined",
+            "required": false,
+            "description": "Обработчик клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. По умолчанию `_self`. При `target='_blank'` добавляется `rel='noopener noreferrer'`."
+          }
+        },
+        "own": true
+      },
+      "BannerErid": {
+        "kind": "interface",
+        "props": {
+          "tip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": true,
+            "description": "Содержимое подсказки (рекламодатель, erid)."
+          }
+        },
+        "own": true
+      }
+    }
+  },
+  "BannerTags": {
+    "displayName": "BannerTags",
+    "propsTypeName": null,
+    "props": {
+      "tags": {
+        "type": "BannerTag[]",
+        "required": true,
+        "description": "Теги."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "BannerTertiary": {
+    "displayName": "BannerTertiary",
+    "propsTypeName": "BannerTertiaryProps",
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "defaultValue": "decor",
+        "description": "Оформление.",
+        "typeRefs": [
+          "BannerAppearance"
+        ]
+      },
+      "background": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "defaultValue": "neutralBackground",
+        "description": "Подложка. Действует только при `appearance='decor'`.",
+        "typeRefs": [
+          "BackgroundPredefinedFill"
+        ]
+      },
+      "button": {
+        "type": "BannerButton",
+        "required": false,
+        "description": "Кнопка действия.",
+        "typeRefs": [
+          "BannerButton"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Допускает HTML-разметку из CMS."
+      },
+      "erid": {
+        "type": "BannerErid",
+        "required": false,
+        "description": "Тег «Реклама» с подсказкой в правом верхнем углу.",
+        "typeRefs": [
+          "BannerErid"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` корня."
+      },
+      "img": {
+        "type": "string",
+        "required": false,
+        "description": "Ссылка на изображение. Без него блок медиа не отображается."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок. Допускает текст и строчную HTML-разметку, например `strong`, `em`, `a` и `br`."
+      }
+    },
+    "relatedTypes": {
+      "BackgroundPredefinedFill": {
+        "kind": "union",
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "own": false
+      },
+      "BannerAppearance": {
+        "kind": "union",
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "own": true
+      },
+      "BannerButton": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Относительная ссылка или адрес с протоколом http, https, mailto, tel. Без ссылки кнопке нужен onClick."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Текст кнопки."
+          },
+          "onClick": {
+            "type": "MouseEventHandler<HTMLElement> | undefined",
+            "required": false,
+            "description": "Обработчик клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. По умолчанию `_self`. При `target='_blank'` добавляется `rel='noopener noreferrer'`."
+          }
+        },
+        "own": true
+      },
+      "BannerErid": {
+        "kind": "interface",
+        "props": {
+          "tip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": true,
+            "description": "Содержимое подсказки (рекламодатель, erid)."
+          }
+        },
+        "own": true
+      }
+    }
+  },
+  "BannerTitle": {
+    "displayName": "BannerTitle",
+    "propsTypeName": null,
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "description": "Оформление баннера: цвет описания."
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок."
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "primary",
+          "secondary",
+          "tertiary"
+        ],
+        "description": "Тип баннера."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "BaseBanner": {
+    "displayName": "BaseBanner",
+    "propsTypeName": null,
+    "props": {
+      "appearance": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "brand",
+          "dark",
+          "decor"
+        ],
+        "description": "Оформление."
+      },
+      "background": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "blueBackground",
+          "decorTransparent",
+          "greenBackground",
+          "neutralBackground",
+          "neutralBackground1Level",
+          "orangeBackground",
+          "pinkBackground",
+          "primaryBackground",
+          "redBackground",
+          "transparent",
+          "violetBackground",
+          "yellowBackground"
+        ],
+        "description": "Подложка. Действует только при `appearance='decor'`."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс корня."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "erid": {
+        "type": "BannerErid",
+        "required": false,
+        "description": "Тег «Реклама» с подсказкой в правом верхнем углу."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-атрибут `id` корня."
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "primary",
+          "secondary",
+          "tertiary"
+        ],
+        "description": "Тип баннера: раскладка и состав слотов."
+      }
+    },
+    "relatedTypes": {}
+  }
+}

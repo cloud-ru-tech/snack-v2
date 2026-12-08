@@ -81,6 +81,7 @@
     "@ds/search": "workspace:*",
     "@ds/search-private": "workspace:*",
     "@ds/segment-control": "workspace:*",
+    "@ds/site-banner": "workspace:*",
     "@ds/site-button": "workspace:*",
     "@ds/site-card-feature": "workspace:*",
     "@ds/site-card-vacancy": "workspace:*",

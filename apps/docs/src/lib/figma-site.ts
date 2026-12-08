@@ -5,6 +5,12 @@ const HR_PORTAL = {
 } as const;
 
 export const SITE_FIGMA_NODES = {
+  'site-banner': {
+    _: { ...SITE, nodeId: '2424-1138' }, // banner
+    'banner-primary': { ...SITE, nodeId: '2437-1196' },
+    'banner-secondary': { ...SITE, nodeId: '2437-1725' },
+    'banner-tertiary': { ...SITE, nodeId: '2439-1568' },
+  },
   'site-button': { ...SITE, nodeId: '4003-5732' },
   'site-card-vacancy': { ...HR_PORTAL, nodeId: '766-17256' }, // site-card-vacancy → cardVacancy
   'site-media': {

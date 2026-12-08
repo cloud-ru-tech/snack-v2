@@ -1,0 +1,37 @@
+---
+title: BannerTertiary
+package: '@ds/site-banner'
+description: Компактный баннер сайта — медиа, заголовок, описание и одна кнопка в строку.
+order: 2
+---
+
+import { Tertiary } from '../demos/examples/Tertiary';
+import TertiarySrc from '../demos/examples/Tertiary.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteBannerDoc from './props.json';
+
+# BannerTertiary
+
+Компактный баннер с изображением высотой 64 px и пропорциями 16:10, заголовком, описанием и одной кнопкой размера `m`. На desktop и tablet блоки идут в строку. Если ширины мало, кнопка переносится на следующую строку. На mobile блоки выстраиваются в колонку, кнопка занимает всю ширину. Оформление и тег «Реклама» задаются так же, как у `BannerPrimary`.
+
+## Примеры использования
+
+<Example title='Компактный баннер' description='img, title, description и button' code={TertiarySrc}>
+  <Tertiary client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={siteBannerDoc.BannerTertiary} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-banner-bannertertiary--playground' height={420} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-banner', 'banner-tertiary')} />

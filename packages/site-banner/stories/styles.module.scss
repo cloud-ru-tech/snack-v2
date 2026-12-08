@@ -1,0 +1,27 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.matrix {
+  display: grid;
+  gap: base.$sn-primitive-dimension-24;
+}
+
+// Ширины ячеек — ширины вариантов Figma (`device`), чтобы раскладка баннера совпадала с макетом.
+.primaryDesktopCell {
+  width: 1216px;
+}
+
+.secondaryDesktopCell {
+  width: 800px;
+}
+
+.tertiaryCell {
+  width: 537px;
+}
+
+.tabletCell {
+  width: 768px;
+}
+
+.mobileCell {
+  width: 360px;
+}

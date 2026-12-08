@@ -1,0 +1,23 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Figma `bannerTags`: перенос по строкам, шаг 2 по горизонтали и 4 по вертикали.
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: base.$sn-primitive-dimension-4 base.$sn-primitive-dimension-2;
+
+  max-width: calc(100% - var(--site-banner-erid-inset, 0px));
+
+  overflow-wrap: anywhere;
+}
+
+.tip {
+  display: inline-flex;
+}
+
+// `PromoTag` обрезает содержимое (`overflow: hidden`), а иконка «?» по высоте почти равна тегу:
+// рамка фокуса кнопки `QuestionTooltip` рисуется внутрь, иначе от неё остаются только боковые линии.
+// Селектор с `button` — специфичнее `.button:focus-visible` из `@ds/tooltip`, порядок загрузки CSS не важен.
+.tip button:focus-visible {
+  outline-offset: calc(-1 * #{base.$sn-primitive-strokeWeight-strokeSemiBold});
+}

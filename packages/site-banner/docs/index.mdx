@@ -1,0 +1,159 @@
+---
+title: BannerPrimary
+package: '@ds/site-banner'
+description: Баннеры сайта — промо-блок с заголовком, описанием, кнопками, медиа и тегом «Реклама». BannerPrimary — крупный баннер с тегами.
+order: 0
+---
+
+import { BannerPrimaryDemo } from '../demos/BannerPrimaryDemo';
+import { Appearances } from '../demos/examples/Appearances';
+import AppearancesSrc from '../demos/examples/Appearances.tsx?raw';
+import { BackgroundFill } from '../demos/examples/BackgroundFill';
+import BackgroundFillSrc from '../demos/examples/BackgroundFill.tsx?raw';
+import { WithTags } from '../demos/examples/WithTags';
+import WithTagsSrc from '../demos/examples/WithTags.tsx?raw';
+import { WithErid } from '../demos/examples/WithErid';
+import WithEridSrc from '../demos/examples/WithErid.tsx?raw';
+import { WithoutMedia } from '../demos/examples/WithoutMedia';
+import WithoutMediaSrc from '../demos/examples/WithoutMedia.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import siteBannerDoc from './props.json';
+
+# BannerPrimary
+
+Промо-блок страницы сайта. Пакет содержит три баннера с общей анатомией:
+
+- `BannerPrimary` — крупный: теги, заголовок, описание, до двух кнопок и медиа.
+- `BannerSecondary` — средний: как `BannerPrimary`, без тегов.
+- `BannerTertiary` — компактный: медиа, заголовок, описание и одна кнопка в строку.
+
+Тип баннера выбирается компонентом: передать теги в `BannerSecondary` или вторую кнопку в `BannerTertiary` нельзя на уровне типов.
+
+## Демо
+
+<BannerPrimaryDemo client:visible />
+
+## Когда использовать
+
+- Промо продукта или акции на лендинге и в каталоге.
+- Рекламный блок с маркировкой erid — тег «Реклама» с подсказкой.
+
+Когда **не** нужен:
+
+- Уведомление о состоянии системы:
+  - используйте `@ds/alert`.
+- Типовая секция с заголовком и контентом:
+  - используйте `@ds/site-section`.
+
+## Анатомия
+
+Блоки, каждый рендерится только при наличии данных:
+
+- У `BannerPrimary` массив `tags` задаёт теги над заголовком. Поле `label` задаёт подпись, а `tip` добавляет кнопку «?» с подсказкой. Если задана только подсказка, в теге видна одна кнопка «?». Баннер пропускает теги, у которых оба поля пусты.
+- Заголовок `title` выводится как `h2`. Для текста из CMS допустима строчная разметка, например `strong`, `em`, `a` и `br`. Абзацы и списки помещайте в `description`. Оба поля обрабатывает `RichText` из `@ds/site-rich-text`.
+- Действия задаются через `buttons` у `BannerPrimary` и `BannerSecondary` или через `button` у `BannerTertiary`.
+  - Первая кнопка использует `filled`, вторая — `outline`. У каждого действия должна быть непустая подпись `label`.
+  - Для перехода задайте `href`. Поддерживаются относительные адреса и схемы `http`, `https`, `mailto`, `tel`. По умолчанию ссылка открывается в текущем окне. При `target="_blank"` кнопка добавляет `rel="noopener noreferrer"`.
+  - При пустом или неподдерживаемом адресе баннер показывает кнопку, если передан `onClick`. Иначе действие скрыто.
+- Декоративное изображение `img` (`alt=""`) кадрируется по центру. На desktop у `BannerPrimary` и `BannerSecondary` рамка справа сужается вместе с баннером. Её базовая пропорция — 16:10, а при длинном тексте она растягивается по высоте строки до 364 px. На tablet и mobile рамка сохраняет пропорцию 16:10. Её максимальная ширина на tablet — 454 и 352 px соответственно, на mobile — 582 px.
+- Тег «Реклама» появляется в правом верхнем углу при наличии содержимого `erid.tip`. Название тега берётся из локали пакета. Сведения о рекламодателе доступны при наведении и фокусе с клавиатуры.
+
+### Appearance (default `decor`)
+
+- `decor` — подложка из набора `backgroundPredefined`, задаётся `background`.
+- `brand` — акцентный цвет бренда.
+- `dark` — тёмная тема в поддереве баннера: цвета текста, кнопок и тегов берутся из неё.
+
+### Background (default `neutralBackground`)
+
+Действует только при `appearance='decor'`. Значения — `BACKGROUND_PREDEFINED_FILL` из `@ds/materials`:
+
+- `neutralBackground` — нейтральный фон страницы.
+- `neutralBackground1Level` — светлая нейтральная подложка.
+- Цветные подложки:
+  - `primaryBackground`;
+  - `redBackground`;
+  - `orangeBackground`;
+  - `yellowBackground`;
+  - `greenBackground`;
+  - `blueBackground`;
+  - `violetBackground`;
+  - `pinkBackground`.
+- Прозрачные подложки:
+  - `transparent`;
+  - `decorTransparent`.
+
+## Адаптивность
+
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет. Зафиксировать раскладку для одного баннера можно только контекстом:
+
+- вложенным `<AdaptiveProvider layoutType='desktop'>`;
+- HOC `withLayoutType(BannerPrimary, 'desktop')`.
+
+Модель целиком — в [Адаптивность — руководство](/patterns/adaptive).
+
+| Раскладка                 | `BannerPrimary`, `BannerSecondary`                               | `BannerTertiary`                                |
+| ------------------------- | ---------------------------------------------------------------- | ----------------------------------------------- |
+| `desktop`, `desktopSmall` | текст и кнопки слева, справа изображение высотой до 364 px       | в строку, при нехватке места кнопка переносится |
+| `tablet`                  | колонка, кнопки на всю ширину, медиа по центру                   | в строку, при нехватке места кнопка переносится |
+| `mobile`                  | колонка, кнопки на всю ширину, медиа по центру шириной до 582 px | колонка, кнопка на всю ширину                   |
+
+В десктопной раскладке `BannerSecondary` отводит тексту минимум 416 px. Если ширина контейнера меньше 480 px, изображение переходит под текст.
+
+Роли типографики заголовка и описания зависят от типа баннера и раскладки; размеры ролей задают токены платформы.
+
+| Раскладка                 | `BannerPrimary`     | `BannerSecondary`   | `BannerTertiary` |
+| ------------------------- | ------------------- | ------------------- | ---------------- |
+| `desktop`, `desktopSmall` | headline L + body L | headline S + body M | title L + body S |
+| `tablet`                  | headline L + body L | headline M + body M | title L + body S |
+| `mobile`                  | headline M + body M | headline S + body M | title L + body S |
+
+<StorybookEmbed storyId='site-banner-bannerprimary--visual-matrix' height={480} />
+
+## Установка
+
+```bash
+pnpm add @ds/site-banner
+```
+
+```ts
+import { BannerPrimary, BannerSecondary, BannerTertiary } from '@ds/site-banner';
+```
+
+## Примеры использования
+
+<Example title='Теги' description='tags с подсказкой' code={WithTagsSrc}>
+  <WithTags client:visible />
+</Example>
+
+<Example title='Appearance' description='decor, brand и dark' code={AppearancesSrc}>
+  <Appearances client:visible />
+</Example>
+
+<Example title='Подложка' description="background='violetBackground'" code={BackgroundFillSrc}>
+  <BackgroundFill client:visible />
+</Example>
+
+<Example title='Тег «Реклама»' description='erid' code={WithEridSrc}>
+  <WithErid client:visible />
+</Example>
+
+<Example title='Без медиа' description='без img' code={WithoutMediaSrc}>
+  <WithoutMedia client:visible />
+</Example>
+
+## Props
+
+<PropsTable data={siteBannerDoc.BannerPrimary} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-banner-bannerprimary--playground' height={640} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-banner', 'banner-primary')} />

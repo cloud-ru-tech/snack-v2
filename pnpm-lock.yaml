@@ -553,6 +553,9 @@ importers:
       '@ds/segment-control':
         specifier: workspace:*
         version: link:../../packages/segment-control
+      '@ds/site-banner':
+        specifier: workspace:*
+        version: link:../../packages/site-banner
       '@ds/site-button':
         specifier: workspace:*
         version: link:../../packages/site-button
@@ -2398,6 +2401,45 @@ importers:
       '@ds/truncate-string':
         specifier: workspace:^
         version: link:../truncate-string
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
+      classnames:
+        specifier: 'catalog:'
+        version: 2.5.1
+
+  packages/site-banner:
+    dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
+      '@ds/button':
+        specifier: workspace:^
+        version: link:../button
+      '@ds/locale':
+        specifier: workspace:^
+        version: link:../locale
+      '@ds/materials':
+        specifier: workspace:^
+        version: link:../materials
+      '@ds/promo-tag':
+        specifier: workspace:^
+        version: link:../promo-tag
+      '@ds/site-media':
+        specifier: workspace:^
+        version: link:../site-media
+      '@ds/site-rich-text':
+        specifier: workspace:^
+        version: link:../site-rich-text
+      '@ds/tag':
+        specifier: workspace:^
+        version: link:../tag
+      '@ds/theme':
+        specifier: workspace:^
+        version: link:../theme
+      '@ds/tooltip':
+        specifier: workspace:^
+        version: link:../tooltip
       '@ds/utils':
         specifier: workspace:^
         version: link:../utils

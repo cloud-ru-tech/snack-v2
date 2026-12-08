@@ -1,0 +1,22 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: base.$sn-primitive-dimension-8;
+  max-width: 100%;
+}
+
+.buttons:not([data-full-width]) {
+  margin-block: var(--site-banner-erid-overlap, 0);
+}
+
+.buttons > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.buttons[data-full-width] {
+  flex-direction: column;
+  align-self: stretch;
+}
