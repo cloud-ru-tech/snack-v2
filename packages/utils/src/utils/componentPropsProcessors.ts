@@ -48,7 +48,7 @@ function extractProps<T extends Record<string, unknown>>(props: T, regex: RegExp
 
 /**
  * Дополняет свойства `T` ARIA-атрибутами и `data-test-id`.
- * При значении `false` у `SnackConfig['optional-data-test-id']` свойство `data-test-id` обязательно.
+ * По умолчанию `data-test-id` обязателен. Настройка `optionalDataTestId: true` в `GlobalSnackDsConfig` делает его необязательным.
  */
 export type WithSupportProps<T> = DataTestIdProps & AriaAttributes & T;
 

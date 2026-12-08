@@ -181,6 +181,24 @@ function FilterState() {
 }
 ```
 
+### Обязательность `data-test-id`
+
+Тип `DataTestIdProps` добавляет строковый пропс `data-test-id`. Используйте `WithSupportProps<T>`, если компонент также принимает ARIA-атрибуты. Оба типа экспортируются из `@ds/utils`. По умолчанию TypeScript требует передать идентификатор при использовании компонента.
+
+Чтобы сделать пропс необязательным во всём приложении, добавьте декларацию в файл `snack.d.ts`, который входит в `include` вашего `tsconfig.json`.
+
+```ts
+export {};
+
+declare global {
+  interface GlobalSnackDsConfig {
+    optionalDataTestId: true;
+  }
+}
+```
+
+Настройка действует только при проверке типов. Значение атрибута в DOM задаёт компонент.
+
 ### excludeSupportProps, extractSupportProps, extractDataTestProps
 
 ```tsx
