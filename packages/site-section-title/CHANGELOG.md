@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.3.0 (2026-12-08)
+
+### Features
+
+- **SITE-12464:** add SectionCardsBenefitsPromo ([0090bcd](https://github.com/cloud-ru-tech/snack-v2/commit/0090bcddeab19cc45619a4d8832a57150228e2f7))
+
 ## 1.2.1 (2026-12-05)
 
 **Note:** Version bump only for package @ds/site-section-title

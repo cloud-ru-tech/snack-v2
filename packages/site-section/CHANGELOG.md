@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.10.0 (2026-12-08)
+
+### Features
+
+- **SITE-12456:** add new component SectionPersonalManager ([fcb6e03](https://github.com/cloud-ru-tech/snack-v2/commit/fcb6e03a5a65c0ae6a9a8586f9825904fd54a808))
+- **SITE-12464:** add SectionCardsBenefitsPromo ([0090bcd](https://github.com/cloud-ru-tech/snack-v2/commit/0090bcddeab19cc45619a4d8832a57150228e2f7))
+- **SITE-12566:** add SectionBenefits ([d734651](https://github.com/cloud-ru-tech/snack-v2/commit/d734651d909d3723ce780ecb169498b39961f2cd))
+
 ## 1.9.2 (2026-12-07)
 
 **Note:** Version bump only for package @ds/site-section

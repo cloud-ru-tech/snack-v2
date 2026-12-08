@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.35 (2026-12-08)
+
+**Note:** Version bump only for package @ds/code-editor
+
 ## 1.0.34 (2026-12-07)
 
 **Note:** Version bump only for package @ds/code-editor

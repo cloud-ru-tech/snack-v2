@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.5.2 (2026-12-08)
+
+### Bug Fixes
+
+- **FF-9490:** show the copy button on keyboard focus and keep it visible on mobile ([5d986f0](https://github.com/cloud-ru-tech/snack-v2/commit/5d986f0250f5db1886bd7390e39cbd1c7b364c38))
+
 ## 2.5.1 (2026-12-07)
 
 **Note:** Version bump only for package @ds/uikit-product-page-layout
