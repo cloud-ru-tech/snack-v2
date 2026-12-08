@@ -1471,6 +1471,11 @@
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
           },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
+          },
           "trigger": {
             "type": "Trigger | undefined",
             "required": false,

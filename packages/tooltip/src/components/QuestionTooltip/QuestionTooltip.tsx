@@ -2,7 +2,7 @@ import { QuestionSVG } from '@ds/icons/interface/system';
 import { TRIGGER } from '@ds/popover-private';
 import { useUncontrolledProp } from '@ds/utils';
 import cn from 'classnames';
-import { RefObject } from 'react';
+import { RefObject, useId } from 'react';
 
 import { SIZE, TEST_IDS } from '../../constants';
 import { Tooltip } from '../Tooltip';
@@ -15,6 +15,7 @@ import { QuestionTooltipProps } from './types';
  */
 export function QuestionTooltip({
   tip,
+  tipId: providedTipId,
   triggerLabel = 'Подсказка',
   trigger = TRIGGER.Hover,
   className,
@@ -27,10 +28,14 @@ export function QuestionTooltip({
   ...rest
 }: QuestionTooltipProps) {
   const [isOpen, setIsOpen] = useUncontrolledProp(open, false, onOpenChange);
+  const generatedTipId = useId();
+  const tipId = providedTipId ?? generatedTipId;
+  const hasTextTip = typeof tip === 'string' || typeof tip === 'number';
 
   return (
     <Tooltip
       tip={tip}
+      tipId={tipId}
       className={tooltipClassname}
       triggerClassName={styles.questionTooltipTrigger}
       open={isOpen}
@@ -41,6 +46,7 @@ export function QuestionTooltip({
       <button
         type='button'
         aria-label={triggerLabel}
+        aria-describedby={hasTextTip || isOpen ? tipId : undefined}
         data-opened={isOpen}
         data-trigger={trigger}
         tabIndex={tabIndex}

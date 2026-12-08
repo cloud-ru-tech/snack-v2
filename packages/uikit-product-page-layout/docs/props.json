@@ -3307,6 +3307,11 @@
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
           },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
+          },
           "trigger": {
             "type": "Trigger | undefined",
             "required": false,
@@ -4863,6 +4868,11 @@
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
           },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
+          },
           "trigger": {
             "type": "Trigger | undefined",
             "required": false,
@@ -5375,6 +5385,11 @@
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
+          },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
           },
           "trigger": {
             "type": "Trigger | undefined",
@@ -6293,6 +6308,11 @@
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
+          },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
           },
           "trigger": {
             "type": "Trigger | undefined",
@@ -7505,6 +7525,11 @@
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
           },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
+          },
           "trigger": {
             "type": "Trigger | undefined",
             "required": false,
@@ -8017,6 +8042,11 @@
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
+          },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
           },
           "trigger": {
             "type": "Trigger | undefined",
@@ -8960,6 +8990,11 @@
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
+          },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
           },
           "trigger": {
             "type": "Trigger | undefined",

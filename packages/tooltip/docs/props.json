@@ -118,6 +118,11 @@
         "required": true,
         "description": "Содержимое тултипа (текст или разметка)"
       },
+      "tipId": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-идентификатор контейнера подсказки"
+      },
       "tooltipClassname": {
         "type": "string",
         "required": false,
@@ -306,6 +311,11 @@
         "type": "ReactNode",
         "required": true,
         "description": "Содержимое тултипа (текст или разметка)"
+      },
+      "tipId": {
+        "type": "string",
+        "required": false,
+        "description": "HTML-идентификатор контейнера подсказки"
       },
       "trigger": {
         "type": "enum",
@@ -514,6 +524,11 @@
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": true,
             "description": "Содержимое тултипа (текст или разметка)"
+          },
+          "tipId": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "HTML-идентификатор контейнера подсказки"
           },
           "trigger": {
             "type": "Trigger | undefined",
