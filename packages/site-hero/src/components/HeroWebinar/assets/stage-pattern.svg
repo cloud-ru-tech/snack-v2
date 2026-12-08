@@ -1,0 +1,22 @@
+<svg width="800" height="482" viewBox="0 0 800 482" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_5993_21649)">
+<rect y="134.4" width="704" height="330.4" fill="#1E1E1E"/>
+<rect y="134.4" width="704" height="330.4" fill="url(#pattern0_5993_21649)" fill-opacity="0.7"/>
+<rect x="264" y="16.8003" width="536" height="392" fill="#1E1E1E"/>
+<rect x="264" y="16.8003" width="536" height="392" fill="url(#pattern1_5993_21649)" fill-opacity="0.6"/>
+</g>
+<defs>
+<clipPath id="clip0_5993_21649">
+<rect width="800" height="481.6" fill="white"/>
+</clipPath>
+<pattern id="pattern0_5993_21649" patternUnits="userSpaceOnUse" patternTransform="matrix(11.88 0 0 11.88 350.8 298.4)" preserveAspectRatio="none" viewBox="0 0 19.8 19.8" width="1" height="1">
+<g id="pattern0_5993_21649_inner">
+<circle cx="2" cy="2" r="2" fill="#595959"/>
+</g>
+</pattern><pattern id="pattern1_5993_21649" patternUnits="userSpaceOnUse" patternTransform="matrix(19 0 0 19 522.5 203.3)" preserveAspectRatio="none" viewBox="0 0 38 38" width="1" height="1">
+<g id="pattern1_5993_21649_inner">
+<path d="M18.9951 0V38" fill="none" stroke-width="2" stroke="#4E4E4E"/>
+<path d="M0 19.0049L38 19.0049" fill="none" stroke-width="2" stroke="#4E4E4E"/>
+</g>
+</pattern></defs>
+</svg>

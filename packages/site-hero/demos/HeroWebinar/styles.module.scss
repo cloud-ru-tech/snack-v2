@@ -1,0 +1,48 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 464px;
+  margin-inline: auto;
+  padding: base.$sn-primitive-dimension-32 base.$sn-primitive-dimension-16;
+}
+
+.form,
+.field,
+.choices {
+  display: grid;
+  gap: base.$sn-primitive-dimension-8;
+}
+
+.section[data-sticky] .formAnchor {
+  scroll-margin-top: base.$sn-primitive-dimension-64;
+}
+
+.section[data-sticky] {
+  min-block-size: 100vh;
+}
+
+.form {
+  gap: base.$sn-primitive-dimension-16;
+}
+
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: base.$sn-primitive-dimension-48;
+  padding-inline: base.$sn-primitive-dimension-12;
+
+  font: inherit;
+}
+
+.choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices input {
+  margin-inline: 0 base.$sn-primitive-dimension-8;
+}

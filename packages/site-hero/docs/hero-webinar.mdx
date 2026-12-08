@@ -1,0 +1,78 @@
+---
+title: HeroWebinar
+package: '@ds/site-hero'
+description: Первый экран вебинара с регистрацией, записью и материалами.
+order: 2
+---
+
+import recordPoster from '../demos/HeroWebinar/assets/record.png?url';
+import { Materials } from '../demos/HeroWebinar/Materials';
+import MaterialsSrc from '../demos/HeroWebinar/Materials.tsx?raw';
+import { Recording } from '../demos/HeroWebinar/Recording';
+import RecordingSrc from '../demos/HeroWebinar/Recording.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import heroDoc from './props.json';
+
+# HeroWebinar
+
+Первый экран страницы вебинара показывает его статус, дату, спикеров и доступное участнику действие.
+
+## Установка
+
+```bash
+pnpm add @ds/site-hero
+```
+
+## Примеры использования
+
+<Example title='Запись вебинара' code={RecordingSrc}>
+  <Recording client:visible />
+</Example>
+
+<Example title='Материалы завершённого вебинара без записи' code={MaterialsSrc}>
+  <Materials client:visible poster={recordPoster} />
+</Example>
+
+В форме можно выбрать презентацию, код примеров и чек-лист. После отправки появится список запрошенных материалов. Данные формы обрабатываются локально. В Storybook пример «Запись с таймкодом и материалами» объединяет эту форму с MP4-плеером и начинает просмотр со второй секунды.
+
+Разместите форму на странице и передайте ID её заголовка в `formId`. Например, `formId="form"` ведёт к регистрации, а `formId="form-materials"` — к форме запроса материалов. Обе кнопки материалов ведут к одному заголовку. Задайте заголовку формы `scroll-margin-top: 64px`, чтобы он был виден под закреплённой панелью. При переходе из hero компонент также учитывает фактическое положение панели.
+
+В анонсе `registrationLink` задаёт адрес и подпись основной кнопки и имеет приоритет перед `formId`. Поддерживаются внешние ссылки и якоря. После успешной регистрации передайте `registered` в компонент.
+
+## Состояния
+
+| `status`   | Содержимое                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| `announce` | Обложка и регистрация. После регистрации `onAddToCalendar` подключает действие для добавления события в календарь. |
+| `record`   | Плеер `SiteVideo` воспроизводит источник из `video`.                                                               |
+| `noRecord` | Обложка завершённого вебинара.                                                                                     |
+
+Для завершённого вебинара передавайте `formId`, когда посетителю доступны материалы. Решение о показе формы и отправку данных берёт на себя страница вебинара.
+
+Запись воспроизводится в первом экране. У MP4 и HLS `startTime` задаёт начальную позицию в секундах. Таймкод `t` в ссылке имеет приоритет. `onPlay` сообщает о первом запуске текущего источника, включая YouTube и Rutube.
+
+Меню «Поделиться» позволяет отправить ссылку в Telegram или VK и скопировать её. Для MP4 и HLS ссылка сохраняет текущую позицию воспроизведения.
+
+## Навигация
+
+Передайте в `navigation` ссылки на разделы страницы. Каждой ссылке с фрагментом должен соответствовать элемент с таким же `id`. При прокрутке секция обновляет активную ссылку. Параметр `sticky` управляет закреплённой панелью при прокрутке.
+
+## Props
+
+<PropsTable data={heroDoc.HeroWebinar} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-hero-herowebinar--playground' height={700} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-hero', 'hero-webinar')} />
+
+## Смотри также
+
+- [SiteVideo](/components/site-media/site-video/) — источники видео и управление воспроизведением.

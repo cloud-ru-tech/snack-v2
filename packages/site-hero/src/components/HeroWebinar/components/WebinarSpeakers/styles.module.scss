@@ -1,0 +1,95 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.speaker,
+.trigger,
+.avatars {
+  display: flex;
+  align-items: center;
+}
+
+.speaker {
+  gap: base.$sn-primitive-dimension-12;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-2;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.description {
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.desktopDropdown {
+  width: min(400px, 100vw - 2 * #{base.$sn-primitive-dimension-16});
+}
+
+.list {
+  display: grid;
+  gap: base.$sn-primitive-dimension-16;
+
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+
+  color: base.$sn-theme-color-available-version-textMain;
+  list-style: none;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.trigger {
+  cursor: pointer;
+
+  gap: base.$sn-primitive-dimension-8;
+  align-self: flex-start;
+
+  min-height: base.$sn-primitive-dimension-44;
+  padding: 0;
+  border: 0;
+  border-radius: base.$sn-primitive-dimension-4;
+
+  color: inherit;
+
+  background: transparent;
+
+  &:focus-visible {
+    outline: base.$sn-primitive-strokeWeight-strokeMedium solid base.$sn-theme-color-primary-accent;
+  }
+
+  &[aria-expanded='true'] .chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.avatars {
+  margin-inline-end: base.$sn-primitive-dimension-4;
+
+  > * + * {
+    margin-inline-start: calc(-1 * #{base.$sn-primitive-dimension-8});
+  }
+}
+
+.remainder {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  min-width: base.$sn-primitive-dimension-40;
+  height: base.$sn-primitive-dimension-40;
+  border-radius: 50%;
+
+  color: base.$sn-theme-color-available-version-textSecondary;
+
+  background: base.$sn-theme-color-neutral-background2Level;
+  box-shadow: inset 0 0 0 base.$sn-primitive-strokeWeight-strokeRegular base.$sn-theme-color-available-borderColor;
+}

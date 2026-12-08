@@ -37,6 +37,17 @@
     },
     "relatedTypes": {}
   },
+  "Countdown": {
+    "displayName": "Countdown",
+    "propsTypeName": null,
+    "props": {
+      "startAt": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
   "Hero": {
     "displayName": "Hero",
     "propsTypeName": "HeroProps",
@@ -420,6 +431,487 @@
         "type": "ReactNode | NavBarProps",
         "required": false,
         "description": "Настройки NavBar со ссылками на разделы страницы или собственная панель навигации."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "HeroWebinar": {
+    "displayName": "HeroWebinar",
+    "propsTypeName": "HeroWebinarProps",
+    "description": "Первый экран страницы вебинара с регистрацией, записью и материалами мероприятия.",
+    "props": {
+      "breadcrumbs": {
+        "type": "Item[]",
+        "required": false,
+        "description": "Путь к странице вебинара.",
+        "typeRefs": [
+          "Item"
+        ]
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс секции."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "dateLabel": {
+        "type": "string",
+        "required": false,
+        "description": "Дата и время в формате для показа участнику."
+      },
+      "durationLabel": {
+        "type": "string",
+        "required": false,
+        "description": "Подпись продолжительности вебинара."
+      },
+      "formId": {
+        "type": "string",
+        "required": false,
+        "description": "ID формы на странице. Показывает ссылку на регистрацию в анонсе или на материалы завершённого вебинара."
+      },
+      "formatLabel": {
+        "type": "string",
+        "required": false,
+        "description": "Подпись формата мероприятия."
+      },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "Якорь секции."
+      },
+      "navigation": {
+        "type": "{ label: string; href: string; }[]",
+        "required": false,
+        "description": "Ссылки на разделы страницы."
+      },
+      "onAddToCalendar": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Добавляет мероприятие в календарь участника."
+      },
+      "onPlay": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Вызывается при первом запуске записи для текущего источника."
+      },
+      "pageActions": {
+        "type": "WebinarPageActionOptions",
+        "required": false,
+        "description": "Настройки кнопок «Поделиться» и «Добавить в закладки».",
+        "typeRefs": [
+          "WebinarPageActionOptions"
+        ]
+      },
+      "poster": {
+        "type": "string",
+        "required": false,
+        "description": "Обложка вебинара. Для записи можно также задать video.poster."
+      },
+      "registered": {
+        "type": "boolean",
+        "required": false,
+        "description": "Управляемое состояние регистрации участника."
+      },
+      "registeredCount": {
+        "type": "number",
+        "required": false,
+        "description": "Число участников, зарегистрированных на вебинар."
+      },
+      "registrationLink": {
+        "type": "{ href: string; label: string; }",
+        "required": false,
+        "description": "Основная ссылка анонса. Ведёт на страницу регистрации или к форме по якорю."
+      },
+      "showStageGrid": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показывать декоративный паттерн на фоне. По умолчанию true."
+      },
+      "speakers": {
+        "type": "WebinarSpeaker[]",
+        "required": false,
+        "description": "Спикеры вебинара.",
+        "typeRefs": [
+          "WebinarSpeaker"
+        ]
+      },
+      "startAt": {
+        "type": "string",
+        "required": false,
+        "description": "Дата начала в ISO 8601 с часовым поясом. В анонсе включает обратный отсчёт."
+      },
+      "startTime": {
+        "type": "number",
+        "required": false,
+        "description": "Стартовая позиция записи MP4 или HLS в секундах."
+      },
+      "status": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "announce",
+          "noRecord",
+          "record"
+        ],
+        "description": "Анонс, опубликованная запись или завершённый вебинар без записи."
+      },
+      "sticky": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показывать компактную панель после прокрутки секции. По умолчанию true."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок страницы вебинара."
+      },
+      "video": {
+        "type": "VideoPlayerProps",
+        "required": false,
+        "description": "Источник записи и настройки SiteVideo.",
+        "typeRefs": [
+          "VideoPlayerProps"
+        ]
+      }
+    },
+    "relatedTypes": {
+      "Item": {
+        "kind": "interface",
+        "props": {
+          "href": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "icon": {
+            "type": "JSXElementConstructor<{ size: number; }> | undefined",
+            "required": false
+          },
+          "id": {
+            "type": "string",
+            "required": true
+          },
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onClick": {
+            "type": "MouseEventHandler<HTMLButtonElement | HTMLAnchorElement> | undefined",
+            "required": false
+          },
+          "shortLabel": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "own": false
+      },
+      "VideoPlayerProps": {
+        "kind": "interface",
+        "props": {
+          "autoPlay": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Автоматический запуск без звука, если разрешён браузером."
+          },
+          "controls": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Показать управление и кнопку Play. По умолчанию `true`."
+          },
+          "loop": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Повторять видео."
+          },
+          "muted": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключить звук."
+          },
+          "poster": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Обложка перед началом воспроизведения."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "URL файла MP4, плейлиста HLS, ролика YouTube или Rutube."
+          }
+        },
+        "own": false
+      },
+      "WebinarPageActionOptions": {
+        "kind": "interface",
+        "props": {
+          "onOpenBookmarks": {
+            "type": "(() => void) | undefined",
+            "required": false,
+            "description": "Открывает закладки из уведомления."
+          },
+          "onSavedChange": {
+            "type": "((value: boolean) => void) | undefined",
+            "required": false,
+            "description": "Вызывается при добавлении или удалении закладки."
+          },
+          "saved": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Управляемое состояние закладки."
+          },
+          "shareUrl": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Адрес вебинара для меню «Поделиться». По умолчанию используется адрес текущей страницы."
+          }
+        },
+        "own": true
+      },
+      "WebinarSpeaker": {
+        "kind": "interface",
+        "props": {
+          "description": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Должность и компания."
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "description": "Имя и фамилия спикера."
+          },
+          "photo": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "URL фотографии. При отсутствии фотографии аватар показывает инициалы."
+          }
+        },
+        "own": true
+      }
+    }
+  },
+  "Speaker": {
+    "displayName": "Speaker",
+    "propsTypeName": null,
+    "props": {
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Должность и компания."
+      },
+      "index": {
+        "type": "number",
+        "required": true
+      },
+      "name": {
+        "type": "string",
+        "required": true,
+        "description": "Имя и фамилия спикера."
+      },
+      "photo": {
+        "type": "string",
+        "required": false,
+        "description": "URL фотографии. При отсутствии фотографии аватар показывает инициалы."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarActions": {
+    "displayName": "WebinarActions",
+    "propsTypeName": null,
+    "props": {
+      "href": {
+        "type": "string",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": false
+      },
+      "onAddToCalendar": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Добавляет мероприятие в календарь участника."
+      },
+      "registered": {
+        "type": "boolean",
+        "required": false,
+        "description": "Управляемое состояние регистрации участника."
+      },
+      "registeredCount": {
+        "type": "number",
+        "required": false,
+        "description": "Число участников, зарегистрированных на вебинар."
+      },
+      "status": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "announce",
+          "noRecord",
+          "record"
+        ],
+        "description": "Анонс, опубликованная запись или завершённый вебинар без записи."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarNav": {
+    "displayName": "WebinarNav",
+    "propsTypeName": null,
+    "props": {
+      "activeHref": {
+        "type": "string",
+        "required": false
+      },
+      "items": {
+        "type": "{ label: string; href: string; }[]",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarPageActions": {
+    "displayName": "WebinarPageActions",
+    "propsTypeName": null,
+    "props": {
+      "getShareTime": {
+        "type": "(() => number)",
+        "required": false
+      },
+      "onOpenBookmarks": {
+        "type": "(() => void)",
+        "required": false
+      },
+      "onSavedChange": {
+        "type": "((saved: boolean) => void)",
+        "required": false
+      },
+      "saved": {
+        "type": "boolean",
+        "required": false
+      },
+      "shareUrl": {
+        "type": "string",
+        "required": false
+      },
+      "sticky": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false"
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarPoster": {
+    "displayName": "WebinarPoster",
+    "propsTypeName": null,
+    "props": {
+      "ended": {
+        "type": "boolean",
+        "required": true
+      },
+      "poster": {
+        "type": "string",
+        "required": false
+      },
+      "startAt": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarRecording": {
+    "displayName": "WebinarRecording",
+    "propsTypeName": null,
+    "props": {
+      "mediaRef": {
+        "type": "RefObject<HTMLDivElement>",
+        "required": true
+      },
+      "onPlay": {
+        "type": "(() => void)",
+        "required": false
+      },
+      "startTime": {
+        "type": "number",
+        "required": false
+      },
+      "video": {
+        "type": "VideoPlayerProps",
+        "required": false
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarShare": {
+    "displayName": "WebinarShare",
+    "propsTypeName": null,
+    "props": {
+      "compact": {
+        "type": "boolean",
+        "required": true
+      },
+      "getShareTime": {
+        "type": "(() => number)",
+        "required": false
+      },
+      "mobile": {
+        "type": "boolean",
+        "required": true
+      },
+      "shareUrl": {
+        "type": "string",
+        "required": false
+      },
+      "testId": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarSpeakers": {
+    "displayName": "WebinarSpeakers",
+    "propsTypeName": null,
+    "props": {
+      "speakers": {
+        "type": "WebinarSpeaker[]",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
+  "WebinarStickyBar": {
+    "displayName": "WebinarStickyBar",
+    "propsTypeName": null,
+    "props": {
+      "compactActions": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "materialsHref": {
+        "type": "string",
+        "required": false
+      },
+      "navigation": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "thumbnail": {
+        "type": "string",
+        "required": false
+      },
+      "title": {
+        "type": "string",
+        "required": true
       }
     },
     "relatedTypes": {}

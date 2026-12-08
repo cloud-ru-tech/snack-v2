@@ -1,0 +1,36 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.actions {
+  display: flex;
+  gap: base.$sn-primitive-dimension-16;
+  align-items: center;
+
+  &[data-compact] {
+    gap: base.$sn-primitive-dimension-8;
+  }
+}
+
+.shareLabel {
+  @include base.composite-var(base.$sn-regular, 'label', 'm');
+
+  align-self: center;
+  padding-inline: base.$sn-primitive-dimension-4;
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.savedIcon {
+  color: base.$sn-theme-color-primary-accent;
+  background-color: currentcolor;
+  clip-path: polygon(17.5% 14%, 82.5% 14%, 82.5% 89%, 50% 70%, 17.5% 89%);
+}
+
+.bookmarkToast {
+  // Держим карточку по центру слота, даже когда текст с действием шире его лимита.
+  position: relative;
+  inset-inline-start: 50%;
+  translate: -50%;
+
+  width: max-content;
+  max-width: calc(100cqw - 2 * #{base.$sn-primitive-dimension-4});
+  min-height: base.$sn-primitive-dimension-48;
+}

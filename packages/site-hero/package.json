@@ -20,6 +20,16 @@
       "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
+    },
+    "./assets/stage-pattern.svg": {
+      "source": "./src/components/HeroWebinar/assets/stage-pattern.svg",
+      "default": "./src/components/HeroWebinar/assets/stage-pattern.svg"
+    },
+    "./locale": {
+      "source": "./src/locale/index.ts",
+      "types": "./dist/esm/locale/index.d.ts",
+      "import": "./dist/esm/locale/index.js",
+      "require": "./dist/cjs/locale/index.js"
     }
   },
   "files": [
@@ -34,13 +44,21 @@
   ],
   "dependencies": {
     "@ds/adaptive": "workspace:^",
+    "@ds/avatar": "workspace:^",
     "@ds/breadcrumbs": "workspace:^",
     "@ds/button": "workspace:^",
+    "@ds/dropdown": "workspace:^",
     "@ds/figma-variables": "workspace:^",
+    "@ds/icons": "workspace:^",
+    "@ds/list": "workspace:^",
+    "@ds/locale": "workspace:^",
+    "@ds/promo-tag": "workspace:^",
     "@ds/site-media": "workspace:^",
     "@ds/site-navbar": "workspace:^",
     "@ds/site-rich-text": "workspace:^",
     "@ds/theme": "workspace:^",
+    "@ds/toaster": "workspace:^",
+    "@ds/typography": "workspace:^",
     "@ds/utils": "workspace:^",
     "classnames": "catalog:"
   },

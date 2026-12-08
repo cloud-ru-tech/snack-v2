@@ -170,3 +170,191 @@ export function Catalog() {
 | `alt` | `string` | — | Описание изображения. Для декоративной иллюстрации передайте пустую строку. |
 | `aspectRatio` | `"16/10"` \| `"square"` | — | Пропорции контейнера. По умолчанию `16/10`. |
 | `src` | `string` | — | Адрес изображения. |
+
+## HeroWebinar
+
+Первый экран вебинара с регистрацией, записью и материалами.
+
+Первый экран страницы вебинара показывает его статус, дату, спикеров и доступное участнику действие.
+
+### Примеры использования
+
+#### Запись вебинара
+
+```tsx
+import { HeroWebinar } from '@ds/site-hero';
+
+import { VIDEO } from '../../../site-media/demos/fixtures';
+
+export function Recording() {
+  return (
+    <HeroWebinar
+      data-test-id='webinar-recording-demo'
+      title='Как запустить виртуальную машину'
+      status='record'
+      formatLabel='Вебинар'
+      dateLabel='15 октября 2026'
+      speakers={[{ name: 'Мария Иванова', description: 'Архитектор облачных решений' }]}
+      video={VIDEO}
+      sticky={false}
+    />
+  );
+}
+```
+
+#### Материалы завершённого вебинара без записи
+
+```tsx
+import { Button } from '@ds/button';
+import { LocaleProvider } from '@ds/locale';
+import { HeroWebinar, type HeroWebinarProps } from '@ds/site-hero';
+import { useState } from 'react';
+
+import styles from './styles.module.scss';
+
+const MATERIALS = ['Презентация', 'Код примеров', 'Чек-лист'];
+
+type MaterialsProps = Pick<HeroWebinarProps, 'poster' | 'video' | 'startTime' | 'sticky'>;
+
+export function Materials({ poster, video, startTime, sticky = false }: MaterialsProps) {
+  const [requested, setRequested] = useState<string[]>([]);
+  const [showSelectionError, setShowSelectionError] = useState(false);
+
+  return (
+    <LocaleProvider lang='ru-RU'>
+      <HeroWebinar
+        data-test-id='webinar-materials-demo'
+        title='PostgreSQL под нагрузкой'
+        status={video ? 'record' : 'noRecord'}
+        dateLabel='29 сентября, 11:00 мск'
+        poster={poster}
+        video={video}
+        startTime={startTime}
+        speakers={[
+          { name: 'Мария Иванова', description: 'Архитектор облачных решений' },
+          { name: 'Алексей Петров', description: 'Инженер баз данных' },
+        ]}
+        pageActions={{}}
+        formId='webinar-materials'
+        sticky={sticky}
+      />
+      <section className={styles.section} data-sticky={sticky || undefined}>
+        <h2 id='webinar-materials' className={styles.formAnchor}>
+          Материалы вебинара
+        </h2>
+        {requested.length > 0 ? (
+          <p role='status'>Запрос принят. Выбранные материалы — {requested.join(', ')}.</p>
+        ) : (
+          <form
+            className={styles.form}
+            aria-labelledby='webinar-materials'
+            onSubmit={event => {
+              event.preventDefault();
+              const data = new FormData(event.currentTarget);
+              const selected = MATERIALS.filter(material => data.has(material));
+              if (!selected.length) {
+                setShowSelectionError(true);
+                return;
+              }
+              setRequested(selected);
+            }}
+          >
+            <fieldset className={styles.choices}>
+              <legend>Какие материалы нужны?</legend>
+              {MATERIALS.map(material => (
+                <label key={material}>
+                  <input type='checkbox' name={material} defaultChecked onChange={() => setShowSelectionError(false)} />
+                  {material}
+                </label>
+              ))}
+              {showSelectionError && <span role='alert'>Выберите хотя бы один материал.</span>}
+            </fieldset>
+            <label className={styles.field}>
+              Электронная почта
+              <input name='email' type='email' autoComplete='email' required />
+            </label>
+            <Button data-test-id='webinar-materials-submit' type='submit' label='Получить материалы' />
+          </form>
+        )}
+      </section>
+    </LocaleProvider>
+  );
+}
+```
+
+В форме можно выбрать презентацию, код примеров и чек-лист. После отправки появится список запрошенных материалов. Данные формы обрабатываются локально. В Storybook пример «Запись с таймкодом и материалами» объединяет эту форму с MP4-плеером и начинает просмотр со второй секунды.
+
+Разместите форму на странице и передайте ID её заголовка в `formId`. Например, `formId="form"` ведёт к регистрации, а `formId="form-materials"` — к форме запроса материалов. Обе кнопки материалов ведут к одному заголовку. Задайте заголовку формы `scroll-margin-top: 64px`, чтобы он был виден под закреплённой панелью. При переходе из hero компонент также учитывает фактическое положение панели.
+
+В анонсе `registrationLink` задаёт адрес и подпись основной кнопки и имеет приоритет перед `formId`. Поддерживаются внешние ссылки и якоря. После успешной регистрации передайте `registered` в компонент.
+
+### Props
+
+**HeroWebinarProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `breadcrumbs` | `Item` | — | Путь к странице вебинара. |
+| `className` | `string` | — | CSS-класс секции. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
+| `dateLabel` | `string` | — | Дата и время в формате для показа участнику. |
+| `durationLabel` | `string` | — | Подпись продолжительности вебинара. |
+| `formId` | `string` | — | ID формы на странице. Показывает ссылку на регистрацию в анонсе или на материалы завершённого вебинара. |
+| `formatLabel` | `string` | — | Подпись формата мероприятия. |
+| `id` | `string` | — | Якорь секции. |
+| `navigation` | `{ label: string; href: string; }[]` | — | Ссылки на разделы страницы. |
+| `onAddToCalendar` | `(() => void)` | — | Добавляет мероприятие в календарь участника. |
+| `onPlay` | `(() => void)` | — | Вызывается при первом запуске записи для текущего источника. |
+| `pageActions` | `WebinarPageActionOptions` | — | Настройки кнопок «Поделиться» и «Добавить в закладки». |
+| `poster` | `string` | — | Обложка вебинара. Для записи можно также задать video.poster. |
+| `registered` | `boolean` | — | Управляемое состояние регистрации участника. |
+| `registeredCount` | `number` | — | Число участников, зарегистрированных на вебинар. |
+| `registrationLink` | `{ href: string; label: string; }` | — | Основная ссылка анонса. Ведёт на страницу регистрации или к форме по якорю. |
+| `showStageGrid` | `boolean` | `true` | Показывать декоративный паттерн на фоне. По умолчанию true. |
+| `speakers` | `WebinarSpeaker` | — | Спикеры вебинара. |
+| `startAt` | `string` | — | Дата начала в ISO 8601 с часовым поясом. В анонсе включает обратный отсчёт. |
+| `startTime` | `number` | — | Стартовая позиция записи MP4 или HLS в секундах. |
+| `status` | `"announce"` \| `"noRecord"` \| `"record"` | — | Анонс, опубликованная запись или завершённый вебинар без записи. |
+| `sticky` | `boolean` | `true` | Показывать компактную панель после прокрутки секции. По умолчанию true. |
+| `title` | `string` | — | Заголовок страницы вебинара. |
+| `video` | `VideoPlayerProps` | — | Источник записи и настройки SiteVideo. |
+
+##### Related types
+
+**WebinarPageActionOptions**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `onOpenBookmarks` | `(() => void) \| undefined` | — | Открывает закладки из уведомления. |
+| `onSavedChange` | `((value: boolean) => void) \| undefined` | — | Вызывается при добавлении или удалении закладки. |
+| `saved` | `boolean \| undefined` | — | Управляемое состояние закладки. |
+| `shareUrl` | `string \| undefined` | — | Адрес вебинара для меню «Поделиться». По умолчанию используется адрес текущей страницы. |
+
+**WebinarSpeaker**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `description` | `string \| undefined` | — | Должность и компания. |
+| `name` | `string` | — | Имя и фамилия спикера. |
+| `photo` | `string \| undefined` | — | URL фотографии. При отсутствии фотографии аватар показывает инициалы. |
+
+### Смотри также
+
+- **SiteVideo** — источники видео и управление воспроизведением.
+### Состояния
+
+| `status`   | Содержимое                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| `announce` | Обложка и регистрация. После регистрации `onAddToCalendar` подключает действие для добавления события в календарь. |
+| `record`   | Плеер `SiteVideo` воспроизводит источник из `video`.                                                               |
+| `noRecord` | Обложка завершённого вебинара.                                                                                     |
+
+Для завершённого вебинара передавайте `formId`, когда посетителю доступны материалы. Решение о показе формы и отправку данных берёт на себя страница вебинара.
+
+Запись воспроизводится в первом экране. У MP4 и HLS `startTime` задаёт начальную позицию в секундах. Таймкод `t` в ссылке имеет приоритет. `onPlay` сообщает о первом запуске текущего источника, включая YouTube и Rutube.
+
+Меню «Поделиться» позволяет отправить ссылку в Telegram или VK и скопировать её. Для MP4 и HLS ссылка сохраняет текущую позицию воспроизведения.
+
+### Навигация
+
+Передайте в `navigation` ссылки на разделы страницы. Каждой ссылке с фрагментом должен соответствовать элемент с таким же `id`. При прокрутке секция обновляет активную ссылку. Параметр `sticky` управляет закреплённой панелью при прокрутке.

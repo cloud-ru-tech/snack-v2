@@ -1,0 +1,42 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+:global(.sb-story-wrapper):has(.playground) {
+  padding: 0;
+}
+
+.matrix {
+  width: max-content;
+}
+
+.desktop {
+  width: 1440px;
+}
+
+.tablet {
+  width: 768px;
+}
+
+.mobile {
+  width: 360px;
+}
+
+.section {
+  scroll-margin-block-start: 88px;
+  min-block-size: 50vh;
+  padding: 48px 32px;
+}
+
+.formAnchor {
+  scroll-margin-top: base.$sn-primitive-dimension-64;
+}
+
+.formSection {
+  min-block-size: 100vh;
+  padding: 48px 32px;
+
+  form {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+}

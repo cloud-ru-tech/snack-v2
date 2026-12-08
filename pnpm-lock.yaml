@@ -2578,15 +2578,33 @@ importers:
       '@ds/adaptive':
         specifier: workspace:^
         version: link:../adaptive
+      '@ds/avatar':
+        specifier: workspace:^
+        version: link:../avatar
       '@ds/breadcrumbs':
         specifier: workspace:^
         version: link:../breadcrumbs
       '@ds/button':
         specifier: workspace:^
         version: link:../button
+      '@ds/dropdown':
+        specifier: workspace:^
+        version: link:../dropdown
       '@ds/figma-variables':
         specifier: workspace:^
         version: link:../figma-variables
+      '@ds/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@ds/list':
+        specifier: workspace:^
+        version: link:../list
+      '@ds/locale':
+        specifier: workspace:^
+        version: link:../locale
+      '@ds/promo-tag':
+        specifier: workspace:^
+        version: link:../promo-tag
       '@ds/site-media':
         specifier: workspace:^
         version: link:../site-media
@@ -2599,6 +2617,12 @@ importers:
       '@ds/theme':
         specifier: workspace:^
         version: link:../theme
+      '@ds/toaster':
+        specifier: workspace:^
+        version: link:../toaster
+      '@ds/typography':
+        specifier: workspace:^
+        version: link:../typography
       '@ds/utils':
         specifier: workspace:^
         version: link:../utils

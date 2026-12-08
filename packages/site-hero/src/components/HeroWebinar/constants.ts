@@ -1,0 +1,28 @@
+const WEBINAR_PREFIX = 'hero-webinar';
+
+export const WEBINAR_TEST_IDS = {
+  root: WEBINAR_PREFIX,
+  media: `${WEBINAR_PREFIX}__media`,
+  video: 'site-video',
+  status: `${WEBINAR_PREFIX}__status`,
+  breadcrumbs: `${WEBINAR_PREFIX}__breadcrumbs`,
+  primaryAction: `${WEBINAR_PREFIX}__primary-action`,
+  calendar: `${WEBINAR_PREFIX}__calendar`,
+  poster: `${WEBINAR_PREFIX}__poster`,
+  speakers: `${WEBINAR_PREFIX}__speakers`,
+  speakerCount: `${WEBINAR_PREFIX}__speaker-count`,
+  stickyThumbnail: `${WEBINAR_PREFIX}__sticky-thumbnail`,
+  stickyBar: `${WEBINAR_PREFIX}__sticky-bar`,
+  stickyTitle: `${WEBINAR_PREFIX}__sticky-title`,
+  stickyMaterials: `${WEBINAR_PREFIX}__sticky-materials`,
+  share: `${WEBINAR_PREFIX}__share`,
+  stickyShare: `${WEBINAR_PREFIX}__sticky-share`,
+  bookmark: `${WEBINAR_PREFIX}__bookmark`,
+  stickyBookmark: `${WEBINAR_PREFIX}__sticky-bookmark`,
+  bookmarkToast: `${WEBINAR_PREFIX}__bookmark-toast`,
+  shareToast: `${WEBINAR_PREFIX}__share-toast`,
+  speakerAvatar: (index: number) => `${WEBINAR_PREFIX}__speaker-avatar-${index}`,
+  speakerName: (index: number) => `${WEBINAR_PREFIX}__speaker-name-${index}`,
+  speakerDescription: (index: number) => `${WEBINAR_PREFIX}__speaker-description-${index}`,
+  previewAvatar: (index: number) => `${WEBINAR_PREFIX}__preview-avatar-${index}`,
+} as const;

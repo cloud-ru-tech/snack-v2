@@ -1,0 +1,380 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+$poster-max-width: 720px;
+
+.section {
+  --webinar-inset: #{base.$sn-primitive-dimension-32};
+  --webinar-gap: #{base.$sn-primitive-dimension-32};
+
+  box-sizing: border-box;
+  padding: base.$sn-primitive-dimension-16 base.$sn-primitive-dimension-16 0;
+  background: base.$sn-theme-color-neutral-background;
+}
+
+.surface {
+  position: relative;
+
+  max-width: 1920px;
+  margin-inline: auto;
+  border-radius: base.$sn-density-radius-2xs;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  background-color: base.$sn-theme-color-neutral-background1Level;
+}
+
+.inner {
+  isolation: isolate;
+  position: relative;
+
+  overflow: clip;
+
+  padding: var(--webinar-inset) var(--webinar-inset) 0;
+  border-radius: inherit;
+}
+
+.top,
+.buttons,
+.meta,
+.meta > span,
+.caption,
+.registered {
+  display: flex;
+  align-items: center;
+}
+
+.top,
+.meta {
+  gap: base.$sn-primitive-dimension-16;
+}
+
+.crumbs {
+  flex: 1;
+  min-width: 0;
+}
+
+.pageActions {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.stage {
+  --pattern-left: #{base.$sn-primitive-dimension-40};
+  --media-offset: 0px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--webinar-gap);
+  padding-block: var(--webinar-inset) base.$sn-primitive-dimension-40;
+}
+
+.stage[data-grid] {
+  --media-offset: var(--pattern-left);
+}
+
+// При достижении лимита постера свободное место получает текстовая колонка.
+.stage[data-grid]:not([data-record]) {
+  grid-template-columns: minmax(0, 1fr) min(
+      calc(#{$poster-max-width} + var(--media-offset)),
+      (100% - var(--webinar-gap)) / 2
+    );
+}
+
+.stage[data-record] {
+  grid-template-columns: minmax(0, 13fr) minmax(0, 28fr);
+  padding-block: base.$sn-primitive-dimension-24 base.$sn-primitive-dimension-32;
+}
+
+.body,
+.header,
+.actionGroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.body,
+.header {
+  gap: base.$sn-primitive-dimension-24;
+}
+
+.body {
+  justify-content: space-between;
+}
+
+.meta {
+  flex-wrap: wrap;
+  color: base.$sn-theme-color-available-version-textSecondary;
+
+  @include base.composite-var(base.$sn-thin, 'body', 'm');
+
+  > span {
+    gap: base.$sn-primitive-dimension-8;
+  }
+}
+
+.title {
+  margin: 0;
+  overflow-wrap: anywhere;
+
+  @include base.composite-var(base.$sn-thin, 'headline', 'l');
+}
+
+.buttons,
+.actionGroup,
+.caption,
+.registered {
+  gap: base.$sn-primitive-dimension-8;
+}
+
+.buttons {
+  flex-wrap: wrap;
+}
+
+.caption {
+  color: base.$sn-theme-color-available-version-textSecondary;
+
+  @include base.composite-var(base.$sn-thin, 'body', 's');
+}
+
+.registered {
+  justify-content: center;
+
+  box-sizing: border-box;
+  min-height: base.$sn-primitive-dimension-48;
+  padding-inline: base.$sn-primitive-dimension-16;
+
+  color: base.$sn-theme-color-green-text;
+
+  background: base.$sn-theme-color-green-background;
+
+  @include base.composite-var(base.$sn-regular, 'label', 'l');
+}
+
+.media {
+  position: relative;
+
+  place-self: start center;
+
+  width: calc(100% - var(--media-offset));
+  min-width: 0;
+  margin-inline-start: var(--media-offset);
+}
+
+.stage[data-grid] .media::before {
+  pointer-events: none;
+  content: '';
+
+  position: absolute;
+  z-index: -1;
+  inset: -28% calc(-1 * #{base.$sn-primitive-dimension-32}) -27% calc(-1 * var(--pattern-left));
+
+  background: url('@ds/site-hero/assets/stage-pattern.svg') center / 100% 100% no-repeat;
+}
+
+.stage:not([data-record]) .media {
+  max-width: $poster-max-width;
+}
+
+.stage[data-record],
+.section[data-layout-type='desktopSmall'] .stage {
+  --pattern-left: #{base.$sn-primitive-dimension-24};
+}
+
+.poster {
+  position: relative;
+
+  overflow: hidden;
+
+  aspect-ratio: 16 / 9;
+  border-radius: base.$sn-density-radius-2xs;
+
+  background: base.$sn-theme-color-neutral-background2Level;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset-block-end: var(--webinar-overlay-inset, #{base.$sn-primitive-dimension-24});
+  inset-inline-start: var(--webinar-overlay-inset, #{base.$sn-primitive-dimension-24});
+
+  box-sizing: border-box;
+  max-width: calc(100% - 2 * var(--webinar-overlay-inset, #{base.$sn-primitive-dimension-24}));
+  padding: var(--webinar-overlay-padding, #{base.$sn-primitive-dimension-16});
+  border-radius: base.$sn-density-radius-2xs;
+
+  background: base.$sn-theme-color-neutral-background;
+
+  @include base.composite-var(base.$sn-regular, 'label', 'm');
+}
+
+.timerCaption,
+.unit {
+  color: base.$sn-theme-color-available-version-textSecondary;
+
+  @include base.composite-var(base.$sn-thin, 'body', 's');
+}
+
+.digits {
+  display: flex;
+  gap: base.$sn-primitive-dimension-16;
+  margin-top: base.$sn-primitive-dimension-8;
+}
+
+.unit {
+  display: grid;
+  gap: base.$sn-primitive-dimension-4;
+
+  strong {
+    font-variant-numeric: tabular-nums;
+    color: base.$sn-theme-color-available-version-textMain;
+
+    @include base.composite-var(base.$sn-thin, 'headline', 's');
+  }
+}
+
+.nav {
+  overflow-x: auto;
+  display: flex;
+  background: base.$sn-theme-color-neutral-background2Level;
+
+  a {
+    flex: none;
+    align-content: center;
+
+    box-sizing: border-box;
+    min-height: base.$sn-primitive-dimension-40;
+    padding-inline: base.$sn-primitive-dimension-12;
+
+    color: inherit;
+    text-decoration: none;
+
+    @include base.composite-var(base.$sn-regular, 'label', 'm');
+
+    &:hover,
+    &[aria-current] {
+      background: base.$sn-theme-color-primary-decorTransparent;
+    }
+
+    &[aria-current] {
+      box-shadow: inset 0 -2px base.$sn-theme-color-primary-accent;
+    }
+
+    &:focus-visible {
+      outline: 2px solid base.$sn-theme-color-primary-accent;
+      outline-offset: -2px;
+    }
+  }
+}
+
+.sticky {
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 2;
+  inset: var(--hero-webinar-sticky-top, #{base.$sn-primitive-dimension-8}) base.$sn-primitive-dimension-16 auto;
+  transform: translateY(-100%);
+
+  visibility: hidden;
+  opacity: 0;
+
+  transition:
+    opacity 200ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 200ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s 200ms;
+
+  &[data-visible] {
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    visibility: visible;
+    opacity: 1;
+
+    transition-delay: 0s;
+    transition-duration: 300ms, 300ms, 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &[data-visible] {
+      transform: none;
+    }
+  }
+}
+
+.section[data-layout-type='desktopSmall'] .stage {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.section[data-layout-type='desktopSmall'] .stage[data-grid] .body,
+.section[data-layout-type='desktopSmall'] .stage[data-grid] .meta {
+  row-gap: base.$sn-primitive-dimension-8;
+}
+
+.section[data-layout-type='tablet'],
+.section[data-layout-type='mobile'] {
+  --webinar-gap: #{base.$sn-primitive-dimension-24};
+  --webinar-inset: #{base.$sn-primitive-dimension-24};
+
+  .stage[data-grid] {
+    --media-offset: 0px;
+  }
+
+  .stage[data-grid] .media::before {
+    inset: calc(-1 * #{base.$sn-primitive-dimension-40}) calc(-1 * var(--webinar-inset))
+      calc(-1 * var(--pattern-bottom, #{base.$sn-primitive-dimension-72}));
+  }
+
+  .stage:not([data-record]) .media {
+    max-width: none;
+  }
+
+  .stage,
+  .stage[data-record] {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--webinar-inset) base.$sn-primitive-dimension-32;
+  }
+
+  .header {
+    gap: base.$sn-primitive-dimension-16;
+  }
+}
+
+.section[data-layout-type='mobile'] {
+  --webinar-inset: #{base.$sn-primitive-dimension-16};
+  --webinar-overlay-inset: #{base.$sn-primitive-dimension-12};
+  --webinar-overlay-padding: #{base.$sn-primitive-dimension-8};
+  --pattern-bottom: #{base.$sn-primitive-dimension-40};
+
+  padding-inline: 0;
+
+  .registered {
+    min-height: base.$sn-primitive-dimension-56;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sticky {
+    inset-inline: 0;
+    top: var(--hero-webinar-sticky-top, 0);
+  }
+
+  .unit strong {
+    @include base.composite-var(base.$sn-thin, 'title', 'l');
+  }
+
+  .digits {
+    gap: base.$sn-primitive-dimension-8;
+    margin-top: base.$sn-primitive-dimension-4;
+  }
+}
