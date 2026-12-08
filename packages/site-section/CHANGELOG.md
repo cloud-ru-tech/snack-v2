@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.11.0 (2026-12-08)
+
+### Features
+
+- **SITE-12467:** add SectionTariffs ([ae127cf](https://github.com/cloud-ru-tech/snack-v2/commit/ae127cff800f7be9cd066559c5727f90604b798e))
+- **SITE-12467:** show icons in horizontal segmented tabs ([c6311ad](https://github.com/cloud-ru-tech/snack-v2/commit/c6311ad8bf329400bdac8511e326c3bf00e07b5d))
+
 # 1.10.0 (2026-12-08)
 
 ### Features
