@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.6.0 (2026-12-08)
+
+### Features
+
+- **FF-9407:** add configurable data-test-id prop ([064d079](https://github.com/cloud-ru-tech/snack-v2/commit/064d079dba0469d936f384e56924becd55fbe1fd))
+
 ## 1.5.1 (2026-12-05)
 
 ### Bug Fixes

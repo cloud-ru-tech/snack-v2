@@ -1,6 +1,6 @@
 {
   "name": "@ds/typography",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "Универсальный текстовый компонент с едиными токенами стиля — variant / size / weight — и автовыбором семантического тега.",
   "repository": {
     "type": "git",
