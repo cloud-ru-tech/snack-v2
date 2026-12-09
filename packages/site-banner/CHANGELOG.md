@@ -2,3 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+
+# 1.1.0 (2026-12-09)
+
+### Features
+
+- **SITE-12376:** add @ds/site-banner package ([051cdb3](https://github.com/cloud-ru-tech/snack-v2/commit/051cdb3b52728fd3d026c3a24bd7a635d4202d04))

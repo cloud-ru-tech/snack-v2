@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 5.1.0 (2026-12-09)
+
+### Features
+
+- **SITE-12376:** add tipId and link question tooltip descriptions ([7edf36f](https://github.com/cloud-ru-tech/snack-v2/commit/7edf36f3e94622a023ff4ce858a9522999a241e3))
+
 # 5.0.0 (2026-12-08)
 
 ### BREAKING CHANGES

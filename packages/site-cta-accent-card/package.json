@@ -1,6 +1,6 @@
 {
   "name": "@ds/site-cta-accent-card",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Акцентная карточка перехода с пятью размерами и состояниями взаимодействия.",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 {
   "name": "@ds/uikit-product-layout",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Блоки-состояния продуктового экрана — заглушка пустого состояния EmptyBlock и экран ограниченного доступа NoAccess.",
   "repository": {
     "type": "git",

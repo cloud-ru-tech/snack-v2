@@ -1,6 +1,6 @@
 {
   "name": "@ds/uikit-product-price-summary",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Блоки итоговой цены для checkout и конфигураторов — полный PriceSummary и компактный PriceSummarySmall.",
   "repository": {
     "type": "git",

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.1.0 (2026-12-09)
+
+### Features
+
+- **SITE-12376:** add neutralBackground predefined fill ([a7e02cd](https://github.com/cloud-ru-tech/snack-v2/commit/a7e02cdb08a63197f0e4e26dfb7573a10019f02c))
+
 ## 1.0.48 (2026-12-08)
 
 **Note:** Version bump only for package @ds/card

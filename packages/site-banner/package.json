@@ -1,6 +1,6 @@
 {
   "name": "@ds/site-banner",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Баннеры сайта: BannerPrimary, BannerSecondary и BannerTertiary — промо-блок с заголовком, описанием, кнопками, медиа и тегом «Реклама».",
   "repository": {
     "type": "git",
