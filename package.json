@@ -34,6 +34,7 @@
     "build:docs": "pnpm --filter @ds/docs build && mkdir -p astro && rm -rf astro/dist && mv apps/docs/dist astro/dist",
     "build:docs:fast": "pnpm --filter @ds/docs build:fast",
     "build:fast": "pnpm run build:packages && pnpm run build:docs:fast",
+    "build:icons": "pnpm --filter @ds/icons run build:icons",
     "build:tokens": "pnpm --filter @ds/figma-variables run build:tokens && pnpm --filter @ds/figma-selected-block run generate-maps && pnpm check:token-refs",
     "dev": "pnpm --parallel --stream --filter @ds/docs --filter @ds/storybook dev",
     "dev:docs": "pnpm --filter @ds/docs dev",
