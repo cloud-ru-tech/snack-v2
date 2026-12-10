@@ -6,6 +6,7 @@ export { default as AiForecastingSVG } from './AiForecasting';
 export { default as AiInConstructionSVG } from './AiInConstruction';
 export { default as AvatarGovernmentSVG } from './AvatarGovernment';
 export { default as AvatarInformationDeskSVG } from './AvatarInformationDesk';
+export { default as BpmSoftCloudSVG } from './BpmSoftCloud';
 export { default as CloudFolderSVG } from './CloudFolder';
 export { default as CorporateChatWithAiSVG } from './CorporateChatWithAi';
 export { default as CreatingCorporateAiAgentsSVG } from './CreatingCorporateAiAgents';

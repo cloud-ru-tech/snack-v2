@@ -6,6 +6,7 @@ export { default as BookmarkSVG } from './Bookmark';
 export { default as BookmarksSVG } from './Bookmarks';
 export { default as BoxSVG } from './Box';
 export { default as CpuSVG } from './Cpu';
+export { default as CardConfigurationSVG } from './CardConfiguration';
 export { default as ChatSVG } from './Chat';
 export { default as CleanSVG } from './Clean';
 export { default as CloseSVG } from './Close';
