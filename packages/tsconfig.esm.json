@@ -316,6 +316,9 @@
       "path": "./table/tsconfig.esm.json"
     },
     {
+      "path": "./site-cards/tsconfig.esm.json"
+    },
+    {
       "path": "./site-section/tsconfig.esm.json"
     },
     {

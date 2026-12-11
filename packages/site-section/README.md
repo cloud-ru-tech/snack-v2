@@ -338,6 +338,7 @@ export function OldContainer() {
 - **SectionContentTabs** — вкладки с изображением или видео для каждого пункта.
 - **SectionExperts** — карусель карточек экспертов.
 - **SectionPartners** — истории партнёров с выбором по логотипу.
+- **SectionRelationsCarousel** — карусель связанных мероприятий, статей и курсов.
 ## Адаптивность
 
 Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет.
@@ -2560,3 +2561,116 @@ const partner: SectionPartnersItem = {
 ### Адаптивность
 
 На десктопе цитата и изображение стоят рядом. Под ними в одном ряду расположены логотипы и ссылка на все кейсы. На планшете ссылка переходит под логотипы. На телефоне изображение располагается над цитатой, а логотипы занимают до трёх колонок.
+
+## SectionRelationsCarousel
+
+Карусель связанных мероприятий, статей и курсов для страниц сайта.
+
+Разместите секцию в конце статьи или на странице продукта, чтобы читатель мог открыть другие материалы по теме.
+
+### Демо
+
+#### Материалы по теме
+
+```tsx
+import { SectionRelationsCarousel, SectionRelationsCarouselItem } from '@ds/site-section';
+
+import ai from '../assets/leading/ai.png?url';
+import iaas from '../assets/leading/iaas.png?url';
+import paas from '../assets/leading/paas.png?url';
+
+export const RELATIONS_ITEMS: SectionRelationsCarouselItem[] = [
+  {
+    id: 'cloud-conference',
+    type: 'eventUpcoming',
+    title: 'Облачная инфраструктура для бизнеса',
+    meta: 'Конференция · Онлайн',
+    date: '20 июля',
+    dateHint: 'через 3 дня',
+    participantsCount: 95,
+    href: '/events/cloud-conference',
+    image: { src: iaas, alt: '' },
+  },
+  {
+    id: 'deploy-webinar',
+    type: 'eventPast',
+    title: 'Как развернуть приложение в облаке',
+    meta: 'Вебинар · Онлайн',
+    hasRecording: true,
+    href: '/events/deploy-webinar',
+    image: { src: paas, alt: '' },
+  },
+  {
+    id: 'ai-model',
+    type: 'blog',
+    title: 'Как выбрать модель для ИИ-помощника',
+    meta: 'Блог · 8 минут',
+    href: '/blog/ai-model',
+    target: '_blank',
+    image: { src: ai, alt: '' },
+  },
+  {
+    id: 'cloud-basics',
+    type: 'course',
+    title: 'Основы облачных вычислений',
+    meta: 'Курс · 4 часа',
+    href: '/education/cloud-basics',
+    target: '_blank',
+    image: { src: iaas, alt: '' },
+  },
+  {
+    id: 'cloud-certification',
+    type: 'course',
+    title: 'Облачный инженер',
+    meta: 'Сертификация',
+    actionLabel: 'Подробнее о сертификации',
+    href: '/education/cloud-certification',
+    target: '_blank',
+    image: { src: paas, alt: '' },
+  },
+];
+
+export function SectionRelationsCarouselDemo() {
+  return <SectionRelationsCarousel container='new' title='Материалы по теме' items={RELATIONS_ITEMS} />;
+}
+```
+
+### Примеры использования
+
+Передайте материалы в `items` в порядке показа. У каждого материала есть уникальный `id` и пропсы `CardRelation` из `@ds/site-cards`. В одном списке можно сочетать предстоящее мероприятие (`eventUpcoming`), прошедшее мероприятие (`eventPast`), статью (`blog`) и курс (`course`).
+
+На компьютере видно три карточки, на планшете две, на телефоне одну. Стрелки на компьютере, индикаторы страниц и свайп переключают по одной карточке. Когда все материалы помещаются, секция скрывает навигацию. Передайте `loading`, пока загружаются материалы. Если `items` пуст, секция сохранит заголовок и покажет скелетоны по числу видимых карточек. При обновлении уже заполненного списка карточки останутся доступны. Когда загрузка завершена и список пуст, секция скрывается вместе с заголовком.
+
+### Props
+
+**SectionRelationsCarouselProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | `section-relations-carousel` | Идентификатор для поиска элемента в автотестах. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionRelationsCarouselItem` | — | Материалы в порядке показа. После загрузки пустой массив скрывает секцию. |
+| `loading` | `boolean` | `false` | Показывает скелетоны до появления первых материалов. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h2` | Тег заголовка. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+- `SectionRelationsCarouselItem` = `CardRelationProps & { id: string; }`

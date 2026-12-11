@@ -1,0 +1,43 @@
+---
+title: SectionRelationsCarousel
+package: '@ds/site-section'
+description: Карусель связанных мероприятий, статей и курсов для страниц сайта.
+order: 17
+---
+
+import { SectionRelationsCarouselDemo } from '../demos/examples/SectionRelationsCarousel';
+import DemoSrc from '../demos/examples/SectionRelationsCarousel.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# SectionRelationsCarousel
+
+Разместите секцию в конце статьи или на странице продукта, чтобы читатель мог открыть другие материалы по теме.
+
+## Демо
+
+<Example title='Материалы по теме' code={DemoSrc}>
+  <SectionRelationsCarouselDemo client:visible />
+</Example>
+
+## Примеры использования
+
+Передайте материалы в `items` в порядке показа. У каждого материала есть уникальный `id` и пропсы `CardRelation` из `@ds/site-cards`. В одном списке можно сочетать предстоящее мероприятие (`eventUpcoming`), прошедшее мероприятие (`eventPast`), статью (`blog`) и курс (`course`).
+
+На компьютере видно три карточки, на планшете две, на телефоне одну. Стрелки на компьютере, индикаторы страниц и свайп переключают по одной карточке. Когда все материалы помещаются, секция скрывает навигацию. Передайте `loading`, пока загружаются материалы. Если `items` пуст, секция сохранит заголовок и покажет скелетоны по числу видимых карточек. При обновлении уже заполненного списка карточки останутся доступны. Когда загрузка завершена и список пуст, секция скрывается вместе с заголовком.
+
+## Props
+
+<PropsTable data={sectionDoc.SectionRelationsCarousel} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectionrelationscarousel--playground' height={800} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-relations-carousel')} />

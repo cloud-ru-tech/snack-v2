@@ -1,0 +1,218 @@
+{
+  "CardRelation": {
+    "displayName": "CardRelation",
+    "propsTypeName": "CardRelationProps",
+    "description": "Карточка мероприятия, статьи или курса со ссылкой на материал.",
+    "props": {
+      "actionLabel": {
+        "type": "string",
+        "required": false,
+        "description": "Подпись ссылки. По умолчанию зависит от типа материала и языка интерфейса."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "Дополнительный класс карточки."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "date": {
+        "type": "string",
+        "required": true,
+        "description": "Дата начала в формате для показа."
+      },
+      "dateHint": {
+        "type": "string",
+        "required": false,
+        "description": "Уточнение даты, например «через 3 дня»."
+      },
+      "hasRecording": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показывает отметку о доступной записи."
+      },
+      "href": {
+        "type": "string",
+        "required": true,
+        "description": "Адрес материала или страницы регистрации."
+      },
+      "image": {
+        "type": "Pick<SiteImageProps, \"src\" | \"alt\">",
+        "required": true,
+        "description": "Обложка материала. Для декоративного изображения передайте пустой alt.",
+        "typeRefs": [
+          "SiteImageProps"
+        ]
+      },
+      "meta": {
+        "type": "string",
+        "required": true,
+        "description": "Категория, формат и другие сведения о материале одной строкой."
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLAnchorElement>",
+        "required": false,
+        "description": "Обработчик нажатия на ссылку материала."
+      },
+      "participantsCount": {
+        "type": "number",
+        "required": false,
+        "description": "Число зарегистрированных участников."
+      },
+      "target": {
+        "type": "HTMLAttributeAnchorTarget",
+        "required": false,
+        "description": "Где открыть материал. По умолчанию ссылка открывается в текущей вкладке."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок материала."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "description": "Уровень заголовка. По умолчанию h3."
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "blog",
+          "course",
+          "eventPast",
+          "eventUpcoming"
+        ],
+        "description": "Предстоящее мероприятие с датой и регистрацией.\nПрошедшее мероприятие.\nСтатья или учебный курс."
+      }
+    },
+    "relatedTypes": {
+      "SiteImageProps": {
+        "kind": "interface",
+        "props": {
+          "alt": {
+            "type": "string",
+            "required": true,
+            "description": "Альтернативный текст; пустая строка — для декоративного изображения."
+          },
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": "URL изображения."
+          }
+        },
+        "own": false
+      }
+    }
+  },
+  "RelationContent": {
+    "displayName": "RelationContent",
+    "propsTypeName": null,
+    "props": {
+      "actionLabel": {
+        "type": "string",
+        "required": false,
+        "description": "Подпись ссылки. По умолчанию зависит от типа материала и языка интерфейса."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "Дополнительный класс карточки."
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "date": {
+        "type": "string",
+        "required": true,
+        "description": "Дата начала в формате для показа."
+      },
+      "dateHint": {
+        "type": "string",
+        "required": false,
+        "description": "Уточнение даты, например «через 3 дня»."
+      },
+      "hasRecording": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показывает отметку о доступной записи."
+      },
+      "href": {
+        "type": "string",
+        "required": true,
+        "description": "Адрес материала или страницы регистрации."
+      },
+      "image": {
+        "type": "Pick<SiteImageProps, \"src\" | \"alt\">",
+        "required": true,
+        "description": "Обложка материала. Для декоративного изображения передайте пустой alt."
+      },
+      "meta": {
+        "type": "string",
+        "required": true,
+        "description": "Категория, формат и другие сведения о материале одной строкой."
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLAnchorElement>",
+        "required": false,
+        "description": "Обработчик нажатия на ссылку материала."
+      },
+      "participantsCount": {
+        "type": "number",
+        "required": false,
+        "description": "Число зарегистрированных участников."
+      },
+      "target": {
+        "type": "HTMLAttributeAnchorTarget",
+        "required": false,
+        "description": "Где открыть материал. По умолчанию ссылка открывается в текущей вкладке."
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок материала."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ],
+        "description": "Уровень заголовка. По умолчанию h3."
+      },
+      "type": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "blog",
+          "course",
+          "eventPast",
+          "eventUpcoming"
+        ],
+        "description": "Предстоящее мероприятие с датой и регистрацией.\nПрошедшее мероприятие.\nСтатья или учебный курс."
+      }
+    },
+    "relatedTypes": {}
+  }
+}

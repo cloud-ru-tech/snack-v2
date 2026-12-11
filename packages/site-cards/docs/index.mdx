@@ -1,0 +1,56 @@
+---
+title: CardRelation
+package: '@ds/site-cards'
+description: Карточка со ссылкой на мероприятие, статью или курс.
+order: 0
+---
+
+import { Example } from '#docs/components/Example';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import { UpcomingEvent } from '../demos/examples/UpcomingEvent';
+import UpcomingEventSrc from '../demos/examples/UpcomingEvent.tsx?raw';
+import cardDoc from './props.json';
+
+# CardRelation
+
+Карточка показывает обложку, заголовок и краткие сведения о материале. Ссылка внизу открывает адрес из `href`. Её подпись зависит от типа материала и языка интерфейса.
+
+## Демо
+
+<Example title='Предстоящее мероприятие' code={UpcomingEventSrc}>
+  <UpcomingEvent client:visible />
+</Example>
+
+## Варианты
+
+| Тип             | Данные и действие                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------------- |
+| `eventUpcoming` | Обязательная дата начала, пояснение к дате и число участников. Ссылка ведёт на регистрацию.          |
+| `eventPast`     | Ссылка на итоги мероприятия. При `hasRecording` рядом с категорией появляется отметка «Есть запись». |
+| `blog`          | Ссылка «Читать статью». В `meta` можно передать рубрику и время чтения.                              |
+| `course`        | Ссылка «Подробнее о курсе». В `meta` можно указать уровень подготовки и длительность.                |
+
+Задайте `actionLabel` у конкретной карточки, например «Подробнее о сертификации» для материала типа `course`. Эта подпись появится и в доступном имени ссылки. По умолчанию карточка использует перевод для своего типа.
+
+Для материалов, которые открываются в новой вкладке, передайте `target="_blank"`. Обработчик `onClick` получает событие самой ссылки. Идентификатор и название материала для аналитики можно взять из данных карточки в замыкании.
+
+Чтобы скрыть число участников или пояснение к дате, опустите соответствующее поле. Значение `participantsCount={0}` показывает ноль.
+
+## Доступность
+
+Выберите `titleTag` по уровню родительского заголовка. Для обложки, которая повторяет смысл заголовка, передайте `alt: ''`. Скринридер озвучивает ссылку вместе с названием материала.
+
+## Свойства
+
+<PropsTable data={cardDoc.CardRelation} />
+
+## Storybook
+
+<StorybookEmbed storyId='site-cardrelation--playground' height={540} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-cards')} />

@@ -311,6 +311,9 @@
       "path": "./table/tsconfig.cjs.json"
     },
     {
+      "path": "./site-cards/tsconfig.cjs.json"
+    },
+    {
       "path": "./site-section/tsconfig.cjs.json"
     },
     {

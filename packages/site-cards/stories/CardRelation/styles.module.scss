@@ -1,0 +1,13 @@
+.preview {
+  width: 100%;
+  max-width: 384px;
+}
+
+.matrixCard {
+  width: 384px;
+}
+
+.matrixCard[data-layout-type='tablet'],
+.matrixCard[data-layout-type='mobile'] {
+  width: 328px;
+}

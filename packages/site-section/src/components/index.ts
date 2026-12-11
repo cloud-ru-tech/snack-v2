@@ -15,3 +15,4 @@ export * from './SectionPersonalManager';
 export * from './SectionPartners';
 export * from './SectionCardsBenefitsPromo';
 export * from './SectionTariffs';
+export * from './SectionRelationsCarousel';

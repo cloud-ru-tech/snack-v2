@@ -85,6 +85,7 @@
     "@ds/site-button": "workspace:*",
     "@ds/site-card-feature": "workspace:*",
     "@ds/site-card-vacancy": "workspace:*",
+    "@ds/site-cards": "workspace:*",
     "@ds/site-cta-accent-card": "workspace:*",
     "@ds/site-hero": "workspace:*",
     "@ds/site-media": "workspace:*",

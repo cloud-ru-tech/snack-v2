@@ -1,0 +1,55 @@
+{
+  "name": "@ds/site-cards",
+  "version": "1.0.0",
+  "description": "Карточки связанных мероприятий, статей и курсов.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloud-ru-tech/snack-v2.git",
+    "directory": "packages/site-cards"
+  },
+  "homepage": "https://github.com/cloud-ru-tech/snack-v2/tree/master/packages/site-cards",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./locale": {
+      "source": "./src/locale/index.ts",
+      "types": "./dist/esm/locale/index.d.ts",
+      "import": "./dist/esm/locale/index.js",
+      "require": "./dist/cjs/locale/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "./CHANGELOG.md",
+    "./LICENSE"
+  ],
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@ds/adaptive": "workspace:^",
+    "@ds/button": "workspace:^",
+    "@ds/card": "workspace:^",
+    "@ds/figma-variables": "workspace:^",
+    "@ds/icons": "workspace:^",
+    "@ds/locale": "workspace:^",
+    "@ds/site-media": "workspace:^",
+    "@ds/theme": "workspace:^",
+    "@ds/utils": "workspace:^",
+    "classnames": "catalog:"
+  }
+}

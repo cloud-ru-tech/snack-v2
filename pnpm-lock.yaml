@@ -562,6 +562,9 @@ importers:
       '@ds/site-card-vacancy':
         specifier: workspace:*
         version: link:../../packages/site-card-vacancy
+      '@ds/site-cards':
+        specifier: workspace:*
+        version: link:../../packages/site-cards
       '@ds/site-cta-accent-card':
         specifier: workspace:*
         version: link:../../packages/site-cta-accent-card
@@ -2519,6 +2522,39 @@ importers:
         specifier: 'catalog:'
         version: 2.5.1
 
+  packages/site-cards:
+    dependencies:
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
+      '@ds/button':
+        specifier: workspace:^
+        version: link:../button
+      '@ds/card':
+        specifier: workspace:^
+        version: link:../card
+      '@ds/figma-variables':
+        specifier: workspace:^
+        version: link:../figma-variables
+      '@ds/icons':
+        specifier: workspace:^
+        version: link:../icons
+      '@ds/locale':
+        specifier: workspace:^
+        version: link:../locale
+      '@ds/site-media':
+        specifier: workspace:^
+        version: link:../site-media
+      '@ds/theme':
+        specifier: workspace:^
+        version: link:../theme
+      '@ds/utils':
+        specifier: workspace:^
+        version: link:../utils
+      classnames:
+        specifier: 'catalog:'
+        version: 2.5.1
+
   packages/site-cta-accent-card:
     dependencies:
       '@ds/adaptive':
@@ -2692,6 +2728,9 @@ importers:
       '@ds/site-card-feature':
         specifier: workspace:^
         version: link:../site-card-feature
+      '@ds/site-cards':
+        specifier: workspace:^
+        version: link:../site-cards
       '@ds/site-cta-accent-card':
         specifier: workspace:^
         version: link:../site-cta-accent-card

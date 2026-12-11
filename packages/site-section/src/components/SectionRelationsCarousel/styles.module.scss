@@ -1,0 +1,37 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.carousel {
+  $inset: calc(#{base.$sn-primitive-dimension-4} - #{base.$sn-primitive-strokeWeight-strokeRegular});
+
+  --sn-carousel-anatomy-contentWrapper-content-paddingVertical: #{$inset};
+  --sn-carousel-anatomy-contentWrapper-controlWrapper-controlBack-paddingLeft: #{base.$sn-primitive-dimension-2};
+  --sn-carousel-anatomy-contentWrapper-controlWrapper-controlForward-paddingRight: #{base.$sn-primitive-dimension-2};
+
+  padding-inline: $inset;
+}
+
+.slide {
+  display: contents;
+}
+
+.skeletons {
+  display: flex;
+  gap: base.$sn-primitive-dimension-4;
+  margin-inline: base.$sn-primitive-dimension-4;
+}
+
+.skeletons .skeleton {
+  flex: 1;
+  height: 460px;
+  border-radius: base.$sn-brand-anatomy-radius-card-l;
+}
+
+.skeletons[data-compact] .skeleton {
+  height: 376px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletons .skeleton {
+    animation: none;
+  }
+}

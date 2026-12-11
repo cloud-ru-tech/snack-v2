@@ -52,6 +52,7 @@
     "@ds/promo-tag": "workspace:^",
     "@ds/site-button": "workspace:^",
     "@ds/site-card-feature": "workspace:^",
+    "@ds/site-cards": "workspace:^",
     "@ds/site-cta-accent-card": "workspace:^",
     "@ds/site-media": "workspace:^",
     "@ds/site-rich-text": "workspace:^",
