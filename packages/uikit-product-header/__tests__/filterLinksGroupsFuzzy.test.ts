@@ -104,6 +104,22 @@ describe('filterLinksGroupsFuzzy', () => {
     expect(resultItemIds(result)).toEqual([expectedId]);
   });
 
+  it('should return every visible card sharing an alias once, including nested cards', () => {
+    const group = createGroup('infra', [
+      createItem('compute', { aliases: ['vm'] }),
+      createItem('autoscaling', { aliases: ['vm'] }),
+      createItem('tools', {
+        items: [createItem('images', { aliases: ['vm'] }), createItem('settings')],
+      }),
+      createItem('hidden', { aliases: ['vm'], hidden: true }),
+    ]);
+
+    const result = filterLinksGroupsFuzzy('vm', [group]);
+
+    expect(resultItemIds(result)).toEqual(['compute', 'autoscaling', 'tools']);
+    expect(nestedItemIds(result)).toEqual(['images']);
+  });
+
   it('keeps a top-level item on a fuzzy (typo) label match', () => {
     const group = createGroup('infra', [
       createItem('compute', { label: 'Virtual machines' }),

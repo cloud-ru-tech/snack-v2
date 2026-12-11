@@ -5,23 +5,23 @@ import { InnerLink, LinksGroup } from '../types';
 import { findNestedInnerLinkParent, flatInnerLinks, hasNestedItems } from './innerLink';
 import { toggleLayout } from './search';
 
-const prepareItemAccessorKey = (groupId: string, alias: string): string => `${groupId}-${alias}`;
+/** Для каждого алиаса группы собирает все видимые карточки, включая вложенные. */
+function indexItemsByAlias(group: LinksGroup): Map<string, InnerLink[]> {
+  const itemsByAlias = new Map<string, InnerLink[]>();
 
-type ItemsMap = Record<string, InnerLink>;
+  for (const item of flatInnerLinks(group.items)) {
+    for (const alias of item.aliases) {
+      const items = itemsByAlias.get(alias);
+      // Один алиас может принадлежать нескольким карточкам, например vm у ВМ и групп автомасштабирования.
+      if (items) {
+        items.push(item);
+      } else {
+        itemsByAlias.set(alias, [item]);
+      }
+    }
+  }
 
-function createItemsMap(links: LinksGroup[]): ItemsMap {
-  const itemsMap: ItemsMap = {};
-
-  links.forEach(group => {
-    flatInnerLinks(group.items).forEach(item => {
-      item.aliases.forEach(alias => {
-        const key = prepareItemAccessorKey(group.id, alias);
-        itemsMap[key] = item;
-      });
-    });
-  });
-
-  return itemsMap;
+  return itemsByAlias;
 }
 
 function appendFilteredGroupItem(
@@ -88,7 +88,7 @@ function isGroupLabelMatch(matchKey: string | undefined): boolean {
 function searchLinksGroups(
   searchValue: string,
   links: LinksGroup[],
-  itemsMap: ItemsMap,
+  aliasesByGroup: Map<string, InnerLink[]>[],
   linksFuse: Fuse<LinksGroup>,
 ): LinksGroup[] {
   if (!searchValue) {
@@ -118,6 +118,9 @@ function searchLinksGroups(
     const originalGroupIndex = fuseResult.refIndex;
     const itemsInnerMap: Record<string, InnerLink> = {};
     const items: InnerLink[] = [];
+
+    // Fuse возвращает совпадение для каждой карточки. Список по общему алиасу достаточно обойти один раз.
+    const matchedAliases = new Set<string>();
 
     fuseResult.matches.forEach(match => {
       if (match.refIndex === undefined) {
@@ -159,35 +162,14 @@ function searchLinksGroups(
           break;
         }
 
-        case SEARCH_GROUPS_ACCESSOR.ItemNestedAliases: {
-          if (!match.value) {
-            break;
-          }
-
-          const groupId = fuseResult.item.id;
-          const alias = match.value;
-          const key = prepareItemAccessorKey(groupId, alias);
-          const item = itemsMap[key];
-
-          if (item) {
-            appendNestedLeafMatch(group, itemsInnerMap, items, item);
-          }
-
-          break;
-        }
-
+        case SEARCH_GROUPS_ACCESSOR.ItemNestedAliases:
         case SEARCH_GROUPS_ACCESSOR.ItemAliases: {
-          if (!match.value) {
-            break;
-          }
-
-          const groupId = fuseResult.item.id;
           const alias = match.value;
-          const key = prepareItemAccessorKey(groupId, alias);
-          const item = itemsMap[key];
-
-          if (item) {
-            appendNestedLeafMatch(group, itemsInnerMap, items, item);
+          if (alias && !matchedAliases.has(alias)) {
+            matchedAliases.add(alias);
+            for (const item of aliasesByGroup[originalGroupIndex].get(alias) ?? []) {
+              appendNestedLeafMatch(group, itemsInnerMap, items, item);
+            }
           }
 
           break;
@@ -216,14 +198,14 @@ function searchLinksGroups(
  * поэтому вызывать `search` на каждый ввод дешевле, чем пересоздавать `Fuse` на каждый символ.
  */
 export function createLinksGroupsSearcher(links: LinksGroup[]) {
-  const itemsMap = createItemsMap(links);
+  const aliasesByGroup = links.map(indexItemsByAlias);
   const linksFuse = new Fuse(links, {
     keys: Object.values(SEARCH_GROUPS_ACCESSOR),
     includeMatches: true,
     threshold: FUZZY_SEARCH_THRESHOLD,
   });
 
-  return (searchValue: string): LinksGroup[] => searchLinksGroups(searchValue, links, itemsMap, linksFuse);
+  return (searchValue: string): LinksGroup[] => searchLinksGroups(searchValue, links, aliasesByGroup, linksFuse);
 }
 
 export function filterLinksGroupsFuzzy(searchValue: string, links: LinksGroup[]): LinksGroup[] {
