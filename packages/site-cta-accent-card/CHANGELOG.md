@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.1.0 (2026-12-11)
+
+### Features
+
+- **SITE-12455:** add SectionPartners ([f56b1a9](https://github.com/cloud-ru-tech/snack-v2/commit/f56b1a9fb702ac081edfe067f843ed7d490dee85))
+
 ## 2.0.2 (2026-12-11)
 
 **Note:** Version bump only for package @ds/site-cta-accent-card
