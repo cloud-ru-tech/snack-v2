@@ -336,17 +336,23 @@ function PopoverPrivateComponent({
     return () => addOrRemoveTriggerRefEvents(actions, 'remove');
   }, [children, addOrRemoveTriggerRefEvents, getReferenceProps]);
 
+  const shouldHide = !isPositioned || Boolean(middlewareData.hide?.referenceHidden);
+
   const portal = isOpen && (
     <FloatingPortal root={portalRoot} key='portal'>
       <div
         role='presentation'
         {...extractSupportProps(rest)}
-        className={cn(styles.floating, className, {
-          [styles.floatingHidden as string]: !isPositioned || Boolean(middlewareData.hide?.referenceHidden),
-        })}
+        className={cn(styles.floating, className)}
         ref={refs.setFloating}
         // Ширина моста через зазор — см. `.floating::before` в стилях.
-        style={{ ...floatingStyles, '--popover-gap': `${offsetValue + arrowOffset}px` } as CSSProperties}
+        style={
+          {
+            ...floatingStyles,
+            '--popover-gap': `${offsetValue + arrowOffset}px`,
+            ...(shouldHide && { visibility: 'hidden', pointerEvents: 'none' }),
+          } as CSSProperties
+        }
         data-placement={placement}
         {...getFloatingProps({
           ...(stopPropagation.onClick && { onClick: stopPropagationMouse }),
