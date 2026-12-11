@@ -43,6 +43,11 @@
         "type": "string",
         "required": false
       },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
       "disabled": {
         "type": "boolean",
         "required": false,

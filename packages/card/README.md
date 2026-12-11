@@ -194,6 +194,7 @@ export function DisabledCard() {
 | `checked` | `boolean` | — | Выбран (для multiSelect — показывает чек-бэйдж в углу). |
 | `children` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `className` | `string` | — |  |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | `false` | Заблокированный режим: интерактив отключён, opacity снижен. |
 | `innerRef` | `PolymorphicRef` | — | Ref на реальный DOM-элемент/инстанс, который рендерится через `as`. <br/> Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт. |
 | `interactive` | `boolean` | `true` | Включает интерактивные эффекты (hover/press state layer, cursor: pointer, focus-ring). <br/> Установи `false` для презентационной карточки без отклика на курсор. |

@@ -1,5 +1,5 @@
 import { BackgroundPredefinedFill } from '@ds/materials';
-import { ValueOf } from '@ds/utils';
+import { DataTestIdProps, ValueOf } from '@ds/utils';
 import { ComponentPropsWithoutRef, ComponentPropsWithRef, ElementType, ReactNode } from 'react';
 
 import { RADIUS, VIEW } from './constants';
@@ -43,11 +43,12 @@ export type BaseCardProps = {
  * `href`/`target`/`rel`; для `as={Link}` — `to`, и т.д. — типы вытягиваются из
  * `ComponentPropsWithoutRef<T>`.
  */
-export type CardProps<T extends ElementType = 'div'> = BaseCardProps & {
-  as?: T;
-  /**
-   * Ref на реальный DOM-элемент/инстанс, который рендерится через `as`.
-   * Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт.
-   */
-  innerRef?: PolymorphicRef<T>;
-} & Omit<ComponentPropsWithoutRef<T>, keyof BaseCardProps | 'as' | 'ref'>;
+export type CardProps<T extends ElementType = 'div'> = DataTestIdProps &
+  BaseCardProps & {
+    as?: T;
+    /**
+     * Ref на реальный DOM-элемент/инстанс, который рендерится через `as`.
+     * Используем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт.
+     */
+    innerRef?: PolymorphicRef<T>;
+  } & Omit<ComponentPropsWithoutRef<T>, keyof BaseCardProps | 'as' | 'ref'>;
