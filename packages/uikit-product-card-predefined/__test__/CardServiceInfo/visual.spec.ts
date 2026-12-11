@@ -20,7 +20,7 @@ test.describe('CardServiceInfo — visual regression', () => {
   });
 
   test('interaction states (default × hover × focus)', async ({ page, gotoStory, waitForFonts, getByTestId }) => {
-    await gotoStory(buildStoryOptions({ favorite: { enabled: false } }));
+    await gotoStory(buildStoryOptions({ favorite: { enabled: false }, promoTag: 'preview' }));
     await waitForFonts();
     await assertInteractionStatesSnapshot(page, {
       target: getByTestId(TEST_IDS.cardServiceInfo),

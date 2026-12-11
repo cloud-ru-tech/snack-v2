@@ -67,7 +67,15 @@ test.describe('Stepper — visual regression', () => {
     const circles = getByTestId(TEST_IDS.step);
     const shots: Record<string, Buffer>[] = stateLabels.map(() => ({}));
 
-    // Проход 1 — default / hover / pressed через мышь.
+    // Снимаем фокус до кликов мышью, которые меняют начальную позицию Tab.
+    for (let index = 0; index < stateLabels.length; index += 1) {
+      const circle = circles.nth(index);
+      await page.keyboard.press('Tab');
+      await expect(circle).toBeFocused();
+      shots[index].focus = await screenshotWithPadding(page, circle, 8, SCREENSHOT_DEFAULT_OPTS);
+    }
+    await circles.last().blur();
+
     for (let index = 0; index < stateLabels.length; index += 1) {
       const circle = circles.nth(index);
 
@@ -84,16 +92,6 @@ test.describe('Stepper — visual regression', () => {
         shots[index].pressed = await screenshotWithPadding(page, circle, 8, SCREENSHOT_DEFAULT_OPTS);
         await page.mouse.up();
       }
-    }
-
-    // Проход 2 — focus через клавиатурный tab-walk: Tab последовательно переводит
-    // фокус по кружкам в DOM-порядке (единственные focusable в story). Так
-    // `:focus-visible` (клавиатурный) срабатывает на каждом, а не только на последнем.
-    await page.mouse.move(0, 0);
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    for (let index = 0; index < stateLabels.length; index += 1) {
-      await page.keyboard.press('Tab');
-      shots[index].focus = await screenshotWithPadding(page, circles.nth(index), 8, SCREENSHOT_DEFAULT_OPTS);
     }
 
     const cells: ScreenshotCell[] = [];
