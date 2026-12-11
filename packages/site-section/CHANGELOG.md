@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.1.1 (2026-12-11)
+
+### Bug Fixes
+
+- **FF-9676:** add data-test-id to card ([fbe4cb7](https://github.com/cloud-ru-tech/snack-v2/commit/fbe4cb7192483db55ef5f39cd761f44a9847b1dd))
+
 # 2.1.0 (2026-12-11)
 
 ### Features

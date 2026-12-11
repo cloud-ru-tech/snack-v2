@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.0.0 (2026-12-11)
+
+### BREAKING CHANGES
+
+- **FF-9676:** add strict data-test-id ([f2992d3](https://github.com/cloud-ru-tech/snack-v2/commit/f2992d3374552b25acb1bfefcb2c0f4fea5ef920))
+
 ## 1.1.1 (2026-12-11)
 
 **Note:** Version bump only for package @ds/card

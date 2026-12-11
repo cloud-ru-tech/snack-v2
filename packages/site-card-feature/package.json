@@ -1,6 +1,6 @@
 {
   "name": "@ds/site-card-feature",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Карточка возможностей с подложкой или без неё, ведущей иконкой или числом.",
   "repository": {
     "type": "git",
