@@ -21,7 +21,7 @@ export function PartnerTestimonial({ item: { image, quote, caseLink }, announce 
 
   return (
     <div className={styles.testimonial}>
-      <Card className={styles.card} radius='l' interactive={false}>
+      <Card className={styles.card} radius='l' interactive={false} data-test-id={PARTNERS_TEST_IDS.card}>
         <div className={styles.cardContent}>
           <blockquote className={styles.quote} aria-live={announce ? 'polite' : 'off'}>
             <RichText tag='span' content={quote} data-test-id={PARTNERS_TEST_IDS.quote} />
