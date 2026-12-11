@@ -1,0 +1,22 @@
+dialog.portal {
+  position: fixed;
+  inset: 0;
+
+  overflow: visible;
+
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  color: inherit;
+
+  background: transparent;
+
+  &::backdrop {
+    background: transparent;
+  }
+}

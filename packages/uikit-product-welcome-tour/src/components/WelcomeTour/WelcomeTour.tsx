@@ -1,7 +1,8 @@
 import { usePortalContext } from '@ds/portal-context';
 import { useThemeClassnames } from '@ds/theme';
 import { isBrowser, useUncontrolledProp } from '@ds/utils';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import cn from 'classnames';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { ACTIONS, EventData, EVENTS, Joyride } from 'react-joyride';
 
 import { TOUR_BUTTON, TOUR_STATUS } from '../../constants';
@@ -10,6 +11,7 @@ import { welcomeTourLocale } from '../../locale';
 import { WelcomeTourProps } from '../../types';
 import { OVERLAY_PRESS_EVENTS, TOUR_COLORS, TOUR_GEOMETRY } from './constants';
 import { removeUnionElement } from './spotlight';
+import styles from './styles.module.scss';
 import { isOverlayTarget, toJoyrideSteps, toTourStatus } from './utils';
 
 const DEFAULT_BUTTONS = [TOUR_BUTTON.Back, TOUR_BUTTON.Primary, TOUR_BUTTON.Skip];
@@ -40,6 +42,7 @@ export function WelcomeTour({
   labels: componentLabels,
   buttons = DEFAULT_BUTTONS,
   showStepIndicator = true,
+  blockTargetInteraction = true,
   scrollOffset,
   spotlightPadding,
   portalContainer,
@@ -49,24 +52,35 @@ export function WelcomeTour({
 
   const [isOpen, setOpen] = useUncontrolledProp(open, defaultOpen, onOpenChange);
 
-  // Свой контейнер портала: CSS-переменные из `TOUR_COLORS` резолвятся от узла портала,
-  // а не от подсказки, — без класса темы здесь под `ChildThemeProvider` оверлей и стрелка
-  // возьмут тему корня документа. Стилей у контейнера нет: свой позиционирующий контекст
-  // сломал бы вырез.
   const themeClassnames = useThemeClassnames();
-  const [portalElement] = useState<HTMLElement | null>(() => (isBrowser() ? document.createElement('div') : null));
+  // Модальный диалог держит тур над списками из соседних порталов и исключает фон из Tab-навигации.
+  const portalElement = useMemo(
+    () => (isBrowser() ? document.createElement(blockTargetInteraction ? 'dialog' : 'div') : null),
+    [blockTargetInteraction],
+  );
+  const showPortal = isOpen && steps.length > 0;
 
   useEffect(() => {
-    if (!portalElement || !isBrowser()) return;
+    if (!portalElement || !showPortal) return;
 
     const host = portalContainer ?? portalContextRef.current ?? document.body;
     host.appendChild(portalElement);
+    if (!(portalElement instanceof HTMLDialogElement)) return () => portalElement.remove();
 
-    return () => portalElement.remove();
-  }, [portalElement, portalContainer, portalContextRef]);
+    // Escape обрабатывает сам тур, чтобы сообщить потребителю статус завершения.
+    const preventNativeCancel = (event: Event) => event.preventDefault();
+    portalElement.addEventListener('cancel', preventNativeCancel);
+    portalElement.showModal();
+
+    return () => {
+      portalElement.removeEventListener('cancel', preventNativeCancel);
+      portalElement.close();
+      portalElement.remove();
+    };
+  }, [showPortal, portalElement, portalContainer, portalContextRef]);
 
   useEffect(() => {
-    if (portalElement) portalElement.className = themeClassnames;
+    if (portalElement) portalElement.className = cn(themeClassnames, styles.portal);
   }, [portalElement, themeClassnames]);
 
   // Завершённый тур движок держит в статусе `finished`, повторный `run={true}` его не
@@ -148,22 +162,22 @@ export function WelcomeTour({
     [steps, onStepChange, setOpen],
   );
 
-  // `overlayClickAction: false` отменяет только реакцию самого тура: нажатие всё равно
-  // доходит до документа, и раскрытый список, вокруг которого построен шаг, закрывается
-  // как от клика мимо себя. Гасим на подхвате в портале, вместе с уводом фокуса.
+  // Раскрытый список закрывается по pointerdown за его пределами. Перехватываем
+  // нажатие до цели, а click пропускаем до кнопок подсказки и останавливаем на всплытии.
   useEffect(() => {
     if (!isOpen || !portalElement) return;
 
     const swallowPress = (event: Event) => {
-      if (!isOverlayTarget(event.target)) return;
-
       event.stopPropagation();
-      event.preventDefault();
+      if (isOverlayTarget(event.target)) event.preventDefault();
     };
 
-    OVERLAY_PRESS_EVENTS.forEach(type => portalElement.addEventListener(type, swallowPress, true));
+    OVERLAY_PRESS_EVENTS.forEach(type => portalElement.addEventListener(type, swallowPress, type === 'pointerdown'));
 
-    return () => OVERLAY_PRESS_EVENTS.forEach(type => portalElement.removeEventListener(type, swallowPress, true));
+    return () =>
+      OVERLAY_PRESS_EVENTS.forEach(type =>
+        portalElement.removeEventListener(type, swallowPress, type === 'pointerdown'),
+      );
   }, [isOpen, portalElement]);
 
   // Esc завершает тур целиком, как у остальных оверлеев ДС; `dismissKeyAction` движка
@@ -204,6 +218,7 @@ export function WelcomeTour({
         arrowBase: TOUR_GEOMETRY.arrowBase,
         arrowColor: TOUR_COLORS.arrow,
         arrowSize: TOUR_GEOMETRY.arrowSize,
+        blockTargetInteraction,
         buttons: [...buttons],
         dismissKeyAction: false,
         offset: TOUR_GEOMETRY.offset,

@@ -1,6 +1,6 @@
 import { expect, test } from '#playwright-tooling/fixtures';
 
-import { buildStoryOptions, TEST_IDS } from './helpers';
+import { buildStoryOptions, TEST_IDS, WELCOME_TOUR_STORIES } from './helpers';
 
 // Только browser-specific сценарии из закрытого списка e2e-testing-standard.md (п.5,
 // клик по оверлею вне портала): реакция на клик, hit-testing поверх выреза и всплытие
@@ -42,33 +42,87 @@ test.describe('WelcomeTour — interaction', () => {
     await expect(page.locator('body')).toHaveAttribute('data-press-reached-page', 'no');
   });
 
-  test('overlay blocks the page while the spotlight keeps the target reachable', async ({
-    page,
+  test('only the highlighted button can receive clicks when blocking is disabled', async ({
     gotoStory,
     getByTestId,
   }) => {
+    await gotoStory(buildStoryOptions(undefined, WELCOME_TOUR_STORIES.buttonTarget));
+    const target = getByTestId(TEST_IDS.targetButton);
+    const trigger = getByTestId(TEST_IDS.triggerOpen);
+    const hint = getByTestId(TEST_IDS.hint);
+
+    await trigger.click();
+    await expect(hint).toBeVisible();
+    // Клик по координатам кнопки проверяет, перехватил ли нажатие оверлей.
+    await target.click({ force: true });
+    await expect(target).toHaveText('В корзину (0)');
+    await expect(hint).toBeVisible();
+
+    await getByTestId(TEST_IDS.closeIcon).click();
+    await expect(hint).not.toBeAttached();
+    await getByTestId(TEST_IDS.triggerOpenInteractive).click();
+    await expect(hint).toBeVisible();
+
+    // Кнопка запуска за пределами подсветки не должна включить блокировку.
+    await trigger.click({ force: true });
+    await target.click();
+    await expect(target).toHaveText('В корзину (1)');
+    await expect(hint).toBeVisible();
+  });
+
+  test('spotlight blocks an item in a separate portal until the tour closes', async ({ gotoStory, getByTestId }) => {
+    await gotoStory(buildStoryOptions());
+    const target = getByTestId(TEST_IDS.target(0));
+    await target.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      const item = document.createElement('button');
+      item.dataset.testId = 'portaled-list-item';
+      Object.assign(item.style, {
+        position: 'fixed',
+        top: `${rect.top}px`,
+        left: `${rect.left}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+        zIndex: '1000',
+      });
+      item.addEventListener('click', () => item.setAttribute('data-clicked', 'true'));
+      document.body.append(item);
+    });
+
+    await getByTestId(TEST_IDS.triggerOpen).click();
+    const hint = getByTestId(TEST_IDS.hint);
+    await expect(hint).toBeVisible();
+
+    // Клик по координатам цели, даже когда её перекрывает подсветка.
+    const item = getByTestId('portaled-list-item');
+    await item.click({ force: true });
+    await expect(item).not.toHaveAttribute('data-clicked', 'true');
+    await expect(hint).toBeVisible();
+
+    await getByTestId(TEST_IDS.closeIcon).click();
+    await expect(hint).not.toBeAttached();
+    await item.click();
+    await expect(item).toHaveAttribute('data-clicked', 'true');
+  });
+
+  test('pressing hint content does not dismiss an open list', async ({ page, gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions());
     await getByTestId(TEST_IDS.triggerOpen).click();
     await expect(getByTestId(TEST_IDS.hint)).toBeVisible();
 
-    // Hit-testing поверх оверлея и выреза — это реальная работа браузера,
-    // в play-среде она не воспроизводится.
-    const topmostTestId = async (locator: ReturnType<typeof getByTestId>) => {
-      const box = await locator.boundingBox();
-      if (!box) throw new Error('topmostTestId: locator is not visible');
-
-      return page.evaluate(
-        ({ x, y }) =>
-          (document.elementFromPoint(x, y) as HTMLElement | null)
-            ?.closest('[data-test-id]')
-            ?.getAttribute('data-test-id') ?? null,
-        { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+    await page.evaluate(() => {
+      const dismiss = () => document.body.setAttribute('data-dismissed', 'true');
+      // Floating UI при обработке outside press на capture подписывается на саму цель.
+      document.addEventListener(
+        'pointerdown',
+        event => event.target?.addEventListener('pointerdown', dismiss, { once: true }),
+        true,
       );
-    };
-
-    // Целевой элемент шага лежит в вырезе — оверлей его не перекрывает.
-    expect(await topmostTestId(getByTestId(TEST_IDS.target(0)))).toBe(TEST_IDS.target(0));
-    // Остальная страница закрыта оверлеем: триггер под ним недоступен для клика.
-    expect(await topmostTestId(getByTestId(TEST_IDS.triggerOpen))).not.toBe(TEST_IDS.triggerOpen);
+      document.addEventListener('click', dismiss);
+    });
+    await getByTestId(TEST_IDS.content).click();
+    await expect(page.locator('body')).not.toHaveAttribute('data-dismissed', 'true');
+    await getByTestId(TEST_IDS.nextButton).click();
+    await expect(getByTestId(TEST_IDS.backButton)).toBeVisible();
   });
 });

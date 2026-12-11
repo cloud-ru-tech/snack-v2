@@ -5,6 +5,8 @@ import { TEST_IDS as PACKAGE_TEST_IDS } from '../../src/constants';
 export const TEST_IDS = {
   ...PACKAGE_TEST_IDS,
   triggerOpen: 'welcome-tour-trigger',
+  triggerOpenInteractive: 'welcome-tour-trigger-interactive',
+  targetButton: 'welcome-tour-target-button',
   target: (index: number) => `welcome-tour-target-${index}`,
   /** Examples/Controlled: кнопки запуска и индикатор внешнего состояния. */
   controlled: {

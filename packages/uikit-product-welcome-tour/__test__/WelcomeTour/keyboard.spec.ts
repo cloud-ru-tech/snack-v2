@@ -12,8 +12,12 @@ test.describe('WelcomeTour — keyboard', () => {
     await getByTestId(TEST_IDS.triggerOpen).click();
     await expect(getByTestId(TEST_IDS.hint)).toBeVisible();
 
-    for (let i = 0; i < 8; i += 1) {
-      await page.keyboard.press('Tab');
+    await getByTestId(TEST_IDS.nextButton).click();
+    await expect(getByTestId(TEST_IDS.backButton)).toBeVisible();
+    // Внешний дровер пытается забрать фокус при смене шага.
+    await getByTestId(TEST_IDS.triggerOpen).evaluate(element => (element as HTMLElement).focus());
+    for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
       const inside = await page.evaluate(testId => {
         const hint = document.querySelector(`[data-test-id='${testId}']`);
         const active = document.activeElement;
@@ -21,7 +25,7 @@ test.describe('WelcomeTour — keyboard', () => {
         return Boolean(hint && active && (hint === active || hint.contains(active)));
       }, TEST_IDS.hint);
 
-      expect(inside, `focus escaped the hint on Tab #${i + 1}`).toBe(true);
+      expect(inside, `focus escaped the hint on ${key}`).toBe(true);
     }
   });
 

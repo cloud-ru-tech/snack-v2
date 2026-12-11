@@ -1,7 +1,8 @@
 import { APPEARANCE, Button, ButtonGroup, VIEW } from '@ds/button';
 import { CrossSVG } from '@ds/icons/interface/system';
 import { Typography } from '@ds/typography';
-import { useId } from 'react';
+import { useLayoutEffect } from '@ds/utils';
+import { useId, useRef } from 'react';
 import { TooltipRenderProps } from 'react-joyride';
 
 import { TEST_IDS, TOUR_BUTTON } from '../../constants';
@@ -37,6 +38,16 @@ export function TourHint({
   const { t } = welcomeTourLocale.useTranslations();
   const titleId = useId();
   const contentId = useId();
+  const hintRef = useRef<HTMLDivElement>(null);
+
+  // Движок переводит фокус после анимации. Кнопки нового шага доступны по Tab сразу после перехода.
+  useLayoutEffect(() => {
+    const hint = hintRef.current;
+    if (!hint?.closest('dialog:modal')) return;
+
+    const button = hint.querySelector<HTMLElement>('[data-action="primary"]') ?? hint.querySelector('button:enabled');
+    (button ?? hint).focus({ preventScroll: true });
+  }, [index]);
 
   // `Partial`, а не `TourStepData`: каст к полному типу прятал бы падение на
   // `buttons.includes(...)` у шага, пришедшего мимо `toJoyrideSteps`.
@@ -57,10 +68,12 @@ export function TourHint({
     // Спред первым: `tooltipProps` даёт `role='alertdialog'` + `aria-modal`, перетирать их нельзя.
     <div
       {...tooltipProps}
+      ref={hintRef}
       aria-describedby={step.content ? contentId : undefined}
       aria-labelledby={step.title ? titleId : undefined}
       className={styles.hint}
       data-test-id={TEST_IDS.hint}
+      tabIndex={-1}
       // Ширину шага движок отдаёт только в свои стили тултипа — у подсказки они свои.
       // `max-width` не трогаем: он держит фолбэк по ширине экрана.
       style={step.width !== undefined ? { width: step.width } : undefined}

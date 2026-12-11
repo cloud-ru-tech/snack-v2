@@ -133,6 +133,11 @@ export type WelcomeTourProps = {
    */
   showStepIndicator?: boolean;
   /**
+   * Перехватывать нажатия в подсвеченной области, пока открыт тур.
+   * @default true
+   */
+  blockTargetInteraction?: boolean;
+  /**
    * Отступ при скролле к целевому элементу, px.
    * @default 20
    */

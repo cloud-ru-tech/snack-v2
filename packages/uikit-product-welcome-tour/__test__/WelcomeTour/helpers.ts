@@ -7,6 +7,7 @@ export { TEST_IDS } from '../../stories/WelcomeTour/testIds';
 export const WELCOME_TOUR_STORIES = {
   playground: { name: 'welcometour', story: 'playground' },
   visualMatrix: { name: 'welcometour', story: 'visual-matrix' },
+  buttonTarget: { name: 'welcometour-examples-buttontarget', story: 'button-target' },
   // stories/WelcomeTour/examples/WelcomeTour.Controlled.stories.tsx
   controlled: { name: 'welcometour-examples-controlled', story: 'controlled' },
   // stories/WelcomeTour/tests/WelcomeTour.InteractionTest.stories.tsx
