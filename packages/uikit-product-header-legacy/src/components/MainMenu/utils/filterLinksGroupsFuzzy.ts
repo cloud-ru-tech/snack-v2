@@ -4,23 +4,20 @@ import { FUZZY_SEARCH_THRESHOLD, SearchGroupsAccessor } from '../searchConstants
 import { InnerLink, LinksGroup } from '../types';
 import { toggleLayout } from './search';
 
-const prepareItemAccessorKey = (groupId: string, alias: string): string => `${groupId}-${alias}`;
-
-type ItemsMap = Record<string, InnerLink>;
-
-function createItemsMap(links: LinksGroup[]): ItemsMap {
-  const itemsMap: ItemsMap = {};
-
-  links.forEach(group => {
-    group.items.forEach(item => {
-      item.aliases.forEach(alias => {
-        const key = prepareItemAccessorKey(group.id, alias);
-        itemsMap[key] = item;
-      });
-    });
-  });
-
-  return itemsMap;
+/** Индексирует карточки одной группы по всем их поисковым алиасам. */
+function indexItemsByAlias(group: LinksGroup): Map<string, InnerLink[]> {
+  const itemsByAlias = new Map<string, InnerLink[]>();
+  for (const item of group.items) {
+    for (const alias of item.aliases) {
+      const items = itemsByAlias.get(alias);
+      if (items) {
+        items.push(item);
+      } else {
+        itemsByAlias.set(alias, [item]);
+      }
+    }
+  }
+  return itemsByAlias;
 }
 
 function isGroupLabelMatch(matchKey: string | undefined): boolean {
@@ -36,7 +33,6 @@ export function filterLinksGroupsFuzzy(searchValue: string, links: LinksGroup[])
     return links;
   }
 
-  const itemsMap = createItemsMap(links);
   const linksFuse = new Fuse(links, {
     keys: Object.values(SearchGroupsAccessor),
     includeMatches: true,
@@ -64,8 +60,9 @@ export function filterLinksGroupsFuzzy(searchValue: string, links: LinksGroup[])
 
     const group = fuseResult.item;
     const originalGroupIndex = fuseResult.refIndex;
-    const itemsInnerMap: Record<string, InnerLink> = {};
-    const items: InnerLink[] = [];
+    const itemsByAlias = indexItemsByAlias(group);
+    const matchedItems = new Map<string, InnerLink>();
+    const matchedAliases = new Set<string>();
 
     fuseResult.matches.forEach(match => {
       if (match.refIndex === undefined) {
@@ -77,27 +74,21 @@ export function filterLinksGroupsFuzzy(searchValue: string, links: LinksGroup[])
         case SearchGroupsAccessor.ItemId: {
           const item = links[originalGroupIndex].items[match.refIndex];
 
-          if (item && !itemsInnerMap[item.id]) {
-            itemsInnerMap[item.id] = item;
-            items.push(item);
+          if (item) {
+            matchedItems.set(item.id, item);
           }
 
           break;
         }
 
         case SearchGroupsAccessor.ItemAliases: {
-          if (!match.value) {
-            break;
-          }
-
-          const groupId = fuseResult.item.id;
           const alias = match.value;
-          const key = prepareItemAccessorKey(groupId, alias);
-          const item = itemsMap[key];
-
-          if (item && !itemsInnerMap[item.id]) {
-            itemsInnerMap[item.id] = item;
-            items.push(item);
+          // Fuse может вернуть общий алиас несколько раз. Достаточно одного обхода всех его карточек.
+          if (alias && !matchedAliases.has(alias)) {
+            matchedAliases.add(alias);
+            for (const item of itemsByAlias.get(alias) ?? []) {
+              matchedItems.set(item.id, item);
+            }
           }
 
           break;
@@ -109,6 +100,8 @@ export function filterLinksGroupsFuzzy(searchValue: string, links: LinksGroup[])
           return;
       }
     });
+
+    const items = [...matchedItems.values()];
 
     if (items.length > 0) {
       accResult.push({
