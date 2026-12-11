@@ -1,6 +1,6 @@
 {
   "name": "@ds/ai-feedback",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Оценка плохого ответа: кнопка с формой причины в поповере или нижнем листе.",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 {
   "name": "@ds/button-combo",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Кнопка с основным действием и выпадающим списком дополнительных действий.",
   "repository": {
     "type": "git",

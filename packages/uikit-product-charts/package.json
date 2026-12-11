@@ -1,6 +1,6 @@
 {
   "name": "@ds/uikit-product-charts",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Продуктовые графики: кольцо заполненности BagelChart, круговая диаграмма PieChart с легендами, тепловая карта HeatMapChart и интерактивный график InteractiveChart на uPlot.",
   "repository": {
     "type": "git",

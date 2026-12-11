@@ -1,6 +1,6 @@
 {
   "name": "@ds/site-media",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Медиа для сайта: видеоплеер SiteVideo и изображение SiteImage с обязательными src и alt.",
   "repository": {
     "type": "git",

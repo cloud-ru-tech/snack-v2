@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 3.1.0 (2026-12-11)
+
+### Features
+
+- **PDS-4843:** add CardConfiguration and BpmSoftCloud icons ([fdc0ecf](https://github.com/cloud-ru-tech/snack-v2/commit/fdc0ecf756271322f439f70982b0524e5e7b51b9))
+- **PDS-4843:** update icons ([55256aa](https://github.com/cloud-ru-tech/snack-v2/commit/55256aac072755dba2d44b040ea267c2eed15138))
+
 # 3.0.0 (2026-12-08)
 
 ### BREAKING CHANGES
