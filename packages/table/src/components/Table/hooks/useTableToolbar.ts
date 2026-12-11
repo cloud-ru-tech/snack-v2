@@ -58,7 +58,9 @@ type UseTableToolbarParams<TData extends object, TFilters extends FiltersState> 
   setColumnOrder?: Dispatch<SetStateAction<string[]>>;
   outline?: boolean;
   moreActions?: TableProps<TData>['moreActions'];
-  onExport?: TableProps<TData>['onExport'];
+  onExport?(): void;
+  exportSettings?: TableProps<TData>['exportSettings'];
+  getExportData(): TData[];
   onRefresh?: () => void;
   handleOnRefresh: () => void;
 };
@@ -119,6 +121,8 @@ export function useTableToolbar<TData extends object, TFilters extends FiltersSt
   setEnabledColumns,
   setColumnOrder,
   onExport,
+  exportSettings,
+  getExportData,
 }: UseTableToolbarParams<TData, TFilters>): UseTableToolbarResult<TFilters> {
   const { t } = tableLocale.useTranslations();
 
@@ -232,6 +236,9 @@ export function useTableToolbar<TData extends object, TFilters extends FiltersSt
 
   const exportToolbarSlot = useExportToolbarSlot({
     onExport,
+    settings: exportSettings,
+    columnDefinitions,
+    getExportData,
   });
 
   const sortingToolbarSlot = useTableSortingToolbarSlot({

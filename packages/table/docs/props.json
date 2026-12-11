@@ -263,6 +263,11 @@
         "required": false,
         "description": "Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`,\n`initialState`, `state`, `onChange`."
       },
+      "exportSettings": {
+        "type": "ExportSettings<T>",
+        "required": false,
+        "description": "Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет."
+      },
       "fullWidth": {
         "type": "boolean",
         "required": false,
@@ -354,9 +359,9 @@
         "description": "Экран при отсутствии результатов поиска или фильтров"
       },
       "onExport": {
-        "type": "(() => void)",
+        "type": "((rows: T[]) => void)",
         "required": false,
-        "description": "Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок."
+        "description": "Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые."
       },
       "onLoadMore": {
         "type": "undefined",
@@ -700,6 +705,14 @@
           "TreeColumnDefinitionProps"
         ]
       },
+      "exportSettings": {
+        "type": "ExportSettings<TData>",
+        "required": false,
+        "description": "Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет.",
+        "typeRefs": [
+          "ExportSettings"
+        ]
+      },
       "fullWidth": {
         "type": "boolean",
         "required": false,
@@ -815,9 +828,9 @@
         ]
       },
       "onExport": {
-        "type": "(() => void)",
+        "type": "((rows: TData[]) => void)",
         "required": false,
-        "description": "Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок."
+        "description": "Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые."
       },
       "onLoadMore": {
         "type": "(() => void)",
@@ -1108,6 +1121,40 @@
         "type": "{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }",
         "own": true
       },
+      "ExportSettings": {
+        "kind": "interface",
+        "props": {
+          "exportToCSV": {
+            "type": "((options: ExportActionData<TData>) => void | string | Promise<void | string>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в CSV"
+          },
+          "exportToXLSX": {
+            "type": "((options: ExportActionData<TData>) => void | Promise<void>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в XLSX"
+          },
+          "fileName": {
+            "type": "string",
+            "required": true,
+            "description": "Имя файла"
+          },
+          "filterData": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Экспортировать строки текущей страницы с учётом фильтров. По умолчанию true."
+          },
+          "items": {
+            "type": "ExportMenuItem<TData>[] | undefined",
+            "required": false,
+            "description": "Дополнительные команды меню экспорта после CSV и XLSX",
+            "typeRefs": [
+              "ExportMenuItem"
+            ]
+          }
+        },
+        "own": true
+      },
       "FilterRow": {
         "kind": "interface",
         "props": {
@@ -1279,27 +1326,6 @@
               "TableStickyControlsBackgroundPredefined"
             ]
           },
-          "enabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Включить sticky-хром при скролле страницы."
-          },
-          "offsetBottom": {
-            "type": "number | undefined",
-            "required": false,
-            "description": "Отступ снизу (px): высота внешнего sticky UI под таблицей (mobile tab bar).\nТолько при `enabled: true`."
-          },
-          "offsetTop": {
-            "type": "number | undefined",
-            "required": false,
-            "description": "Отступ сверху (px): высота внешнего sticky UI над таблицей (app header, tabs).\nТолько при `enabled: true`."
-          }
-        },
-        "own": true
-      },
-      "StickyControlsLayoutDefaults": {
-        "kind": "interface",
-        "props": {
           "enabled": {
             "type": "boolean | undefined",
             "required": false,
@@ -1664,6 +1690,14 @@
           "TreeColumnDefinitionProps"
         ]
       },
+      "exportSettings": {
+        "type": "ExportSettings<TData>",
+        "required": false,
+        "description": "Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет.",
+        "typeRefs": [
+          "ExportSettings"
+        ]
+      },
       "fullWidth": {
         "type": "boolean",
         "required": false,
@@ -1799,9 +1833,9 @@
         "required": true
       },
       "onExport": {
-        "type": "(() => void)",
+        "type": "((rows: TData[]) => void)",
         "required": false,
-        "description": "Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок."
+        "description": "Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые."
       },
       "onLoadMore": {
         "type": "undefined",
@@ -2000,51 +2034,6 @@
         },
         "own": false
       },
-      "BaseChipProps": {
-        "kind": "interface",
-        "props": {
-          "className": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "CSS-класс"
-          },
-          "disabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Отключён"
-          },
-          "icon": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Иконка"
-          },
-          "label": {
-            "type": "string",
-            "required": true,
-            "description": "Текст чипа"
-          },
-          "loading": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Состояние загрузки"
-          },
-          "tabIndex": {
-            "type": "number | undefined",
-            "required": false,
-            "description": "Индекс в порядке фокусировки"
-          },
-          "truncateVariant": {
-            "type": "\"end\" | \"middle\" | undefined",
-            "required": false,
-            "values": [
-              "end",
-              "middle"
-            ],
-            "description": "Вариант обрезания строки"
-          }
-        },
-        "own": false
-      },
       "BulkAction": {
         "kind": "interface",
         "props": {
@@ -2123,6 +2112,40 @@
       "Except": {
         "kind": "alias",
         "type": "{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }",
+        "own": true
+      },
+      "ExportSettings": {
+        "kind": "interface",
+        "props": {
+          "exportToCSV": {
+            "type": "((options: ExportActionData<TData>) => void | string | Promise<void | string>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в CSV"
+          },
+          "exportToXLSX": {
+            "type": "((options: ExportActionData<TData>) => void | Promise<void>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в XLSX"
+          },
+          "fileName": {
+            "type": "string",
+            "required": true,
+            "description": "Имя файла"
+          },
+          "filterData": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Экспортировать строки текущей страницы с учётом фильтров. По умолчанию true."
+          },
+          "items": {
+            "type": "ExportMenuItem<TData>[] | undefined",
+            "required": false,
+            "description": "Дополнительные команды меню экспорта после CSV и XLSX",
+            "typeRefs": [
+              "ExportMenuItem"
+            ]
+          }
+        },
         "own": true
       },
       "FilterRow": {
@@ -3016,6 +3039,14 @@
           "TreeColumnDefinitionProps"
         ]
       },
+      "exportSettings": {
+        "type": "ExportSettings<TData>",
+        "required": false,
+        "description": "Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет.",
+        "typeRefs": [
+          "ExportSettings"
+        ]
+      },
       "fullWidth": {
         "type": "boolean",
         "required": false,
@@ -3143,9 +3174,9 @@
         ]
       },
       "onExport": {
-        "type": "(() => void)",
+        "type": "((rows: TData[]) => void)",
         "required": false,
-        "description": "Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок."
+        "description": "Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые."
       },
       "onLoadMore": {
         "type": "(() => void)",
@@ -3370,51 +3401,6 @@
         },
         "own": false
       },
-      "BaseChipProps": {
-        "kind": "interface",
-        "props": {
-          "className": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "CSS-класс"
-          },
-          "disabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Отключён"
-          },
-          "icon": {
-            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Иконка"
-          },
-          "label": {
-            "type": "string",
-            "required": true,
-            "description": "Текст чипа"
-          },
-          "loading": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Состояние загрузки"
-          },
-          "tabIndex": {
-            "type": "number | undefined",
-            "required": false,
-            "description": "Индекс в порядке фокусировки"
-          },
-          "truncateVariant": {
-            "type": "\"end\" | \"middle\" | undefined",
-            "required": false,
-            "values": [
-              "end",
-              "middle"
-            ],
-            "description": "Вариант обрезания строки"
-          }
-        },
-        "own": false
-      },
       "BulkAction": {
         "kind": "interface",
         "props": {
@@ -3456,11 +3442,6 @@
         "type": "Virtualizer<HTMLElement, Element> | null",
         "own": true
       },
-      "DroplistListProps": {
-        "kind": "alias",
-        "type": "{ [P in Exclude<keyof T, \"tabIndex\" | \"onKeyDown\" | \"keyboardNavigationRef\" | \"hasListInFocusChain\">]: T[P]; }",
-        "own": false
-      },
       "EmptyStateProps": {
         "kind": "interface",
         "props": {
@@ -3498,6 +3479,61 @@
       "Except": {
         "kind": "alias",
         "type": "{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }",
+        "own": true
+      },
+      "ExportMenuItem": {
+        "kind": "interface",
+        "props": {
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Отключить команду"
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название команды"
+          },
+          "onClick": {
+            "type": "(options: ExportActionData<TData>) => void | string | Promise<void | string>",
+            "required": true,
+            "description": "Выполнить экспорт"
+          }
+        },
+        "own": true
+      },
+      "ExportSettings": {
+        "kind": "interface",
+        "props": {
+          "exportToCSV": {
+            "type": "((options: ExportActionData<TData>) => void | string | Promise<void | string>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в CSV"
+          },
+          "exportToXLSX": {
+            "type": "((options: ExportActionData<TData>) => void | Promise<void>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в XLSX"
+          },
+          "fileName": {
+            "type": "string",
+            "required": true,
+            "description": "Имя файла"
+          },
+          "filterData": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Экспортировать строки текущей страницы с учётом фильтров. По умолчанию true."
+          },
+          "items": {
+            "type": "ExportMenuItem<TData>[] | undefined",
+            "required": false,
+            "description": "Дополнительные команды меню экспорта после CSV и XLSX",
+            "typeRefs": [
+              "ExportMenuItem"
+            ]
+          }
+        },
         "own": true
       },
       "FilterRow": {
@@ -4512,6 +4548,14 @@
         "type": "ExpandedState",
         "required": false
       },
+      "exportSettings": {
+        "type": "ExportSettings<TData>",
+        "required": false,
+        "description": "Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет.",
+        "typeRefs": [
+          "ExportSettings"
+        ]
+      },
       "fullWidth": {
         "type": "boolean",
         "required": false,
@@ -4625,9 +4669,9 @@
         "required": false
       },
       "onExport": {
-        "type": "(() => void)",
+        "type": "((rows: TData[]) => void)",
         "required": false,
-        "description": "Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок."
+        "description": "Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые."
       },
       "onLoadMore": {
         "type": "undefined",
@@ -4905,6 +4949,40 @@
       "Except": {
         "kind": "alias",
         "type": "{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }",
+        "own": true
+      },
+      "ExportSettings": {
+        "kind": "interface",
+        "props": {
+          "exportToCSV": {
+            "type": "((options: ExportActionData<TData>) => void | string | Promise<void | string>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в CSV"
+          },
+          "exportToXLSX": {
+            "type": "((options: ExportActionData<TData>) => void | Promise<void>) | undefined",
+            "required": false,
+            "description": "Обработчик экспорта в XLSX"
+          },
+          "fileName": {
+            "type": "string",
+            "required": true,
+            "description": "Имя файла"
+          },
+          "filterData": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Экспортировать строки текущей страницы с учётом фильтров. По умолчанию true."
+          },
+          "items": {
+            "type": "ExportMenuItem<TData>[] | undefined",
+            "required": false,
+            "description": "Дополнительные команды меню экспорта после CSV и XLSX",
+            "typeRefs": [
+              "ExportMenuItem"
+            ]
+          }
+        },
         "own": true
       },
       "FilterRow": {
@@ -5293,14 +5371,6 @@
             "required": false
           }
         },
-        "own": true
-      },
-      "View": {
-        "kind": "union",
-        "values": [
-          "cards",
-          "table"
-        ],
         "own": true
       }
     }
@@ -5780,15 +5850,21 @@
   "useExportToolbarSlot": {
     "displayName": "useExportToolbarSlot",
     "propsTypeName": null,
-    "description": "Слот экспорта в тулбаре: иконка на desktop, пункт меню «⋯» на mobile.",
     "props": {
-      "enabled": {
-        "type": "boolean",
-        "required": false,
-        "defaultValue": "true"
+      "columnDefinitions": {
+        "type": "ColumnDefinition<TData>[]",
+        "required": true
+      },
+      "getExportData": {
+        "type": "() => TData[]",
+        "required": true
       },
       "onExport": {
         "type": "MouseEventHandler<HTMLElement>",
+        "required": false
+      },
+      "settings": {
+        "type": "ExportSettings<TData>",
         "required": false
       }
     },

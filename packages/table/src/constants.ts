@@ -143,6 +143,11 @@ export const TEST_IDS = {
   },
   export: {
     trigger: 'table__export',
+    droplist: 'table__export-droplist',
+    itemContent: (itemId: string) => `${itemId}__content`,
+    custom: (index: number) => `table__export-custom__${index}`,
+    csv: 'table__export-csv',
+    xlsx: 'table__export-xlsx',
     overflowTrigger: 'table__export-overflow-trigger',
   },
   // card view (view='cards')

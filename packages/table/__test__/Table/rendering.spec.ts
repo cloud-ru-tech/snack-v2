@@ -38,9 +38,14 @@ test.describe('Table — rendering', () => {
       await expect(getByTestId(COMPONENT.bodyRow)).toHaveCount(PLAYGROUND_PAGE_SIZE);
     });
 
-    test('onExport renders the export trigger in the toolbar', async ({ gotoStory, getByTestId }) => {
-      // Playground имеет onExport=fn() по умолчанию — кнопка экспорта должна быть видна.
-      await gotoStory(buildStoryOptions());
+    test('hides the export trigger when showExport is false', async ({ gotoStory, getByTestId }) => {
+      await gotoStory(buildStoryOptions({ showExport: false, layoutType: 'desktop' }));
+      await expect(getByTestId(COMPONENT.toolbar)).toBeVisible();
+      await expect(getByTestId(COMPONENT.export.trigger)).toHaveCount(0);
+    });
+
+    test('shows the export trigger when showExport is true', async ({ gotoStory, getByTestId }) => {
+      await gotoStory(buildStoryOptions({ showExport: true, layoutType: 'desktop' }));
       await expect(getByTestId(COMPONENT.export.trigger)).toBeVisible();
     });
 

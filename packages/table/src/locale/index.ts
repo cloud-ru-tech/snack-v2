@@ -12,6 +12,8 @@ const TABLE_MESSAGES = defineMessages({
     sort: 'Sort',
     clearSort: 'Clear sorting',
     export: 'Export',
+    exportFormat: 'Export as {{format}}',
+    exportError: 'Could not export data. Try again.',
     loadMore: 'Show more',
     refresh: 'Refresh',
     groupSelectButton: {
@@ -41,6 +43,8 @@ const TABLE_MESSAGES = defineMessages({
     sort: 'Сортировка',
     clearSort: 'Сбросить сортировку',
     export: 'Экспорт',
+    exportFormat: 'Экспорт в {{format}}',
+    exportError: 'Не удалось экспортировать данные. Повторите попытку.',
     loadMore: 'Показать ещё',
     refresh: 'Обновить',
     groupSelectButton: {

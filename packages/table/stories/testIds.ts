@@ -56,8 +56,8 @@ export const TEST_IDS = {
     searchInput: 'search__field-input',
     /** Кнопка overflow «⋯» на mobile — слоты `after` уезжают в more-actions */
     moreActionsButton: 'toolbar__more-actions-button',
-    /** Префикс test-id пункта из слота `after` в mobile overflow (`__${index}`) */
-    afterOption: 'toolbar__after-option',
+    /** В мобильном Playground настройки колонок идут первыми в `after`. Форматы экспорта попадают в `moreActions`. */
+    columnSettingsOption: 'toolbar__after-option__0',
   },
 } as const;
 

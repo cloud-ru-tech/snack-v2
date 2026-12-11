@@ -115,6 +115,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
   fullWidth,
   moreActions,
   onExport,
+  exportSettings,
   dataFiltered,
   dataError,
   noDataState,
@@ -332,6 +333,8 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
     : topRows;
 
   const centerRows = copyPinnedRows ? tableRows : tableCenterRows;
+  const getCurrentExportRows = () => [...filteredTopRows, ...centerRows].map(row => row.original);
+  const handleExport = onExport ? () => onExport(getCurrentExportRows()) : undefined;
   const isLoadingState = (!infiniteLoading || !data.length) && loading;
   const sizingTable = isLoadingState ? loadingTable : table;
 
@@ -430,10 +433,18 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
     setColumnOrder,
     outline,
     moreActions,
-    onExport,
+    onExport: handleExport,
+    exportSettings,
+    getExportData: () => (exportSettings?.filterData === false ? data : getCurrentExportRows()),
     onRefresh,
     handleOnRefresh,
   });
+
+  const exportMoreActions = exportToolbarSlot.moreActions;
+  const toolbarMoreActions = useMemo(
+    () => (exportMoreActions ? [...exportMoreActions, ...(moreActions ?? [])] : moreActions),
+    [exportMoreActions, moreActions],
+  );
 
   const rowVirtualizationActive =
     enableRowVirtualization && !isCardsView && !isLoadingState && !isMobile && isScrollReady;
@@ -682,7 +693,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
       dataView={dataView}
       pinnedAfter={sortingToolbarSlot.afterContent}
       after={
-        toolbarAfter || onExport || areColumnsSettingsEnabled ? (
+        toolbarAfter || exportToolbarSlot.afterContent || areColumnsSettingsEnabled ? (
           <>
             {toolbarAfter}
             {exportToolbarSlot.afterContent}
@@ -690,7 +701,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
           </>
         ) : undefined
       }
-      moreActions={moreActions}
+      moreActions={toolbarMoreActions}
       filterRow={patchedFilter}
     />
   );
@@ -750,6 +761,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
     >
       <TableContext.Provider value={tableContextValue}>
         {toolbarChrome}
+        {exportToolbarSlot.errorMessage}
 
         <div className={styles.tableView}>
           <div

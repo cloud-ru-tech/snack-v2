@@ -19,6 +19,7 @@ import { ComponentType, useEffect, useMemo, useState } from 'react';
 import { fn } from 'storybook/test';
 
 import { bulkActionPresets } from '../../../toolbar/stories/bulkActions';
+import { exportToCSV, exportToXLSX } from '../../src/exportTable';
 import { withTableStorySurface } from '../decorators';
 import { buildUserColumns, filterUsers, SAMPLE_USERS, User, USER_FILTERS, UserFiltersState } from '../fixtures';
 import { TEST_IDS } from '../testIds';
@@ -37,6 +38,8 @@ type StoryToggles = {
   showSelection: boolean;
   showFilters: boolean;
   showBulkActions: boolean;
+  showExport: boolean;
+  exportFilteredRows: boolean;
   bulkActionCount: (typeof BULK_ACTION_COUNTS)[number];
   showRowColors: boolean;
   showHeaderRowColor: TableRowColor | 'none';
@@ -116,6 +119,8 @@ const meta: Meta<StoryArgs> = {
     showSelection: true,
     showFilters: true,
     showBulkActions: true,
+    showExport: false,
+    exportFilteredRows: true,
     bulkActionCount: 1,
     showRowColors: true,
     showHeaderRowColor: 'none',
@@ -138,7 +143,6 @@ const meta: Meta<StoryArgs> = {
     moreActions: [{ content: { label: 'Архивировать' }, icon: <ArchiveSVG />, onClick: fn() }],
     toolbarCheckBoxMode: ToolbarCheckBoxMode.PageRows,
     onRefresh: fn(),
-    onExport: fn(),
     onRowClick: fn(),
     'data-test-id': TEST_IDS.table.root,
 
@@ -184,6 +188,8 @@ const meta: Meta<StoryArgs> = {
     showSelection: { name: '[Stories]: showSelection', control: 'boolean' },
     showFilters: { name: '[Stories]: showFilters', control: 'boolean' },
     // массовые операции имеют смысл только при включённом выборе строк
+    showExport: { name: '[Stories]: showExport', control: 'boolean' },
+    exportFilteredRows: { table: { disable: true } },
     showBulkActions: { name: '[Stories]: showBulkActions', control: 'boolean', if: { arg: 'showSelection', eq: true } },
     bulkActionCount: {
       name: '[Stories]: bulkActionCount',
@@ -273,6 +279,8 @@ function PlaygroundRender({
   showSelection,
   showFilters,
   showBulkActions,
+  showExport,
+  exportFilteredRows,
   bulkActionCount,
   showRowColors,
   showHeaderRowColor,
@@ -367,6 +375,9 @@ function PlaygroundRender({
         showFilters ? { filters: USER_FILTERS, value: filters, onChange: setFilters, initialOpen: true } : undefined
       }
       bulkActions={bulkActions}
+      exportSettings={
+        showExport ? { fileName: 'users', filterData: exportFilteredRows, exportToCSV, exportToXLSX } : undefined
+      }
       getRowBackgroundColor={showRowColors ? user => rowColorById.get(user.id) : undefined}
       headerRowBackgroundColor={showHeaderRowColor !== 'none' ? showHeaderRowColor : undefined}
     />

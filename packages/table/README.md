@@ -285,6 +285,34 @@ Bulk-бар в тулбаре (чекбокс «выбрать все» и сч�
 - `outline` — внешний бордер вокруг тулбара и таблицы.
 - `fullWidth` — растягивание на ширину контейнера (`true` по умолчанию). При `false` на desktop ширина таблицы определяется суммой колонок; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). Лучше всего работает, когда у всех колонок задан `size`. Если нужна fluid-колонка на остаток ширины — оставьте `fullWidth={true}` и не задавайте `size` хотя бы одной колонке.
 
+#### Экспорт данных
+
+`exportSettings` добавляет в тулбар команды для переданных форматов. По умолчанию экспортируются строки текущей страницы с учётом поиска, фильтров и сортировки. При `filterData: false` выгружается весь массив, переданный таблице. Для `ServerTable` этот массив соответствует загруженным данным.
+
+```tsx
+import { Table } from '@ds/table';
+import { exportToCSV, exportToXLSX } from '@ds/table/export';
+
+<Table
+  data={data}
+  columnDefinitions={columnDefinitions}
+  exportSettings={{
+    fileName: 'report',
+    exportToCSV,
+    exportToXLSX,
+    items: [{ label: 'Экспорт в JSON', onClick: ({ data, fileName }) => saveJson(data, fileName) }],
+  }}
+/>;
+```
+
+В `exportSettings.items` передайте свои команды вместо встроенных форматов или в дополнение к ним. Обработчик получает `data`, `columnDefinitions` и `fileName`. В примере `saveJson` — функция приложения. На мобильных устройствах команды доступны в общем меню действий. Если задан `onExport`, кнопка вызывает его сразу, без меню.
+
+Обе утилиты читают вложенные поля по `accessorKey`, например `profile.user.name`. Если у колонки есть `accessorFn`, утилиты используют её результат. Функция получает строку и её индекс в экспортируемом массиве.
+
+Чтобы Excel не вычислял формулы из текстовых данных, `exportToCSV` добавляет табуляцию перед потенциально опасными строками, включая заголовки. Табуляция сохраняется в файле и в возвращаемой строке CSV. Числа, включая отрицательные, остаются без изменений.
+
+`meta.skipOnExport` исключает колонку из файла. Обе утилиты можно вызвать отдельно от таблицы. `exportToCSV` возвращает строку CSV, а `exportToXLSX` возвращает `Promise<void>`. При миграции с Snack v1 код, использовавший возвращаемый объект `Worksheet`, потребуется адаптировать.
+
 ### Примеры использования
 
 {/* client:only='react': SSR демо невозможен — @ds/list использует в dist directory-imports, которые Node-ESM не резолвит (тот же паттерн, что в @ds/chips). */}
@@ -934,6 +962,7 @@ export function FullWidth() {
 | `enableSelectPinned` | `boolean` | `false` | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | Экран при ошибке запроса |
 | `expanding` | `TreeColumnDefinitionProps` | — | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, <br/> `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings` | — | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | Растягивать таблицу на всю ширину контейнера. <br/> При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). <br/> Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `TableRowColor` | — | Функция определения цвета фона строки по её данным. <br/> Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. <br/> @param data данные строки <br/> @returns цвет фона строки или `undefined` |
 | `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | Функция получения уникального идентификатора строки |
@@ -951,7 +980,7 @@ export function FullWidth() {
 | `moreActions` | `Action` | — | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | Экран при отсутствии результатов поиска или фильтров |
-| `onExport` | `(() => void)` | — | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: TData[]) => void)` | — | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `(() => void)` | — | Колбэк дозагрузки следующей порции данных. <br/> В режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка; <br/> в режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё». |
 | `onRefresh` | `(() => void)` | — | Колбэк обновления данных |
 | `onRowClick` | `RowClickHandler` | — | Колбэк клика по строке |
@@ -1011,6 +1040,24 @@ export function FullWidth() {
 | `title` | `string \| undefined` | — | Заголовок |
 
 - `Except` = `{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }`
+
+**ExportMenuItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `disabled` | `boolean \| undefined` | — | Отключить команду |
+| `label` | `string` | — | Название команды |
+| `onClick` | `(options: ExportActionData<TData>) => void \| string \| Promise<void \| string>` | — | Выполнить экспорт |
+
+**ExportSettings**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `exportToCSV` | `((options: ExportActionData<TData>) => void \| string \| Promise<void \| string>) \| undefined` | — | Обработчик экспорта в CSV |
+| `exportToXLSX` | `((options: ExportActionData<TData>) => void \| Promise<void>) \| undefined` | — | Обработчик экспорта в XLSX |
+| `fileName` | `string` | — | Имя файла |
+| `filterData` | `boolean \| undefined` | — | Экспортировать строки текущей страницы с учётом фильтров. По умолчанию true. |
+| `items` | `ExportMenuItem` | — | Дополнительные команды меню экспорта после CSV и XLSX |
 
 - `LoadMoreTrigger` = `"button"` \| `"scroll"`
 
@@ -1390,6 +1437,7 @@ export function ServerDriven() {
 | `enableSelectPinned` | `boolean` | — | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | Экран при ошибке запроса |
 | `expanding` | `TreeColumnDefinitionProps` | — | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, <br/> `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings` | — | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | Растягивать таблицу на всю ширину контейнера. <br/> При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). <br/> Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `TableRowColor` | — | Функция определения цвета фона строки по её данным. <br/> Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. <br/> @param data данные строки <br/> @returns цвет фона строки или `undefined` |
 | `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | Функция получения уникального идентификатора строки |
@@ -1411,7 +1459,7 @@ export function ServerDriven() {
 | `noResultsState` | `EmptyStateProps` | — | Экран при отсутствии результатов поиска или фильтров |
 | `offset` | `number` | `0` | Смещение |
 | `onChangePage` | `(offset: number, limit: number) => void` | — |  |
-| `onExport` | `(() => void)` | — | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: TData[]) => void)` | — | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — |  |
 | `onRefresh` | `(() => void)` | — | Колбэк обновления данных |
 | `onRowClick` | `RowClickHandler` | — | Колбэк клика по строке |
@@ -1468,6 +1516,16 @@ export function ServerDriven() {
 | `title` | `string \| undefined` | — | Заголовок |
 
 - `Except` = `{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }`
+
+**ExportSettings**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `exportToCSV` | `((options: ExportActionData<TData>) => void \| string \| Promise<void \| string>) \| undefined` | — | Обработчик экспорта в CSV |
+| `exportToXLSX` | `((options: ExportActionData<TData>) => void \| Promise<void>) \| undefined` | — | Обработчик экспорта в XLSX |
+| `fileName` | `string` | — | Имя файла |
+| `filterData` | `boolean \| undefined` | — | Экспортировать строки текущей страницы с учётом фильтров. По умолчанию true. |
+| `items` | `ExportMenuItem` | — | Дополнительные команды меню экспорта после CSV и XLSX |
 
 - `RowAppearance` = `"disabled"` \| `"hide-toggler"`
 
@@ -2219,6 +2277,7 @@ export function EntitiesTableWithFilters() {
 | `enableSelectPinned` | `boolean` | — | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: T) => T[]; expandingColumnDefinition: TreeColumnDefinitionProps<T>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, <br/> `initialState`, `state`, `onChange`. |
+| `exportSettings` | `ExportSettings<T>` | — | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | Растягивать таблицу на всю ширину контейнера. <br/> При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). <br/> Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: T) => TableRowColor)` | — | Функция определения цвета фона строки по её данным. <br/> Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. <br/> @param data данные строки <br/> @returns цвет фона строки или `undefined` |
 | `getRowId` | `((originalRow: T, index: number, parent?: Row<T>) => string)` | — | Функция получения уникального идентификатора строки |
@@ -2236,7 +2295,7 @@ export function EntitiesTableWithFilters() {
 | `moreActions` | `Action[]` | — | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | Экран при отсутствии результатов поиска или фильтров |
-| `onExport` | `(() => void)` | — | Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. |
+| `onExport` | `((rows: T[]) => void)` | — | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — |  |
 | `onPaginationOrDataChange` | `((data: T[]) => void)` | — |  |
 | `onQuerySuccess` | `(() => void)` | — |  |

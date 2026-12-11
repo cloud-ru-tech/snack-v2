@@ -21,6 +21,12 @@
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
     },
+    "./export": {
+      "source": "./src/exportTable.ts",
+      "types": "./dist/esm/exportTable.d.ts",
+      "import": "./dist/esm/exportTable.js",
+      "require": "./dist/cjs/exportTable.js"
+    },
     "./locale": {
       "source": "./src/locale/index.ts",
       "types": "./dist/esm/locale/index.d.ts",
@@ -66,7 +72,8 @@
     "@tanstack/match-sorter-utils": "catalog:",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/react-virtual": "catalog:",
-    "classnames": "catalog:"
+    "classnames": "catalog:",
+    "write-excel-file": "^4.1.12"
   },
   "publishConfig": {
     "access": "public"

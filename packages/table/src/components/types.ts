@@ -21,6 +21,7 @@ export type RowVirtualizer = Virtualizer<HTMLElement, Element> | null;
 export type ColumnVirtualizer = Virtualizer<HTMLElement, Element> | null;
 
 import { TABLE_ROW_COLOR, View } from '../constants';
+import { ExportSettings } from '../exportTable';
 import { EmptyStateProps, RowClickHandler, TreeColumnDefinitionProps } from '../helperComponents';
 import { ColumnDefinition, ExpandedState } from '../types';
 
@@ -239,8 +240,10 @@ type BaseTableProps<TData extends object, TFilters extends FiltersState = Record
   loading?: boolean;
   /** Колбэк обновления данных */
   onRefresh?(): void;
-  /** Колбэк экспорта данных. Рендерит иконку в тулбаре перед настройками колонок. */
-  onExport?(): void;
+  /** Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. */
+  onExport?(rows: TData[]): void;
+  /** Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. */
+  exportSettings?: ExportSettings<TData>;
   /** Внешний бордер для тулбара и таблицы */
   outline?: boolean;
   /**

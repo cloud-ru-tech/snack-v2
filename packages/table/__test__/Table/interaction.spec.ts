@@ -1,9 +1,11 @@
 import { Locator, Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 import { MOBILE_VIEWPORT } from '#playwright-tooling/constants/common';
 import { expect, test } from '#playwright-tooling/fixtures';
 import { dataTestIdSelector, waitForStableBbox } from '#playwright-tooling/utils';
 
+import { TEST_IDS as TOOLBAR_TEST_IDS } from '../../../toolbar/src/testIds';
 import { SAVED_STATE_ID } from '../../stories/testIds';
 import { buildStoryOptions, headerCellById, MOBILE_GLOBALS, TABLE_STORIES, TEST_IDS } from './helpers';
 
@@ -18,7 +20,72 @@ import { buildStoryOptions, headerCellById, MOBILE_GLOBALS, TABLE_STORIES, TEST_
 // 4. infinite scroll — реальный скролл контейнера + IntersectionObserver;
 // 5. mobile row-actions — тап по «⋮» в cards-view открывает actions BottomSheet
 //    (требует mobile viewport + layoutType-глобал, вне play).
+// 6. export — скачивание файлов в браузере.
 // Клик/клавиатура/колбэки — в stories/Table/tests/Table.Interaction::play.
+
+test('downloads CSV and XLSX from the desktop toolbar', async ({ page, gotoStory, getByTestId }) => {
+  await gotoStory(buildStoryOptions({ showExport: true, layoutType: 'desktop' }));
+
+  const trigger = getByTestId(TEST_IDS.component.export.trigger);
+  await trigger.press('Enter');
+  const [csv] = await Promise.all([page.waitForEvent('download'), getByTestId(TEST_IDS.component.export.csv).click()]);
+  expect(csv.suggestedFilename()).toBe('users.csv');
+  const csvContents = await readFile(await csv.path(), 'utf8');
+  expect(csvContents).toMatch(/^\uFEFF"[^"]+"/);
+  expect(csvContents).toContain('Анна Иванова');
+  expect(csvContents).not.toContain('Лидия Козлова');
+
+  await trigger.click();
+  const [xlsx] = await Promise.all([
+    page.waitForEvent('download'),
+    getByTestId(TEST_IDS.component.export.xlsx).click(),
+  ]);
+  expect(xlsx.suggestedFilename()).toBe('users.xlsx');
+  expect((await readFile(await xlsx.path())).subarray(0, 4)).toEqual(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+});
+
+test('retries XLSX export after a download error', async ({ page, gotoStory, getByTestId }) => {
+  await gotoStory(buildStoryOptions({ showExport: true, layoutType: 'desktop' }));
+  await page.evaluate(() => {
+    const createObjectURL = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = blob => {
+      if (blob instanceof Blob && blob.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+        URL.createObjectURL = createObjectURL;
+        throw new Error('Simulated XLSX download error');
+      }
+      return createObjectURL(blob);
+    };
+  });
+
+  const trigger = getByTestId(TEST_IDS.component.export.trigger);
+  const xlsxAction = getByTestId(TEST_IDS.component.export.xlsx);
+  const errorMessage = page.getByRole('alert').filter({ hasText: 'Could not export data. Try again.' });
+
+  await trigger.click();
+  await xlsxAction.click();
+  await expect(errorMessage).toBeVisible();
+  await expect(trigger).toBeEnabled();
+
+  await trigger.click();
+  const [download] = await Promise.all([page.waitForEvent('download'), xlsxAction.click()]);
+  expect(download.suggestedFilename()).toBe('users.xlsx');
+  await expect(errorMessage).toBeHidden();
+});
+
+test('downloads all rows as CSV from the mobile overflow menu', async ({ page, gotoStory, getByTestId }) => {
+  await page.setViewportSize(MOBILE_VIEWPORT);
+  await gotoStory(
+    buildStoryOptions({ showExport: true, exportFilteredRows: false }, TABLE_STORIES.playground, MOBILE_GLOBALS),
+  );
+
+  await getByTestId(TOOLBAR_TEST_IDS.moreActionsButton).click();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    getByTestId(TEST_IDS.component.export.csv).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('users.csv');
+  expect(await readFile(await download.path(), 'utf8')).toContain('Лидия Козлова');
+});
 
 const COMPONENT = TEST_IDS.component;
 

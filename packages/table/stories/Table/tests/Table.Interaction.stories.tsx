@@ -51,7 +51,9 @@ const columnsSettingsColumns = buildUserColumns({ withColumnSettings: true });
 const onSortingChange = fn();
 const onSelectionChange = fn();
 const onRowAction = fn();
-const onExport = fn();
+const onExport = fn<(rows: User[]) => void>();
+const onExportJson = fn();
+const onExportWithoutArgs = fn(() => undefined);
 
 const treeColumns: ColumnDefinition<User>[] = [
   { accessorKey: 'role', header: 'Тип', enableSorting: true, size: 160 },
@@ -74,6 +76,7 @@ function InteractiveTreeTable({ onRowClick }: InteractiveTreeTableProps) {
     <Table
       data-test-id={TEST_IDS.table.root}
       data={TREE_USERS}
+      exportSettings={{ fileName: 'tree', items: [{ label: 'JSON', onClick: onExportJson }] }}
       columnDefinitions={treeColumns}
       getRowId={user => user.id}
       onRowClick={onRowClick}
@@ -130,6 +133,7 @@ function ColumnsSettingsTable() {
       data-test-id={COLUMNS_SETTINGS_TABLE_TEST_ID}
       data={SAMPLE_USERS}
       columnDefinitions={columnsSettingsColumns}
+      onExport={onExportWithoutArgs}
       // DnD меню → порядок колонок ассертится в Playwright interaction.spec
       // на Examples/ColumnsSettings (здесь только click/visibility).
       columnsSettings={{ enableSettingsMenu: true }}
@@ -176,6 +180,14 @@ export const Interaction: Story = {
     const treeRoot = canvas.getByTestId(TEST_IDS.table.root);
     const clientRoot = canvas.getByTestId(CLIENT_TABLE_TEST_ID);
     const columnsSettingsRoot = canvas.getByTestId(COLUMNS_SETTINGS_TABLE_TEST_ID);
+
+    await step('export: select a custom format from the toolbar menu', async () => {
+      await userEvent.click(within(treeRoot).getByTestId(COMPONENT_TEST_IDS.export.trigger));
+      const item = await body.findByTestId(COMPONENT_TEST_IDS.export.custom(0));
+      expect(item).toHaveTextContent('JSON');
+      await userEvent.click(item);
+      expect(onExportJson).toHaveBeenCalledWith({ fileName: 'tree', data: TREE_USERS, columnDefinitions: treeColumns });
+    });
 
     await step('select: click tree node toggles selection', async () => {
       // Хендлер выбора висит на контейнере tree-ноды (TEST_IDS.tree.node),
@@ -232,6 +244,8 @@ export const Interaction: Story = {
       await waitFor(() => {
         expect(within(clientRoot).getAllByTestId(COMPONENT_TEST_IDS.bodyRow)).toHaveLength(1);
       });
+      await userEvent.click(within(clientRoot).getByTestId(COMPONENT_TEST_IDS.export.trigger));
+      expect(onExport).toHaveBeenLastCalledWith(SAMPLE_USERS.filter(user => user.name.includes('Борис')));
     });
 
     await step('search: no-match query empties rows (noResults), clear restores the page', async () => {
@@ -254,6 +268,9 @@ export const Interaction: Story = {
         const rows = within(clientRoot).getAllByTestId(COMPONENT_TEST_IDS.bodyRow);
         expect(rows[0].getAttribute('data-row-id')).toBe(SAMPLE_USERS[5].id);
       });
+
+      await userEvent.click(within(clientRoot).getByTestId(COMPONENT_TEST_IDS.export.trigger));
+      expect(onExport).toHaveBeenLastCalledWith(SAMPLE_USERS.slice(5, 10));
 
       // возвращаемся на первую страницу — следующие шаги рассчитаны на page 1
       await userEvent.click(within(clientRoot).getByTestId(getPageNumberTestId(1)));
@@ -289,9 +306,9 @@ export const Interaction: Story = {
     });
 
     await step('export: click export trigger calls onExport callback', async () => {
-      const exportTrigger = within(clientRoot).getByTestId(COMPONENT_TEST_IDS.export.trigger);
+      const exportTrigger = within(columnsSettingsRoot).getByTestId(COMPONENT_TEST_IDS.export.trigger);
       await userEvent.click(exportTrigger);
-      expect(onExport).toHaveBeenCalledTimes(1);
+      expect(onExportWithoutArgs).toHaveBeenCalledTimes(1);
     });
 
     await step('column settings: меню настроек колонок открывается', async () => {
