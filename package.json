@@ -107,7 +107,7 @@
     "autoprefixer": "10.5.4",
     "classnames": "catalog:",
     "fast-xml-parser": "5.12.1",
-    "glob": "13.0.6",
+    "glob": "14.0.6",
     "http-server": "14.1.1",
     "istanbul-lib-coverage": "3.2.2",
     "istanbul-lib-report": "3.0.1",
