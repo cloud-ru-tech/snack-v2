@@ -107,8 +107,8 @@ export function FooterMenu({
 
   const droplistItems = useMemo(() => {
     if (levels.isOpen) return levels.listItems;
-    return items ? toDroplistItems(filterMenuItems(items, query), handleSelect) : [];
-  }, [levels.isOpen, levels.listItems, items, query, handleSelect]);
+    return items ? toDroplistItems(filterMenuItems(items, query), isMobile, handleSelect) : [];
+  }, [levels.isOpen, levels.listItems, items, query, isMobile, handleSelect]);
 
   if (!items) {
     return <FooterTooltip tooltip={tooltip}>{children({ pressed: false, ref: setButtonRef })}</FooterTooltip>;

@@ -3,6 +3,7 @@ export * from './AiFieldInputActionList';
 export * from './AiFieldInputContextButton';
 export * from './AiFieldInputEffortButton';
 export * from './AiFieldInputModelButton';
+export * from './AiFieldInputModelSheet';
 export * from './AiFieldInputPlusButton';
 export * from './AiFieldInputSendButton';
 export * from './AiFieldInputSettingsButton';

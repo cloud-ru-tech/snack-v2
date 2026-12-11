@@ -260,6 +260,8 @@ export type AiFieldInputFooterMenuItem = {
   label: string;
   /** Описание под названием. */
   description?: string;
+  /** Только mobile: показывает шеврон у пункта, который открывает вложенный список. */
+  drillDown?: boolean;
 };
 
 export type AiFieldInputFooterMenuProps = {
@@ -285,6 +287,8 @@ export type AiFieldInputModelButtonProps = WithSupportProps<
     AiFieldInputFooterMenuProps & {
       /** Имя текущей модели. Длиннее 180px обрезается многоточием. */
       label: string;
+      /** Только mobile: иконка Snack или логотип модели для варианта iconOnly. Без графики показывается название. */
+      icon?: ReactNode;
       /**
        * Поиск по названию в списке моделей. На mobile с поиском шторка раскрывается на весь экран,
        * без него — по высоте списка. По умолчанию `false`.
@@ -292,6 +296,30 @@ export type AiFieldInputModelButtonProps = WithSupportProps<
       searchable?: boolean;
     }
 >;
+
+export type AiFieldInputModelSheetOption = Pick<AiFieldInputFooterMenuItem, 'id' | 'label'> & {
+  /** Логотип или иконка в левом слоте строки модели. */
+  icon?: ReactNode;
+};
+
+export type AiFieldInputModelSheetProps = WithSupportProps<{
+  /** Открыта ли мобильная шторка. */
+  open: boolean;
+  /** Запрос на закрытие шторки. */
+  onClose(): void;
+  /** Доступные модели. */
+  models: AiFieldInputModelSheetOption[];
+  /** Идентификатор текущей модели. */
+  modelId?: string;
+  /** Выбор модели. */
+  onModelSelect(id: string): void;
+  /** Доступные усилия для текущей модели. Без вариантов строка «Усилия» недоступна. */
+  efforts?: Omit<AiFieldInputModelSheetOption, 'icon'>[];
+  /** Идентификатор текущего уровня усилий. */
+  effortId?: string;
+  /** Выбор уровня усилий. */
+  onEffortSelect?(id: string): void;
+}>;
 
 export type AiFieldInputEffortButtonProps = WithSupportProps<
   AiFieldInputFooterButtonBaseProps &

@@ -41,6 +41,7 @@
   "dependencies": {
     "@ds/adaptive": "workspace:^",
     "@ds/ai-button-controls": "workspace:^",
+    "@ds/bottom-sheet": "workspace:^",
     "@ds/button": "workspace:^",
     "@ds/dropzone": "workspace:^",
     "@ds/field-decorator": "workspace:^",
@@ -51,6 +52,7 @@
     "@ds/materials": "workspace:^",
     "@ds/scroll": "workspace:^",
     "@ds/tag": "workspace:^",
+    "@ds/theme": "workspace:^",
     "@ds/tooltip": "workspace:^",
     "@ds/utils": "workspace:^",
     "@tiptap/pm": "^3.31.3",

@@ -817,6 +817,11 @@
             "required": false,
             "description": "Описание под названием."
           },
+          "drillDown": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Только mobile: показывает шеврон у пункта, который открывает вложенный список."
+          },
           "id": {
             "type": "string",
             "required": true,
@@ -851,6 +856,11 @@
         "type": "boolean",
         "required": false,
         "description": "Выключенная кнопка. Внутри выключенного поля выключается автоматически."
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Только mobile: иконка Snack или логотип модели для варианта iconOnly. Без графики показывается название."
       },
       "innerRef": {
         "type": "Ref<HTMLButtonElement>",
@@ -919,6 +929,121 @@
             "type": "string | undefined",
             "required": false,
             "description": "Описание под названием."
+          },
+          "drillDown": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Только mobile: показывает шеврон у пункта, который открывает вложенный список."
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "Уникальный идентификатор пункта."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название пункта."
+          }
+        },
+        "own": true
+      }
+    }
+  },
+  "AiFieldInputModelSheet": {
+    "displayName": "AiFieldInputModelSheet",
+    "propsTypeName": "AiFieldInputModelSheetProps",
+    "props": {
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "defaultValue": "ai-field-input__model-sheet",
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "effortId": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор текущего уровня усилий."
+      },
+      "efforts": {
+        "type": "Omit<AiFieldInputModelSheetOption, \"icon\">[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Доступные усилия для текущей модели. Без вариантов строка «Усилия» недоступна.",
+        "typeRefs": [
+          "AiFieldInputFooterMenuItem",
+          "AiFieldInputModelSheetOption"
+        ]
+      },
+      "modelId": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор текущей модели."
+      },
+      "models": {
+        "type": "AiFieldInputModelSheetOption[]",
+        "required": true,
+        "description": "Доступные модели.",
+        "typeRefs": [
+          "AiFieldInputFooterMenuItem",
+          "AiFieldInputModelSheetOption"
+        ]
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": true,
+        "description": "Запрос на закрытие шторки."
+      },
+      "onEffortSelect": {
+        "type": "((id: string) => void)",
+        "required": false,
+        "description": "Выбор уровня усилий."
+      },
+      "onModelSelect": {
+        "type": "(id: string) => void",
+        "required": true,
+        "description": "Выбор модели."
+      },
+      "open": {
+        "type": "boolean",
+        "required": true,
+        "description": "Открыта ли мобильная шторка."
+      }
+    },
+    "relatedTypes": {
+      "AiFieldInputFooterMenuItem": {
+        "kind": "interface",
+        "props": {
+          "description": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Описание под названием."
+          },
+          "drillDown": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Только mobile: показывает шеврон у пункта, который открывает вложенный список."
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "Уникальный идентификатор пункта."
+          },
+          "label": {
+            "type": "string",
+            "required": true,
+            "description": "Название пункта."
+          }
+        },
+        "own": true
+      },
+      "AiFieldInputModelSheetOption": {
+        "kind": "interface",
+        "props": {
+          "icon": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false,
+            "description": "Логотип или иконка в левом слоте строки модели."
           },
           "id": {
             "type": "string",
@@ -1012,6 +1137,11 @@
             "type": "string | undefined",
             "required": false,
             "description": "Описание под названием."
+          },
+          "drillDown": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Только mobile: показывает шеврон у пункта, который открывает вложенный список."
           },
           "id": {
             "type": "string",
@@ -1157,6 +1287,11 @@
             "type": "string | undefined",
             "required": false,
             "description": "Описание под названием."
+          },
+          "drillDown": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Только mobile: показывает шеврон у пункта, который открывает вложенный список."
           },
           "id": {
             "type": "string",
@@ -1382,6 +1517,14 @@
         "required": false,
         "description": "Выбор пункта выпадающего списка."
       },
+      "pressed": {
+        "type": "boolean",
+        "required": false
+      },
+      "searchable": {
+        "type": "boolean",
+        "required": false
+      },
       "tooltip": {
         "type": "AiFieldInputFooterButtonTooltip",
         "required": false,
@@ -1467,6 +1610,10 @@
         "type": "((id: string) => void)",
         "required": false,
         "description": "Выбор пункта выпадающего списка."
+      },
+      "pressed": {
+        "type": "boolean",
+        "required": false
       },
       "searchable": {
         "type": "boolean",

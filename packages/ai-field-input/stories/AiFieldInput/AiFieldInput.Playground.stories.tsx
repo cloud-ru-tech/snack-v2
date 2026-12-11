@@ -1,18 +1,36 @@
+import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { AiFieldInput, AiFieldInputProps, SEND_STATE, SendState } from '@ds/ai-field-input';
 import { FileRejection } from '@ds/dropzone';
+import { DownloadSVG, PlusSVG, SettingsSVG } from '@ds/icons/interface/system';
+import { EvolutionFoundationModelsSVG } from '@ds/icons/services';
 import { Meta, StoryObj } from '@storybook/react';
+import { useEffect } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import { expect, fn, within } from 'storybook/test';
 
 import { DemoPage, DemoPanel } from '#storybook/components';
 
-import { Attachments, DemoBanner, FooterLeftActions, FooterRightActions, useStoryTexts } from '../fixtures';
+import {
+  Attachments,
+  DemoBanner,
+  FooterLeftActions,
+  FooterRightActions,
+  getSelectedModelLogo,
+  MOBILE_MODEL_OPTIONS,
+  MobileModelOptions,
+  useStoryTexts,
+} from '../fixtures';
 import { TEST_IDS } from '../testIds';
 
 type StoryProps = AiFieldInputProps & {
   showBanner: boolean;
   showAttachments: boolean;
   showFooterActions: boolean;
+  showMobileModelOptionsControl: boolean;
+  showModelButtonIconControl: boolean;
+  showContextValueControl: boolean;
+  mobileModelOptions?: MobileModelOptions;
+  modelButtonIcon: keyof typeof MODEL_BUTTON_ICONS;
   showScrollButton: boolean;
   scrollIndicator: boolean;
   sendState?: SendState;
@@ -26,6 +44,14 @@ type StoryProps = AiFieldInputProps & {
   onScrollButtonClick(): void;
 };
 
+const MODEL_BUTTON_ICONS = {
+  selectedModelLogo: getSelectedModelLogo,
+  foundationModels: <EvolutionFoundationModelsSVG />,
+  settings: <SettingsSVG />,
+  download: <DownloadSVG />,
+  plus: <PlusSVG />,
+};
+
 const meta: Meta<StoryProps> = {
   title: 'AI/AiFieldInput',
   component: AiFieldInput,
@@ -35,6 +61,11 @@ const meta: Meta<StoryProps> = {
     showBanner: true,
     showAttachments: true,
     showFooterActions: true,
+    showMobileModelOptionsControl: false,
+    showModelButtonIconControl: false,
+    showContextValueControl: true,
+    mobileModelOptions: MOBILE_MODEL_OPTIONS.ModelAndEffort,
+    modelButtonIcon: 'selectedModelLogo',
     showScrollButton: true,
     scrollIndicator: true,
     contextValue: 15,
@@ -67,6 +98,21 @@ const meta: Meta<StoryProps> = {
     showBanner: { name: '[Stories]: showBanner', control: 'boolean' },
     showAttachments: { name: '[Stories]: showAttachments', control: 'boolean' },
     showFooterActions: { name: '[Stories]: showFooterActions', control: 'boolean' },
+    showMobileModelOptionsControl: { table: { disable: true } },
+    showModelButtonIconControl: { table: { disable: true } },
+    showContextValueControl: { table: { disable: true } },
+    mobileModelOptions: {
+      name: '[Stories]: mobileModelOptions',
+      control: 'select',
+      options: Object.values(MOBILE_MODEL_OPTIONS),
+      if: { arg: 'showMobileModelOptionsControl', eq: true },
+    },
+    modelButtonIcon: {
+      name: '[Stories]: mobileModelButtonIcon',
+      control: 'select',
+      options: Object.keys(MODEL_BUTTON_ICONS),
+      if: { arg: 'showModelButtonIconControl', eq: true },
+    },
     showScrollButton: { name: '[Stories]: showScrollButton', control: 'boolean' },
     scrollIndicator: {
       name: '[Stories]: scrollIndicator',
@@ -77,33 +123,73 @@ const meta: Meta<StoryProps> = {
     contextValue: {
       name: '[Stories]: contextValue',
       control: { type: 'range', min: 0, max: 100, step: 1 },
-      if: { arg: 'showFooterActions', eq: true },
+      if: { arg: 'showContextValueControl', eq: true },
     },
     acceptFiles: { name: '[Stories]: acceptFiles', control: 'boolean' },
     filesDisabled: { name: '[Stories]: filesDisabled', control: 'boolean', if: { arg: 'acceptFiles', eq: true } },
     filesTitle: { name: '[Stories]: filesTitle', control: 'text', if: { arg: 'acceptFiles', eq: true } },
     filesDescription: { name: '[Stories]: filesDescription', control: 'text', if: { arg: 'acceptFiles', eq: true } },
   },
-  render: function Render({
-    showBanner,
-    showAttachments,
-    showFooterActions,
-    showScrollButton,
-    scrollIndicator,
-    sendState,
-    contextValue,
-    acceptFiles,
-    filesDisabled,
-    filesTitle,
-    filesDescription,
-    onFilesUpload,
-    onFilesReject,
-    onScrollButtonClick,
-    ...args
-  }) {
+  render: function Render(
+    {
+      showBanner,
+      showAttachments,
+      showFooterActions,
+      showMobileModelOptionsControl,
+      showModelButtonIconControl,
+      showContextValueControl,
+      mobileModelOptions,
+      modelButtonIcon,
+      showScrollButton,
+      scrollIndicator,
+      sendState,
+      contextValue,
+      acceptFiles,
+      filesDisabled,
+      filesTitle,
+      filesDescription,
+      onFilesUpload,
+      onFilesReject,
+      onScrollButtonClick,
+      ...args
+    },
+    { unmappedArgs },
+  ) {
     const texts = useStoryTexts();
+    const { layoutType } = useAdaptiveLayout();
+    const isMobile = isMobileLayout(layoutType);
+    const rawArgs = unmappedArgs as Partial<Pick<StoryProps, 'mobileModelOptions'>>;
+    const mobileOptions = mobileModelOptions ?? rawArgs.mobileModelOptions ?? MOBILE_MODEL_OPTIONS.ModelAndEffort;
+    const showMobileOptions = showFooterActions && isMobile;
+    const showModelIcon = showMobileOptions && mobileOptions !== MOBILE_MODEL_OPTIONS.EffortOnly;
+    const showContext = showFooterActions && !isMobile;
+    const modelIcon = Object.hasOwn(MODEL_BUTTON_ICONS, modelButtonIcon)
+      ? MODEL_BUTTON_ICONS[modelButtonIcon]
+      : MODEL_BUTTON_ICONS.selectedModelLogo;
     const [, updateArgs] = useArgs<StoryProps>();
     const handleBannerClose = () => updateArgs({ showBanner: false });
+
+    useEffect(() => {
+      if (
+        showMobileModelOptionsControl !== showMobileOptions ||
+        showModelButtonIconControl !== showModelIcon ||
+        showContextValueControl !== showContext
+      ) {
+        updateArgs({
+          showMobileModelOptionsControl: showMobileOptions,
+          showModelButtonIconControl: showModelIcon,
+          showContextValueControl: showContext,
+        });
+      }
+    }, [
+      showMobileModelOptionsControl,
+      showModelButtonIconControl,
+      showContextValueControl,
+      showMobileOptions,
+      showModelIcon,
+      showContext,
+      updateArgs,
+    ]);
 
     return (
       <DemoPage>
@@ -115,8 +201,16 @@ const meta: Meta<StoryProps> = {
             skills={args.skills ?? texts.skills}
             mentions={args.mentions ?? texts.mentions}
             attachments={showAttachments ? <Attachments /> : undefined}
-            footerLeftActions={showFooterActions ? <FooterLeftActions /> : undefined}
-            footerRightActions={showFooterActions ? <FooterRightActions contextValue={contextValue} /> : undefined}
+            footerLeftActions={
+              showFooterActions ? (
+                <FooterLeftActions mobileModelOptions={mobileOptions} modelIcon={modelIcon} />
+              ) : undefined
+            }
+            footerRightActions={
+              showFooterActions ? (
+                <FooterRightActions contextValue={contextValue} showContext={showContext} />
+              ) : undefined
+            }
             scrollButton={showScrollButton ? { indicator: scrollIndicator, onClick: onScrollButtonClick } : undefined}
             send={sendState ? { state: sendState } : undefined}
             files={

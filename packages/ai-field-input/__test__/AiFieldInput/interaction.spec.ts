@@ -59,6 +59,9 @@ test.describe('AiFieldInput — interaction', () => {
     await expect(editor).toHaveText('/ @');
 
     await getByTestId(TEST_IDS.plus).click();
+    await expect(menuItems.nth(0).getByTestId('icon-chevron-right')).toHaveCount(0);
+    await expect(menuItems.nth(1).getByTestId('icon-chevron-right')).toBeVisible();
+    await expect(menuItems.nth(2).getByTestId('icon-chevron-right')).toBeVisible();
     await menuItems.nth(1).click();
     await expect(back).toHaveText('Back');
     await expect(getByTestId('summarize')).toBeVisible();
@@ -79,6 +82,42 @@ test.describe('AiFieldInput — interaction', () => {
     await expect(back).toHaveText('Back');
     await getByTestId('team').click();
     await expect(getByTestId(TEST_IDS.chip)).toHaveCount(2);
+  });
+
+  test('mobile: Back uses pinTop with a divider only when the model sheet list overflows', async ({
+    page,
+    gotoStory,
+    getByTestId,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await gotoStory({
+      ...buildStoryOptions({ showAttachments: false, showBanner: false }),
+      globals: { layoutType: 'mobile' },
+    });
+
+    await getByTestId(TEST_IDS.model).click();
+    const sheet = getByTestId(TEST_IDS.modelSheet);
+    await sheet.getByRole('menuitem', { name: /^Model/ }).click();
+    const back = sheet.getByRole('menuitem', { name: 'Back', exact: true });
+    const body = sheet.getByTestId('bottom-sheet__body');
+    const pinned = sheet.getByTestId('list__pin-top-group-item');
+
+    await expect.poll(() => body.evaluate(element => element.scrollHeight - element.clientHeight)).toBe(0);
+    await expect(pinned).toHaveCount(0);
+    await page.setViewportSize({ width: 320, height: 425 });
+    await expect.poll(() => body.evaluate(element => element.scrollHeight - element.clientHeight)).toBeGreaterThan(100);
+    await expect(pinned.getByRole('menuitem', { name: 'Back', exact: true })).toBeVisible();
+    await expect(pinned.getByRole('separator')).toBeVisible();
+    await body.evaluate(element => element.scrollTo({ top: 120 }));
+    await expect.poll(() => body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+    await expect(back).toBeInViewport();
+
+    await page.setViewportSize({ width: 320, height: 900 });
+    await expect(pinned).toHaveCount(0);
+    await expect(back).toBeVisible();
+
+    await back.click();
+    await expect(sheet.getByRole('menuitem', { name: /^Effort/ })).toBeVisible();
   });
 });
 

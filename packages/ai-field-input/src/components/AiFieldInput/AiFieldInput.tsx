@@ -1,6 +1,7 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { buildAcceptAttribute, UPLOAD_MODE } from '@ds/dropzone';
 import { Hint, SIZE as HINT_SIZE } from '@ds/field-decorator';
+import { ChildThemeProvider, PLATFORM } from '@ds/theme';
 import { useValueControl } from '@ds/utils';
 import cn from 'classnames';
 import {
@@ -51,6 +52,7 @@ import styles from './styles.module.scss';
 
 const DEFAULT_SCROLL_STEP = 92;
 const EMPTY_VALUE: AiFieldInputValue = [];
+const FOOTER_THEME = { platform: PLATFORM.WebDesktop };
 
 export function AiFieldInput({
   value: valueProp,
@@ -96,6 +98,7 @@ export function AiFieldInput({
   const editorRef = useRef<EditorHandle | null>(null);
   const secureFieldRef = useRef<SecureFieldElement | null>(null);
   const searchListRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
 
   const registerActionList = useCallback((handle: ActionListHandle | null) => {
     actionListRef.current = handle;
@@ -410,22 +413,24 @@ export function AiFieldInput({
               />
             )}
 
-            <div className={styles.footer} data-test-id={TEST_IDS.footer}>
-              <div className={styles.footerLeft} data-test-id={TEST_IDS.footerLeft}>
-                {secure && <SecureToggleButton revealed={secureRevealed} onToggle={handleSecureToggle} />}
-                {footerLeftActions}
-              </div>
-              <div className={styles.footerRight}>
-                <div className={styles.footerRightSlot} data-test-id={TEST_IDS.footerRight}>
-                  {footerRightActions}
+            <ChildThemeProvider value={FOOTER_THEME} rootRef={footerRef}>
+              <div ref={footerRef} className={styles.footer} data-test-id={TEST_IDS.footer}>
+                <div className={styles.footerLeft} data-test-id={TEST_IDS.footerLeft}>
+                  {secure && <SecureToggleButton revealed={secureRevealed} onToggle={handleSecureToggle} />}
+                  {footerLeftActions}
                 </div>
-                <AiFieldInputSendButton
-                  data-test-id={TEST_IDS.send}
-                  state={resolvedSendState}
-                  onClick={handleSendClick}
-                />
+                <div className={styles.footerRight}>
+                  <div className={styles.footerRightSlot} data-test-id={TEST_IDS.footerRight}>
+                    {footerRightActions}
+                  </div>
+                  <AiFieldInputSendButton
+                    data-test-id={TEST_IDS.send}
+                    state={resolvedSendState}
+                    onClick={handleSendClick}
+                  />
+                </div>
               </div>
-            </div>
+            </ChildThemeProvider>
           </div>
 
           {files && dragging && (

@@ -1028,6 +1028,9 @@ importers:
       '@ds/ai-button-controls':
         specifier: workspace:^
         version: link:../ai-button-controls
+      '@ds/bottom-sheet':
+        specifier: workspace:^
+        version: link:../bottom-sheet
       '@ds/button':
         specifier: workspace:^
         version: link:../button
@@ -1058,6 +1061,9 @@ importers:
       '@ds/tag':
         specifier: workspace:^
         version: link:../tag
+      '@ds/theme':
+        specifier: workspace:^
+        version: link:../theme
       '@ds/tooltip':
         specifier: workspace:^
         version: link:../tooltip

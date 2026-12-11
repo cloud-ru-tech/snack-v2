@@ -1,0 +1,18 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+// Прокрутка принадлежит BottomSheet. Закрепляем всю группу pinTop вместе с разделителем.
+.content > .list {
+  overflow: visible;
+  height: auto;
+}
+
+.list > ul {
+  height: auto;
+}
+
+.list > ul > :has(.back) {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  background-color: base.$sn-theme-color-neutral-background1Level;
+}

@@ -27,10 +27,19 @@
 
 Футер состоит из двух слотов (`footerLeftActions`, `footerRightActions`) и кнопки отправки, которая стоит справа всегда. Кнопки футера экспортируются отдельно: `AiFieldInputPlusButton`, `AiFieldInputSettingsButton`, `AiFieldInputModelButton`, `AiFieldInputEffortButton`, `AiFieldInputContextButton`, `AiFieldInputVoiceButton`, `AiFieldInputSendButton`. У `AiFieldInputPlusButton`, `AiFieldInputSettingsButton`, `AiFieldInputModelButton` и `AiFieldInputEffortButton` есть встроенный выпадающий список:
 
-- `items` — пункты `{ id, label, description? }`;
+- `items` — пункты `{ id, label, description?, drillDown? }`. На Mobile `drillDown` показывает шеврон у строки перехода. Открытие следующего списка задаётся через `onSelect`.
 - `onSelect` — выбор пункта, получает `id`.
 
-На desktop список открывается над кнопкой, на mobile — в шторке снизу. Пока список открыт, кнопка остаётся в состоянии Pressed. Поиск по названию в списке моделей включается пропом `searchable` у `AiFieldInputModelButton`, по умолчанию его нет. На mobile с поиском шторка раскрывается на весь экран, без него — по высоте списка. Выбранный пункт в списке не отмечается: текущее значение показывает подпись кнопки (`label`). Без `items` кнопка только сообщает о нажатии через `onClick`; исключение — `AiFieldInputPlusButton` у поля с `files`: она ещё и открывает выбор файла (см. «Файлы»).
+На Desktop отдельный список открывается над кнопкой, на Mobile — в шторке снизу. Пока список открыт, кнопка остаётся в состоянии Pressed. Поиск в отдельном списке моделей включается через `searchable` у `AiFieldInputModelButton`. На Mobile список с поиском раскрывается на весь экран. Кнопка без `items` сообщает о нажатии через `onClick`. У поля с `files` кнопка `AiFieldInputPlusButton` также открывает выбор файла.
+
+### Мобильный выбор модели и усилий
+
+На Mobile `AiFieldInputModelButton` показывает переданную через `icon` иконку Snack или логотип модели. `label` задаёт название текущей модели и служит доступным именем кнопки с иконкой по умолчанию. На Desktop и на Mobile без `icon` кнопка показывает `label`. Если у модели нет логотипа, приложение может передать в `icon` базовую `EvolutionFoundationModelsSVG`.
+
+- **Модель и усилия.** `AiFieldInputModelButton` без `items` открывает общую шторку `AiFieldInputModelSheet` через `onClick`. Приложение управляет `open` и `onClose`, а в `aria-expanded` кнопки передаёт текущее состояние шторки. Шторка получает `models`, `efforts`, выбранные `modelId` и `effortId` и обработчики `onModelSelect` и `onEffortSelect`.
+- **Только модель или только усилия.** `AiFieldInputModelButton` или `AiFieldInputEffortButton` получает `items` и `onSelect`. Кнопка открывает сразу свой список. После выбора пункта шторка закрывается.
+
+На первом уровне общей шторки показаны модель и усилия с текущими значениями. Выбор строки открывает вложенный список. Текущий пункт отмечен, а выбор обновляет значение через обработчик и возвращает на первый уровень. В списке моделей по умолчанию показаны названия. Для логотипа или иконки в строке есть `icon` у элемента `models`. Общая шторка открывается без поиска. «Назад» закрепляется сверху с разделителем, если вложенный список не помещается по высоте.
 
 ### Значение
 
@@ -273,7 +282,7 @@ export function Attachments() {
 
 ### Футер
 
-Кнопки из макета, выбор модели и уровня усилий, переключение отправки в остановку
+Отдельные списки модели и усилий, переключение отправки в остановку
 
 ```tsx
 import {
@@ -729,11 +738,37 @@ export function ErrorState() {
 | `tooltip` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Подсказка при наведении. |
 | `type` | `"back"` \| `"default"` \| `"drillDown"` | — | Вид строки: выбор, переход на следующий уровень или возврат. По умолчанию `default`. |
 
+### AiFieldInputModelSheet
+
+**AiFieldInputModelSheetProps**
+
+| Prop | Type | Default | Required | Description |
+|------|------|---------|----------|-------------|
+| `data-test-id` | `string` | `ai-field-input__model-sheet` | yes | Идентификатор для поиска элемента в автотестах. |
+| `effortId` | `string` | — | no | Идентификатор текущего уровня усилий. |
+| `efforts` | `Omit<AiFieldInputModelSheetOption, "icon">[]` | `[]` | no | Доступные усилия для текущей модели. Без вариантов строка «Усилия» недоступна. |
+| `modelId` | `string` | — | no | Идентификатор текущей модели. |
+| `models` | `AiFieldInputModelSheetOption[]` | — | yes | Доступные модели. |
+| `onClose` | `() => void` | — | yes | Запрос на закрытие шторки. |
+| `onEffortSelect` | `(id: string) => void` | — | no | Выбор уровня усилий. |
+| `onModelSelect` | `(id: string) => void` | — | yes | Выбор модели. |
+| `open` | `boolean` | — | yes | Открыта ли мобильная шторка. |
+
+#### AiFieldInputModelSheetOption
+
+| Prop | Type | Required | Description |
+|------|------|----------|-------------|
+| `icon` | `ReactNode` | no | Логотип или иконка в левом слоте строки модели. |
+| `id` | `string` | yes | Уникальный идентификатор пункта. |
+| `label` | `string` | yes | Название пункта. |
+
 Плитки вложений — `AiAttachment` из `@ds/ai-attachment`.
 
 ## Адаптивность
 
 Раскладка берётся из `AdaptiveProvider` (`@ds/adaptive`), пропа раскладки нет.
+
+Ряд футера и его кнопки используют размеры темы `webDesktop` на обеих раскладках. При плотности `compact` высота ряда составляет 32 px. Плотность и цветовая тема наследуются от поля.
 
 | Часть | Desktop | Mobile |
 |-------|---------|--------|
@@ -741,7 +776,7 @@ export function ErrorState() {
 | Крестик плитки | `xs` с подложкой, при наведении или фокусе | `s` с подложкой, виден всегда |
 | Подсказка плитки | при наведении | нет |
 | Высота текста | до 10 строк, дальше прокрутка | до 5 строк, дальше прокрутка |
-| Списки кнопок футера | выпадающий список над кнопкой | шторка снизу по высоте списка; со `searchable` у кнопки модели — на весь экран |
+| Отдельные списки кнопок футера | выпадающий список над кнопкой | шторка снизу по высоте списка или на весь экран при включённом `searchable` |
 | `/` и `@` в тексте | открывают список над полем | печатаются как обычный текст |
 | `openActionList` из пункта меню кнопки | список над полем | список заменяет пункты в той же шторке; первая строка — возврат «Назад» |
 | `openActionList` из своей кнопки | список над полем | список в отдельной шторке |
@@ -969,6 +1004,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `description` | `string \| undefined` | — | Описание под названием. |
+| `drillDown` | `boolean \| undefined` | — | Только mobile: показывает шеврон у пункта, который открывает вложенный список. |
 | `id` | `string` | — | Уникальный идентификатор пункта. |
 | `label` | `string` | — | Название пункта. |
 
@@ -1063,6 +1099,7 @@ export function FooterActions() {
 | `className` | `string` | — | Доп. класс корня. |
 | `data-test-id` | `string` | `ai-field-input__model` | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean` | — | Выключенная кнопка. Внутри выключенного поля выключается автоматически. |
+| `icon` | `ReactNode` | — | Только mobile: иконка Snack или логотип модели для варианта iconOnly. Без графики показывается название. |
 | `innerRef` | `Ref<HTMLButtonElement>` | — | Ref на кнопку. |
 | `items` | `AiFieldInputFooterMenuItem` | — | Пункты выпадающего списка: на desktop — над кнопкой, на mobile — в шторке снизу. <br/> Без пунктов кнопка только сообщает о нажатии через `onClick`. |
 | `label` | `string` | — | Имя текущей модели. Длиннее 180px обрезается многоточием. |
@@ -1085,6 +1122,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `description` | `string \| undefined` | — | Описание под названием. |
+| `drillDown` | `boolean \| undefined` | — | Только mobile: показывает шеврон у пункта, который открывает вложенный список. |
 | `id` | `string` | — | Уникальный идентификатор пункта. |
 | `label` | `string` | — | Название пункта. |
 
@@ -1169,6 +1207,7 @@ export function ChatFiles() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `description` | `string \| undefined` | — | Описание под названием. |
+| `drillDown` | `boolean \| undefined` | — | Только mobile: показывает шеврон у пункта, который открывает вложенный список. |
 | `id` | `string` | — | Уникальный идентификатор пункта. |
 | `label` | `string` | — | Название пункта. |
 
@@ -1283,6 +1322,7 @@ export function FooterActions() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `description` | `string \| undefined` | — | Описание под названием. |
+| `drillDown` | `boolean \| undefined` | — | Только mobile: показывает шеврон у пункта, который открывает вложенный список. |
 | `id` | `string` | — | Уникальный идентификатор пункта. |
 | `label` | `string` | — | Название пункта. |
 

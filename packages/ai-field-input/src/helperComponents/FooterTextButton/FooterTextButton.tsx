@@ -12,6 +12,7 @@ export type FooterTextButtonProps = WithSupportProps<
       label: string;
       width: 'model' | 'effort';
       searchable?: boolean;
+      pressed?: boolean;
     }
 >;
 
@@ -26,6 +27,8 @@ export function FooterTextButton({
   items,
   onSelect,
   searchable,
+  pressed: pressedProp,
+  'aria-expanded': ariaExpanded,
   ...rest
 }: FooterTextButtonProps) {
   const { disabled: fieldDisabled } = useAiFieldInputContext();
@@ -40,23 +43,28 @@ export function FooterTextButton({
       disabled={disabled}
       searchable={searchable}
     >
-      {({ pressed, ref, onKeyDown }) => (
-        <button
-          {...rest}
-          ref={ref}
-          type='button'
-          className={cn(styles.root, className)}
-          disabled={disabled}
-          data-width={width}
-          data-disabled={disabled || undefined}
-          data-pressed={pressed || undefined}
-          onClick={onClick}
-          onKeyDown={onKeyDown}
-        >
-          <span className={styles.stateLayer} data-state='emptyNeutralOnBackground' aria-hidden />
-          <span className={styles.label}>{label}</span>
-        </button>
-      )}
+      {({ pressed: menuPressed, ref, onKeyDown }) => {
+        const isPressed = items ? menuPressed : pressedProp;
+
+        return (
+          <button
+            {...rest}
+            ref={ref}
+            type='button'
+            className={cn(styles.root, className)}
+            disabled={disabled}
+            aria-expanded={items ? menuPressed : ariaExpanded}
+            data-width={width}
+            data-disabled={disabled || undefined}
+            data-pressed={isPressed || undefined}
+            onClick={onClick}
+            onKeyDown={onKeyDown}
+          >
+            <span className={styles.stateLayer} data-state='emptyNeutralOnBackground' aria-hidden />
+            <span className={styles.label}>{label}</span>
+          </button>
+        );
+      }}
     </FooterMenu>
   );
 }

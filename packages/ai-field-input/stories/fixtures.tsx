@@ -1,3 +1,4 @@
+import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { AiAttachment, ATTACHMENT_TYPE } from '@ds/ai-attachment';
 import { AiFieldBanner, VARIANT } from '@ds/ai-field-banner';
 import {
@@ -7,18 +8,29 @@ import {
   AiFieldInputEffortButton,
   AiFieldInputFooterMenuItem,
   AiFieldInputModelButton,
+  AiFieldInputModelSheet,
   AiFieldInputPlusButton,
   AiFieldInputSearchPlaceholder,
   AiFieldInputSettingsButton,
   AiFieldInputValue,
   AiFieldInputVoiceButton,
   SEARCH_TRIGGER,
+  TEST_IDS,
   useAiFieldInputActions,
 } from '@ds/ai-field-input';
 import { PlaceholderSVG } from '@ds/icons/interface/system';
-import { useState } from 'react';
+import { ClaudeSonnetLogo, GigaChatLogo } from '@ds/icons/logos';
+import { EvolutionFoundationModelsSVG } from '@ds/icons/services';
+import { ValueOf } from '@ds/utils';
+import { ReactNode, useEffect, useState } from 'react';
 
 import { aiFieldInputStoriesLocale } from './locale';
+
+type StoryModel = AiFieldInputFooterMenuItem & { logo?: ReactNode };
+
+export function getSelectedModelLogo(model?: StoryModel) {
+  return model?.logo ?? <EvolutionFoundationModelsSVG />;
+}
 
 type StoryTexts = {
   placeholder: string;
@@ -43,7 +55,7 @@ type StoryTexts = {
   menus: {
     plus: AiFieldInputFooterMenuItem[];
     settings: AiFieldInputFooterMenuItem[];
-    models: AiFieldInputFooterMenuItem[];
+    models: StoryModel[];
     efforts: AiFieldInputFooterMenuItem[];
   };
   tooltips: { plus: string; settings: string; model: string; effort: string; context: string; voice: string };
@@ -60,15 +72,19 @@ type StoryTexts = {
   };
 };
 
-const MODEL_NAMES = [
-  'GigaChat 2 Max',
-  'GigaChat 2 Pro',
-  'GigaChat 2 Lite',
-  'GigaChat Max',
-  'GigaChat Pro',
-  'GigaChat Lite',
-  'GigaChat Vision',
-  'GigaChat Embeddings',
+const MODELS: StoryModel[] = [
+  ...[
+    'GigaChat 2 Max',
+    'GigaChat 2 Pro',
+    'GigaChat 2 Lite',
+    'GigaChat Max',
+    'GigaChat Pro',
+    'GigaChat Lite',
+    'GigaChat Vision',
+    'GigaChat Embeddings',
+  ].map(label => ({ id: label, label, logo: <GigaChatLogo /> })),
+  ...['Claude Sonnet', 'Claude Opus'].map(label => ({ id: label, label, logo: <ClaudeSonnetLogo /> })),
+  { id: 'demo-model', label: 'Demo Model' },
 ];
 
 /** Демо-тексты stories на текущем языке Storybook (переключатель языка в тулбаре). */
@@ -132,15 +148,15 @@ export function useStoryTexts(): StoryTexts {
     menus: {
       plus: [
         { id: 'files', label: t('plusFiles'), description: t('plusFilesCaption') },
-        { id: 'skills', label: t('plusSkills'), description: t('plusSkillsCaption') },
-        { id: 'connectors', label: t('plusConnectors'), description: t('plusConnectorsCaption') },
+        { id: 'skills', label: t('plusSkills'), description: t('plusSkillsCaption'), drillDown: true },
+        { id: 'connectors', label: t('plusConnectors'), description: t('plusConnectorsCaption'), drillDown: true },
       ],
       settings: [
         { id: 'chat', label: t('settingsChat'), description: t('settingsChatCaption') },
         { id: 'memory', label: t('settingsMemory'), description: t('settingsMemoryCaption') },
         { id: 'instructions', label: t('settingsInstructions'), description: t('settingsInstructionsCaption') },
       ],
-      models: MODEL_NAMES.map(name => ({ id: name, label: name })),
+      models: MODELS,
       efforts: [
         { id: 'low', label: t('effortLow') },
         { id: 'medium', label: t('effortMedium') },
@@ -170,21 +186,48 @@ export function useStoryTexts(): StoryTexts {
   };
 }
 
+export const MOBILE_MODEL_OPTIONS = {
+  ModelAndEffort: 'modelAndEffort',
+  ModelOnly: 'modelOnly',
+  EffortOnly: 'effortOnly',
+} as const;
+
+export type MobileModelOptions = ValueOf<typeof MOBILE_MODEL_OPTIONS>;
+
 type FooterLeftActionsProps = {
   onPlusSelect?(id: string): void;
   onSettingsSelect?(id: string): void;
+  mobileModelOptions?: MobileModelOptions;
+  modelIcon?: ReactNode | ((model?: StoryModel) => ReactNode);
   /** Поиск в списке моделей. */
   modelSearchable?: boolean;
 };
 
-export function FooterLeftActions({ onPlusSelect, onSettingsSelect, modelSearchable }: FooterLeftActionsProps) {
+export function FooterLeftActions({
+  onPlusSelect,
+  onSettingsSelect,
+  mobileModelOptions,
+  modelIcon,
+  modelSearchable,
+}: FooterLeftActionsProps) {
   const { menus, tooltips } = useStoryTexts();
+  const { models } = menus;
   const { openActionList, openFilePicker } = useAiFieldInputActions();
-  const [modelId, setModelId] = useState(menus.models[0].id);
+  const { layoutType } = useAdaptiveLayout();
+  const [modelId, setModelId] = useState(models[0].id);
   const [effortId, setEffortId] = useState('high');
+  const [modelSheetOpen, setModelSheetOpen] = useState(false);
 
-  const modelLabel = menus.models.find(item => item.id === modelId)?.label ?? modelId;
+  const mobileOptions = isMobileLayout(layoutType) ? mobileModelOptions : undefined;
+  const showModelSheet = mobileOptions === MOBILE_MODEL_OPTIONS.ModelAndEffort;
+  const selectedModel = models.find(item => item.id === modelId);
+  const modelButtonIcon = typeof modelIcon === 'function' ? modelIcon(selectedModel) : modelIcon;
+  const modelLabel = selectedModel?.label ?? modelId;
   const effortLabel = menus.efforts.find(item => item.id === effortId)?.label ?? effortId;
+
+  useEffect(() => {
+    if (!showModelSheet) setModelSheetOpen(false);
+  }, [showModelSheet]);
 
   const handlePlusSelect = (id: string) => {
     // Без `files` у поля ничего не делает.
@@ -194,6 +237,9 @@ export function FooterLeftActions({ onPlusSelect, onSettingsSelect, modelSearcha
     onPlusSelect?.(id);
   };
 
+  const openModelSheet = () => setModelSheetOpen(true);
+  const closeModelSheet = () => setModelSheetOpen(false);
+
   return (
     <>
       <AiFieldInputPlusButton
@@ -201,34 +247,66 @@ export function FooterLeftActions({ onPlusSelect, onSettingsSelect, modelSearcha
         tooltip={{ content: tooltips.plus, shortcut: '⌘ /' }}
         onSelect={handlePlusSelect}
       />
-      <AiFieldInputSettingsButton
-        items={menus.settings}
-        tooltip={{ content: tooltips.settings }}
-        onSelect={onSettingsSelect}
-      />
-      <AiFieldInputModelButton
-        label={modelLabel}
-        items={menus.models}
-        searchable={modelSearchable}
-        tooltip={{ content: tooltips.model, shortcut: '⌘ /' }}
-        onSelect={setModelId}
-      />
-      <AiFieldInputEffortButton
-        label={effortLabel}
-        items={menus.efforts}
-        tooltip={{ content: tooltips.effort, shortcut: '⌘ /' }}
-        onSelect={setEffortId}
-      />
+      {!mobileOptions && (
+        <AiFieldInputSettingsButton
+          items={menus.settings}
+          tooltip={{ content: tooltips.settings }}
+          onSelect={onSettingsSelect}
+        />
+      )}
+      {mobileOptions !== MOBILE_MODEL_OPTIONS.EffortOnly && (
+        <AiFieldInputModelButton
+          key={mobileOptions}
+          label={modelLabel}
+          icon={mobileOptions ? modelButtonIcon : undefined}
+          items={showModelSheet ? undefined : models}
+          searchable={modelSearchable}
+          tooltip={showModelSheet ? undefined : { content: tooltips.model, shortcut: '⌘ /' }}
+          aria-expanded={showModelSheet ? modelSheetOpen : undefined}
+          onClick={showModelSheet ? openModelSheet : undefined}
+          onSelect={setModelId}
+        />
+      )}
+      {showModelSheet && (
+        <AiFieldInputModelSheet
+          data-test-id={TEST_IDS.modelSheet}
+          open={modelSheetOpen}
+          onClose={closeModelSheet}
+          models={models}
+          modelId={modelId}
+          onModelSelect={setModelId}
+          efforts={menus.efforts}
+          effortId={effortId}
+          onEffortSelect={setEffortId}
+        />
+      )}
+      {(!mobileOptions || mobileOptions === MOBILE_MODEL_OPTIONS.EffortOnly) && (
+        <AiFieldInputEffortButton
+          key={mobileOptions}
+          label={effortLabel}
+          items={menus.efforts}
+          tooltip={{ content: tooltips.effort, shortcut: '⌘ /' }}
+          onSelect={setEffortId}
+        />
+      )}
     </>
   );
 }
 
-export function FooterRightActions({ contextValue = 15 }: { contextValue?: number }) {
+export function FooterRightActions({
+  contextValue = 15,
+  showContext = true,
+}: {
+  contextValue?: number;
+  showContext?: boolean;
+}) {
   const { tooltips } = useStoryTexts();
 
   return (
     <>
-      <AiFieldInputContextButton value={contextValue} tooltip={{ content: tooltips.context, shortcut: '⌘ /' }} />
+      {showContext && (
+        <AiFieldInputContextButton value={contextValue} tooltip={{ content: tooltips.context, shortcut: '⌘ /' }} />
+      )}
       <AiFieldInputVoiceButton tooltip={{ content: tooltips.voice }} />
     </>
   );

@@ -22,7 +22,15 @@ import { fn } from 'storybook/test';
 
 import { LayoutScope, StoryTable } from '#storybook/components';
 
-import { Attachments, DemoBanner, FooterLeftActions, FooterRightActions, useStoryTexts } from '../fixtures';
+import {
+  Attachments,
+  DemoBanner,
+  FooterLeftActions,
+  FooterRightActions,
+  getSelectedModelLogo,
+  MOBILE_MODEL_OPTIONS,
+  useStoryTexts,
+} from '../fixtures';
 import styles from '../styles.module.scss';
 
 const handleBannerClose = fn();
@@ -106,21 +114,30 @@ export const VisualMatrix: Story = {
           columnHeaders={layouts.map(layout => layout.toUpperCase())}
           rows={fieldRows.map(({ label, value, props }) => ({
             variantLabel: label,
-            cells: layouts.map(layout => (
-              <LayoutScope key={layout} layoutType={layout}>
-                <div className={styles.cell}>
-                  <AiFieldInput
-                    placeholder={texts.placeholder}
-                    defaultValue={value}
-                    banner={<DemoBanner onClose={handleBannerClose} />}
-                    footerLeftActions={<FooterLeftActions />}
-                    footerRightActions={<FooterRightActions />}
-                    scrollButton={{ indicator: true }}
-                    {...props}
-                  />
-                </div>
-              </LayoutScope>
-            )),
+            cells: layouts.map(layout => {
+              const isMobile = layout === LAYOUT_TYPE.Mobile;
+
+              return (
+                <LayoutScope key={layout} layoutType={layout}>
+                  <div className={styles.cell}>
+                    <AiFieldInput
+                      placeholder={texts.placeholder}
+                      defaultValue={value}
+                      banner={<DemoBanner onClose={handleBannerClose} />}
+                      footerLeftActions={
+                        <FooterLeftActions
+                          mobileModelOptions={isMobile ? MOBILE_MODEL_OPTIONS.ModelAndEffort : undefined}
+                          modelIcon={isMobile ? getSelectedModelLogo : undefined}
+                        />
+                      }
+                      footerRightActions={<FooterRightActions showContext={!isMobile} />}
+                      scrollButton={{ indicator: true }}
+                      {...props}
+                    />
+                  </div>
+                </LayoutScope>
+              );
+            }),
           }))}
         />
         <StoryTable
