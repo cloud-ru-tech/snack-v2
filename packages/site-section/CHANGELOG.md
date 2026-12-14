@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.3.0 (2026-12-14)
+
+### Features
+
+- **SITE-12615:** section title text size ([e957ce1](https://github.com/cloud-ru-tech/snack-v2/commit/e957ce1397bf361f99b631e1f3c10108d76faf6b))
+
 ## 2.2.2 (2026-12-14)
 
 **Note:** Version bump only for package @ds/site-section
