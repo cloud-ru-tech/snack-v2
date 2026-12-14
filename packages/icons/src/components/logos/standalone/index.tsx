@@ -270,6 +270,8 @@ export { default as SafariBrowserLogoDarkSVG } from './SafariBrowserLogoDark';
 export { default as SafariBrowserLogoLightSVG } from './SafariBrowserLogoLight';
 export { default as SberBusinessLogoDarkSVG } from './SberBusinessLogoDark';
 export { default as SberBusinessLogoLightSVG } from './SberBusinessLogoLight';
+export { default as SberIdLogoDarkSVG } from './SberIdLogoDark';
+export { default as SberIdLogoLightSVG } from './SberIdLogoLight';
 export { default as SberLogoDarkSVG } from './SberLogoDark';
 export { default as SberLogoLightSVG } from './SberLogoLight';
 export { default as SberPayLogoDarkSVG } from './SberPayLogoDark';
@@ -286,6 +288,8 @@ export { default as SynapseservicemeshLogoDarkSVG } from './SynapseservicemeshLo
 export { default as SynapseservicemeshLogoLightSVG } from './SynapseservicemeshLogoLight';
 export { default as T5LogoDarkSVG } from './T5LogoDark';
 export { default as T5LogoLightSVG } from './T5LogoLight';
+export { default as TIdLogoDarkSVG } from './TIdLogoDark';
+export { default as TIdLogoLightSVG } from './TIdLogoLight';
 export { default as TelegramLogoDarkSVG } from './TelegramLogoDark';
 export { default as TelegramLogoLightSVG } from './TelegramLogoLight';
 export { default as TraefikLogoDarkSVG } from './TraefikLogoDark';
