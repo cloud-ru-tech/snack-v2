@@ -30,7 +30,7 @@ export const InteractionTest: Story = {
         <DemoHint>Клик вызывает onChange(!checked); Tab фокусирует input; клик по disabled — игнорируется.</DemoHint>
         <DemoActions align='center'>
           <ConfigSelector {...args} />
-          <ConfigSelector {...args} disabled disabledTip='Опция недоступна' data-test-id='config-selector-disabled' />
+          <ConfigSelector {...args} disabled disabledTip='Опция недоступна' data-test-id={TEST_IDS.disabledRoot} />
           {/* available + availableTip + checked:false — ветка tooltip-open, hover'ится из interaction.spec.ts
               (hover по порталу в storybook-play нестабилен). tip обёрнут в span с id для адресации content портала. */}
           <ConfigSelector
@@ -62,7 +62,7 @@ export const InteractionTest: Story = {
     });
 
     await step('click on disabled chip does NOT call onChange', async () => {
-      await userEvent.click(canvas.getByTestId('config-selector-disabled'));
+      await userEvent.click(canvas.getByTestId(TEST_IDS.disabledRoot));
       expect(args.onChange).toHaveBeenCalledTimes(1);
     });
   },
