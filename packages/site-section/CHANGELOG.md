@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.2.0 (2026-12-14)
+
+### Features
+
+- **SITE-12635:** update SiteSectionContent gap ([76a28f0](https://github.com/cloud-ru-tech/snack-v2/commit/76a28f069e7726a959862c3af110c2e9afb27dee))
+
 ## 2.1.1 (2026-12-11)
 
 ### Bug Fixes
