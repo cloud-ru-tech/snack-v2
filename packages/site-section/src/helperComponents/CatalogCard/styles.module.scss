@@ -1,3 +1,7 @@
 .theme {
   display: contents;
 }
+
+.card[data-layout-type='tablet'] {
+  --sn-thin-title-l-fontSize: var(--sn-thin-headline-s-fontSize);
+}

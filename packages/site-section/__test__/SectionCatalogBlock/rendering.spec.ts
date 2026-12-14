@@ -2,10 +2,18 @@ import { expect, test } from '#playwright-tooling/fixtures';
 
 import { buildStoryOptions } from './helpers';
 
-test('SectionCatalogBlock — tablet uses the desktop card preset', async ({ page, gotoStory }) => {
+test('SectionCatalogBlock — tablet cards inherit the compact mobile theme', async ({ page, gotoStory }) => {
   const options = buildStoryOptions();
-  await gotoStory({ ...options, globals: { ...options.globals, layoutType: 'tablet' } });
-  await expect(page.getByTestId('card-products-0')).toHaveAttribute('data-layout-type', 'desktop');
+
+  await gotoStory({ ...options, globals: { ...options.globals, layoutType: 'tablet', density: 'compact' } });
+
+  const card = page.getByTestId('card-products-0');
+  const title = card.getByTestId('card-feature__title');
+
+  await expect(card).toHaveAttribute('data-layout-type', 'tablet');
+  await expect(title).toHaveCSS('font-size', '20px');
+  await expect(title).toHaveCSS('line-height', '28px');
+  await expect(card.getByTestId('card-feature__description')).toHaveCSS('font-size', '16px');
 });
 
 test('SectionCatalogBlock — mobile action exposes its short label and count', async ({ page, gotoStory }) => {
