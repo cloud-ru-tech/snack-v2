@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.0.5 (2026-12-14)
+
+### Bug Fixes
+
+- **FF-9692:** use S status in table ([60ab0ca](https://github.com/cloud-ru-tech/snack-v2/commit/60ab0cabac18ccc60fd0b26178b5c78816884fd5))
+
 ## 4.0.4 (2026-12-14)
 
 **Note:** Version bump only for package @ds/table
