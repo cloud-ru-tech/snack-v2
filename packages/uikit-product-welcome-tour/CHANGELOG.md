@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.1.0 (2026-12-14)
+
+### Features
+
+- **FF-9680:** block unintended clicks and keep focus inside the welcome tour ([7677546](https://github.com/cloud-ru-tech/snack-v2/commit/7677546f77cd49ef603b2fddfbc602a2a58361a9))
+
 ## 2.0.3 (2026-12-14)
 
 **Note:** Version bump only for package @ds/uikit-product-welcome-tour
