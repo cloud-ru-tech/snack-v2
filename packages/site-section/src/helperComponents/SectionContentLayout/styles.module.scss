@@ -4,7 +4,7 @@
 // колонки, направление ряда. На desktop колонка идёт в DOM первой, поэтому медиа слева — `row-reverse`.
 $desktop: (
   'direction': row-reverse,
-  'gap': base.$sn-primitive-dimension-40,
+  'gap': base.$sn-primitive-dimension-32,
   'column-gap': base.$sn-primitive-dimension-32,
 );
 $stacked: (
@@ -22,7 +22,7 @@ $desktop-layouts: 'desktop', 'desktopSmall';
 
 // Размеры колонок из макета Figma.
 $column-max-width: 520px;
-$column-min-width: 320px;
+$column-min-width: 280px;
 $media-min-width: 560px;
 
 .layout {
