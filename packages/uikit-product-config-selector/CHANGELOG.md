@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.3 (2026-12-14)
+
+### Bug Fixes
+
+- **PDS-4852:** keep ConfigSelector labels below tooltips ([d368cb7](https://github.com/cloud-ru-tech/snack-v2/commit/d368cb70c1c81f751fe676ac168c34b621322658))
+
 ## 2.0.2 (2026-12-11)
 
 **Note:** Version bump only for package @ds/uikit-product-config-selector

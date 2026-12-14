@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.1 (2026-12-14)
+
+### Bug Fixes
+
+- **LK-8441:** fix popover and tooltip blink ([79cfb1c](https://github.com/cloud-ru-tech/snack-v2/commit/79cfb1cd1392bbe3544895e10ca48639d5f43383))
+
 # 2.0.0 (2026-12-08)
 
 ### BREAKING CHANGES
