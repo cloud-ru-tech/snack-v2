@@ -71,7 +71,11 @@ export const UIKIT_PRODUCT_FIGMA_NODES = {
   },
   'uikit-product-price-summary': {
     _: { ...PRODUCT, nodeId: '2909-6589' },
-    'price-summary': { ...PRODUCT, nodeId: '2909-5733' },
+    'price-summary': {
+      fileKey: 'ZZ4F5KwqE0zH5k7bmwsEJj',
+      fileName: 'PDS-4721-Price-Summary',
+      nodeId: '23643-6367',
+    },
     'price-summary-small': { ...PRODUCT, nodeId: '2909-8947' },
   },
   'uikit-product-title-clickable': { ...PRODUCT, nodeId: '3024-193' }, // uikit-product-title-clickable → TitleClickable

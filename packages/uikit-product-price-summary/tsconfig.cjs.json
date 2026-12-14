@@ -7,6 +7,7 @@
   "include": ["./src", "../../types"],
   "exclude": ["./dist", "./stories", "./__tests__", "./__test__", "./docs", "./demos", "node_modules"],
   "references": [
+    { "path": "../adaptive/tsconfig.cjs.json" },
     { "path": "../utils/tsconfig.cjs.json" },
     { "path": "../icons/tsconfig.cjs.json" },
     { "path": "../button/tsconfig.cjs.json" },
@@ -18,8 +19,9 @@
     { "path": "../tooltip/tsconfig.cjs.json" },
     { "path": "../accordion/tsconfig.cjs.json" },
     { "path": "../promo-tag/tsconfig.cjs.json" },
+    { "path": "../scroll/tsconfig.cjs.json" },
     { "path": "../truncate-string/tsconfig.cjs.json" },
     { "path": "../popover-private/tsconfig.cjs.json" },
-    { "path": "../uikit-product-button-predefined/tsconfig.cjs.json" }
+    { "path": "../segment-control/tsconfig.cjs.json" }
   ]
 }

@@ -1,18 +1,23 @@
-import { Link, ROLE_APPEARANCE } from '@ds/link';
+import { Link } from '@ds/link';
 import { Tooltip } from '@ds/tooltip';
 import { SIZE, Typography, VARIANT, WEIGHT } from '@ds/typography';
 import { ReactNode } from 'react';
 
 import { APPEARANCE_STATE, TEST_IDS } from '../../../../constants';
-import { formatCurrency } from '../../../../helpers';
+import { formatCurrency, formatCurrencyValue } from '../../../../helpers';
 import { priceSummaryLocale } from '../../../../locale';
-import { AppearanceState, PriceDeltaDetails, TotalSumType } from '../../../../types';
+import { AppearanceState, PriceDeltaDetails, TotalSumType, TotalValueRange } from '../../../../types';
 import { getAppearanceIcon } from '../../../../utils';
 import styles from './styles.module.scss';
 
 export type TotalValueBlockProps = {
-  value?: number;
+  /** Итоговая стоимость или диапазон. */
+  value?: number | TotalValueRange;
+  /** Текст под итогом для масштаба. */
+  scalingHint?: string;
+  /** Изменение итоговой суммы. */
   valueDelta?: PriceDeltaDetails;
+  /** Вид префикса итоговой суммы. */
   totalSumType?: TotalSumType;
   hint?: string;
   hintAppearance?: AppearanceState;
@@ -20,13 +25,51 @@ export type TotalValueBlockProps = {
   hintTooltipText?: ReactNode;
   hintLink?: {
     href?: string;
-    label: string;
+    text: string;
   };
   showHintLink?: boolean;
 };
 
+function getTotalSumPrefix(totalSumType: TotalSumType, fromPrefix: string, toPrefix: string) {
+  if (totalSumType === 'from') {
+    return `${fromPrefix} `;
+  }
+
+  if (totalSumType === 'to') {
+    return `${toPrefix} `;
+  }
+
+  return '';
+}
+
+function isTotalValueRange(value: TotalValueBlockProps['value']): value is TotalValueRange {
+  return typeof value === 'object' && value !== null;
+}
+
+function formatTotalValueRange(value: TotalValueRange) {
+  return `${formatCurrencyValue(value.min)} — ${formatCurrencyValue(value.max)} ₽`;
+}
+
+function formatTotalValue(
+  value: TotalValueBlockProps['value'],
+  totalSumType: TotalSumType,
+  fromPrefix: string,
+  toPrefix: string,
+) {
+  if (isTotalValueRange(value)) {
+    return formatTotalValueRange(value);
+  }
+
+  if (value === undefined) {
+    return '—';
+  }
+
+  return `${getTotalSumPrefix(totalSumType, fromPrefix, toPrefix)}${formatCurrency(value)}`;
+}
+
 export function TotalValueBlock({
   value,
+  scalingHint,
   totalSumType = 'equal',
   hint,
   hintAppearance = APPEARANCE_STATE.Default,
@@ -37,8 +80,18 @@ export function TotalValueBlock({
   valueDelta,
 }: TotalValueBlockProps) {
   const { t } = priceSummaryLocale.useTranslations();
-
-  const totalSumPrefix = totalSumType === 'from' ? `${t('totalSumFromPrefix')} ` : '';
+  const totalValue = formatTotalValue(value, totalSumType, t('totalSumFromPrefix'), t('totalSumToPrefix'));
+  const displayedValueDelta =
+    scalingHint ?? (valueDelta && `${t(`${valueDelta.type}Price`)} ${formatCurrency(valueDelta.value)}`);
+  const hasHintTooltip = Boolean(showHintTooltip && hintTooltipText);
+  const hintContent = (
+    <>
+      {hintAppearance !== APPEARANCE_STATE.Default && getAppearanceIcon(hintAppearance, styles.hintIcon)}
+      <Typography data-test-id={TEST_IDS.totalValueBlockTypography} variant={VARIANT.body} size={SIZE.m}>
+        {hint}
+      </Typography>
+    </>
+  );
 
   return (
     <div className={styles.content} data-appearance={hintAppearance}>
@@ -47,45 +100,45 @@ export function TotalValueBlock({
         variant={VARIANT.headline}
         size={SIZE.s}
         weight={WEIGHT.thin}
+        className={isTotalValueRange(value) ? styles.rangeValue : undefined}
       >
-        {value !== undefined
-          ? `${totalSumPrefix}${formatCurrency(Number(value))}`
-          : (t as (key: string) => string)('notAvailable')}
+        {totalValue}
       </Typography>
 
-      {valueDelta && (
+      {displayedValueDelta && (
         <Typography
           data-test-id={TEST_IDS.totalValueBlockValueDeltaTypography}
           variant={VARIANT.body}
           size={SIZE.s}
           className={styles.valueDelta}
         >
-          {`${t(`${valueDelta.type}Price`)} ${formatCurrency(valueDelta.value)}`}
+          {displayedValueDelta}
         </Typography>
       )}
 
-      <Tooltip
-        data-test-id={TEST_IDS.totalValueBlockHintTooltipTextTooltip}
-        open={showHintTooltip && hintTooltipText ? undefined : false}
-        tip={hintTooltipText}
-        placement='left-start'
-      >
-        {hint && (
+      {hint &&
+        (hasHintTooltip ? (
+          <Tooltip
+            data-test-id={TEST_IDS.totalValueBlockHintTooltipTextTooltip}
+            tip={hintTooltipText}
+            placement='left-start'
+            trigger='hoverAndFocus'
+            disableSpanWrapper
+          >
+            <button type='button' className={styles.hint} data-appearance={hintAppearance}>
+              {hintContent}
+            </button>
+          </Tooltip>
+        ) : (
           <div className={styles.hint} data-appearance={hintAppearance}>
-            {getAppearanceIcon(hintAppearance, styles.hintIcon)}
-            <Typography data-test-id={TEST_IDS.totalValueBlockTypography} variant={VARIANT.body} size={SIZE.s}>
-              {hint}
-            </Typography>
+            {hintContent}
           </div>
-        )}
-      </Tooltip>
+        ))}
       {showHintLink && (
         <Link
           data-test-id={TEST_IDS.totalValueBlockLink}
-          roleAppearance={ROLE_APPEARANCE.OnAccent}
-          appearance='neutral'
           href={hintLink?.href}
-          label={hintLink?.label}
+          label={hintLink?.text}
           className={styles.link}
         />
       )}

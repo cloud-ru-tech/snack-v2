@@ -3,14 +3,15 @@
 .labelCell {
   display: flex;
   gap: base.$sn-primitive-dimension-2;
-}
-
-.label {
-  flex: 0 1 auto;
+  align-items: flex-start;
   min-width: 0;
 }
 
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .quantity {
-  flex: 0 0 auto;
   white-space: nowrap;
 }

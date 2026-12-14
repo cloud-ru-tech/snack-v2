@@ -1,30 +1,31 @@
-import { useCallback } from 'react';
-
-import { PRICE_PERIOD } from '../constants';
 import { priceSummaryLocale } from '../locale';
 import { PricePeriod } from '../types';
 
 type PeriodLabelKey =
-  | 'pricePeriodYear'
-  | 'pricePeriodMonth'
-  | 'pricePeriodDay'
-  | 'pricePeriodHour'
-  | 'pricePeriodMinute';
-
-const PERIOD_LABEL_KEYS: Record<PricePeriod, PeriodLabelKey> = {
-  [PRICE_PERIOD.Year]: 'pricePeriodYear',
-  [PRICE_PERIOD.Month]: 'pricePeriodMonth',
-  [PRICE_PERIOD.Day]: 'pricePeriodDay',
-  [PRICE_PERIOD.Hour]: 'pricePeriodHour',
-  [PRICE_PERIOD.Minute]: 'pricePeriodMinute',
-};
+  'pricePeriodYear' | 'pricePeriodMonth' | 'pricePeriodDay' | 'pricePeriodHour' | 'pricePeriodMinute';
 
 export function formatPeriodLabel(t: (key: PeriodLabelKey) => string, period: PricePeriod): string {
-  return t(PERIOD_LABEL_KEYS[period]);
+  switch (period) {
+    case PricePeriod.Year:
+      return t('pricePeriodYear');
+    case PricePeriod.Month:
+      return t('pricePeriodMonth');
+    case PricePeriod.Day:
+      return t('pricePeriodDay');
+    case PricePeriod.Hour:
+      return t('pricePeriodHour');
+    case PricePeriod.Minute:
+      return t('pricePeriodMinute');
+
+    default:
+      throw new Error('not reachable');
+  }
 }
 
 export function usePeriodFormat() {
   const { t } = priceSummaryLocale.useTranslations();
 
-  return useCallback((period: PricePeriod) => formatPeriodLabel(t, period), [t]);
+  return function formatPeriod(period: PricePeriod): string {
+    return formatPeriodLabel(t, period);
+  };
 }

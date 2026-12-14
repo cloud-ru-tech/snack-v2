@@ -1,31 +1,22 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 
-.discount {
+.discounts {
   display: flex;
   flex-direction: column;
 }
 
-.basePriceGrid,
 .discountGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
+  display: flex;
+  gap: base.$sn-primitive-dimension-8;
+  align-items: flex-start;
+  justify-content: space-between;
 
-.basePriceGrid {
-  column-gap: base.$sn-primitive-dimension-8;
-  color: base.$sn-theme-color-available-version-textMain;
-}
-
-.discountGrid {
-  column-gap: base.$sn-primitive-dimension-4;
   color: base.$sn-theme-color-available-version-textSecondary;
 }
 
-.priceCell {
-  justify-self: end;
-}
-
 .discountCell {
-  justify-self: end;
+  flex-shrink: 0;
   color: base.$sn-theme-color-red-text;
+  text-align: end;
+  white-space: nowrap;
 }

@@ -4115,9 +4115,15 @@ importers:
       '@ds/accordion':
         specifier: workspace:^
         version: link:../accordion
+      '@ds/adaptive':
+        specifier: workspace:^
+        version: link:../adaptive
       '@ds/button':
         specifier: workspace:^
         version: link:../button
+      '@ds/divider':
+        specifier: workspace:^
+        version: link:../divider
       '@ds/icons':
         specifier: workspace:^
         version: link:../icons
@@ -4136,6 +4142,12 @@ importers:
       '@ds/promo-tag':
         specifier: workspace:^
         version: link:../promo-tag
+      '@ds/scroll':
+        specifier: workspace:^
+        version: link:../scroll
+      '@ds/segment-control':
+        specifier: workspace:^
+        version: link:../segment-control
       '@ds/tooltip':
         specifier: workspace:^
         version: link:../tooltip
@@ -4145,9 +4157,6 @@ importers:
       '@ds/typography':
         specifier: workspace:^
         version: link:../typography
-      '@ds/uikit-product-button-predefined':
-        specifier: workspace:^
-        version: link:../uikit-product-button-predefined
       '@ds/utils':
         specifier: workspace:^
         version: link:../utils

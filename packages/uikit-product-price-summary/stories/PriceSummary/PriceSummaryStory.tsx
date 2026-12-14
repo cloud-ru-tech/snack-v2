@@ -1,9 +1,13 @@
-import { PriceSummary, type PriceSummaryProps } from '@ds/uikit-product-price-summary';
+import { PricePeriod, PriceSummary, type PriceSummaryProps } from '@ds/uikit-product-price-summary';
 import { type ReactNode, useEffect, useState } from 'react';
 
 import styles from './styles.module.scss';
 
-export function PriceSummaryStory(props: PriceSummaryProps) {
+type PriceSummaryStoryProps = Omit<PriceSummaryProps, 'onPeriodChanged'> & {
+  onPeriodChanged?(period: PricePeriod): void;
+};
+
+export function PriceSummaryStory(props: PriceSummaryStoryProps) {
   const [period, setPeriod] = useState(props.period);
 
   useEffect(() => {

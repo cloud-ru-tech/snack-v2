@@ -30,6 +30,9 @@ export type PriceSummarySmallProps = WithSupportProps<
   }
 >;
 
+/**
+ * @deprecated Will be removed
+ */
 export function PriceSummarySmall({
   value = 0,
   docsLink,

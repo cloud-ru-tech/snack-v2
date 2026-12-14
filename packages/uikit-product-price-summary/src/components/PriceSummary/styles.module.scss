@@ -10,20 +10,104 @@
 }
 
 .priceSummary {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  color: base.$sn-theme-color-available-version-textMain;
+  --price-summary-max-height: 640px;
 
-  @include base.composite-var(block.$block, 'anatomy', 'm');
-  @include m.with-material('acrylic', #{acrylic});
-}
-
-.content {
   position: relative;
+
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: base.$sn-primitive-dimension-4;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-height: var(--price-summary-max-height);
+  padding: block.$sn-block-anatomy-m-padding;
+  border-radius: block.$sn-block-anatomy-m-borderRadius;
+
+  color: base.$sn-theme-color-available-version-textMain;
+
+  @include m.with-material('acrylic', #{acrylic});
+}
+
+.pinned {
+  position: relative;
+
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-4;
+}
+
+.priceSummary .scrollArea {
+  flex: 1 1 auto;
+
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin-inline: calc(-1 * block.$sn-block-anatomy-m-padding);
+}
+
+@keyframes show-divider {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.scrollContent {
+  $gap: base.$sn-primitive-dimension-4;
+  $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
+
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+  padding-inline: block.$sn-block-anatomy-m-padding;
+
+  @supports (animation-timeline: scroll()) and (animation-range: 0 1px) {
+    &::before {
+      pointer-events: none;
+      content: '';
+
+      position: sticky;
+      z-index: 1;
+      top: 0;
+
+      flex-shrink: 0;
+
+      margin-bottom: calc(-1 * (#{$gap} + #{$stroke}));
+      margin-inline: calc(-1 * block.$sn-block-anatomy-m-padding);
+      border-top: $stroke solid base.$sn-theme-color-neutral-decor;
+
+      opacity: 0;
+
+      animation: show-divider linear both;
+      animation-timeline: scroll(nearest block);
+      animation-range: 0 1px;
+    }
+  }
+}
+
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.totalContent {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-4;
+  padding-bottom: base.$sn-primitive-dimension-4;
+}
+
+.divider {
+  flex-shrink: 0;
+  margin-bottom: base.$sn-primitive-dimension-8;
+  margin-inline: calc(-1 * block.$sn-block-anatomy-m-padding);
 }
 
 // @ds/link наследует шрифт от контейнера.

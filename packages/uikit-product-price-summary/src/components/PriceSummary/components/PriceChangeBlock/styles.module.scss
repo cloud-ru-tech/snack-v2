@@ -1,0 +1,33 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.priceDetailsRow {
+  display: flex;
+  gap: base.$sn-primitive-dimension-8;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  color: base.$sn-theme-color-available-version-textTertiary;
+}
+
+.priceDetailsValue {
+  flex-shrink: 0;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.label {
+  display: flex;
+  gap: base.$sn-primitive-dimension-4;
+  align-items: center;
+  min-width: 0;
+}
+
+.priceChangeRow {
+  &[data-appearance='increased'] {
+    color: base.$sn-theme-color-red-text;
+  }
+
+  &[data-appearance='decreased'] .priceDetailsValue {
+    color: base.$sn-theme-color-red-text;
+  }
+}

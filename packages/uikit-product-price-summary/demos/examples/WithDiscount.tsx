@@ -1,17 +1,18 @@
-import { PRICE_PERIOD, PriceSummary } from '@ds/uikit-product-price-summary';
+import { PRICE_PERIOD } from '@ds/uikit-product-price-summary';
 
 import styles from '../demoSurface.module.scss';
+import { PriceSummaryControlled } from '../PriceSummaryControlled';
 
 export function WithDiscount() {
   return (
     <div className={styles.surface}>
-      <PriceSummary
+      <PriceSummaryControlled
         value={10800}
         period={PRICE_PERIOD.Month}
         periodOptions={[PRICE_PERIOD.Month]}
+        basePrice={12000}
         discount={{
-          price: 12000,
-          discounts: [{ value: 1200, percent: 10 }],
+          discounts: [{ value: 1200, percent: 10, label: 'Промоскидка', valueFormat: 'percent' }],
         }}
       />
     </div>

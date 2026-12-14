@@ -1,67 +1,77 @@
 import { SIZE, Typography, VARIANT } from '@ds/typography';
 
 import { TEST_IDS } from '../../../../constants';
-import { formatCurrency } from '../../../../helpers';
+import { formatCurrency, formatDiscountValue } from '../../../../helpers';
 import { priceSummaryLocale } from '../../../../locale';
 import { InvoiceItem } from '../../../../types';
-import { CoveredByGrantLabel } from '../CoveredByGrantLabel';
 import { DiscountPercentCell } from '../DiscountPercentCell';
-import { Divider } from '../Divider';
 import { InvoiceItemLabelCell } from '../InvoiceItemLabelCell';
 import styles from './styles.module.scss';
 
 export type InvoiceItemBlockProps = {
   item: InvoiceItem;
-  index: number;
-  showCoveredByGrantLabel?: boolean;
+  unavailable?: boolean;
 };
 
-export function InvoiceItemBlock({ item, index, showCoveredByGrantLabel }: InvoiceItemBlockProps) {
+export function InvoiceItemBlock({ item, unavailable }: InvoiceItemBlockProps) {
   const { t } = priceSummaryLocale.useTranslations();
-  const isEven = (index + 1) % 2 === 0;
+  const isLimit = item.kind === 'limit';
+  const isDiscount = item.kind === 'discount';
+  const isSecondary = item.kind !== 'entity';
 
-  const isSecondary = item.primary === undefined ? isEven : !item.primary;
+  if (unavailable && isDiscount) {
+    return null;
+  }
 
-  const getPriceItem = () => {
-    if (item.hidePrice) {
+  function getDisplayedPrice() {
+    if (unavailable && !isSecondary && !isDiscount) {
+      return t('notAvailable');
+    }
+
+    if (unavailable || isLimit || isDiscount || item.hidePrice === true) {
       return undefined;
     }
 
-    return item.price !== undefined ? formatCurrency(item.price) : (t as (key: string) => string)('notAvailable');
-  };
+    if (item.price !== undefined) {
+      return formatCurrency(item.price);
+    }
+
+    return item.hidePrice === false ? t('priceNotAvailable') : undefined;
+  }
+
+  const price = getDisplayedPrice();
 
   return (
     <>
-      {item.topDivider && <Divider />}
-
-      {item.coveredByGrant !== undefined && showCoveredByGrantLabel && (
-        <CoveredByGrantLabel covered={item.coveredByGrant} />
-      )}
-
-      <div className={styles.itemGrid}>
-        {'label' in item && item.label !== undefined && (
-          <>
-            <div className={styles.labelCell} data-secondary={isSecondary}>
-              <InvoiceItemLabelCell item={item} />
-            </div>
-
-            <Typography
-              data-test-id={TEST_IDS.invoiceItemBlockPriceCellTypography}
-              variant={VARIANT.body}
-              size={SIZE.s}
-              as='div'
-              className={styles.priceCell}
-              data-secondary={isSecondary}
-              data-price-color={item.priceColor ?? 'default'}
-            >
-              {getPriceItem()}
-            </Typography>
-          </>
+      <div className={styles.itemGrid} data-secondary={isSecondary || undefined} data-limit={isLimit || undefined}>
+        {!isDiscount && 'label' in item && (
+          <div
+            className={styles.labelCell}
+            data-secondary={isSecondary || undefined}
+            data-kind={unavailable && !isSecondary ? 'unavailable' : item.kind}
+          >
+            <InvoiceItemLabelCell item={item} />
+          </div>
         )}
 
-        {item.discount && (
+        {price !== undefined && (
+          <Typography
+            data-test-id={TEST_IDS.invoiceItemBlockPriceCellTypography}
+            variant={VARIANT.body}
+            size={SIZE.s}
+            as='div'
+            className={styles.priceCell}
+            data-secondary={isSecondary || undefined}
+            data-price-color={item.priceColor ?? 'default'}
+            data-kind={unavailable && !isSecondary ? 'unavailable' : item.kind}
+          >
+            {price}
+          </Typography>
+        )}
+
+        {item.discount && !isLimit && !unavailable && (
           <>
-            <div className={styles.percentCell} data-secondary={isSecondary}>
+            <div className={styles.percentCell} data-secondary={isSecondary || undefined}>
               <DiscountPercentCell discount={item.discount} />
             </div>
 
@@ -71,15 +81,16 @@ export function InvoiceItemBlock({ item, index, showCoveredByGrantLabel }: Invoi
               size={SIZE.s}
               as='div'
               className={styles.discountCell}
-              data-secondary={isSecondary}
             >
-              {formatCurrency(-Math.abs(item.discount.value))}
+              {formatDiscountValue(item.discount)}
             </Typography>
           </>
         )}
       </div>
-
-      {item.bottomDivider && <Divider />}
+      {item.kind === 'entity' &&
+        item.parameters?.map((parameter, index) => (
+          <InvoiceItemBlock key={index} item={parameter} unavailable={unavailable} />
+        ))}
     </>
   );
 }

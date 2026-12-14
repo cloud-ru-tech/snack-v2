@@ -1,23 +1,28 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 
-.itemGrid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: base.$sn-primitive-dimension-8;
-}
-
 .labelCell {
-  overflow: hidden;
   display: flex;
+  grid-column: 1;
   gap: base.$sn-primitive-dimension-4;
+  min-width: 0;
+
+  &:only-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .priceCell {
+  grid-column: 2;
   justify-self: end;
+  white-space: nowrap;
 
   &[data-price-color='changed'] {
     color: base.$sn-theme-color-green-accent;
   }
+}
+
+.percentCell {
+  grid-column: 1;
 }
 
 .labelCell,
@@ -29,10 +34,36 @@
 }
 
 .discountCell {
+  grid-column: 2;
   justify-self: end;
-  color: base.$sn-theme-color-red-accent;
+  color: base.$sn-theme-color-red-text;
+}
 
-  &[data-secondary='true'] {
-    opacity: base.$sn-theme-effect-opacity-disabled;
+.itemGrid[data-secondary='true'] .discountCell {
+  opacity: base.$sn-theme-effect-opacity-disabled;
+}
+
+.priceCell[data-kind='limit'],
+.labelCell[data-kind='limit'] {
+  color: base.$sn-theme-color-blue-text;
+}
+
+.priceCell[data-kind='unavailable'],
+.labelCell[data-kind='unavailable'] {
+  color: base.$sn-theme-color-red-text;
+}
+
+.itemGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: base.$sn-primitive-dimension-8;
+  align-items: start;
+
+  &[data-limit='true'] .labelCell {
+    grid-column: 1 / -1;
+  }
+
+  & + [role='separator'] {
+    margin: base.$sn-primitive-dimension-4 0;
   }
 }

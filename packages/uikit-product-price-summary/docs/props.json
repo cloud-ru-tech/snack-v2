@@ -55,13 +55,36 @@
     },
     "relatedTypes": {}
   },
+  "Divider": {
+    "displayName": "Divider",
+    "propsTypeName": null,
+    "props": {
+      "data-test-id": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "relatedTypes": {}
+  },
   "HeaderBlock": {
     "displayName": "HeaderBlock",
     "propsTypeName": null,
     "props": {
-      "onPeriodChanged": {
-        "type": "((period: PricePeriod) => void)",
+      "coveredByGrants": {
+        "type": "boolean",
         "required": false
+      },
+      "freeTier": {
+        "type": "boolean",
+        "required": false
+      },
+      "onFreeTierClick": {
+        "type": "(() => void)",
+        "required": false
+      },
+      "onPeriodChanged": {
+        "type": "(period: PricePeriod) => void",
+        "required": true
       },
       "period": {
         "type": "enum",
@@ -76,20 +99,20 @@
       },
       "periodOptions": {
         "type": "PricePeriod[]",
-        "required": true
-      },
-      "promoBadge": {
-        "type": "string | Pick<PromoTagProps, \"label\" | \"appearance\">",
         "required": false
       },
-      "vatType": {
-        "type": "enum",
+      "promoBadge": {
+        "type": "Pick<PromoTagProps, \"label\" | \"appearance\">",
+        "required": false
+      },
+      "showPeriod": {
+        "type": "boolean",
         "required": false,
-        "values": [
-          "excluding",
-          "including"
-        ],
-        "defaultValue": "including"
+        "defaultValue": "true"
+      },
+      "titleTooltip": {
+        "type": "ReactNode",
+        "required": false
       }
     },
     "relatedTypes": {}
@@ -98,11 +121,36 @@
     "displayName": "InvoiceBlock",
     "propsTypeName": null,
     "props": {
+      "footer": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "hideCoverage": {
+        "type": "boolean",
+        "required": false
+      },
       "invoice": {
         "type": "InvoiceDetails[]",
-        "required": true
+        "required": false,
+        "defaultValue": "[]"
       },
       "invoiceExpandedDefault": {
+        "type": "boolean",
+        "required": false
+      },
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "tooltip": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "unavailableItems": {
+        "type": "EntityInvoiceItem[]",
+        "required": false
+      },
+      "usage": {
         "type": "boolean",
         "required": false
       }
@@ -113,9 +161,17 @@
     "displayName": "InvoiceDetailsBlock",
     "propsTypeName": null,
     "props": {
+      "hideCoverage": {
+        "type": "boolean",
+        "required": false
+      },
       "invoice": {
         "type": "InvoiceDetails",
         "required": true
+      },
+      "unavailable": {
+        "type": "boolean",
+        "required": false
       }
     },
     "relatedTypes": {}
@@ -124,15 +180,11 @@
     "displayName": "InvoiceItemBlock",
     "propsTypeName": null,
     "props": {
-      "index": {
-        "type": "number",
-        "required": true
-      },
       "item": {
         "type": "InvoiceItem",
         "required": true
       },
-      "showCoveredByGrantLabel": {
+      "unavailable": {
         "type": "boolean",
         "required": false
       }
@@ -150,14 +202,13 @@
     },
     "relatedTypes": {}
   },
-  "PeriodDropdown": {
-    "displayName": "PeriodDropdown",
+  "PeriodControl": {
+    "displayName": "PeriodControl",
     "propsTypeName": null,
     "props": {
       "onPeriodChanged": {
-        "type": "((period: PricePeriod) => void)",
-        "required": false,
-        "defaultValue": "() => {}"
+        "type": "(period: PricePeriod) => void",
+        "required": true
       },
       "period": {
         "type": "enum",
@@ -172,7 +223,27 @@
       },
       "periodOptions": {
         "type": "PricePeriod[]",
-        "required": true
+        "required": false,
+        "defaultValue": "[PricePeriod.Hour, PricePeriod.Month]"
+      }
+    },
+    "relatedTypes": {}
+  },
+  "PriceDetailsBlock": {
+    "displayName": "PriceDetailsBlock",
+    "propsTypeName": null,
+    "props": {
+      "basePrice": {
+        "type": "number",
+        "required": false
+      },
+      "basePriceLabel": {
+        "type": "string",
+        "required": false
+      },
+      "priceChange": {
+        "type": "PriceChangeDetails",
+        "required": false
       }
     },
     "relatedTypes": {}
@@ -181,6 +252,24 @@
     "displayName": "PriceSummary",
     "propsTypeName": "PriceSummaryProps",
     "props": {
+      "basePrice": {
+        "type": "number",
+        "required": false,
+        "description": "Базовая стоимость до изменения конфигурации."
+      },
+      "basePriceLabel": {
+        "type": "string",
+        "required": false,
+        "description": "Подпись базовой стоимости."
+      },
+      "calculatePriceData": {
+        "type": "CalculatePriceData",
+        "required": false,
+        "description": "Детали расчёта для сопоставления доступности и покрытия SKU.",
+        "typeRefs": [
+          "CalculatePriceData"
+        ]
+      },
       "className": {
         "type": "string",
         "required": false,
@@ -198,15 +287,19 @@
       "discount": {
         "type": "DiscountDetails",
         "required": false,
-        "description": "Блок базовой цены и скидок.",
+        "description": "Применённые скидки.",
         "typeRefs": [
           "DiscountDetails"
         ]
       },
       "docsLink": {
-        "type": "{ href?: string; label?: string; } | undefined",
+        "type": "{ href?: string; text?: string; } | undefined",
         "required": false,
-        "description": "Ссылка «Подробнее о расчёте»."
+        "description": "Ссылка на описание тарифов и цен."
+      },
+      "freeTier": {
+        "type": "boolean",
+        "required": false
       },
       "hint": {
         "type": "string",
@@ -226,7 +319,7 @@
         ]
       },
       "hintLink": {
-        "type": "{ href?: string; label: string; }",
+        "type": "{ href?: string; text: string; }",
         "required": false
       },
       "hintTooltipText": {
@@ -236,7 +329,7 @@
       "invoice": {
         "type": "InvoiceDetails[]",
         "required": false,
-        "description": "Секции детализации заказа в аккордеоне.",
+        "description": "Входные позиции с оплатой за время.",
         "typeRefs": [
           "InvoiceDetails"
         ]
@@ -245,15 +338,24 @@
         "type": "boolean",
         "required": false,
         "defaultValue": "true",
-        "description": "Начальное состояние раскрытия аккордеона invoice."
+        "description": "Начальное состояние секции оплаты за время."
+      },
+      "invoiceTooltip": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Подсказка к блоку оплаты за время."
       },
       "loading": {
         "type": "boolean",
         "required": false
       },
-      "onPeriodChanged": {
-        "type": "((period: PricePeriod) => void)",
+      "onFreeTierClick": {
+        "type": "(() => void)",
         "required": false
+      },
+      "onPeriodChanged": {
+        "type": "(period: PricePeriod) => void",
+        "required": true
       },
       "onRetry": {
         "type": "(() => void)",
@@ -275,18 +377,31 @@
       },
       "periodOptions": {
         "type": "PricePeriod[]",
-        "required": true,
+        "required": false,
         "typeRefs": [
           "PricePeriod"
         ]
       },
+      "priceChange": {
+        "type": "PriceChangeDetails",
+        "required": false,
+        "description": "Изменение стоимости относительно исходной конфигурации.",
+        "typeRefs": [
+          "PriceChangeDetails"
+        ]
+      },
       "promoBadge": {
-        "type": "string | Pick<PromoTagProps, \"label\" | \"appearance\">",
+        "type": "Pick<PromoTagProps, \"label\" | \"appearance\">",
         "required": false,
         "typeRefs": [
           "PromoTagOwnProps",
           "PromoTagProps"
         ]
+      },
+      "scalingHint": {
+        "type": "string",
+        "required": false,
+        "description": "Текст под итогом для масштаба."
       },
       "showHintLink": {
         "type": "boolean",
@@ -297,37 +412,61 @@
         "required": false,
         "defaultValue": "false"
       },
+      "titleTooltip": {
+        "type": "ReactNode",
+        "required": false
+      },
       "totalSumType": {
         "type": "enum",
         "required": false,
         "values": [
           "equal",
-          "from"
+          "from",
+          "to"
         ],
+        "description": "Вид префикса итоговой суммы.",
         "typeRefs": [
           "TotalSumType"
         ]
       },
+      "usageExpandedDefault": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Начальное состояние секции оплаты за объём."
+      },
+      "usageFooter": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Дополнительный контент в конце блока оплаты за объём."
+      },
+      "usageInvoice": {
+        "type": "InvoiceDetails[]",
+        "required": false,
+        "description": "Входные позиции с оплатой за объём.",
+        "typeRefs": [
+          "InvoiceDetails"
+        ]
+      },
+      "usageTooltip": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Подсказка к блоку оплаты за объём."
+      },
       "value": {
-        "type": "number",
-        "required": false
+        "type": "number | TotalValueRange",
+        "required": false,
+        "description": "Итоговая стоимость или диапазон.",
+        "typeRefs": [
+          "TotalValueRange"
+        ]
       },
       "valueDelta": {
         "type": "PriceDeltaDetails",
         "required": false,
+        "description": "Изменение итоговой суммы.",
         "typeRefs": [
           "PriceDeltaDetails"
-        ]
-      },
-      "vatType": {
-        "type": "enum",
-        "required": false,
-        "values": [
-          "excluding",
-          "including"
-        ],
-        "typeRefs": [
-          "VatType"
         ]
       }
     },
@@ -357,61 +496,107 @@
         ],
         "own": true
       },
+      "CalculatePriceData": {
+        "kind": "interface",
+        "props": {
+          "allow": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "skuResults": {
+            "type": "SkuPriceResult[]",
+            "required": true,
+            "typeRefs": [
+              "SkuPriceResult"
+            ]
+          }
+        },
+        "own": true
+      },
       "DiscountDetails": {
         "kind": "interface",
         "props": {
           "discounts": {
             "type": "DiscountItem[]",
             "required": true,
-            "description": "Список применённых скидок.",
             "typeRefs": [
               "DiscountItem"
             ]
           },
           "price": {
-            "type": "number",
-            "required": true,
-            "description": "Базовая цена до применения скидок."
+            "type": "number | undefined",
+            "required": false
           }
         },
         "own": true
       },
-      "DiscountInvoiceItem": {
+      "EntityInvoiceItem": {
         "kind": "interface",
         "props": {
+          "coveredByGrants": {
+            "type": "boolean | undefined",
+            "required": false
+          },
           "discount": {
-            "type": "{ 'data-test-id': string; } & { value: number; percent?: number; tooltip?: QuestionTooltipProps[\"tip\"]; }",
-            "required": true,
-            "description": "Скидка без собственной цены.",
+            "type": "DiscountItem | undefined",
+            "required": false,
             "typeRefs": [
               "DiscountItem"
             ]
-          }
-        },
-        "own": true
-      },
-      "DiscountItem": {
-        "kind": "interface",
-        "props": {
-          "data-test-id": {
+          },
+          "hidePrice": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "id": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "kind": {
+            "type": "\"entity\"",
+            "required": true
+          },
+          "label": {
             "type": "string",
-            "required": true,
-            "description": "Идентификатор для поиска элемента в автотестах."
+            "required": true
           },
-          "percent": {
+          "labelMaxLines": {
             "type": "number | undefined",
-            "required": false,
-            "description": "Процент скидки для бейджа `−N%`."
+            "required": false
           },
-          "tooltip": {
+          "labelTooltip": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
-            "required": false,
-            "description": "Контент тултипа-пояснения к скидке."
+            "required": false
           },
-          "value": {
-            "type": "number",
-            "required": true,
-            "description": "Сумма скидки в валюте (в UI выводится со знаком «−»)."
+          "parameters": {
+            "type": "InvoiceParameterItem[] | undefined",
+            "required": false,
+            "typeRefs": [
+              "DiscountInvoiceItem",
+              "InvoiceParameterItem",
+              "InvoiceRowProps",
+              "PriceInvoiceItem"
+            ]
+          },
+          "price": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "priceColor": {
+            "type": "\"default\" | \"changed\" | undefined",
+            "required": false,
+            "values": [
+              "changed",
+              "default"
+            ]
+          },
+          "quantity": {
+            "type": "string | number | undefined",
+            "required": false
+          },
+          "unit": {
+            "type": "string | undefined",
+            "required": false
           }
         },
         "own": true
@@ -420,42 +605,86 @@
         "kind": "interface",
         "props": {
           "items": {
-            "type": "InvoiceItem[]",
+            "type": "EntityInvoiceItem[]",
             "required": true,
-            "description": "Строки секции детализации.",
             "typeRefs": [
-              "DiscountInvoiceItem",
-              "InvoiceItem",
+              "EntityInvoiceItem",
+              "InvoiceRowProps",
               "PriceInvoiceItem"
             ]
           },
-          "price": {
-            "type": "number | undefined",
-            "required": false,
-            "description": "Цена секции детализации."
-          },
-          "quantity": {
-            "type": "string | number | undefined",
-            "required": false,
-            "description": "Количество рядом с заголовком секции."
+          "subtitle": {
+            "type": "string | undefined",
+            "required": false
           },
           "title": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "Заголовок секции детализации."
+            "type": "string",
+            "required": true
           }
         },
         "own": true
       },
-      "InvoiceItem": {
-        "kind": "alias",
-        "type": "PrimaryInvoiceItem | SecondaryInvoiceItem",
+      "InvoiceRowProps": {
+        "kind": "interface",
+        "props": {
+          "hidePrice": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "labelMaxLines": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "labelTooltip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false
+          },
+          "price": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "priceColor": {
+            "type": "\"default\" | \"changed\" | undefined",
+            "required": false,
+            "values": [
+              "changed",
+              "default"
+            ]
+          },
+          "quantity": {
+            "type": "string | number | undefined",
+            "required": false
+          },
+          "unit": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
         "own": true
       },
       "PolymorphicRef": {
         "kind": "alias",
         "type": "ComponentPropsWithRef<T>[\"ref\"]",
         "own": false
+      },
+      "PriceChangeDetails": {
+        "kind": "interface",
+        "props": {
+          "percentage": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "tooltip": {
+            "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
+            "required": false
+          },
+          "value": {
+            "type": "number",
+            "required": true,
+            "description": "Signed difference between the current and previous price.\nA positive value increases the cost, a negative value is a discount."
+          }
+        },
+        "own": true
       },
       "PriceDeltaDetails": {
         "kind": "interface",
@@ -466,13 +695,11 @@
             "values": [
               "decreased",
               "increased"
-            ],
-            "description": "Тип изменения: повышение или снижение."
+            ]
           },
           "value": {
             "type": "number",
-            "required": true,
-            "description": "Величина изменения цены."
+            "required": true
           }
         },
         "own": true
@@ -483,15 +710,13 @@
           "discount": {
             "type": "DiscountItem | undefined",
             "required": false,
-            "description": "Скидка для строки с ценой.",
             "typeRefs": [
               "DiscountItem"
             ]
           },
           "label": {
             "type": "string",
-            "required": true,
-            "description": "Подпись строки детализации."
+            "required": true
           }
         },
         "own": true
@@ -745,20 +970,57 @@
         ],
         "own": false
       },
+      "SkuPriceResult": {
+        "kind": "interface",
+        "props": {
+          "coveredByGrants": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "resourceSpecCode": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "resourceSpecCodeId": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "skuAvailability": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "skuCode": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "skuId": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "own": true
+      },
       "TotalSumType": {
         "kind": "union",
         "values": [
           "equal",
-          "from"
+          "from",
+          "to"
         ],
         "own": true
       },
-      "VatType": {
-        "kind": "union",
-        "values": [
-          "excluding",
-          "including"
-        ],
+      "TotalValueRange": {
+        "kind": "interface",
+        "props": {
+          "max": {
+            "type": "number",
+            "required": true
+          },
+          "min": {
+            "type": "number",
+            "required": true
+          }
+        },
         "own": true
       }
     }
@@ -808,6 +1070,48 @@
     },
     "relatedTypes": {}
   },
+  "SummaryTags": {
+    "displayName": "SummaryTags",
+    "propsTypeName": null,
+    "props": {
+      "coveredByGrants": {
+        "type": "boolean",
+        "required": false
+      },
+      "freeTier": {
+        "type": "boolean",
+        "required": false
+      },
+      "onFreeTierClick": {
+        "type": "(() => void)",
+        "required": false
+      },
+      "promoBadge": {
+        "type": "Pick<PromoTagProps, \"label\" | \"appearance\">",
+        "required": false
+      }
+    },
+    "relatedTypes": {}
+  },
+  "SummaryTooltip": {
+    "displayName": "SummaryTooltip",
+    "propsTypeName": null,
+    "props": {
+      "dataTestId": {
+        "type": "string",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "tip": {
+        "type": "ReactNode",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
   "TotalValueBlock": {
     "displayName": "TotalValueBlock",
     "propsTypeName": null,
@@ -828,12 +1132,17 @@
         "defaultValue": "default"
       },
       "hintLink": {
-        "type": "{ href?: string; label: string; }",
+        "type": "{ href?: string; text: string; }",
         "required": false
       },
       "hintTooltipText": {
         "type": "ReactNode",
         "required": false
+      },
+      "scalingHint": {
+        "type": "string",
+        "required": false,
+        "description": "Текст под итогом для масштаба."
       },
       "showHintLink": {
         "type": "boolean",
@@ -848,17 +1157,21 @@
         "required": false,
         "values": [
           "equal",
-          "from"
+          "from",
+          "to"
         ],
-        "defaultValue": "equal"
+        "defaultValue": "equal",
+        "description": "Вид префикса итоговой суммы."
       },
       "value": {
-        "type": "number",
-        "required": false
+        "type": "number | TotalValueRange",
+        "required": false,
+        "description": "Итоговая стоимость или диапазон."
       },
       "valueDelta": {
         "type": "PriceDeltaDetails",
-        "required": false
+        "required": false,
+        "description": "Изменение итоговой суммы."
       }
     },
     "relatedTypes": {}

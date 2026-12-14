@@ -1,0 +1,8 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: base.$sn-primitive-dimension-4;
+  align-items: center;
+}

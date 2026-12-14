@@ -28,7 +28,16 @@ export function ContentBlock({ loading, dataError, onRetry, children }: PropsWit
   if (dataError) {
     return (
       <div className={styles.dataErrorBlock}>
-        <Button view='function' icon={<UpdateSVG />} onClick={onRetry} data-test-id={TEST_IDS.contentBlockRetry} />
+        {onRetry && (
+          <Button
+            view='function'
+            appearance='neutral'
+            aria-label={t('retry')}
+            icon={<UpdateSVG />}
+            onClick={onRetry}
+            data-test-id={TEST_IDS.contentBlockRetry}
+          />
+        )}
 
         <Typography data-test-id={TEST_IDS.contentBlockTypography} variant={VARIANT.body} size={SIZE.s}>
           {t('dataError')}

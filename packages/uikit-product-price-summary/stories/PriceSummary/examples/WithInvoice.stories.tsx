@@ -26,6 +26,13 @@ export const WithInvoice: Story = {
             <PriceSummaryStory
               {...PLAYGROUND_DEFAULT_ARGS}
               invoice={DEFAULT_INVOICE}
+              calculatePriceData={{
+                skuResults: [
+                  { skuId: 'server', coveredByGrants: false },
+                  { skuId: 'ssd', coveredByGrants: false },
+                  ...PLAYGROUND_DEFAULT_ARGS.calculatePriceData.skuResults,
+                ],
+              }}
               data-test-id={TEST_IDS.priceSummary}
             />
           </PriceSummaryFigmaSurface>

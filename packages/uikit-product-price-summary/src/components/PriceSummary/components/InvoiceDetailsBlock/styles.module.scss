@@ -1,32 +1,34 @@
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 
-// Рамка в Figma внутренняя: отступ контента считается от внешней кромки.
-$border-width: base.$sn-primitive-strokeWeight-strokeRegular;
-
 .main {
   box-sizing: border-box;
-  padding: calc(#{base.$sn-primitive-dimension-8} - #{$border-width}) calc(#{base.$sn-primitive-dimension-8} - #{$border-width})
-    calc(#{base.$sn-primitive-dimension-4} - #{$border-width});
-  border: $border-width dashed base.$sn-theme-color-neutral-decor;
+  padding: calc(#{base.$sn-primitive-dimension-8} - #{base.$sn-primitive-strokeWeight-strokeRegular});
+  padding-bottom: calc(#{base.$sn-primitive-dimension-4} - #{base.$sn-primitive-strokeWeight-strokeRegular});
+  border: base.$sn-primitive-strokeWeight-strokeRegular dashed base.$sn-theme-color-neutral-decor;
   border-radius: base.$sn-brand-anatomy-radius-block-m;
 }
 
-// Разделитель шапки даёт по 4 с каждой стороны, до 8 из Figma добирают gap и padding.
 .head {
   display: flex;
   flex-direction: column;
+  gap: base.$sn-primitive-dimension-8;
+
+  &:not(:empty) {
+    padding-bottom: base.$sn-primitive-dimension-8;
+  }
+}
+
+.titleStack {
+  display: flex;
+  flex-direction: column;
   gap: base.$sn-primitive-dimension-4;
-  padding-bottom: base.$sn-primitive-dimension-4;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
+.subtitle {
+  color: base.$sn-theme-color-available-version-textTertiary;
 }
 
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: base.$sn-primitive-dimension-8;
+.main[data-unavailable] {
+  border-color: base.$sn-theme-color-red-decor;
+  background: base.$sn-theme-color-red-background;
 }

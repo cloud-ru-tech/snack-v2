@@ -29,10 +29,10 @@ test.describe('PriceSummary — rendering', () => {
     await expect(getByTestId(TEST_IDS.priceSummary)).toBeVisible();
   });
 
-  test('period dropdown visible when multiple options', async ({ gotoStory, getByTestId }) => {
+  test('period segment control visible when multiple options', async ({ gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions(undefined, PRICE_SUMMARY_STORIES.withPeriodOptions));
 
     await expect(getByTestId(TEST_IDS.priceSummary)).toBeVisible();
-    await expect(getByTestId(TEST_IDS.periodDropdown)).toBeVisible({ timeout: 10000 });
+    await expect(getByTestId(TEST_IDS.periodSegmentControl)).toBeVisible({ timeout: 10000 });
   });
 });
