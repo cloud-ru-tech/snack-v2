@@ -184,7 +184,9 @@ test.describe('AiFieldInput — focus from the frame', () => {
     await expect(getByTestId(PLUS_SELECTED_TEST_ID)).toHaveText('files');
 
     await clickFramePadding(getByTestId(TEST_IDS.field));
+    await expect(editor).toBeFocused();
     await page.keyboard.type('hello');
+    await expect(editor).toHaveText('hello');
     await getByTestId(TEST_IDS.send).click();
     await expect(getByTestId(SENT_COUNT_TEST_ID)).toHaveText('1');
     await expect(editor).toHaveText('');

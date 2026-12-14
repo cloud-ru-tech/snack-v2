@@ -56,6 +56,8 @@ test.describe('ButtonCombo — visual regression', () => {
     await page.setViewportSize(MOBILE_VIEWPORT);
     await gotoStory(buildStoryOptions(undefined, BUTTON_COMBO_STORIES.interactionTest, { layoutType: 'mobile' }));
     await waitForFonts();
+    // После выбора пункта в play фон под BottomSheet может остаться прокрученным.
+    await page.evaluate(() => window.scrollTo(0, 0));
     await getByTestId(TEST_IDS.dropdownTrigger).click();
     const item = getByTestId(BUTTON_COMBO_ITEM_TEST_IDS.duplicate);
     await expect(item).toBeVisible();
