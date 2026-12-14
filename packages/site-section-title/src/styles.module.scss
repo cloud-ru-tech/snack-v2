@@ -26,7 +26,7 @@ $types: (
   'descriptionUnderTitle': (
     'desktop': (
       'title': ('display', 'm'),
-      'description': ('headline', 's'),
+      'description': ('title', 'l'),
       'gap': base.$sn-primitive-dimension-12,
     ),
     'tablet': $tablet,
@@ -35,7 +35,7 @@ $types: (
   'centered': (
     'desktop': (
       'title': ('display', 'm'),
-      'description': ('headline', 'l'),
+      'description': ('title', 'l'),
       'gap': base.$sn-primitive-dimension-12,
     ),
     'tablet': $tablet,

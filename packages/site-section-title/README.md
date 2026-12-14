@@ -136,13 +136,4 @@ export function HtmlTitle() {
 
 ## Адаптивность
 
-Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет. Начертание везде `thin`.
-
-| Type | desktop: заголовок / описание / шаг | tablet | mobile |
-|---|---|---|---|
-| `descriptionRight` | `display/m` / `headline/l` / 24 | `headline/l` / `title/l` / 8 | `headline/m` / `body/m` / 4 |
-| `descriptionUnderTitle` | `display/m` / `headline/s` / 12 | `headline/l` / `title/l` / 8 | `headline/m` / `body/m` / 4 |
-| `centered` | `display/m` / `headline/l` / 12 | `headline/l` / `title/l` / 8 | `headline/m` / `body/m` / 4 |
-| `small` | `display/s` / `title/l` / 12 | `headline/l` / `title/m` / 8 | `headline/m` / `body/m` / 4 |
-
-`desktopSmall` использует значения desktop.
+Раскладка читается из `AdaptiveProvider` (`@ds/adaptive`), пропа `layoutType` нет.
