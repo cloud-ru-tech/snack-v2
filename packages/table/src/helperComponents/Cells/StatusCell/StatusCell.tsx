@@ -89,7 +89,7 @@ function StatusCell({ appearance, label }: StatusCellProps) {
         appearance={statusAppearance}
         loading={isLoading}
         background
-        size={isCardField ? STATUS_SIZE.S : STATUS_SIZE.XS}
+        size={STATUS_SIZE.S}
         // Indicator-only вариант (без renderDescription): Status с пустым label = только точка.
         label={label ?? ''}
         data-test-id={TEST_IDS.statusIndicator}
