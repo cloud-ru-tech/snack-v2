@@ -17,6 +17,8 @@ const meta: Meta<typeof Search> = {
     size: SIZE.M,
     placeholder: 'Поиск',
     outline: true,
+    showClearButton: true,
+    showSearchIcon: true,
     onSubmit: fn(),
     'data-test-id': TEST_IDS.root,
   },

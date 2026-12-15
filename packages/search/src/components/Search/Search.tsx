@@ -31,6 +31,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
     disabled,
     background = true,
     outline = true,
+    showSearchIcon,
     afterContent,
     placeholder,
     onSubmit,
@@ -92,6 +93,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
           tabIndex={tabIndex}
           inputMode={inputMode}
           showClearButton={!disabled}
+          showSearchIcon={showSearchIcon}
           afterContent={afterContent}
           {...extractSupportProps(rest)}
         />

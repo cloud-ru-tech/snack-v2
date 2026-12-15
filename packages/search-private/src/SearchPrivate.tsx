@@ -35,6 +35,11 @@ export type SearchPrivateProps = WithSupportProps<
      */
     showClearButton?: boolean;
     /**
+     * Отображение иконки поиска и спиннера загрузки
+     * @default true
+     */
+    showSearchIcon?: boolean;
+    /**
      * Слот справа от строки ввода — после кнопки очистки, внутри поля.
      *
      * Типовое наполнение — иконочная кнопка того же размера, что поле:
@@ -60,6 +65,7 @@ export const SearchPrivate = forwardRef<HTMLInputElement, SearchPrivateProps>(fu
     value: valueProp = '',
     onChange: onChangeProp,
     showClearButton: showClearButtonProp = true,
+    showSearchIcon = true,
     loading,
     disabled,
     placeholder,
@@ -137,14 +143,16 @@ export const SearchPrivate = forwardRef<HTMLInputElement, SearchPrivateProps>(fu
       data-size={size}
       data-disabled={disabled || undefined}
     >
-      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
-      <span className={cn(styles.prefix, styles.centerWrapper)} onClick={focusInput}>
-        {!disabled && loading ? (
-          <Sun data-test-id={PRIVATE_SEARCH_TEST_IDS.iconSun} size={LOADER_SIZE_MAP[size]} />
-        ) : (
-          <SearchSVG data-test-id={PRIVATE_SEARCH_TEST_IDS.iconSearch} className={styles.searchIcon} />
-        )}
-      </span>
+      {showSearchIcon && (
+        // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+        <span className={cn(styles.prefix, styles.centerWrapper)} onClick={focusInput}>
+          {!disabled && loading ? (
+            <Sun data-test-id={PRIVATE_SEARCH_TEST_IDS.iconSun} size={LOADER_SIZE_MAP[size]} />
+          ) : (
+            <SearchSVG data-test-id={PRIVATE_SEARCH_TEST_IDS.iconSearch} className={styles.searchIcon} />
+          )}
+        </span>
+      )}
 
       <InputPrivate
         className={styles.input}

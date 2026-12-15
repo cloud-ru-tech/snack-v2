@@ -64,6 +64,7 @@ export function Basic() {
 | `onSubmit` | `((value: string) => void)` | — | Колбек на подтверждение поиска по строке |
 | `placeholder` | `string` | — | Значение плейсхолдера |
 | `showClearButton` | `boolean` | `true` | Отображение кнопки Очистки поля |
+| `showSearchIcon` | `boolean` | `true` | Отображение иконки поиска и спиннера загрузки |
 | `size` | `"l"` \| `"m"` \| `"s"` | `m` | Размер |
 | `tabIndex` | `number` | — |  |
 | `value` | `string` | `` | Значение input |

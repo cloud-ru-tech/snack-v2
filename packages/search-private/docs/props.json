@@ -83,6 +83,12 @@
         "defaultValue": "true",
         "description": "Отображение кнопки Очистки поля"
       },
+      "showSearchIcon": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Отображение иконки поиска и спиннера загрузки"
+      },
       "size": {
         "type": "enum",
         "required": false,

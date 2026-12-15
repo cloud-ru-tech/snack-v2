@@ -35,6 +35,7 @@ const meta: Meta<typeof SearchPrivate> = {
     disabled: false,
     loading: false,
     showClearButton: true,
+    showSearchIcon: true,
     'data-test-id': TEST_IDS.root,
   },
   argTypes: {
