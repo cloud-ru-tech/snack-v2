@@ -78,6 +78,42 @@ test.describe('Modal — visual regression', () => {
     expect(composite).toMatchSnapshot('widths.png', MATCH_SNAPSHOT_DEFAULT_OPTS);
   });
 
+  test('long title with and without the close button', async ({
+    gotoStory,
+    getByTestId,
+    setStoryArgs,
+    waitForFonts,
+  }) => {
+    await gotoStory(
+      buildStoryOptions({
+        showAfterHeadline: false,
+        showBackButton: false,
+        showSubHeadline: false,
+        showFooter: false,
+        showMedia: false,
+      }),
+    );
+    await setStoryArgs({ title: 'Подписка на обновления по ресурсам' });
+    await getByTestId(MODAL_TRIGGER_TEST_ID).click();
+    const modal = getByTestId(MAIN_TEST_ID);
+    await expect(modal).toBeVisible();
+    await waitForFonts();
+
+    const cells = [];
+    for (const { label, ...args } of [
+      { label: 'regular', mode: MODE.Regular, showMedia: false },
+      { label: 'forced', mode: MODE.Forced, showMedia: false },
+      { label: 'media', mode: MODE.Regular, showMedia: true },
+      { label: 'truncate', mode: MODE.Aggressive, showMedia: false, enableTruncate: true, titleMaxLines: 1 },
+    ]) {
+      await setStoryArgs(args);
+      cells.push({ label, png: await modal.screenshot(SCREENSHOT_DEFAULT_OPTS) });
+    }
+
+    const composite = await composeScreenshots(cells, { layout: 'grid', columns: 2 });
+    expect(composite).toMatchSnapshot('open-long-title.png', MATCH_SNAPSHOT_DEFAULT_OPTS);
+  });
+
   test('open scrollable (long body)', async ({ page, gotoStory, getByTestId, waitForFonts }) => {
     await gotoStory(
       buildStoryOptions({

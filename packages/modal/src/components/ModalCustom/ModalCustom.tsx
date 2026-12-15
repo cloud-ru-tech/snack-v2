@@ -181,7 +181,7 @@ function ModalFrame({
           <OverlaySurfaceProvider surface={OVERLAY_SURFACE.Modal}>{children}</OverlaySurfaceProvider>
 
           {hasCloseButton && (
-            <div className={styles.closeButtonWrapper}>
+            <div className={styles.closeButtonWrapper} data-modal-close-button>
               <PopupCloseButton aria-label='close modal' data-test-id={TEST_IDS.closeButton} onClick={close} />
             </div>
           )}

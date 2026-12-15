@@ -94,7 +94,11 @@ export function DesktopModal({
     >
       {media}
 
-      <ModalCustom.Header data-test-id={TEST_IDS.header} {...headerProps} />
+      <ModalCustom.Header
+        data-test-id={TEST_IDS.header}
+        data-with-media={Boolean(media) || undefined}
+        {...headerProps}
+      />
 
       <ModalCustom.Body data-test-id={TEST_IDS.body} content={bodyContent} />
 

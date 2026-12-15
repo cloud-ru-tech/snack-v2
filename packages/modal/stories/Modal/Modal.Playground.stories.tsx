@@ -22,6 +22,8 @@ type PlaygroundStoryProps = ModalProps & {
 
   showHeader: boolean;
   showHeadline: boolean;
+  enableTruncate: boolean;
+  titleMaxLines: number;
   showAfterHeadline: boolean;
   showSubHeadline: boolean;
   showBackButton: boolean;
@@ -41,6 +43,8 @@ function PlaygroundRender(args: PlaygroundStoryProps) {
     showMedia,
     showHeader,
     showHeadline,
+    enableTruncate,
+    titleMaxLines,
     showSubHeadline,
     showAfterHeadline,
     showFooter,
@@ -89,6 +93,7 @@ function PlaygroundRender(args: PlaygroundStoryProps) {
         open={open}
         onClose={close}
         title={showHeader && showHeadline ? title : undefined}
+        truncate={enableTruncate ? { title: titleMaxLines } : undefined}
         subtitle={showHeader && showSubHeadline ? subtitle : undefined}
         slotAfterTitle={
           showHeader && showAfterHeadline ? (
@@ -124,6 +129,8 @@ const meta: Meta<PlaygroundStoryProps> = {
 
     showHeadline: true,
     title: 'Headline text',
+    enableTruncate: false,
+    titleMaxLines: 1,
 
     showAfterHeadline: true,
     customTooltipText: 'Tooltip text',
@@ -223,6 +230,16 @@ const meta: Meta<PlaygroundStoryProps> = {
     title: {
       name: 'headlineText',
       if: { arg: 'showHeadline', eq: true },
+    },
+    enableTruncate: {
+      name: '[Stories]: enableTruncate',
+      control: 'boolean',
+      if: { global: 'layoutType', neq: 'mobile' },
+    },
+    titleMaxLines: {
+      name: '[Stories]: truncate.title',
+      control: { type: 'number', min: 1, step: 1 },
+      if: { arg: 'enableTruncate', eq: true },
     },
     showAfterHeadline: {
       control: 'boolean',

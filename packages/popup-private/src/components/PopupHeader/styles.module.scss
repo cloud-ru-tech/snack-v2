@@ -102,6 +102,10 @@
   padding-left: 0;
 }
 
+.root[data-surface='window']:not([data-with-media]):has(~ [data-modal-close-button]) .headline {
+  padding-right: base.simple-var(popupPrivate.$popupPrivate, 'anatomy', 'window', 'badgeButtonClosed', 'padding-right');
+}
+
 .title {
   flex: 0 1 auto;
   min-width: 0;
