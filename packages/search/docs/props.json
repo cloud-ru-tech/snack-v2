@@ -83,12 +83,6 @@
         "required": false,
         "description": "Значение плейсхолдера"
       },
-      "showClearButton": {
-        "type": "boolean",
-        "required": false,
-        "defaultValue": "true",
-        "description": "Отображение кнопки Очистки поля"
-      },
       "showSearchIcon": {
         "type": "boolean",
         "required": false,

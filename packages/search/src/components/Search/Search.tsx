@@ -6,7 +6,7 @@ import { forwardRef, useState } from 'react';
 import { SIZE, TEST_IDS } from '../../constants';
 import styles from './styles.module.scss';
 
-export type SearchProps = Omit<SearchPrivateProps, 'onKeyDown'> & {
+export type SearchProps = Omit<SearchPrivateProps, 'onKeyDown' | 'showClearButton'> & {
   /** Деактивирован ли компонент */
   disabled?: boolean;
   /**

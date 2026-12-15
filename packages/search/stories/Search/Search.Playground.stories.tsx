@@ -95,7 +95,6 @@ const meta: Meta<PlaygroundStoryProps> = {
     disabled: false,
     loading: false,
     outline: true,
-    showClearButton: true,
     showSearchIcon: true,
     afterContentPreset: 'placeholder',
     'data-test-id': TEST_IDS.root,

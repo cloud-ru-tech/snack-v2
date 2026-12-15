@@ -151,7 +151,6 @@ export function WithAfterContent() {
 | `onSubmit` | `((value: string) => void)` | — | Колбек на подтверждение поиска по строке |
 | `outline` | `boolean` | `true` | Наличие рамки состояния вокруг поля |
 | `placeholder` | `string` | — | Значение плейсхолдера |
-| `showClearButton` | `boolean` | `true` | Отображение кнопки Очистки поля |
 | `showSearchIcon` | `boolean` | `true` | Отображение иконки поиска и спиннера загрузки |
 | `size` | `"l"` \| `"m"` \| `"s"` | `m` | Размер |
 | `tabIndex` | `number` | — |  |
