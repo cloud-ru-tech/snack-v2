@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.5 (2026-12-15)
+
+### Bug Fixes
+
+- **FF-9657:** improve search filter aliases flow for header legacy ([fda027c](https://git.sbercloud.tech/sbercloud-ui/tokens-design-system/variables/storybook/commits/fda027c25a6e7c69273a426c3baa67b161cccf3b))
+
 ## 2.0.4 (2026-12-14)
 
 **Note:** Version bump only for package @ds/uikit-product-header-legacy

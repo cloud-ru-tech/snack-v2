@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.1.4 (2026-12-15)
+
+### Bug Fixes
+
+- **FF-9657:** return all menu items matching a shared alias for header ([e0fc541](https://github.com/cloud-ru-tech/snack-v2/commit/e0fc54197393159a32b602c3a211e3bfd7d2e759))
+
 ## 3.1.3 (2026-12-14)
 
 **Note:** Version bump only for package @ds/uikit-product-header
