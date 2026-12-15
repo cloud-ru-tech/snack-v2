@@ -1,8 +1,8 @@
-import { VniSVG } from '@ds/icons/interface/product';
-import { InstanceSVG, MultiCloudSVG } from '@ds/icons/interface/web';
+import { UsersSVG } from '@ds/icons/interface/product';
+import { CloudArrowSVG, RoundUserStarSVG } from '@ds/icons/interface/web';
 import { SectionPersonalManager, SectionPersonalManagerItem, SectionPersonalManagerProps } from '@ds/site-section';
 
-import managerImage from '../assets/personal-manager.png?url';
+import managerImage from '../assets/personal-manager.webp?url';
 
 export const MANAGER: SectionPersonalManagerProps['manager'] = {
   title: 'Индивидуальный подход к каждому клиенту',
@@ -12,15 +12,15 @@ export const MANAGER: SectionPersonalManagerProps['manager'] = {
 };
 
 export const ITEMS: SectionPersonalManagerItem[] = [
-  { id: 'experts', icon: VniSVG, content: '1 400+ экспертов в области IT, кибербезопасности и AI' },
+  { id: 'experts', icon: UsersSVG, content: '1 400+ экспертов в области IT, кибербезопасности и AI' },
   {
     id: 'migration',
-    icon: MultiCloudSVG,
+    icon: CloudArrowSVG,
     content: 'Проверенные методологии и лучшие практики бесшовной миграции в облако',
   },
   {
     id: 'manager',
-    icon: InstanceSVG,
+    icon: RoundUserStarSVG,
     content: 'Персональный менеджер для сопровождения ваших задач',
     priority: true,
   },

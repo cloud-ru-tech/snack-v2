@@ -4,7 +4,7 @@ import infrastructure from '../../../site-media/stories/assets/poster.webp?url';
 import ai from '../../demos/assets/leading/ai.png?url';
 import iaas from '../../demos/assets/leading/iaas.png?url';
 import paas from '../../demos/assets/leading/paas.png?url';
-import manager from '../../demos/assets/personal-manager.png?url';
+import manager from '../../demos/assets/personal-manager.webp?url';
 
 function wordmark(name: string, color: string, path: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48">

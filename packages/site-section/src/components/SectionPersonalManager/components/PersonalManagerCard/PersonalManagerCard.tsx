@@ -7,6 +7,7 @@ import { Tag } from '@ds/tag';
 import { PERSONAL_MANAGER_TEST_IDS } from '../../../../constants';
 import { getNestedHeadingTag } from '../../../../utils';
 import type { SectionPersonalManagerInfo } from '../../types';
+import { PersonalManagerPattern } from './PersonalManagerPattern';
 import styles from './styles.module.scss';
 
 export type PersonalManagerCardProps = SectionPersonalManagerInfo & {
@@ -26,6 +27,11 @@ export function PersonalManagerCard({ title, description, tags, image, titleTag:
       data-test-id={PERSONAL_MANAGER_TEST_IDS.manager}
     >
       <div className={styles.body} data-layout-type={layoutType}>
+        {image && (
+          <div className={styles.pattern} data-layout-type={layoutType} aria-hidden>
+            <PersonalManagerPattern />
+          </div>
+        )}
         <div className={styles.content} data-layout-type={layoutType} data-with-image={Boolean(image) || undefined}>
           <div className={styles.text} data-layout-type={layoutType}>
             <TitleTag
