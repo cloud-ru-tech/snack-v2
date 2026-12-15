@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.4.0 (2026-12-15)
+
+### Features
+
+- **SITE-12466:** add SectionRelationsCarousel ([3633e1a](https://github.com/cloud-ru-tech/snack-v2/commit/3633e1aad34fe491a7587929a8deb9839f5af198))
+
 ## 2.3.1 (2026-12-15)
 
 ### Bug Fixes
