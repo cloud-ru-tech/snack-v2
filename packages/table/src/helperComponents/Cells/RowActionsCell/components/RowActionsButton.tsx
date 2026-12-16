@@ -16,7 +16,7 @@ export function RowActionsButton({ variant = 'cell', size, ...rest }: RowActions
   return (
     <Button
       {...rest}
-      size={size ?? (isCardsView ? undefined : SIZE.S)}
+      size={size ?? (isCardsView ? undefined : SIZE.M)}
       appearance='neutral'
       view={VIEW.Function}
       style={
