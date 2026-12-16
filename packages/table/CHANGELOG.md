@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 4.1.0 (2026-12-16)
+
+### Features
+
+- **FF-9641:** add CSV and XLSX table export ([669b8dc](https://github.com/cloud-ru-tech/snack-v2/commit/669b8dcfe151d764a31c1969dfe54f8c4e88ab94))
+
 ## 4.0.6 (2026-12-16)
 
 **Note:** Version bump only for package @ds/table
