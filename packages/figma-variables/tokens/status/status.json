@@ -10,7 +10,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_FAMILY"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "text",
                   "$value": "{sn.brand.font.fontFamily.regular.label}",
@@ -20,7 +21,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_SIZE"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.fontSize.11}",
@@ -30,7 +32,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "LINE_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.lineHeight.14}",
@@ -40,7 +43,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_WEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "fontWeights",
                   "$value": "{sn.theme.typography.fontWeight.regular.label.s}",
@@ -50,7 +54,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "LETTER_SPACING"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.letterSpacing.s}",
@@ -108,7 +113,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "WIDTH_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.16}",
@@ -122,7 +128,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_FAMILY"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "text",
                   "$value": "{sn.brand.font.fontFamily.regular.label}",
@@ -132,17 +139,19 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_SIZE"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
-                  "$value": "{sn.primitive.font.fontSize.11}",
+                  "$value": "{sn.primitive.font.fontSize.12}",
                   "$description": "Кегль подписи компонента, размер s. Инвариантна к платформе и плотности: габарит компонента стоит на примитивах, типографика обязана стоять там же."
                 },
                 "lineHeight": {
                   "$extensions": {
                     "com.figma.scopes": [
                       "LINE_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.lineHeight.14}",
@@ -152,7 +161,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_WEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "fontWeights",
                   "$value": "{sn.theme.typography.fontWeight.regular.label.s}",
@@ -162,7 +172,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "LETTER_SPACING"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.letterSpacing.s}",
@@ -220,7 +231,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "WIDTH_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.16}",

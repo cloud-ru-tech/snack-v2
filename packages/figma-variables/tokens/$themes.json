@@ -772,9 +772,7 @@
     "id": "04_brand-cloudConsole",
     "name": "cloudConsole",
     "group": "04_brand",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "enabled"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.brand.color.primary.5": "187f890bf07ac96b21877f40f30d363c6c1db321",
@@ -1916,9 +1914,7 @@
     "id": "05_theme-dark",
     "name": "dark",
     "group": "05_theme",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.theme.color.primary.background": "319d05dea8ae905ca63bd2aa25911e61e6f079de",
@@ -2129,9 +2125,7 @@
     "id": "05_theme-light",
     "name": "light",
     "group": "05_theme",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.theme.color.primary.background": "319d05dea8ae905ca63bd2aa25911e61e6f079de",
@@ -2672,9 +2666,7 @@
     "id": "07_acrylic-suspended-no",
     "name": "no",
     "group": "07_acrylic-suspended",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.acrylic.blurBackground1Level": "15dd2cd5da60fd0414f236ab9d35371acb4e5f98",
@@ -2697,9 +2689,7 @@
     "id": "07_acrylic-suspended-yes",
     "name": "yes",
     "group": "07_acrylic-suspended",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.acrylic.blurBackground1Level": "15dd2cd5da60fd0414f236ab9d35371acb4e5f98",
@@ -2723,7 +2713,6 @@
     "name": "styles",
     "group": "99_styles",
     "selectedTokenSets": {
-      "04_brand/cloudConsole": "source",
       "99_styles/effect": "enabled",
       "99_styles/gradient": "enabled",
       "99_styles/typography": "enabled"
@@ -2793,9 +2782,7 @@
     "id": "accordion-accordion",
     "name": "accordion",
     "group": "accordion",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.accordion.anatomy.accordionPrimary.container.titleContent.chevronWrapper.height": "849f5a045a4653b270143cfc8067d19aa0434b73",
@@ -2833,9 +2820,7 @@
     "id": "alert-alert",
     "name": "alert",
     "group": "alert",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.alert.anatomy.size.m.container.borderRadius": "29d1fff4ffb89087e1e0c1e014b7d624e81fd950",
@@ -2895,9 +2880,7 @@
     "id": "avatar-avatar",
     "name": "avatar",
     "group": "avatar",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.avatar.anatomy.size.xs.square": "31cea4f54e781d7c91535787638743a9fdcb5f5c",
@@ -2943,9 +2926,7 @@
     "id": "block-block",
     "name": "block",
     "group": "block",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.block.anatomy.s.borderRadius": "305801b80c6943703d0efd233e8805276ef4a722",
@@ -2965,9 +2946,7 @@
     "id": "bottomsheet-bottomsheet",
     "name": "bottomSheet",
     "group": "bottomSheet",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.bottomSheet.anatomy.safeArea.paddingBottom": "ac9c22dc66ceda044e3e26c1a4a4b625419aaf11",
@@ -3006,9 +2985,7 @@
     "id": "breadcrumbs-breadcrumbs",
     "name": "breadcrumbs",
     "group": "breadcrumbs",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.breadcrumbs.anatomy.crumb.size.xs.container.textWrapper.gap": "3f4bf032027f70f7f3581c2428c84899091442fb",
@@ -3030,9 +3007,7 @@
     "id": "button-button",
     "name": "button",
     "group": "button",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.button.anatomy.size.s.container.minHeight": "c13ac012b675a9cdebb9cab2460cc3df869d60c4",
@@ -3068,9 +3043,7 @@
     "id": "calendar-calendar",
     "name": "calendar",
     "group": "calendar",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.calendar.anatomy.size.s.timePicker.minWidth": "f642aa7497536169b5131577b9ead4fd93c2733d",
@@ -3141,9 +3114,7 @@
     "id": "card-card",
     "name": "card",
     "group": "card",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.card.anatomy.radius.m.container.borderRadius": "95cb3a40dc4f56fb293fe64011fb064e803343b3",
@@ -3202,9 +3173,7 @@
     "id": "chip-chip",
     "name": "chip",
     "group": "chip",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.chip.anatomy.size.l.container.minHeight": "52d11517a59ec123063055ca67156e91df7f042b",
@@ -3274,9 +3243,7 @@
     "id": "colorpicker-colorpicker",
     "name": "colorPicker",
     "group": "colorPicker",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.colorPicker.anatomy.size.s.colorPicker.gap": "95ebf175759b26e347988abc514a21d86b79defe",
@@ -3326,9 +3293,7 @@
     "id": "counter-counter",
     "name": "counter",
     "group": "counter",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.counter.anatomy.size.xs.minHeight": "3c17b7fff808f57d2344daea46a9405936667221",
@@ -3370,9 +3335,7 @@
     "id": "drawer-drawer",
     "name": "drawer",
     "group": "drawer",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.drawer.anatomy.container.vertical.positionLeft.paddingBottom": "eb28b9a520ac637214056f1f44e1421b05fd0ed4",
@@ -3442,9 +3405,7 @@
     "id": "dropdown-dropdown",
     "name": "dropdown",
     "group": "dropdown",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.dropdown.anatomy.container.paddingVertical": "792af5d86bb96ee78e94b0afd1f7e8115d022c8b",
@@ -3465,9 +3426,7 @@
     "id": "dropzone-dropzone",
     "name": "dropzone",
     "group": "dropzone",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.dropzone.anatomy.size.s.borderRadius": "8ca068d5ccaa50b39c55f9547ad9ba26817133a8",
@@ -3499,9 +3458,7 @@
     "id": "field-field",
     "name": "field",
     "group": "field",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.field.anatomy.size.s.fieldContainer.paddingVertical": "ebd996afdf08c484c642c28bca2d64bab62b4ea3",
@@ -3685,9 +3642,7 @@
     "id": "list-list",
     "name": "list",
     "group": "list",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.list.anatomy.size.s.listItem.contentWrapper.textWrapper.textContent.gap": "2288a6f72d24b3dbb3b7b5fc8c4a77a68ad01de9",
@@ -3815,9 +3770,7 @@
     "id": "modal-modal",
     "name": "modal",
     "group": "modal",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.modal.anatomy.badgeButtonClosed.buttonClosed.minHeight": "c0abbf6ff99a5425cd9f4ca505cd3ad9305c9ba8",
@@ -3864,9 +3817,7 @@
     "id": "pagination-pagination",
     "name": "pagination",
     "group": "pagination",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.pagination.anatomy.size.m.paginationNumber.itemPaginationNumber.textWrapper.paddingHorizontal": "762de5804997fbc2102c9e3b509cee6c470e3e5d",
@@ -3919,9 +3870,7 @@
     "id": "popover-popover",
     "name": "popover",
     "group": "popover",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.popover.anatomy.privatePopover.offset": "6fe2c2ca43585b75ccf3676e0bfe311d81cd1e2f",
@@ -3941,9 +3890,7 @@
     "id": "popupPrivate-popupPrivate",
     "name": "popupPrivate",
     "group": "popupPrivate",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {},
     "$figmaCollectionId": "VariableCollectionId:37270:3",
@@ -3975,7 +3922,7 @@
     "name": "promoTag",
     "group": "promoTag",
     "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
+      "promoTag/promoTag": "enabled"
     },
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
@@ -3993,7 +3940,28 @@
       "sn.promoTag.anatomy.size.xs.container.borderRadius": "0e9309c0c80fcf1bef3fccced50b385df676d3f1",
       "sn.promoTag.anatomy.size.s.container.minWidth": "289e94109869754486823a5a5cc13875dfe57c74",
       "sn.promoTag.anatomy.size.s.container.textWrapper.padding": "ca8e516c1f1fd63045ecb43da374cec6f9d00bf3",
-      "sn.promoTag.anatomy.size.m.container.minWidth": "515b6e82f2857e04b7fe58106a55e676daedb487"
+      "sn.promoTag.anatomy.size.m.container.minWidth": "515b6e82f2857e04b7fe58106a55e676daedb487",
+      "sn.promoTag.anatomy.size.xs.text.fontSize": "2628a4a6eb0e295a9bda10a7c0eda2afe90af801",
+      "sn.promoTag.anatomy.size.xs.text.lineHeight": "9c64a0c6634b6a97cde964b3cc18fffa0f228400",
+      "sn.promoTag.anatomy.size.xs.text.fontFamily": "5a6f097638d9b89ecb43fb610b662eaab9fabe5c",
+      "sn.promoTag.anatomy.size.xs.text.fontWeight": "3837cbe29d91e12d2f74dbb31e2a0bdacdda1a8c",
+      "sn.promoTag.anatomy.size.xs.text.letterSpacing": "2611063c0bdf9cf98394b1e26b0ca04a4469335c",
+      "sn.promoTag.anatomy.size.s.text.fontSize": "d44b2df98da8ce2f5d6d2f7aa096e181a42bf0c3",
+      "sn.promoTag.anatomy.size.s.text.lineHeight": "bf4653338b95bcd7e24e32559da379af6ef6c03c",
+      "sn.promoTag.anatomy.size.s.text.fontFamily": "48b5540f9d80601b8973cc36afd6eb959e0ac964",
+      "sn.promoTag.anatomy.size.s.text.fontWeight": "44ab323317d15988a6a7c78d7de456b55a9d1c4d",
+      "sn.promoTag.anatomy.size.s.text.letterSpacing": "08e6b7e089258a615de09737e3887c971fad8240",
+      "sn.promoTag.anatomy.size.m.text.fontSize": "4f886c7705bb15c293411dd34280bc6a3ca90f43",
+      "sn.promoTag.anatomy.size.m.text.lineHeight": "033093e8777e1ab8f9ddb07415fa840a883657d9",
+      "sn.promoTag.anatomy.size.m.text.fontFamily": "38f99c225e73a4ab82fa8da9f9d8191d4e6daaa4",
+      "sn.promoTag.anatomy.size.m.text.fontWeight": "67b12fbf1504b477ee54af305493652eae3b764b",
+      "sn.promoTag.anatomy.size.m.text.letterSpacing": "dd6d825304e75608c2896aec2bd087d1bb2aefad",
+      "sn.promoTag.anatomy.size.xs.element.icon.square": "b6dfd14ac6734d4c97eeba93263b817858066e3a",
+      "sn.promoTag.anatomy.size.xs.element.icon.strokeWeight": "4f487464d0fb6ab72ccc919789be6c6bf882f2ee",
+      "sn.promoTag.anatomy.size.s.element.icon.square": "77a024b3af33ec694a569dd028ddba8f04f4e9fc",
+      "sn.promoTag.anatomy.size.s.element.icon.strokeWeight": "50db27c7fa4a3a4514eb7f25a3fe4778c116c5e7",
+      "sn.promoTag.anatomy.size.m.element.icon.square": "effc0a4f2362cec0038d7967f7d741fe6ae869e0",
+      "sn.promoTag.anatomy.size.m.element.icon.strokeWeight": "70cb7715bfd3d944dd5f595610e1f673746a3cc6"
     },
     "$figmaCollectionId": "VariableCollectionId:4132:5851",
     "$figmaModeId": "4132:0"
@@ -4002,9 +3970,7 @@
     "id": "rating-rating",
     "name": "rating",
     "group": "rating",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.rating.anatomy.size.s.container.minWidth": "af2b69902cecb1544deaa91bccdcb93d8cc2af02",
@@ -4038,9 +4004,7 @@
     "id": "segmentcontrol-segmentcontrol",
     "name": "segmentControl",
     "group": "segmentControl",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.segmentControl.anatomy.size.l.container.borderWidth": "cbfadd0efda6f6c3cc15e41221209cb3813279be",
@@ -4141,7 +4105,7 @@
     "name": "status",
     "group": "status",
     "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
+      "status/status": "enabled"
     },
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
@@ -4157,18 +4121,30 @@
       "sn.status.anatomy.statusIndicator.size.2xs.padding": "9f7d5ebf6c456bafad1b1f203b43910c629d5b71",
       "sn.status.anatomy.statusIndicator.size.s.height": "5107bfa67f8dd10f8f3843f1e087a9df8f624b3c",
       "sn.status.anatomy.statusIndicator.size.s.borderWidth": "9c7ba16279e9aac8212b25b7e6cac9b951530890",
-      "sn.status.anatomy.status.size.xs.textWrapper.gap": "b6b699b329d0142cb25b8d5f1c7e75ba03e9f6c4",
-      "sn.status.anatomy.status.size.xs.container.padding": "cc2147017ae827e9654855fec4e889436ff9e7cd",
-      "sn.status.anatomy.status.size.xs.textWrapper.paddingHorizontal": "8053d914fb416bfac800063268e3ea5bf18ff72e",
+      "sn.status.anatomy.status.size.xs.container.paddingRight": "cc2147017ae827e9654855fec4e889436ff9e7cd",
       "sn.status.anatomy.status.size.xs.container.minHeight": "9447cbdf988c069d1b255b1563fff32b6cc77474",
       "sn.status.anatomy.status.size.xs.container.borderRadius": "3c489cd3a78d1a626bc6e2ec16342c90e625cd3f",
-      "sn.status.anatomy.status.size.s.textWrapper.gap": "0ec8c77845cbf77cc72ff47bfa8426c83a3426ac",
-      "sn.status.anatomy.status.size.s.container.padding": "f330b2630cef70d5685aa2df706b9d91cecb1aaf",
-      "sn.status.anatomy.status.size.s.textWrapper.paddingHorizontal": "44f5a8b752ff65990f146f4c5c6e206be9ef9481",
+      "sn.status.anatomy.status.size.s.container.paddingRight": "f330b2630cef70d5685aa2df706b9d91cecb1aaf",
       "sn.status.anatomy.status.size.s.container.minHeight": "df2b207cf7d184cde329c358e6cd7ce98f17a5a9",
       "sn.status.anatomy.status.size.s.container.borderRadius": "3748fc6cd6c64e03b3fe13a4d79bdfc99a71dc21",
       "sn.status.anatomy.status.size.xs.container.centeredWrapper.square": "685bc3eb898a59ef4beda95ea7cb3137062f2d6c",
-      "sn.status.anatomy.status.size.s.container.centeredWrapper.square": "f8bc1f7e2c4f4077a4922eb499290fdaf9169fc8"
+      "sn.status.anatomy.status.size.s.container.centeredWrapper.square": "f8bc1f7e2c4f4077a4922eb499290fdaf9169fc8",
+      "sn.status.anatomy.status.size.xs.container.paddingLeft": "4cfdcc581f32e0659e60122cd2a8d778c23e79f5",
+      "sn.status.anatomy.status.size.xs.container.gap": "217fa9b79ff4bb6dc8247d1162dfd4cb6e81ca0f",
+      "sn.status.anatomy.status.size.s.container.paddingLeft": "bc3e106aab73ee0e2a88e10c0bf437e9975d8626",
+      "sn.status.anatomy.status.size.s.container.gap": "34d6b65c62c8543c842d0df62fbce62d8d10983a",
+      "sn.status.anatomy.status.size.xs.text.fontSize": "60352b4ab53bf5125f3c9bb000660c586b308c59",
+      "sn.status.anatomy.status.size.xs.text.lineHeight": "af76f3a72043a1cd9dee1b7f9bba760e016b736e",
+      "sn.status.anatomy.status.size.xs.text.fontFamily": "2cf6bdbd743bb206fb76cc87a1ebfba547ea2434",
+      "sn.status.anatomy.status.size.xs.text.fontWeight": "eafe727e84b502e649315b2d968d56fb9c1dd479",
+      "sn.status.anatomy.status.size.xs.text.letterSpacing": "25b29b3e81db79e2e33ab92069c8f330b04dd128",
+      "sn.status.anatomy.status.size.s.text.fontSize": "86733d600def94a1bf9e802f5a7c2530eb96c5e0",
+      "sn.status.anatomy.status.size.s.text.lineHeight": "ae603e08fb258b677e73f447cd0f475006aa0b62",
+      "sn.status.anatomy.status.size.s.text.fontFamily": "9e88b9892eaaa63b7b6cae9524957d8d3a081a88",
+      "sn.status.anatomy.status.size.s.text.fontWeight": "b4d88878796e9259a00c6319c3832d6c47afb6d7",
+      "sn.status.anatomy.status.size.s.text.letterSpacing": "8ad4336b0229fe721333dbdab23493e8389bf52f",
+      "sn.status.anatomy.status.size.xs.loaderSpinner.square": "9388e6c035d453ac09db79d570142b36fab0696c",
+      "sn.status.anatomy.status.size.s.loaderSpinner.square": "95e6cd5e045c906bec58f6dcf6c835eae3e2923e"
     },
     "$figmaCollectionId": "VariableCollectionId:3622:27660",
     "$figmaModeId": "3622:0"
@@ -4210,9 +4186,7 @@
     "id": "table-table",
     "name": "table",
     "group": "table",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.table.content.tableHead.paddingLeft": "d99e54e18237ac5447baafa8dda992cf7f45d5d3",
@@ -4254,9 +4228,7 @@
     "id": "tabs-tabs",
     "name": "tabs",
     "group": "tabs",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.tabs.anatomy.size.l.tabsVertical.tabContainer.textWrapper.minWidth": "6a7d2fb809ea00c909e64121095a8c3bff42c3ef",
@@ -4312,7 +4284,7 @@
     "name": "tag",
     "group": "tag",
     "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
+      "tag/tag": "enabled"
     },
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
@@ -4336,7 +4308,28 @@
       "sn.tag.anatomy.size.m.container.borderWidth": "12a4a87ff74330d955de81afbff6823c6b7501cc",
       "sn.tag.anatomy.size.xs.tagRow.gap": "269efd424127ad3d3b51f17c5864c806db384c12",
       "sn.tag.anatomy.size.m.tagRow.gap": "69293f4ee067ce07aa5fe5d5c4197bbe43a810d1",
-      "sn.tag.anatomy.size.s.tagRow.gap": "3662c1b1a3b63f869a71ce6e5959b8b2b90f0b3a"
+      "sn.tag.anatomy.size.s.tagRow.gap": "3662c1b1a3b63f869a71ce6e5959b8b2b90f0b3a",
+      "sn.tag.anatomy.size.xs.text.fontSize": "b6b47a18918aef0650bd6947b9c83f938b146eca",
+      "sn.tag.anatomy.size.xs.text.lineHeight": "9cddda483bad656c7b50242966f5419b053e40c5",
+      "sn.tag.anatomy.size.xs.text.fontFamily": "a85dbda72c7ddc61f11d4c3596dec56907f96d1c",
+      "sn.tag.anatomy.size.xs.text.fontWeight": "c23d847369fb45b1345accb2acb262bc23ab8d3a",
+      "sn.tag.anatomy.size.xs.text.letterSpacing": "7c12f11076234e9818fe2710295c9ed1e08a04a5",
+      "sn.tag.anatomy.size.s.text.fontSize": "46cef97794dbe06bb640b6662ff650dd50e07305",
+      "sn.tag.anatomy.size.s.text.lineHeight": "78e43c3345b1236f70ddb2dc1b5b52bc4cac20ae",
+      "sn.tag.anatomy.size.s.text.fontFamily": "53f8b09798cfc503d8a40390c65c0ce8b70b7d25",
+      "sn.tag.anatomy.size.s.text.fontWeight": "df19856bdc5c65725a39df90b6268979b8d5e0b5",
+      "sn.tag.anatomy.size.s.text.letterSpacing": "adb9e4490b1779303607c733207c40cd50aacbf3",
+      "sn.tag.anatomy.size.m.text.fontSize": "e955152e4b2cfec179b9217d456ae360bf74b24f",
+      "sn.tag.anatomy.size.m.text.lineHeight": "1524c5a393212a9d973266a0d1d5e0274273a1ad",
+      "sn.tag.anatomy.size.m.text.fontFamily": "65cab36b5ed1db157f8bb6c61917ad1f854f8359",
+      "sn.tag.anatomy.size.m.text.fontWeight": "327bd47ff71cdd200a0b46e26d782fdcf271c536",
+      "sn.tag.anatomy.size.m.text.letterSpacing": "20a9f63bf596cf7f7b15ad1476602d091f9d47bc",
+      "sn.tag.anatomy.size.xs.buttonRemove.icon.square": "f897d263e264315f81cc816b55f33b453a3454a7",
+      "sn.tag.anatomy.size.s.buttonRemove.icon.square": "4ec4361323953bf93a0427eb095a15eb818f7a93",
+      "sn.tag.anatomy.size.m.buttonRemove.icon.square": "3bdcfc1db2d9f8a41d969de997d11dbcb349241e",
+      "sn.tag.anatomy.size.xs.buttonRemove.icon.strokeWeight": "a461d402b22625bb31ca08fbc0b1feacbb28fda9",
+      "sn.tag.anatomy.size.s.buttonRemove.icon.strokeWeight": "d5402a1ac021aed616deaaabba89b974426d4198",
+      "sn.tag.anatomy.size.m.buttonRemove.icon.strokeWeight": "0ae020802c876bd8f5b65d3038c154d57e821f5f"
     },
     "$figmaCollectionId": "VariableCollectionId:4094:5312",
     "$figmaModeId": "4094:0"
@@ -4367,9 +4360,7 @@
     "id": "toaster-toaster",
     "name": "toaster",
     "group": "toaster",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.toaster.anatomy.toast.systemEvent.container.paddingHorizontal": "00eb0f80bf1d81a6401c2a30b763c4ccf0d13bca",
@@ -4426,9 +4417,7 @@
     "id": "toggles-toggles",
     "name": "toggles",
     "group": "toggles",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.toggles.anatomy.size.xs.switch.framing.minWidth": "5438970c1d6641cff85e8ff7c86ec9c6a5e4b871",
@@ -4519,9 +4508,7 @@
     "id": "toolbar-toolbar",
     "name": "toolbar",
     "group": "toolbar",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.toolbar.anatomy.container.tool.toggle.сheckboxWrapper.minHeight": "5ea54acf371135e824c242054f5502c0f485a60c",
@@ -4546,9 +4533,7 @@
     "id": "tooltip-tooltip",
     "name": "tooltip",
     "group": "tooltip",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.tooltip.anatomy.pointer.paddingHorizontal": "79b9c73a2ff70ab27e2ce6164755eab47cd83f72",
@@ -4565,9 +4550,7 @@
     "id": "tree-tree",
     "name": "tree",
     "group": "tree",
-    "selectedTokenSets": {
-      "04_brand/cloudConsole": "source"
-    },
+    "selectedTokenSets": {},
     "$figmaStyleReferences": {},
     "$figmaVariableReferences": {
       "sn.tree.anatomy.size.l.treeItem.contentWrapper.textWrapper.textContetn.gap": "843c069d3f9c505323581355279c84c99cc72682",

@@ -1,6 +1,6 @@
 {
   "tokenSetOrder": [
-    "04_brand/cloudConsole",
+    "status/status",
     "04_brand/giga-id",
     "04_brand/gitverse",
     "04_brand/hrBlue",
@@ -35,7 +35,6 @@
     "counter/counter",
     "tag/tag",
     "promoTag/promoTag",
-    "status/status",
     "codeEditor/codeEditor",
     "button/button",
     "popover/popover",
