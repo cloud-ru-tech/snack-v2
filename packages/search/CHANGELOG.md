@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.1.0 (2026-12-16)
+
+### Bug Fixes
+
+- **FF-9329:** omitted useless showClearButton for search ([91decc1](https://github.com/cloud-ru-tech/snack-v2/commit/91decc11534517772360055099e16c27d46723d3))
+
+### Features
+
+- **FF-9329:** add showSearchIcon prop to hide search icon and loader ([3cadf36](https://github.com/cloud-ru-tech/snack-v2/commit/3cadf360321c21396e6db4e98b253c3e1cca9bb9))
+
 ## 2.0.3 (2026-12-14)
 
 **Note:** Version bump only for package @ds/search

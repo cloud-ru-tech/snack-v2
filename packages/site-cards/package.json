@@ -1,6 +1,6 @@
 {
   "name": "@ds/site-cards",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Карточки связанных мероприятий, статей и курсов.",
   "repository": {
     "type": "git",
