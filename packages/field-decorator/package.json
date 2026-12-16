@@ -1,6 +1,6 @@
 {
   "name": "@ds/field-decorator",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "description": "Структурная обёртка label/caption/hint/error/length для нестандартных input'ов и сложных композиций.",
   "repository": {
     "type": "git",

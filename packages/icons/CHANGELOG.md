@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 3.2.0 (2026-12-16)
+
+### Features
+
+- **RM-5085:** add SberId and TId logos ([b97a47d](https://github.com/cloud-ru-tech/snack-v2/commit/b97a47d5f21d2385efd15fca74777a4f1809dd16))
+
 # 3.1.0 (2026-12-11)
 
 ### Features
