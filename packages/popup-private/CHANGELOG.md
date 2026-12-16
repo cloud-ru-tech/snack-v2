@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.4 (2026-12-16)
+
+### Bug Fixes
+
+- **PDS-4859:** prevent modal titles from overlapping the close button ([f8c6664](https://github.com/cloud-ru-tech/snack-v2/commit/f8c6664706e8ddca5e9d9005c2bfa49ef4061a3e))
+
 ## 2.0.3 (2026-12-14)
 
 **Note:** Version bump only for package @ds/popup-private
