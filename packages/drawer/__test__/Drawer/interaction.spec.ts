@@ -70,6 +70,19 @@ test.describe('Drawer — interaction', () => {
     await expect(getByTestId(TEST_IDS.header)).not.toBeVisible();
   });
 
+  test('close button receives clicks above the scrollable body without a header', async ({
+    gotoStory,
+    getByTestId,
+  }) => {
+    await gotoStory(buildStoryOptions({ showHeader: false, showMedia: false, longBodyContent: true }));
+    await getByTestId(TEST_IDS.drawer.triggerOpen).click();
+
+    await expect(getByTestId(TEST_IDS.body)).toBeVisible();
+    await expect(getByTestId(TEST_IDS.header)).not.toBeAttached();
+    await getByTestId(TEST_IDS.closeButton).click();
+    await expect(getByTestId(TEST_IDS.body)).not.toBeVisible();
+  });
+
   test('body scroll is locked when drawer is open', async ({ gotoStory, page, getByTestId }) => {
     await gotoStory(buildStoryOptions({ showAfterHeadline: false, showMedia: false }));
 
