@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.0.6 (2026-12-16)
+
+### Bug Fixes
+
+- **PDS-4866:** keep the Drawer close button clickable without a header ([f3c2523](https://github.com/cloud-ru-tech/snack-v2/commit/f3c2523a29fea19302cdc5ec3206e0d086a5002f))
+
 ## 3.0.5 (2026-12-16)
 
 **Note:** Version bump only for package @ds/drawer
