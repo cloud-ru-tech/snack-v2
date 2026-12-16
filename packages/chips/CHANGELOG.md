@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.7 (2026-12-16)
+
+### Bug Fixes
+
+- **PDS-4860:** prioritize custom footers in ChipChoice Single and Multiple ([70772aa](https://github.com/cloud-ru-tech/snack-v2/commit/70772aa4124032ea709991f63eeec9fc9b87a583))
+
 ## 2.0.6 (2026-12-16)
 
 **Note:** Version bump only for package @ds/chips
