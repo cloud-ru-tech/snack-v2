@@ -12,12 +12,14 @@ import {
   ChipChoiceCustomStoryProps,
   OPTIONS,
   useControlledStoryArgs,
+  useCustomFooter,
 } from './playground.helpers';
 
-type StoryProps = ChipChoiceCustomStoryProps & ComponentProps<typeof ChipChoice.Multiple>;
+type StoryProps = ChipChoiceCustomStoryProps & ComponentProps<typeof ChipChoice.Multiple> & { showFooter?: boolean };
 
-const Template = (args: StoryProps) => {
+const Template = ({ showFooter, ...args }: StoryProps) => {
   const controlledArgs = useControlledStoryArgs<StoryProps>({ defaultValue: [] });
+  const footerProps = useCustomFooter(controlledArgs.onOpenChange);
 
   return (
     <DemoPage>
@@ -26,7 +28,7 @@ const Template = (args: StoryProps) => {
         <DemoHint>Чип-фильтр с выпадающим множественным выбором.</DemoHint>
         <DemoActions align='center'>
           <DemoResizable width='fit'>
-            <ChipChoice.Multiple {...args} {...controlledArgs} />
+            <ChipChoice.Multiple {...args} {...controlledArgs} {...(showFooter && footerProps)} />
           </DemoResizable>
         </DemoActions>
       </DemoPanel>
@@ -34,7 +36,7 @@ const Template = (args: StoryProps) => {
   );
 };
 
-const meta: Meta<typeof ChipChoice.Multiple> = {
+const meta: Meta<StoryProps> = {
   title: 'Components/Chips/ChipChoice/Multiple',
   component: ChipChoice.Multiple,
   parameters: { layout: 'fullscreen' },
@@ -44,22 +46,29 @@ const meta: Meta<typeof ChipChoice.Multiple> = {
     label: 'Filter',
     options: OPTIONS,
     autoApply: true,
+    showFooter: false,
     searchable: false,
     disableFuzzySearch: false,
     'data-test-id': TEST_IDS.chipChoice.root,
   },
   argTypes: {
     ...CHIP_CHOICE_COMMON_ARG_TYPES,
+    showFooter: { name: '[Story] showFooter', control: 'boolean' },
+    footerDivider: { control: 'boolean', if: { arg: 'showFooter' } },
     disableFuzzySearch: { control: 'boolean', if: { arg: 'searchable', eq: true } },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof ChipChoice.Multiple>;
+type Story = StoryObj<StoryProps>;
 
 export const Playground: Story = {
   tags: ['dev', 'test'],
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByTestId(TEST_IDS.chipChoice.root)).toBeVisible();
   },
+};
+
+export const CustomFooter: Story = {
+  args: { showFooter: true, footerDivider: true },
 };

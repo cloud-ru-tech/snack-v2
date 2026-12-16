@@ -7,6 +7,7 @@ export const TEST_IDS = {
   },
   chipChoice: {
     root: 'chip-choice',
+    customFooter: 'chip-choice-custom-footer',
     option1: 'chip-choice-option-1',
     option2: 'chip-choice-option-2',
     option3: 'chip-choice-option-3',

@@ -134,7 +134,7 @@ export function ChipChoiceSingle<T extends ContentRenderProps = ContentRenderPro
     onCancel: handleOnCancelClick,
   });
 
-  const { footer: footerNode, footerActiveElementsRefs, footerDivider } = renderFooter();
+  const { footer: footerNode, footerActiveElementsRefs, footerDivider } = renderFooter(rest);
 
   useEffect(() => {
     if (searchValue && !open) {

@@ -750,6 +750,11 @@
         "required": false,
         "description": "Список ссылок на кастомные элементы, помещенные в специальную секцию внизу списка"
       },
+      "footerDivider": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показывать divider между body и footer (Figma `dropdownContainer.dividerWrapper` снизу)"
+      },
       "groupItemRender": {
         "type": "((props: GroupItemRenderProps) => ReactNode)",
         "required": false,
@@ -1663,6 +1668,11 @@
         "required": false,
         "description": "Список ссылок на кастомные элементы, помещенные в специальную секцию внизу списка"
       },
+      "footerDivider": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показывать divider между body и footer (Figma `dropdownContainer.dividerWrapper` снизу)"
+      },
       "groupItemRender": {
         "type": "((props: GroupItemRenderProps) => ReactNode)",
         "required": false,
@@ -2170,6 +2180,11 @@
         "type": "RefObject<HTMLElement>[]",
         "required": false,
         "description": "Список ссылок на кастомные элементы, помещенные в специальную секцию внизу списка"
+      },
+      "footerDivider": {
+        "type": "boolean",
+        "required": false,
+        "description": "Показывать divider между body и footer (Figma `dropdownContainer.dividerWrapper` снизу)"
       },
       "footerMode": {
         "type": "enum",

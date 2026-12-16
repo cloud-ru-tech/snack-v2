@@ -2,7 +2,7 @@ import { expect, test } from '#playwright-tooling/fixtures';
 
 import { CHIP_CHOICE_TEST_IDS } from '../../src/constants';
 import { TEST_IDS } from '../../stories/testIds';
-import { buildChipChoiceStory, KEY_SIZES } from '../_shared/helpers';
+import { buildChipChoiceStory, buildChipChoiceVariantStory, KEY_SIZES } from '../_shared/helpers';
 
 test.describe('ChipChoice — rendering', () => {
   test('renders with default props (Single)', async ({ gotoStory, getByTestId }) => {
@@ -36,4 +36,27 @@ test.describe('ChipChoice — rendering', () => {
     await gotoStory(buildChipChoiceStory({ value: 'opt1', showButtonClear: true }));
     await expect(getByTestId(CHIP_CHOICE_TEST_IDS.clearButton)).toBeVisible();
   });
+
+  for (const variant of ['single', 'multiple'] as const) {
+    for (const layoutType of ['desktop', 'mobile']) {
+      for (const autoApply of [true, false]) {
+        test(`${variant} on ${layoutType}: custom footer with autoApply=${autoApply}`, async ({
+          gotoStory,
+          getByTestId,
+        }) => {
+          await gotoStory(
+            buildChipChoiceVariantStory(variant, { autoApply, footerDivider: autoApply }, 'custom-footer', {
+              layoutType,
+            }),
+          );
+          await getByTestId(TEST_IDS.chipChoice.root).click();
+          await expect(getByTestId(TEST_IDS.chipChoice.customFooter)).toBeVisible();
+          await expect(getByTestId(CHIP_CHOICE_TEST_IDS.footer)).toHaveCount(0);
+          if (layoutType === 'desktop') {
+            await expect(getByTestId('desktop-dropdown-footer-divider')).toHaveCount(autoApply ? 1 : 0);
+          }
+        });
+      }
+    }
+  }
 });

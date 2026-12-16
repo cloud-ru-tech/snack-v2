@@ -155,7 +155,7 @@ export function ChipChoiceMultiple<T extends ContentRenderProps = ContentRenderP
     onReset: handleOnResetClick,
   });
 
-  const { footer: footerNode, footerActiveElementsRefs, footerDivider } = renderFooter();
+  const { footer: footerNode, footerActiveElementsRefs, footerDivider } = renderFooter(rest);
 
   useEffect(() => {
     if (searchValue && !open) {

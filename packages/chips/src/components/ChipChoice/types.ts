@@ -123,6 +123,7 @@ export type ChipChoiceSelectCommonProps<T extends ContentRenderProps = ContentRe
     | 'scrollContainerRef'
     | 'noDataState'
     | 'footer'
+    | 'footerDivider'
     | 'footerActiveElementsRefs'
     | 'dataError'
     | 'errorDataState'

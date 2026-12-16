@@ -1,5 +1,6 @@
+import { Button } from '@ds/button';
 import { Args, ArgTypes } from '@storybook/react';
-import { useArgs } from 'storybook/preview-api';
+import { useArgs, useRef } from 'storybook/preview-api';
 
 import { COMMON_ARG_TYPES, COMMON_ARGS, type CustomStoryProps, useIconProps } from '../playground.helpers';
 import { TEST_IDS } from '../testIds';
@@ -76,5 +77,23 @@ export function useControlledStoryArgs<T extends Args & CustomStoryProps>({
           updateArgs({ value: defaultValue } as unknown as Partial<T>);
         }
       : undefined,
+  };
+}
+
+export function useCustomFooter(onOpenChange: (open: boolean) => void) {
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const handleClose = () => onOpenChange(false);
+
+  return {
+    footer: (
+      <Button
+        innerRef={closeRef}
+        view='function'
+        label='Закрыть список'
+        onClick={handleClose}
+        data-test-id={TEST_IDS.chipChoice.customFooter}
+      />
+    ),
+    footerActiveElementsRefs: [closeRef],
   };
 }

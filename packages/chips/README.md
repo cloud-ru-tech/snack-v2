@@ -504,10 +504,12 @@ export function ChoiceRowPinned() {
 
 #### Apply mode
 
-Режим применения выбора управляется пропом `autoApply`.
+Пропс `autoApply` задаёт режим применения выбора.
 
-- `autoApply` (default `true`) — выбор опции применяется сразу и закрывает список.
-- `autoApply={false}` — внизу списка появляется футер с кнопками Apply/Cancel; изменение фиксируется через `onApprove`, отмена — через `onCancel`.
+- При `autoApply={true}` (по умолчанию) выбор применяется сразу, и список закрывается.
+- При `autoApply={false}` встроенный футер содержит кнопки Apply и Cancel. При подтверждении вызывается `onApprove`, при отмене — `onCancel`.
+
+При любом значении `autoApply` на десктопе и мобильных устройствах пропс `footer` заменяет встроенный футер целиком. Режим применения выбора сохраняется. Если выбор требует подтверждения, встроенная кнопка подтверждения в пользовательском футере недоступна.
 
 #### Searchable
 
@@ -607,6 +609,7 @@ export function ChoiceSingleManualApply() {
 | `filterFn` | `((option: { label: ItemId; value?: ItemId; contentRenderProps?: T; }) => boolean) \| undefined` | — | Функция фильтрации опций |
 | `footer` | `ReactNode ;` | — | Кастомизируемый элемент в конце списка |
 | `footerActiveElementsRefs` | `RefObject<HTMLElement>[]` | — | Список ссылок на кастомные элементы, помещенные в специальную секцию внизу списка |
+| `footerDivider` | `boolean` | — | Показывать divider между body и footer (Figma `dropdownContainer.dividerWrapper` снизу) |
 | `groupItemRender` | `((props: GroupItemRenderProps) => ReactNode)` | — | Рендер-функция заголовка группы вместо дефолтной разметки `Separator`. <br/> Не задана — заголовок/разделитель рисуются как раньше. |
 | `icon` | `ReactNode` | — | Иконка |
 | `itemRender` | `((props: ItemRenderProps) => ReactNode)` | — | Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`. <br/> Не задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат. |
@@ -678,10 +681,13 @@ export function ChoiceSingleManualApply() {
 
 #### Apply mode
 
-Режим применения выбора управляется пропом `autoApply`.
+Пропс `autoApply` задаёт режим применения выбора.
 
-- `autoApply` (default `true`) — каждое изменение выбора применяется сразу.
-- `autoApply={false}` — внизу списка появляется футер с кнопками Apply/Cancel; подтверждение — через `onApprove`, отмена — через `onCancel`.
+- При `autoApply={true}` (по умолчанию) на десктопе каждое изменение применяется сразу.
+- При `autoApply={false}` встроенный футер содержит кнопки Apply и Cancel. При подтверждении вызывается `onApprove`, при отмене — `onCancel`.
+- На мобильных устройствах выбор всегда требует подтверждения. Встроенный футер показывает количество выбранных опций и кнопки сброса и подтверждения.
+
+При любом значении `autoApply` на десктопе и мобильных устройствах пропс `footer` заменяет встроенный футер целиком. Режим применения выбора сохраняется. Если выбор требует подтверждения, встроенная кнопка подтверждения в пользовательском футере недоступна.
 
 #### Searchable
 
@@ -771,6 +777,7 @@ export function ChoiceMultipleSearchable() {
 | `filterFn` | `((option: { label: ItemId; value?: ItemId; contentRenderProps?: T; }) => boolean) \| undefined` | — | Функция фильтрации опций |
 | `footer` | `ReactNode ;` | — | Кастомизируемый элемент в конце списка |
 | `footerActiveElementsRefs` | `RefObject<HTMLElement>[]` | — | Список ссылок на кастомные элементы, помещенные в специальную секцию внизу списка |
+| `footerDivider` | `boolean` | — | Показывать divider между body и footer (Figma `dropdownContainer.dividerWrapper` снизу) |
 | `groupItemRender` | `((props: GroupItemRenderProps) => ReactNode)` | — | Рендер-функция заголовка группы вместо дефолтной разметки `Separator`. <br/> Не задана — заголовок/разделитель рисуются как раньше. |
 | `icon` | `ReactNode` | — | Иконка |
 | `itemRender` | `((props: ItemRenderProps) => ReactNode)` | — | Рендер-функция оболочки строки вместо дефолтной разметки `BaseItem`. <br/> Не задана — строка рисуется как раньше. `itemWrapRender` по-прежнему оборачивает результат. |
