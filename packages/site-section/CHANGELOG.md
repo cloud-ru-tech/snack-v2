@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.5.0 (2026-12-16)
+
+### Features
+
+- **SITE-12653:** replace photo & bgPatterns & icons ([80b0b51](https://github.com/cloud-ru-tech/snack-v2/commit/80b0b51d945e7b1c040e8e49be0208d68aea3e4f))
+
 ## 2.4.5 (2026-12-16)
 
 **Note:** Version bump only for package @ds/site-section
