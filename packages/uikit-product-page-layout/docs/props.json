@@ -9517,12 +9517,6 @@
     },
     "relatedTypes": {}
   },
-  "useSearchFilter": {
-    "displayName": "useSearchFilter",
-    "propsTypeName": null,
-    "props": {},
-    "relatedTypes": {}
-  },
   "useStickyFooterShadow": {
     "displayName": "useStickyFooterShadow",
     "propsTypeName": null,

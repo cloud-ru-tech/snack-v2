@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useLayoutEffect } from '@ds/utils';
+import { useMemo, useRef } from 'react';
 
 import { useSearchContext } from '../contexts';
 import { SidebarItem } from '../types';
@@ -42,16 +43,48 @@ const getSidebarItemIds = (list: SidebarItem[]): (string | number)[] =>
     [] as (string | number)[],
   );
 
-export const useSearchFilter = (list: SidebarItem[]) => {
-  const { searchValue, setSearchValue, searchOpened } = useSearchContext();
-  const filteredList = useMemo(() => filterService(list, searchValue), [list, searchValue]);
-  const searchCollapseState = useMemo(() => ({ value: getSidebarItemIds(filteredList) }), [filteredList]);
+function findParentIds(items: SidebarItem[], id: SidebarItem['id']): SidebarItem['id'][] | undefined {
+  for (const item of items) {
+    if (item.id === id) return [];
+    if (!('items' in item) || !item.items) continue;
 
-  return {
-    searchOpened,
-    searchValue,
-    setSearchValue,
-    filteredList,
-    searchCollapseState,
-  };
+    const parents = findParentIds(item.items, id);
+    if (parents) return [item.id, ...parents];
+  }
+}
+
+export const useSearchFilter = (
+  list: SidebarItem[],
+  selected?: SidebarItem['id'],
+  expandParents?: (parents: SidebarItem['id'][]) => void,
+) => {
+  const { searchValue, setSearchValue } = useSearchContext();
+  const previousSelected = useRef(selected);
+
+  const filteredList = useMemo(() => filterService(list, searchValue), [list, searchValue]);
+  const searchCollapseState = useMemo(() => {
+    if (!searchValue) return undefined;
+    return { value: getSidebarItemIds(filteredList) };
+  }, [filteredList, searchValue]);
+
+  useLayoutEffect(() => {
+    if (selected === previousSelected.current) return;
+    previousSelected.current = selected;
+    if (selected == null || !searchCollapseState) return;
+
+    const inResults = searchCollapseState.value.includes(selected);
+    if (inResults && !expandParents) return;
+
+    const parents = findParentIds(list, selected);
+    if (!parents) {
+      // Закреплённые пункты не входят в список. Для остальных повторим проверку после загрузки.
+      previousSelected.current = undefined;
+      return;
+    }
+
+    expandParents?.(parents);
+    if (!inResults) setSearchValue('');
+  }, [selected, list, searchCollapseState, setSearchValue, expandParents]);
+
+  return { searchValue, filteredList, searchCollapseState };
 };

@@ -9,6 +9,7 @@ import { TEST_IDS } from '../../constants';
 import { SearchContextProvider } from './contexts';
 import { useItemsContent, useTopPinnedContent } from './hooks/useItemsCreator';
 import { useSearchFilter } from './hooks/useSearchFilter';
+import { useSidebarCollapse } from './hooks/useSidebarCollapse';
 import styles from './styles.module.scss';
 import { Documentation, HeaderProps, SidebarItem } from './types';
 
@@ -73,7 +74,10 @@ function PrivateSideBar({
 
   const handleTogglerClick = useCallback(() => toggleOpen(), [toggleOpen]);
 
-  const { filteredList, searchValue, searchCollapseState } = useSearchFilter(items);
+  const { defaultCollapse, expandParents } = useSidebarCollapse(collapse);
+  const { filteredList, searchValue, searchCollapseState } = useSearchFilter(items, selected, expandParents);
+  const collapseState = searchCollapseState ?? defaultCollapse;
+
   const list = useItemsContent(filteredList, onSelect);
   const footerList = useItemsContent(footerItems);
   const { pinTop } = useTopPinnedContent(header, hasSearch);
@@ -111,8 +115,8 @@ function PrivateSideBar({
               pinTop={pinTop}
               pinBottom={footerList}
               scroll
-              scrollToSelectedItem
-              collapse={searchValue ? searchCollapseState : collapse}
+              scrollToSelectedItem={!searchValue}
+              collapse={collapseState}
               // Пустой список при активном поиске — это «ничего не найдено» (noResultsState),
               // а не «нет данных» (noDataState). Флаг переключает empty-state в @ds/list.
               dataFiltered={Boolean(searchValue)}

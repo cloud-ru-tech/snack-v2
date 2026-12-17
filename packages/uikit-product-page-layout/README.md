@@ -832,13 +832,6 @@ const actions: Action[] = [
 | `tooltip` | `TooltipProps` | — |  |
 | `view` | `"elevated"` \| `"filled"` \| `"function"` \| `"outline"` \| `"simple"` \| `"tonal"` | — |  |
 
-## useSearchFilter
-
-### Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-
 ## useStickyFooterShadow
 
 ### Props

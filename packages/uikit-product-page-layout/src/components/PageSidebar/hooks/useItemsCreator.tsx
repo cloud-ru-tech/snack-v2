@@ -1,7 +1,7 @@
 import { ChevronLeftSVG } from '@ds/icons/interface/system';
 import { getBaseItemTestId, ITEM_TYPE, ItemProps } from '@ds/list';
 import { Tooltip } from '@ds/tooltip';
-import { MouseEvent, ReactNode, useMemo } from 'react';
+import { KeyboardEvent, MouseEvent, ReactNode, useMemo } from 'react';
 
 import { SIDEBAR_HEADER_TYPE, SIDEBAR_ITEM_TYPE, TEST_IDS } from '../../../constants';
 import { pageLayoutLocale } from '../../../locale';
@@ -14,6 +14,13 @@ import { HeaderProps, SidebarItem } from '../types';
 
 const EMPTY_LIST: ItemProps[] = [];
 
+function handleSearchKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+  // BaseItem обрабатывает пробел как выбор строки и отменяет ввод символа.
+  if (event.key === ' ' && event.target instanceof HTMLInputElement) {
+    event.stopPropagation();
+  }
+}
+
 export function useTopPinnedContent(
   header?: HeaderProps,
   hasSearch?: boolean,
@@ -22,6 +29,8 @@ export function useTopPinnedContent(
   const { searchOpened } = useSearchContext();
 
   return useMemo(() => {
+    const showSearch = hasSearch && searchOpened;
+
     switch (header?.type) {
       case SIDEBAR_HEADER_TYPE.Title:
         return {
@@ -33,10 +42,14 @@ export function useTopPinnedContent(
               // выравнивание кнопки с полем.
               content: (
                 <div className={styles.pinnedHeaderSlot}>
-                  <div className={styles.pinnedHeaderContent}>
+                  <div
+                    role='presentation'
+                    className={styles.pinnedHeaderContent}
+                    onKeyDown={showSearch ? handleSearchKeyDown : undefined}
+                  >
                     {
                       // При открытом поиске строка заголовка заменяется полем поиска (без наложения).
-                      hasSearch && searchOpened ? (
+                      showSearch ? (
                         <SidebarSearch />
                       ) : (
                         <SidebarTitle title={header.label} icon={header.icon} afterContent={header.afterContent} />
