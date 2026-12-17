@@ -5,7 +5,7 @@ import { SectionPersonalManager, SectionPersonalManagerItem, SectionPersonalMana
 import managerImage from '../assets/personal-manager.webp?url';
 
 export const MANAGER: SectionPersonalManagerProps['manager'] = {
-  title: 'Индивидуальный подход',
+  title: 'Техническая поддержка',
   description: 'Проведем бесплатную консультацию по вашему проекту, ответим на вопросы и подберем лучшее решение',
   tags: ['Настройка сервисов', 'Проблемы с доступом', 'Производительность', 'Биллинг и оплата', 'Безопасность'],
   image: { src: managerImage, alt: '' },
