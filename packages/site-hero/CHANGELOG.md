@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.3.0 (2026-12-17)
+
+### Features
+
+- **SITE-12468:** add new components hero main ([355e601](https://github.com/cloud-ru-tech/snack-v2/commit/355e601fe5c502fa60cab0791eb0a9befd512806))
+
 # 1.2.0 (2026-12-17)
 
 ### Features
