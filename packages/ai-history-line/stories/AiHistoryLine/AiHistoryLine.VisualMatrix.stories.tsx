@@ -1,7 +1,7 @@
 import { AiHistoryLine } from '@ds/ai-history-line';
 import { Avatar } from '@ds/avatar';
 import { BulletListSVG } from '@ds/icons/interface/system';
-import { BranchSVG } from '@ds/icons/interface/web';
+import { CheckpointSVG } from '@ds/icons/interface/web';
 import { ClaudeSonnetLogo } from '@ds/icons/logos';
 import { Markdown } from '@ds/markdown';
 import { Meta, StoryObj } from '@storybook/react';
@@ -48,7 +48,7 @@ export const VisualMatrix: Story = {
                 <AiHistoryLine.Item indicator={<BulletListSVG />}>
                   <AiHistoryLine.Accordion id='tools' title='2 вызова инструментов' />
                 </AiHistoryLine.Item>
-                <AiHistoryLine.Item indicator={<BranchSVG />} lastItem>
+                <AiHistoryLine.Item indicator={<CheckpointSVG />} lastItem>
                   <AiHistoryLine.Checkpoint
                     hash='b12cb69'
                     title='Добавлена логика включения.'

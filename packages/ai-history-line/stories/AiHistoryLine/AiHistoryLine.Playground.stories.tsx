@@ -2,7 +2,7 @@ import { AiHistoryLine } from '@ds/ai-history-line';
 import { AI_TOOL_ICON_TYPE, AI_TOOL_STATUS_STATE, AiTool, AiToolText } from '@ds/ai-tool';
 import { Avatar } from '@ds/avatar';
 import { BulletListSVG } from '@ds/icons/interface/system';
-import { BranchSVG } from '@ds/icons/interface/web';
+import { CheckpointSVG } from '@ds/icons/interface/web';
 import { ClaudeSonnetLogo } from '@ds/icons/logos';
 import { Markdown } from '@ds/markdown';
 import { Meta, StoryObj } from '@storybook/react';
@@ -83,7 +83,7 @@ function ToolsMark() {
 }
 
 function CheckpointMark() {
-  return <BranchSVG aria-hidden />;
+  return <CheckpointSVG aria-hidden />;
 }
 
 const meta: Meta<typeof AiHistoryLine> = {

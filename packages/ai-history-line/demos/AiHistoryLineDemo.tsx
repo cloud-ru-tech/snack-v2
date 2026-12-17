@@ -1,6 +1,6 @@
 import { AiHistoryLine } from '@ds/ai-history-line';
 import { Avatar } from '@ds/avatar';
-import { BranchSVG } from '@ds/icons/interface/web';
+import { CheckpointSVG } from '@ds/icons/interface/web';
 
 export function AiHistoryLineDemo() {
   return (
@@ -19,7 +19,7 @@ export function AiHistoryLineDemo() {
       <AiHistoryLine.Item
         id='checkpoint-tests'
         indicatorLabel='Чекпоинт: сценарии'
-        indicator={<BranchSVG aria-hidden />}
+        indicator={<CheckpointSVG aria-hidden />}
         lastItem
       >
         <AiHistoryLine.Checkpoint

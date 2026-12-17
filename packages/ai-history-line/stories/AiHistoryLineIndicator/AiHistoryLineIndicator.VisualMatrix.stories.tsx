@@ -1,7 +1,7 @@
 import { AiHistoryLineIndicator } from '@ds/ai-history-line';
 import { Avatar } from '@ds/avatar';
 import { BulletListSVG } from '@ds/icons/interface/system';
-import { BranchSVG } from '@ds/icons/interface/web';
+import { CheckpointSVG } from '@ds/icons/interface/web';
 import { ClaudeSonnetLogo } from '@ds/icons/logos';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
@@ -20,7 +20,7 @@ function mark(label: string): ReactElement {
   if (label === 'Avatar') return <Avatar name='W' size='s' shape='rounded' appearance='neutral' />;
   if (label === 'Agent') return <ClaudeSonnetLogo size={16} aria-hidden />;
   if (label === 'Accordeon') return <BulletListSVG aria-hidden />;
-  return <BranchSVG aria-hidden />;
+  return <CheckpointSVG aria-hidden />;
 }
 
 const marks = ['Avatar', 'Agent', 'Accordeon', 'Checkpoint'];
