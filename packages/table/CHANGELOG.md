@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.1.4 (2026-12-17)
+
+### Bug Fixes
+
+- **FF-9720:** table actions kebab size ([93d2abd](https://github.com/cloud-ru-tech/snack-v2/commit/93d2abdeafe6e2739fce9db5ee0b9b1b2f404488))
+
 ## 4.1.3 (2026-12-16)
 
 **Note:** Version bump only for package @ds/table
