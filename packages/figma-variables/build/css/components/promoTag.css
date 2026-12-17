@@ -16,7 +16,7 @@
   --sn-promoTag-anatomy-size-xs-element-icon-square: var(--sn-primitive-dimension-16, 16px);
   --sn-promoTag-anatomy-size-xs-element-icon-strokeWeight: var(--sn-primitive-strokeWeight-strokeRegular, 1px);
   --sn-promoTag-anatomy-size-s-text-fontFamily: var(--sn-brand-font-fontFamily-regular-label, SB Sans Text);
-  --sn-promoTag-anatomy-size-s-text-fontSize: var(--sn-primitive-font-fontSize-11, 11px);
+  --sn-promoTag-anatomy-size-s-text-fontSize: var(--sn-primitive-font-fontSize-12, 12px);
   --sn-promoTag-anatomy-size-s-text-lineHeight: var(--sn-primitive-font-lineHeight-14, 14px);
   --sn-promoTag-anatomy-size-s-text-fontWeight: var(--sn-theme-typography-fontWeight-regular-label-s, 500);
   --sn-promoTag-anatomy-size-s-text-letterSpacing: var(--sn-primitive-font-letterSpacing-s, 0px);
