@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.6.0 (2026-12-17)
+
+### Features
+
+- **SITE-12664:** edit section personal manager ([d280d82](https://github.com/cloud-ru-tech/snack-v2/commit/d280d82c8bb4c20bd43d441c1e85982b14dee051))
+
 ## 2.5.1 (2026-12-17)
 
 **Note:** Version bump only for package @ds/site-section

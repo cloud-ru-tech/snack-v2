@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.2.0 (2026-12-17)
+
+### Features
+
+- **SITE-12568:** add HeroWebinar ([7789498](https://github.com/cloud-ru-tech/snack-v2/commit/7789498de5514ae06e0eeb12be532d1d16a682ff))
+
 ## 1.1.4 (2026-12-16)
 
 **Note:** Version bump only for package @ds/site-hero
