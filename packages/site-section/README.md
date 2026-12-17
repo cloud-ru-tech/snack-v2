@@ -2065,18 +2065,18 @@ import { SectionPersonalManager, SectionPersonalManagerItem, SectionPersonalMana
 import managerImage from '../assets/personal-manager.webp?url';
 
 export const MANAGER: SectionPersonalManagerProps['manager'] = {
-  title: 'Индивидуальный подход к каждому клиенту',
-  description: 'Проведем бесплатную консультацию по вашему проекту, ответим на вопросы и подберем лучшие решения.',
+  title: 'Индивидуальный подход',
+  description: 'Проведем бесплатную консультацию по вашему проекту, ответим на вопросы и подберем лучшее решение',
   tags: ['Настройка сервисов', 'Проблемы с доступом', 'Производительность', 'Биллинг и оплата', 'Безопасность'],
   image: { src: managerImage, alt: '' },
 };
 
 export const ITEMS: SectionPersonalManagerItem[] = [
-  { id: 'experts', icon: UsersSVG, content: '1 400+ экспертов в области IT, кибербезопасности и AI' },
+  { id: 'experts', icon: UsersSVG, content: '2 000+ экспертов в области IT, кибербезопасности и AI' },
   {
     id: 'migration',
     icon: CloudArrowSVG,
-    content: 'Проверенные методологии и лучшие практики бесшовной миграции в облако',
+    content: 'Проверенные методологии и лучшие практики миграции в облако',
   },
   {
     id: 'manager',
@@ -2089,21 +2089,12 @@ export const ITEMS: SectionPersonalManagerItem[] = [
 export const PROMO: SectionPersonalManagerProps['promo'] = {
   title: 'Получить консультацию',
   compactTitle: 'Получить консультацию',
-  caption: 'Круглосуточно',
   value: '24/7',
   href: '/consultation',
 };
 
 export function PersonalManager() {
-  return (
-    <SectionPersonalManager
-      container='new'
-      title='Персональный менеджер'
-      manager={MANAGER}
-      items={ITEMS}
-      promo={PROMO}
-    />
-  );
+  return <SectionPersonalManager container='new' manager={MANAGER} items={ITEMS} promo={PROMO} />;
 }
 ```
 

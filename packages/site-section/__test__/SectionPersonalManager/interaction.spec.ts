@@ -39,7 +39,7 @@ test('keeps benefit icons when editing content in Playground Controls', async ({
 
   const row = page.getByRole('row', { name: /^items/ });
   await row.getByRole('button', { name: '0 :', exact: true }).click();
-  await row.getByText(/1 400\+ экспертов/).click();
+  await row.getByText(/2 000\+ экспертов/).click();
   const input = row.getByRole('textbox');
   await input.fill('Текст после редактирования');
   await input.press('Enter');

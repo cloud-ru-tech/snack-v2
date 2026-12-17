@@ -14,7 +14,6 @@ const meta: Meta<typeof SectionPersonalManager> = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   args: {
     container: 'new',
-    title: 'Персональный менеджер',
     manager: MANAGER,
     items: ITEMS,
     promo: { ...PROMO, title: 'Получить консультацию', onClick },

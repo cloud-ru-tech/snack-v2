@@ -47,13 +47,7 @@ export const VisualMatrix: Story = {
               }}
             >
               <div className={className} data-test-id={TEST_IDS.matrixExample}>
-                <SectionPersonalManager
-                  container={CONTAINER.New}
-                  title='Персональный менеджер'
-                  manager={MANAGER}
-                  items={ITEMS}
-                  promo={PROMO}
-                />
+                <SectionPersonalManager container={CONTAINER.New} manager={MANAGER} items={ITEMS} promo={PROMO} />
               </div>
             </ChildThemeProvider>
           </LayoutScope>,

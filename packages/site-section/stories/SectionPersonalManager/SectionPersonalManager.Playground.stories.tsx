@@ -24,7 +24,6 @@ const meta: Meta<PlaygroundArgs> = {
   parameters: { layout: 'fullscreen' },
   args: {
     container: CONTAINER.New,
-    title: 'Персональный менеджер',
     titleTag: 'h2',
     manager: MANAGER,
     items: playgroundItems,
@@ -48,6 +47,10 @@ const meta: Meta<PlaygroundArgs> = {
 
 export default meta;
 type Story = StoryObj<PlaygroundArgs>;
+
+export const WithSectionTitle: Story = {
+  args: { title: 'Section heading' },
+};
 
 export const Playground: Story = {
   tags: ['dev', 'test'],

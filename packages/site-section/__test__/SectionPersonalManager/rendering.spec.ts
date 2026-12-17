@@ -10,7 +10,7 @@ test.describe('SectionPersonalManager — rendering', () => {
     await expect(getByTestId(TEST_IDS.image)).toBeVisible();
     await expect(getByTestId(TEST_IDS.benefits)).toBeVisible();
     await expect(getByTestId(TEST_IDS.promo)).toHaveAttribute('href', '/consultation');
-    await expect(getByTestId(TEST_IDS.managerTitle)).toHaveJSProperty('tagName', 'H3');
+    await expect(getByTestId(TEST_IDS.managerTitle)).toHaveJSProperty('tagName', 'H2');
   });
 
   test('gives the interaction story the same width as Playground', async ({ page, gotoStory, getByTestId }) => {
@@ -32,8 +32,8 @@ test.describe('SectionPersonalManager — rendering', () => {
     ['h4', 'H5'],
   ]) {
     test(`keeps the manager heading below ${titleTag}`, async ({ page, gotoStory, getByTestId }) => {
-      await gotoStory(buildStoryOptions({ titleTag }));
-      await expect(page.getByRole('heading', { name: 'Персональный менеджер', exact: true })).toHaveJSProperty(
+      await gotoStory(buildStoryOptions({ titleTag }, STORIES.withSectionTitle));
+      await expect(page.getByRole('heading', { name: 'Section heading', exact: true })).toHaveJSProperty(
         'tagName',
         titleTag.toUpperCase(),
       );
@@ -96,9 +96,9 @@ test.describe('SectionPersonalManager — rendering', () => {
     const titleColors: string[] = [];
 
     for (const theme of ['light', 'dark']) {
-      const options = buildStoryOptions();
+      const options = buildStoryOptions(undefined, STORIES.withSectionTitle);
       await gotoStory({ ...options, globals: { ...options.globals, theme } });
-      const title = page.getByRole('heading', { name: 'Персональный менеджер', exact: true });
+      const title = page.getByRole('heading', { name: 'Section heading', exact: true });
       titleColors.push(await title.evaluate(el => getComputedStyle(el).color));
       await expect(getByTestId(TEST_IDS.managerTitle)).toHaveCSS('color', 'rgb(255, 255, 255)');
       await expect(getByTestId(TEST_IDS.manager).locator('[data-acrylic-background]')).toHaveCSS(

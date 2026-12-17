@@ -19,6 +19,7 @@ export async function serveManagerReact(page: Page) {
 
 export const STORIES = {
   playground: { name: 'sectionpersonalmanager', group: 'section', story: 'playground' },
+  withSectionTitle: { name: 'sectionpersonalmanager', group: 'section', story: 'with-section-title' },
   interaction: { name: 'sectionpersonalmanager-tests-interaction', group: 'section', story: 'interaction-test' },
   visualMatrix: { name: 'sectionpersonalmanager', group: 'section', story: 'visual-matrix' },
 } satisfies Record<string, StoryRef>;
