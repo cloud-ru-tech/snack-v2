@@ -36,8 +36,10 @@ test.describe('CodeEditor — visual regression', () => {
     await waitForMonacoTokenization(page);
 
     const copyButton = getByTestId(TEST_IDS.copyButton);
+    const frame = getByTestId(TEST_IDS.root).or(page.getByRole('tooltip'));
     await assertInteractionStatesSnapshot(page, {
       target: getByTestId(TEST_IDS.root),
+      frame: [frame.first(), frame.last()],
       hoverTarget: copyButton,
       focusAction: async () => {
         await copyButton.evaluate((el: HTMLElement) => el.focus({ focusVisible: true } as FocusOptions));
