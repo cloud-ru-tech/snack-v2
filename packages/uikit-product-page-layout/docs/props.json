@@ -2705,7 +2705,7 @@
           "content": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": true,
-            "description": "Отображаемое содержимое. Если это строка/число — автоматически truncated и используется как значение для копирования по-умолчанию."
+            "description": "Содержимое строки. Длинный текст сокращается с многоточием."
           },
           "copyButtonHideStrategy": {
             "type": "CopyButtonHideStrategy | undefined",
@@ -2738,10 +2738,15 @@
             "required": false,
             "description": "Обработчик клика по строке."
           },
+          "tooltip": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Показывает полное копируемое значение в подсказке. По умолчанию включена."
+          },
           "valueToCopy": {
             "type": "string | number | undefined",
             "required": false,
-            "description": "Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number."
+            "description": "Значение для копирования и подсказки. По умолчанию используется строка или число из `content`."
           }
         },
         "own": false
