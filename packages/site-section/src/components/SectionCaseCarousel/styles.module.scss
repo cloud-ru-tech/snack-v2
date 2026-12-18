@@ -1,0 +1,141 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.carousel {
+  $inset: calc(#{base.$sn-primitive-dimension-4} - #{base.$sn-primitive-strokeWeight-strokeRegular});
+
+  --sn-carousel-anatomy-contentWrapper-content-paddingVertical: #{$inset};
+  --sn-carousel-anatomy-contentWrapper-controlWrapper-controlBack-paddingLeft: #{base.$sn-primitive-dimension-2};
+  --sn-carousel-anatomy-contentWrapper-controlWrapper-controlForward-paddingRight: #{base.$sn-primitive-dimension-2};
+
+  padding-inline: $inset;
+}
+
+.slide {
+  display: contents;
+}
+
+// При перетаскивании отпускание кнопки мыши над ссылкой не должно открывать карточку.
+.carousel [data-pointers] .slide {
+  pointer-events: none;
+}
+
+// Минимальная высота карточки в Figma зависит от раскладки. В шкале dimension этих значений нет.
+.content,
+.skeleton {
+  min-height: 280px;
+
+  &[data-layout-type='tablet'] {
+    min-height: 240px;
+  }
+
+  &[data-layout-type='mobile'] {
+    min-height: 216px;
+  }
+}
+
+.skeletons {
+  display: flex;
+  gap: base.$sn-primitive-dimension-4;
+  margin-inline: base.$sn-primitive-dimension-4;
+}
+
+.skeletons .skeleton {
+  flex: 1;
+  border-radius: base.$sn-brand-anatomy-radius-card-l;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletons .skeleton {
+    animation: none;
+  }
+}
+
+@media (hover: hover) {
+  // Ограничиваем ленту краями секции, чтобы тень помещалась во внутренних отступах.
+  .root {
+    overflow-x: clip;
+  }
+
+  .wrapper:not([data-sliding]) [data-gap]:not([data-pointers]):has(.card:hover) {
+    overflow: visible;
+    min-width: 0;
+
+    [inert] .theme {
+      visibility: hidden;
+    }
+  }
+}
+
+.theme,
+.card[data-card] {
+  display: grid;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100%;
+}
+
+.card[data-card] {
+  color: base.$sn-theme-color-available-version-textMain;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-24;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  height: 100%;
+  padding: base.$sn-primitive-dimension-24;
+
+  overflow-wrap: anywhere;
+
+  &[data-layout-type='mobile'] {
+    padding: base.$sn-primitive-dimension-16;
+  }
+}
+
+.logo {
+  flex: none;
+
+  width: base.$sn-primitive-dimension-136;
+  max-width: 100%;
+  height: base.$sn-primitive-dimension-48;
+
+  object-fit: cover;
+
+  .content[data-layout-type='tablet'] &,
+  .content[data-layout-type='mobile'] & {
+    width: base.$sn-primitive-dimension-112;
+    height: base.$sn-primitive-dimension-40;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: base.$sn-primitive-dimension-8;
+}
+
+.categories {
+  @include base.composite-var(base.$sn-thin, 'body', 's');
+
+  color: base.$sn-theme-color-available-version-textTertiary;
+}
+
+.title,
+.company {
+  @include base.composite-var(base.$sn-thin, 'title', 'l');
+
+  margin: 0;
+
+  .content[data-layout-type='tablet'] &,
+  .content[data-layout-type='mobile'] & {
+    @include base.composite-var(base.$sn-thin, 'title', 'm');
+  }
+}
+
+.title mark {
+  color: base.$sn-theme-color-primary-text;
+  background-color: transparent;
+}

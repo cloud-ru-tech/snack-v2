@@ -68,7 +68,8 @@
     "@ds/truncate-string": "workspace:^",
     "@ds/typography": "workspace:^",
     "@ds/utils": "workspace:^",
-    "classnames": "catalog:"
+    "classnames": "catalog:",
+    "isomorphic-dompurify": "catalog:"
   },
   "publishConfig": {
     "access": "public"

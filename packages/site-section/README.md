@@ -338,6 +338,7 @@ export function OldContainer() {
 - **SectionContentTabs** — вкладки с изображением или видео для каждого пункта.
 - **SectionExperts** — карусель карточек экспертов.
 - **SectionPartners** — истории партнёров с выбором по логотипу.
+- **SectionCaseCarousel** — карусель кейсов клиентов.
 - **SectionRelationsCarousel** — карусель связанных мероприятий, статей и курсов.
 ## Адаптивность
 
@@ -2692,3 +2693,136 @@ export function SectionRelationsCarouselDemo() {
 - `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
 
 - `SectionRelationsCarouselItem` = `CardRelationProps & { id: string; }`
+
+## SectionCaseCarousel
+
+Карусель кейсов клиентов с логотипами, отраслями и ссылками на проекты.
+
+Разместите карусель на странице продукта, чтобы показать, какие задачи с ним решили клиенты. Вся карточка ведёт на страницу кейса.
+
+### Примеры использования
+
+#### Кейсы клиентов
+
+```tsx
+import { CASE_CAROUSEL_TEST_IDS, SectionCaseCarousel, SectionCaseCarouselItem } from '@ds/site-section';
+
+function logo(name: string, color: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 48">
+    <text x="0" y="35" fill="${color}" font-family="Arial,sans-serif" font-size="30" font-weight="bold">${name}</text>
+  </svg>`;
+  return { src: `data:image/svg+xml,${encodeURIComponent(svg)}`, alt: name };
+}
+
+export const CASE_ITEMS = [
+  {
+    id: 'sever',
+    logo: logo('Север', '#3864ca'),
+    categories: ['Розничная торговля'],
+    title: 'Как сеть магазинов <mark>вдвое ускорила</mark> обработку заказов',
+    href: '#case-sever',
+  },
+  {
+    id: 'orbita',
+    logo: logo('Орбита', '#7453be'),
+    categories: ['Транспорт', 'Логистика'],
+    title: 'Как служба доставки перенесла маршруты в облако и <mark>сократила расходы на 30%</mark>',
+    href: '#case-orbita',
+  },
+  {
+    id: 'takt',
+    logo: logo('Такт', '#007c76'),
+    categories: ['Образование'],
+    title: 'Как онлайн-школа провела экзамен для <mark>50 тысяч учеников</mark>',
+    href: '#case-takt',
+  },
+  {
+    id: 'liniya',
+    logo: logo('Линия', '#bb4d33'),
+    categories: ['Промышленность'],
+    title: 'Как завод перенёс в облако систему контроля качества',
+    href: '#case-liniya',
+  },
+  {
+    id: 'spektr',
+    logo: logo('Спектр', '#396999'),
+    categories: ['Медицина'],
+    title: 'Как сеть клиник объединила <mark>120 филиалов</mark> в одной системе',
+    href: '#case-spektr',
+  },
+].map(item => ({ ...item, 'data-test-id': `case-${item.id}` })) satisfies SectionCaseCarouselItem[];
+
+export function SectionCaseCarouselDemo() {
+  return (
+    <SectionCaseCarousel
+      container='new'
+      title='Кейсы клиентов'
+      items={CASE_ITEMS}
+      data-test-id={CASE_CAROUSEL_TEST_IDS.root}
+    />
+  );
+}
+```
+
+Передайте кейсы в `items` в порядке показа. Для каждого `SectionCaseCarouselItem` задайте уникальный `id`, логотип `logo`, заголовок `title` и адрес `href`.
+
+- В `logo.alt` укажите название компании. Если название уже есть в заголовке, передайте пустую строку.
+- Подготовьте логотип для светлого фона. Карточка заполняет изображением область 136 × 48 пикселей на компьютере и 112 × 40 на планшете и телефоне. Если пропорции отличаются, края изображения обрезаются.
+- В `categories` передайте названия отраслей. Карточка разделяет их точкой. Если отраслей нет, строка скрывается.
+- В `title` выделите результат проекта тегом `<mark>…</mark>`. Карточка удаляет остальные теги и атрибуты.
+- Для аналитики или перехода через маршрутизатор передайте обработчик `onClick`. Он получает событие ссылки.
+
+Пока идёт первая загрузка, передайте `loading` и пустой список. Секция покажет заголовок и скелетоны. При обновлении данных можно оставить загруженные карточки в `items`. Когда загрузка завершена и список пуст, секция скрывается.
+
+Карточки остаются светлыми в любой теме. По умолчанию сквозь прозрачную подложку виден фон секции `background`. Для отдельного фона блока передайте `containerBackground`.
+
+### Props
+
+**SectionCaseCarouselProps**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
+| `containerBackground` | `SectionContainerBackground` | `{   type: SECTION_CONTAINER_BACKGROUND_TYPE.Bg,   fill: SECTION_BACKGROUND_FILL.Transparent, } as const` | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
+| `data-test-id` | `string` | `section-case-carousel` | Идентификатор для поиска элемента в автотестах. |
+| `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
+| `items` | `SectionCaseCarouselItem` | — | Кейсы в порядке показа. После загрузки пустой список скрывает секцию. |
+| `loading` | `boolean` | `false` | Показывает скелетоны до загрузки первых кейсов. При обновлении сохраняет карточки на экране. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h2` | Тег заголовка. |
+
+##### Related types
+
+**SectionBackground**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `fill` | `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"` | — | Заливка. По умолчанию `neutralBackground`. |
+| `theme` | `ThemeAppearance` | — | Тема слоя. Не задана — тема страницы. |
+
+- `SectionBackgroundFill` = `"blueBackground"` \| `"decorTransparent"` \| `"greenBackground"` \| `"neutralBackground"` \| `"neutralBackground1Level"` \| `"orangeBackground"` \| `"pinkBackground"` \| `"primaryBackground"` \| `"redBackground"` \| `"transparent"` \| `"violetBackground"` \| `"yellowBackground"`
+
+**SectionCaseCarouselItem**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `categories` | `string[] \| undefined` | — | Отрасли компании в порядке показа. Пустые значения пропускаются. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
+| `href` | `string` | — | Адрес страницы кейса. |
+| `id` | `string` | — | Уникальный идентификатор кейса, например slug. |
+| `logo` | `SiteImageProps` | — | Логотип компании. Если название уже есть в заголовке, передайте пустой alt. |
+| `onClick` | `MouseEventHandler<HTMLAnchorElement> \| undefined` | — | Обработчик нажатия на карточку. |
+| `target` | `HTMLAttributeAnchorTarget \| undefined` | — | Где открыть кейс. По умолчанию ссылка открывается в текущей вкладке. |
+| `title` | `string` | — | Заголовок кейса. Выделите результат проекта тегом `<mark>`. |
+
+- `SectionContainer` = `"new"` \| `"old"`
+
+- `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
+
+### Адаптивность
+
+На компьютере видны три карточки, на планшете две, на телефоне одна. Стрелки на компьютере, индикаторы страниц и свайп переключают по одной карточке. Если все кейсы помещаются, секция скрывает навигацию.
+
+Ширину и отступы задаёт **SectionBasic**. Для новой сетки передайте `container="new"`, для прежней — `container="old"`.

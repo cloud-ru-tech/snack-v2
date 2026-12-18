@@ -32,6 +32,7 @@ export const SITE_FIGMA_NODES = {
     'section-tariffs': { ...SITE, nodeId: '3985-5677' },
     'card-tariff': { ...SITE, nodeId: '3972-3104' },
     'section-products': { ...SITE, nodeId: '3652-13402' },
+    'section-case-carousel': { ...SITE, nodeId: '9721-26323' },
     'section-relations-carousel': { ...SITE, nodeId: '4542-86601' },
     'section-partners': { ...SITE, nodeId: '2596-10208' },
     'section-personal-manager': { ...SITE, nodeId: '2665-4576' },

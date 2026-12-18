@@ -42,6 +42,9 @@ catalogs:
     classnames:
       specifier: ^2.5.1
       version: 2.5.1
+    isomorphic-dompurify:
+      specifier: ^2.35.0
+      version: 2.36.0
     merge-refs:
       specifier: ^2.0.0
       version: 2.0.1
@@ -2717,7 +2720,7 @@ importers:
         specifier: 'catalog:'
         version: 2.5.1
       isomorphic-dompurify:
-        specifier: ^2.35.0
+        specifier: 'catalog:'
         version: 2.36.0
 
   packages/site-section:
@@ -2812,6 +2815,9 @@ importers:
       classnames:
         specifier: 'catalog:'
         version: 2.5.1
+      isomorphic-dompurify:
+        specifier: 'catalog:'
+        version: 2.36.0
 
   packages/site-section-title:
     dependencies:

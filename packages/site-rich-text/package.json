@@ -35,7 +35,7 @@
   "dependencies": {
     "@ds/utils": "workspace:^",
     "classnames": "catalog:",
-    "isomorphic-dompurify": "^2.35.0"
+    "isomorphic-dompurify": "catalog:"
   },
   "publishConfig": {
     "access": "public"

@@ -1,0 +1,55 @@
+---
+title: SectionCaseCarousel
+package: '@ds/site-section'
+description: Карусель кейсов клиентов с логотипами, отраслями и ссылками на проекты.
+order: 18
+---
+
+import { SectionCaseCarouselDemo } from '../demos/examples/SectionCaseCarousel';
+import DemoSrc from '../demos/examples/SectionCaseCarousel.tsx?raw';
+import { Example } from '#docs/components/Example';
+import { FigmaEmbed } from '#docs/components/FigmaEmbed';
+import { PropsTable } from '#docs/components/PropsTable';
+import { StorybookEmbed } from '#docs/components/StorybookEmbed';
+import { figmaNode } from '#docs/lib/figma';
+import sectionDoc from './props.json';
+
+# SectionCaseCarousel
+
+Разместите карусель на странице продукта, чтобы показать, какие задачи с ним решили клиенты. Вся карточка ведёт на страницу кейса.
+
+## Примеры использования
+
+<Example title='Кейсы клиентов' code={DemoSrc}>
+  <SectionCaseCarouselDemo client:visible />
+</Example>
+
+Передайте кейсы в `items` в порядке показа. Для каждого `SectionCaseCarouselItem` задайте уникальный `id`, логотип `logo`, заголовок `title` и адрес `href`.
+
+- В `logo.alt` укажите название компании. Если название уже есть в заголовке, передайте пустую строку.
+- Подготовьте логотип для светлого фона. Карточка заполняет изображением область 136 × 48 пикселей на компьютере и 112 × 40 на планшете и телефоне. Если пропорции отличаются, края изображения обрезаются.
+- В `categories` передайте названия отраслей. Карточка разделяет их точкой. Если отраслей нет, строка скрывается.
+- В `title` выделите результат проекта тегом `<mark>…</mark>`. Карточка удаляет остальные теги и атрибуты.
+- Для аналитики или перехода через маршрутизатор передайте обработчик `onClick`. Он получает событие ссылки.
+
+Пока идёт первая загрузка, передайте `loading` и пустой список. Секция покажет заголовок и скелетоны. При обновлении данных можно оставить загруженные карточки в `items`. Когда загрузка завершена и список пуст, секция скрывается.
+
+Карточки остаются светлыми в любой теме. По умолчанию сквозь прозрачную подложку виден фон секции `background`. Для отдельного фона блока передайте `containerBackground`.
+
+## Props
+
+<PropsTable data={sectionDoc.SectionCaseCarousel} />
+
+## Адаптивность
+
+На компьютере видны три карточки, на планшете две, на телефоне одна. Стрелки на компьютере, индикаторы страниц и свайп переключают по одной карточке. Если все кейсы помещаются, секция скрывает навигацию.
+
+Ширину и отступы задаёт [SectionBasic](/components/site-section/). Для новой сетки передайте `container="new"`, для прежней — `container="old"`.
+
+## Storybook
+
+<StorybookEmbed storyId='site-section-sectioncasecarousel--playground' height={620} />
+
+## Figma
+
+<FigmaEmbed node={figmaNode('site-section', 'section-case-carousel')} />
