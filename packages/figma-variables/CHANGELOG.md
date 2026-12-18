@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.1.6 (2026-12-18)
+
+### Bug Fixes
+
+- **FF-9681:** cloudConsole brand ([f3cf951](https://github.com/cloud-ru-tech/snack-v2/commit/f3cf9512218ff57f8c044f7eea338c0841553797))
+
 ## 3.1.5 (2026-11-27)
 
 **Note:** Version bump only for package @ds/figma-variables

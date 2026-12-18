@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.7.0 (2026-12-18)
+
+### Features
+
+- **SITE-12664:** edit title text ([7b3bc4e](https://github.com/cloud-ru-tech/snack-v2/commit/7b3bc4e33d264c0a4101233e4d1b523858e6fad3))
+
 # 2.6.0 (2026-12-17)
 
 ### Features
