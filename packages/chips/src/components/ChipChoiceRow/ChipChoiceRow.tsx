@@ -188,7 +188,7 @@ export function ChipChoiceRow<TState extends FiltersState>({
   );
 
   const showClearButton = showClearButtonProp && hasAnyFilter;
-  const showPinnedFiltersDivider = showAddButton || showClearButton || visibleFilters.length > 0;
+  const showPinnedFiltersDivider = showAddButton || visibleFilters.length > 0;
 
   return (
     <div className={cn(styles.chipChoiceRow, className)} data-size={size} {...extractSupportProps(rest)}>

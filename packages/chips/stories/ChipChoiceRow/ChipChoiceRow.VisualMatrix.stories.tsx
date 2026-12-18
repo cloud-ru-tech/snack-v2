@@ -63,6 +63,10 @@ const stateRows = [
     render: (size: Size) => <ChipChoiceRow key={size} size={size} filters={VISIBLE_FILTERS} visibleFilters={[]} />,
   },
   {
+    key: 'pinned + add',
+    render: (size: Size) => <ChipChoiceRow key={size} size={size} filters={ALL_FILTERS} />,
+  },
+  {
     key: 'pinned + visible + add',
     render: (size: Size) => (
       <ChipChoiceRow
@@ -77,6 +81,18 @@ const stateRows = [
   {
     key: 'no add button',
     render: (size: Size) => <ChipChoiceRow key={size} size={size} filters={PINNED_FILTERS} showAddButton={false} />,
+  },
+  {
+    key: 'pinned + clear',
+    render: (size: Size) => (
+      <ChipChoiceRow
+        key={size}
+        size={size}
+        filters={PINNED_FILTERS}
+        value={{ status: 'active' }}
+        showAddButton={false}
+      />
+    ),
   },
 ] as const;
 

@@ -7,16 +7,8 @@
   align-items: center;
 }
 
-.addButton {
-  margin-left: base.$sn-primitive-dimension-8;
-}
-
-.clearButton {
-  margin-left: base.$sn-primitive-dimension-8;
-  
-  .addButton + & {
-    margin-left: base.$sn-primitive-dimension-4;
-  }
+.addButton + .clearButton {
+  margin-left: base.$sn-primitive-dimension-4;
 }
 
 .divider {
