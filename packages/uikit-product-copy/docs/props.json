@@ -45,7 +45,7 @@
       "valueToCopy": {
         "type": "string | number",
         "required": true,
-        "description": "Значение для копирования в буфер."
+        "description": "Значение для копирования и подсказки."
       }
     },
     "relatedTypes": {
@@ -86,7 +86,7 @@
       "content": {
         "type": "ReactNode",
         "required": true,
-        "description": "Отображаемое содержимое. Если это строка/число — автоматически truncated и используется как значение для копирования по-умолчанию."
+        "description": "Содержимое строки. Длинный текст сокращается с многоточием."
       },
       "copyButtonHideStrategy": {
         "type": "enum",
@@ -119,10 +119,16 @@
         "required": false,
         "description": "Обработчик клика по строке."
       },
+      "tooltip": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Показывает полное копируемое значение в подсказке. По умолчанию включена."
+      },
       "valueToCopy": {
         "type": "string | number",
         "required": false,
-        "description": "Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number."
+        "description": "Значение для копирования и подсказки. По умолчанию используется строка или число из `content`."
       }
     },
     "relatedTypes": {
@@ -184,5 +190,16 @@
         "own": false
       }
     }
+  },
+  "CopyTooltip": {
+    "displayName": "CopyTooltip",
+    "propsTypeName": null,
+    "props": {
+      "value": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
   }
 }

@@ -24,9 +24,11 @@ test.describe('CopyLine — visual regression', () => {
     await gotoStory(buildStoryOptions({ copyButtonHideStrategy: 'never' }));
     await waitForFonts();
 
+    const target = getByTestId(TEST_IDS.copyLine.root);
+    const frame = target.or(page.getByRole('tooltip'));
     await assertInteractionStatesSnapshot(page, {
-      target: getByTestId(TEST_IDS.copyLine.root),
-      // Tab фокусирует внутреннюю copy-button (единственный focusable в story)
+      target,
+      frame: [frame.first(), frame.last()],
     });
   });
 });

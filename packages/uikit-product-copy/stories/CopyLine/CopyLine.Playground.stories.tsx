@@ -13,14 +13,15 @@ const meta: Meta<typeof CopyLine> = {
   parameters: { layout: 'fullscreen' },
   args: {
     content: 'example-copy-value-12345',
-    valueToCopy: 'example-value',
+    tooltip: true,
     copyButtonHideStrategy: COPY_BUTTON_HIDE_STRATEGY.Hover,
     'data-test-id': TEST_IDS.copyLine.root,
   },
   argTypes: {
+    tooltip: { control: 'boolean' },
     buttonSize: { control: 'radio', options: Object.values(SIZE) },
     content: { control: 'text', description: 'Отображаемое содержимое' },
-    valueToCopy: { control: 'text', description: 'Значение для копирования (по-умолчанию = content)' },
+    valueToCopy: { control: 'text' },
     copyButtonHideStrategy: {
       control: 'radio',
       options: Object.values(COPY_BUTTON_HIDE_STRATEGY),

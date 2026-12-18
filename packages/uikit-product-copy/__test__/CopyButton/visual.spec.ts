@@ -21,9 +21,14 @@ test.describe('CopyButton — visual regression', () => {
   });
 
   test('interaction states (default × hover × focus)', async ({ page, gotoStory, getByTestId, waitForFonts }) => {
-    await gotoStory(buildStoryOptions());
+    await gotoStory(buildStoryOptions({ valueToCopy: 'abcdef0123456789'.repeat(6) }));
     await waitForFonts();
 
-    await assertInteractionStatesSnapshot(page, { target: getByTestId(TEST_IDS.copyButton.root) });
+    const target = getByTestId(TEST_IDS.copyButton.root);
+    const frame = target.or(page.getByRole('tooltip'));
+    await assertInteractionStatesSnapshot(page, {
+      target,
+      frame: [frame.first(), frame.last()],
+    });
   });
 });

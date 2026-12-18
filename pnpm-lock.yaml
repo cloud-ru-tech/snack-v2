@@ -3526,6 +3526,9 @@ importers:
       '@ds/icons':
         specifier: workspace:^
         version: link:../icons
+      '@ds/tooltip':
+        specifier: workspace:^
+        version: link:../tooltip
       '@ds/truncate-string':
         specifier: workspace:^
         version: link:../truncate-string

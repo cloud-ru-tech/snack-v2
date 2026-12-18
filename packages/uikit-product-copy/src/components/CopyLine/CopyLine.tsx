@@ -7,6 +7,7 @@ import cn from 'classnames';
 import { MouseEventHandler, ReactNode } from 'react';
 
 import { TEST_IDS } from '../../constants';
+import { CopyTooltip } from '../../shared/CopyTooltip';
 import { isStringOrNumber } from '../../utils';
 import { COPY_BUTTON_HIDE_STRATEGY } from './constants';
 import styles from './styles.module.scss';
@@ -21,12 +22,14 @@ export const COPY_LINE_LAYOUT_PRESETS: LayoutPresets<CopyLineLayoutDefaults> = {
 };
 
 export type CopyLineProps = WithSupportProps<{
-  /** Отображаемое содержимое. Если это строка/число — автоматически truncated и используется как значение для копирования по-умолчанию. */
+  /** Содержимое строки. Длинный текст сокращается с многоточием. */
   content: ReactNode;
   /** Размер встроенной кнопки копирования. По умолчанию s. */
   buttonSize?: ButtonProps['size'];
-  /** Значение, которое попадёт в буфер при клике. По-умолчанию равно content, если он string/number. */
+  /** Значение для копирования и подсказки. По умолчанию используется строка или число из `content`. */
   valueToCopy?: string | number;
+  /** Показывает полное копируемое значение в подсказке. По умолчанию включена. */
+  tooltip?: boolean;
   /** Дополнительный класс корневого элемента. */
   className?: string;
   /** Обработчик клика по строке. */
@@ -45,6 +48,7 @@ export function CopyLine({
   buttonSize = SIZE.S,
   className,
   valueToCopy: valueToCopyProp,
+  tooltip = true,
   onClick,
   copyButtonHideStrategy,
   layoutPresets,
@@ -55,42 +59,49 @@ export function CopyLine({
     mergePresets(COPY_LINE_LAYOUT_PRESETS, layoutPresets),
     { copyButtonHideStrategy },
   );
-  const valueToCopy = valueToCopyProp ?? (isStringOrNumber(content) ? String(content) : '');
+  const valueToCopy = String(valueToCopyProp ?? (isStringOrNumber(content) ? content : ''));
   const { isChecked, copy } = useCopyToClipboard();
   const Icon = isChecked ? CheckSVG : CopySVG;
 
   const handleClick: MouseEventHandler<HTMLDivElement> = event => {
     event.stopPropagation();
-    copy(String(valueToCopy));
+    copy(valueToCopy);
     onClick?.(event);
   };
 
   return (
-    <div
-      className={cn(styles.copyLine, className)}
-      onClick={handleClick}
-      role='presentation'
-      data-button-size={buttonSize}
-      data-copy-button-hide-strategy={hideStrategy}
-      {...extractSupportProps(rest)}
-    >
-      <span className={styles.content}>
-        {isStringOrNumber(content) ? (
-          <TruncateString data-test-id={TEST_IDS.copyLineTruncateString} text={String(content)} maxLines={1} />
-        ) : (
-          content
-        )}
-      </span>
-      <Button
-        className={styles.copyButton}
-        view='function'
-        appearance='neutral'
-        size={buttonSize}
-        type='button'
-        aria-label='Copy'
-        data-test-id={TEST_IDS.copyLine.copyButton}
-        icon={<Icon size={buttonSize === SIZE.S ? SMALL_ICON_SIZE : undefined} />}
-      />
-    </div>
+    <CopyTooltip value={tooltip ? valueToCopy : ''}>
+      <div
+        className={cn(styles.copyLine, className)}
+        onClick={handleClick}
+        role='presentation'
+        data-button-size={buttonSize}
+        data-copy-button-hide-strategy={hideStrategy}
+        {...extractSupportProps(rest)}
+      >
+        <span className={styles.content}>
+          {isStringOrNumber(content) ? (
+            <TruncateString
+              data-test-id={TEST_IDS.copyLineTruncateString}
+              text={String(content)}
+              maxLines={1}
+              hideTooltip
+            />
+          ) : (
+            content
+          )}
+        </span>
+        <Button
+          className={styles.copyButton}
+          view='function'
+          appearance='neutral'
+          size={buttonSize}
+          type='button'
+          aria-label='Copy'
+          data-test-id={TEST_IDS.copyLine.copyButton}
+          icon={<Icon size={buttonSize === SIZE.S ? SMALL_ICON_SIZE : undefined} />}
+        />
+      </div>
+    </CopyTooltip>
   );
 }

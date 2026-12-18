@@ -12,12 +12,25 @@ test.describe('CopyButton — interaction (browser clipboard)', () => {
   });
 
   test('click copies valueToCopy into the real clipboard', async ({ page, gotoStory, getByTestId }) => {
-    const value = 'hello-clipboard';
+    const value = 'abcdef0123456789'.repeat(10);
     await gotoStory(buildStoryOptions({ valueToCopy: value }));
 
-    await getByTestId(TEST_IDS.copyButton.root).click();
+    const button = getByTestId(TEST_IDS.copyButton.root);
+    await button.hover();
+    const tooltip = page.getByRole('tooltip');
+    await expect(tooltip).toHaveText(value);
+    await button.click();
 
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
     expect(clipboard).toBe(value);
+  });
+
+  test('keyboard focus shows and Enter copies numeric zero', async ({ page, gotoStory, setStoryArgs }) => {
+    await gotoStory(buildStoryOptions());
+    await setStoryArgs({ valueToCopy: 0 });
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('tooltip')).toHaveText('0');
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('0');
   });
 });

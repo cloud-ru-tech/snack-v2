@@ -12,13 +12,13 @@ const meta: Meta<typeof CopyButton> = {
   component: CopyButton,
   parameters: { layout: 'fullscreen' },
   args: {
-    valueToCopy: 'example-value',
+    valueToCopy: '123e4567-e89b-12d3-a456-426614174000',
     size: SIZE.S,
     label: '',
     'data-test-id': TEST_IDS.copyButton.root,
   },
   argTypes: {
-    valueToCopy: { control: 'text', description: 'Значение для копирования' },
+    valueToCopy: { control: 'text' },
     size: { control: 'radio', options: Object.values(SIZE), description: 'Размер кнопки' },
     label: { control: 'text', description: 'Текст рядом с иконкой' },
     className: { control: 'text' },

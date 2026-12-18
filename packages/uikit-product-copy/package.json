@@ -36,6 +36,7 @@
     "@ds/adaptive": "workspace:^",
     "@ds/button": "workspace:^",
     "@ds/icons": "workspace:^",
+    "@ds/tooltip": "workspace:^",
     "@ds/truncate-string": "workspace:^",
     "@ds/utils": "workspace:^",
     "classnames": "catalog:"

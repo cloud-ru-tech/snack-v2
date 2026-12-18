@@ -15,7 +15,10 @@ test.describe('CopyLine — interaction (browser clipboard)', () => {
     const value = 'line-copy-value';
     await gotoStory(buildStoryOptions({ content: value, valueToCopy: undefined, copyButtonHideStrategy: 'never' }));
 
-    await getByTestId(TEST_IDS.copyLine.root).click();
+    const root = getByTestId(TEST_IDS.copyLine.root);
+    await root.hover();
+    await expect(page.getByRole('tooltip')).toHaveText(value);
+    await root.click();
 
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
     expect(clipboard).toBe(value);
@@ -30,10 +33,33 @@ test.describe('CopyLine — interaction (browser clipboard)', () => {
       }),
     );
 
-    await getByTestId(TEST_IDS.copyLine.root).click();
+    const root = getByTestId(TEST_IDS.copyLine.root);
+    await root.hover();
+    await expect(page.getByRole('tooltip')).toHaveText('overridden-value');
+    await root.click();
 
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
     expect(clipboard).toBe('overridden-value');
+  });
+
+  test('tooltip=false suppresses both hints on truncated content without disabling copy', async ({
+    page,
+    gotoStory,
+    getByTestId,
+    setStoryArgs,
+  }) => {
+    await gotoStory(buildStoryOptions({ content: 'long'.repeat(100), valueToCopy: 'short' }));
+    const text = getByTestId(TEST_IDS.copyLineTruncateString);
+    await text.hover();
+    const tooltip = page.getByRole('tooltip');
+    await expect(tooltip).toHaveText('short');
+
+    await setStoryArgs({ tooltip: false });
+    await expect(tooltip).toHaveCount(0);
+    await text.hover();
+    await text.click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('short');
+    await expect(tooltip).toHaveCount(0);
   });
 
   test('Tab reaches the hover-only button next to text and after a link', async ({ page, gotoStory, getByTestId }) => {
