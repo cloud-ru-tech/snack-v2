@@ -365,8 +365,7 @@
         "s": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -376,8 +375,7 @@
         "m": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -387,8 +385,7 @@
         "l": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -398,8 +395,7 @@
         "2xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -409,8 +405,7 @@
         "3xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -420,8 +415,7 @@
         "xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -431,8 +425,7 @@
         "xs": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -442,8 +435,7 @@
         "4xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -453,8 +445,7 @@
         "5xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -464,8 +455,7 @@
         "6xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -475,8 +465,7 @@
         "7xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -486,8 +475,7 @@
         "8xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -497,8 +485,7 @@
         "9xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -508,8 +495,7 @@
         "10xl": {
           "$extensions": {
             "com.figma.scopes": [
-              "WIDTH_HEIGHT",
-              "FONT_VARIATIONS"
+              "WIDTH_HEIGHT"
             ]
           },
           "$type": "number",
@@ -696,8 +682,7 @@
           "xs": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -707,8 +692,7 @@
           "s": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -718,8 +702,7 @@
           "m": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -729,8 +712,7 @@
           "l": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -740,8 +722,7 @@
           "xl": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -751,8 +732,7 @@
           "2xl": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -762,8 +742,7 @@
           "3xl": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -773,8 +752,7 @@
           "2xs": {
             "$extensions": {
               "com.figma.scopes": [
-                "GAP",
-                "FONT_VARIATIONS"
+                "GAP"
               ]
             },
             "$type": "number",
@@ -792,8 +770,8 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.s}",
-              "$description": "Внутренний отступ блока, ступень s. Ссылается на одноимённую ступень интервальной рампы: рассинхрон с зазором между блоками невозможен по устройству. Значение зависит от обеих осей: платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+              "$value": "{sn.density.spacing.padding.s}",
+              "$description": "Внутренний отступ блока, ступень s. Ссылается на одноимённую ступень шкалы padding. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
             }
           },
           "m": {
@@ -805,8 +783,8 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.m}",
-              "$description": "Внутренний отступ блока, ступень m. Ссылается на одноимённую ступень интервальной рампы: рассинхрон с зазором между блоками невозможен по устройству. Значение зависит от обеих осей: платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+              "$value": "{sn.density.spacing.padding.m}",
+              "$description": "Внутренний отступ блока, ступень m. Ссылается на одноимённую ступень шкалы padding. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
             }
           },
           "l": {
@@ -818,9 +796,91 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}",
-              "$description": "Внутренний отступ блока, ступень l. Ссылается на одноимённую ступень интервальной рампы: рассинхрон с зазором между блоками невозможен по устройству. Значение зависит от обеих осей: платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+              "$value": "{sn.density.spacing.padding.l}",
+              "$description": "Внутренний отступ блока, ступень l. Ссылается на одноимённую ступень шкалы padding. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
             }
+          }
+        },
+        "padding": {
+          "2xs": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.2xs}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень 2xs. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+          },
+          "xs": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.xs}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень xs. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+          },
+          "s": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.s}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень s. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+          },
+          "m": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.m}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень m. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+          },
+          "l": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.l}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень l. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+          },
+          "xl": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.xl}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень xl. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+          },
+          "2xl": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.2xl}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень 2xl. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
+          },
+          "3xl": {
+            "$extensions": {
+              "com.figma.scopes": [
+                "GAP"
+              ]
+            },
+            "$type": "number",
+            "$value": "{sn.platform.compact.spacing.padding.3xl}",
+            "$description": "Внутренний отступ от края контейнера или обёртки до содержимого, ступень 3xl. Значение зависит от платформы (webDesktop/webMobile) и плотности (compact/comfort/spacious)."
           }
         }
       },
@@ -1027,7 +1087,8 @@
             "$extensions": {
               "com.figma.scopes": [
                 "STROKE_FLOAT"
-              ]
+              ],
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": "{sn.platform.compact.icon.strokeWeight.s}",
@@ -1180,6 +1241,7 @@
                   "WIDTH_HEIGHT",
                   "GAP"
                 ],
+                "com.figma.hiddenFromPublishing": true,
                 "com.figma.codeSyntax": {
                   "Web": "var(--sn-density-nestingLevel-m-level-width)"
                 }
@@ -1494,102 +1556,174 @@
       "scale": {
         "100": {
           "xs": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.xs}"
           },
           "s": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.s}"
           },
           "m": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.m}"
           },
           "l": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.l}"
           },
           "xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.xl}"
           },
           "2xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.2xl}"
           },
           "3xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.3xl}"
           },
           "4xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.4xl}"
           },
           "5xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.5xl}"
           },
           "6xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.6xl}"
           },
           "7xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.7xl}"
           },
           "8xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.8xl}"
           },
           "9xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.9xl}"
           },
           "10xl": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.100.10xl}"
           }
         },
         "025": {
           "2xs": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.025.2xs}"
           },
           "xs": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.025.xs}"
           },
           "s": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.025.s}"
           },
           "m": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.025.m}"
           },
           "l": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.025.l}"
           }
         },
         "050": {
           "2xs": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.050.2xs}"
           },
           "xs": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.050.xs}"
           },
           "s": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.050.s}"
           },
           "m": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.050.m}"
           },
           "l": {
+            "$extensions": {
+              "com.figma.hiddenFromPublishing": true
+            },
             "$type": "number",
             "$value": "{sn.platform.compact.scale.050.l}"
           }
@@ -1614,7 +1748,8 @@
           "$extensions": {
             "com.figma.scopes": [
               "WIDTH_HEIGHT"
-            ]
+            ],
+            "com.figma.hiddenFromPublishing": true
           },
           "$type": "number",
           "$value": "{sn.platform.touchTarget.minSize}",
@@ -1628,7 +1763,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.calendar.gridDate.minWidth.s}"
@@ -1637,7 +1773,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.calendar.gridDate.minWidth.m}"
@@ -1646,7 +1783,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.calendar.gridDate.minWidth.l}"
@@ -1657,7 +1795,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.calendar.gridDate.minHeight.s}"
@@ -1666,7 +1805,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.calendar.gridDate.minHeight.m}"
@@ -1675,7 +1815,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.calendar.gridDate.minHeight.l}"
@@ -1690,7 +1831,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.alert.centeredWrapper.height.s}",
@@ -1700,7 +1842,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.platform.compact.alert.centeredWrapper.height.m}",

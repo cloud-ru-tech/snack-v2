@@ -28,7 +28,8 @@
             "$extensions": {
               "com.figma.scopes": [
                 "GAP"
-              ]
+              ],
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": "{sn.primitive.dimension.8}",
@@ -61,7 +62,8 @@
             "$extensions": {
               "com.figma.scopes": [
                 "GAP"
-              ]
+              ],
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": "{sn.primitive.dimension.16}",
@@ -94,7 +96,8 @@
             "$extensions": {
               "com.figma.scopes": [
                 "GAP"
-              ]
+              ],
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": "{sn.primitive.dimension.24}",

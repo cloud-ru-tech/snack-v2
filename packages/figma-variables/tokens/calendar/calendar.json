@@ -114,7 +114,8 @@
                 "$extensions": {
                   "com.figma.scopes": [
                     "WIDTH_HEIGHT"
-                  ]
+                  ],
+                  "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
                 "$value": "{sn.density.calendar.gridDate.minWidth.s}"
@@ -123,7 +124,8 @@
                 "$extensions": {
                   "com.figma.scopes": [
                     "WIDTH_HEIGHT"
-                  ]
+                  ],
+                  "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
                 "$value": "{sn.density.calendar.gridDate.minHeight.s}"
@@ -216,7 +218,8 @@
                 "$extensions": {
                   "com.figma.scopes": [
                     "WIDTH_HEIGHT"
-                  ]
+                  ],
+                  "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
                 "$value": "{sn.density.calendar.gridDate.minWidth.m}"
@@ -225,7 +228,8 @@
                 "$extensions": {
                   "com.figma.scopes": [
                     "WIDTH_HEIGHT"
-                  ]
+                  ],
+                  "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
                 "$value": "{sn.density.calendar.gridDate.minHeight.m}"
@@ -359,7 +363,8 @@
                 "$extensions": {
                   "com.figma.scopes": [
                     "WIDTH_HEIGHT"
-                  ]
+                  ],
+                  "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
                 "$value": "{sn.density.calendar.gridDate.minWidth.l}"
@@ -368,7 +373,8 @@
                 "$extensions": {
                   "com.figma.scopes": [
                     "WIDTH_HEIGHT"
-                  ]
+                  ],
+                  "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
                 "$value": "{sn.density.calendar.gridDate.minHeight.l}"

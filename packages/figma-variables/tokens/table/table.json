@@ -292,7 +292,8 @@
                           "$extensions": {
                             "com.figma.scopes": [
                               "WIDTH_HEIGHT"
-                            ]
+                            ],
+                            "com.figma.hiddenFromPublishing": true
                           },
                           "$type": "number",
                           "$value": "{sn.primitive.dimension.24}"
@@ -301,7 +302,8 @@
                           "$extensions": {
                             "com.figma.scopes": [
                               "WIDTH_HEIGHT"
-                            ]
+                            ],
+                            "com.figma.hiddenFromPublishing": true
                           },
                           "$type": "number",
                           "$value": "{sn.primitive.dimension.24}"
@@ -310,7 +312,8 @@
                           "$extensions": {
                             "com.figma.scopes": [
                               "GAP"
-                            ]
+                            ],
+                            "com.figma.hiddenFromPublishing": true
                           },
                           "$type": "number",
                           "$value": "{sn.primitive.dimension.2}"
@@ -319,7 +322,8 @@
                           "$extensions": {
                             "com.figma.scopes": [
                               "CORNER_RADIUS"
-                            ]
+                            ],
+                            "com.figma.hiddenFromPublishing": true
                           },
                           "$type": "number",
                           "$value": "{sn.brand.anatomy.radius.button.s}"
@@ -328,7 +332,8 @@
                           "$extensions": {
                             "com.figma.scopes": [
                               "STROKE_FLOAT"
-                            ]
+                            ],
+                            "com.figma.hiddenFromPublishing": true
                           },
                           "$type": "number",
                           "$value": "{sn.brand.anatomy.line.button.strokeWeight}"
@@ -420,6 +425,7 @@
                       "com.figma.scopes": [
                         "WIDTH_HEIGHT"
                       ],
+                      "com.figma.hiddenFromPublishing": true,
                       "com.figma.codeSyntax": {
                         "Web": "var(--sn-table-anatomy-content-tableLineTree-pinnedWrapper-elementWrapper-cellToggles-width)"
                       }

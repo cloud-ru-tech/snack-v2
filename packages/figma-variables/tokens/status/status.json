@@ -143,7 +143,7 @@
                     "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
-                  "$value": "{sn.primitive.font.fontSize.12}",
+                  "$value": "{sn.primitive.font.fontSize.11}",
                   "$description": "Кегль подписи компонента, размер s. Инвариантна к платформе и плотности: габарит компонента стоит на примитивах, типографика обязана стоять там же."
                 },
                 "lineHeight": {

@@ -618,84 +618,84 @@
         "paragraphSpacing": {
           "byFontSize56": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 28
           },
           "byFontSize48": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 24
           },
           "byFontSize40": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 20
           },
           "byFontSize28": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 14
           },
           "byFontSize36": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 18
           },
           "byFontSize16": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 8
           },
           "byFontSize12": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 6
           },
           "byFontSize32": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 16
           },
           "byFontSize14": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 7
           },
           "byFontSize11": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 5
           },
           "byFontSize20": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 10
           },
           "byFontSize24": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 12
@@ -704,84 +704,84 @@
         "lineHeight": {
           "14": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 14
           },
           "16": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 16
           },
           "20": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 20
           },
           "24": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 24
           },
           "28": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 28
           },
           "32": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 32
           },
           "36": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 36
           },
           "40": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 40
           },
           "48": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 48
           },
           "60": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 60
           },
           "64": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 64
           },
           "72": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 72
@@ -790,28 +790,28 @@
         "letterSpacing": {
           "l": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 0.15
           },
           "m": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 0.1
           },
           "xs": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": -0.5
           },
           "s": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 0
@@ -820,105 +820,105 @@
         "fontSize": {
           "11": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 11
           },
           "12": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 12
           },
           "14": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 14
           },
           "16": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 16
           },
           "18": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 18
           },
           "20": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 20
           },
           "24": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 24
           },
           "28": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 28
           },
           "32": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 32
           },
           "36": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 36
           },
           "40": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 40
           },
           "48": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 48
           },
           "56": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 56
           },
           "64": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 64
           },
           "72": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 72
@@ -927,119 +927,119 @@
         "fontWeightValue": {
           "100": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 100
           },
           "150": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 150
           },
           "200": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 200
           },
           "250": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 250
           },
           "300": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 300
           },
           "350": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 350
           },
           "400": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 400
           },
           "450": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 450
           },
           "500": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 500
           },
           "550": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 550
           },
           "600": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 600
           },
           "650": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 650
           },
           "700": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 700
           },
           "750": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 750
           },
           "800": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 800
           },
           "850": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 850
           },
           "900": {
             "$extensions": {
-              "com.figma.hiddenFromPublishing": false
+              "com.figma.hiddenFromPublishing": true
             },
             "$type": "number",
             "$value": 900

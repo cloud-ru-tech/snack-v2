@@ -59,7 +59,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "WIDTH_HEIGHT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.16}",
@@ -69,7 +70,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "STROKE_FLOAT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.strokeWeight.strokeRegular}",
@@ -153,7 +155,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "WIDTH_HEIGHT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.16}",
@@ -163,7 +166,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "STROKE_FLOAT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.strokeWeight.strokeRegular}",
@@ -247,7 +251,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "WIDTH_HEIGHT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.16}",
@@ -257,7 +262,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "STROKE_FLOAT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.strokeWeight.strokeRegular}",

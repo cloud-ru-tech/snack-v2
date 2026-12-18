@@ -28,7 +28,7 @@
                           "com.figma.hiddenFromPublishing": true
                         },
                         "$type": "number",
-                        "$value": "{sn.primitive.font.lineHeight.24}"
+                        "$value": "{sn.density.typography.roleLabel.lineHeightL}"
                       },
                       "gap": {
                         "$extensions": {
@@ -352,7 +352,7 @@
                           "com.figma.hiddenFromPublishing": true
                         },
                         "$type": "number",
-                        "$value": "{sn.primitive.font.lineHeight.20}"
+                        "$value": "{sn.density.typography.roleLabel.lineHeightM}"
                       },
                       "gap": {
                         "$extensions": {

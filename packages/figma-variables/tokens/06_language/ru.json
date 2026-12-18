@@ -764,7 +764,7 @@
             "com.figma.hiddenFromPublishing": true
           },
           "$type": "text",
-          "$value": "Текст загаловка"
+          "$value": "Текст заголовка"
         },
         "textContent": {
           "$extensions": {

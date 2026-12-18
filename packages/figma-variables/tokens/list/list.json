@@ -125,6 +125,9 @@
                   "$value": "{sn.density.spacing.control.container.vertical.s}"
                 },
                 "height": {
+                  "$extensions": {
+                    "com.figma.hiddenFromPublishing": true
+                  },
                   "$type": "number",
                   "$value": "{sn.density.typography.roleBody.lineHeightS}",
                   "$description": "Высота полосы слота before/after-контента строки списка: интерлиньяж строки значения. Обёртка без паддингов и FIXED — содержимое любого размера центрируется по первой строке и не меняет высоту строки. Охранное поле лежит на contentWrapper."
@@ -182,7 +185,7 @@
                           "com.figma.hiddenFromPublishing": true
                         },
                         "$type": "number",
-                        "$value": "{sn.primitive.font.lineHeight.20}"
+                        "$value": "{sn.density.typography.roleLabel.lineHeightM}"
                       },
                       "gap": {
                         "$extensions": {
@@ -233,6 +236,9 @@
                   "$value": "{sn.density.spacing.control.container.vertical.m}"
                 },
                 "height": {
+                  "$extensions": {
+                    "com.figma.hiddenFromPublishing": true
+                  },
                   "$type": "number",
                   "$value": "{sn.density.typography.roleBody.lineHeightM}",
                   "$description": "Высота полосы слота before/after-контента строки списка: интерлиньяж строки значения. Обёртка без паддингов и FIXED — содержимое любого размера центрируется по первой строке и не меняет высоту строки. Охранное поле лежит на contentWrapper."
@@ -336,7 +342,7 @@
                           "com.figma.hiddenFromPublishing": true
                         },
                         "$type": "number",
-                        "$value": "{sn.primitive.font.lineHeight.24}"
+                        "$value": "{sn.density.typography.roleLabel.lineHeightL}"
                       },
                       "gap": {
                         "$extensions": {
@@ -387,6 +393,9 @@
                   "$value": "{sn.density.spacing.control.container.vertical.l}"
                 },
                 "height": {
+                  "$extensions": {
+                    "com.figma.hiddenFromPublishing": true
+                  },
                   "$type": "number",
                   "$value": "{sn.density.typography.roleBody.lineHeightL}",
                   "$description": "Высота полосы слота before/after-контента строки списка: интерлиньяж строки значения. Обёртка без паддингов и FIXED — содержимое любого размера центрируется по первой строке и не меняет высоту строки. Охранное поле лежит на contentWrapper."

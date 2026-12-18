@@ -19,7 +19,7 @@
                       "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
-                    "$value": "{sn.density.spacing.interval.2xs}"
+                    "$value": "{sn.density.spacing.padding.2xs}"
                   },
                   "paddingHorizontal": {
                     "$extensions": {
@@ -108,7 +108,7 @@
                       "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
-                    "$value": "{sn.density.spacing.interval.xs}"
+                    "$value": "{sn.density.spacing.padding.xs}"
                   },
                   "paddingHorizontal": {
                     "$extensions": {
@@ -176,7 +176,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "GAP"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.2}"
@@ -185,7 +186,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "WIDTH_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.72}"
@@ -194,7 +196,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "WIDTH_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.24}"
@@ -204,7 +207,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "WIDTH_HEIGHT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.24}"
@@ -215,7 +219,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.8}"
@@ -224,7 +229,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.8}"
@@ -235,7 +241,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.4}"
@@ -244,7 +251,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.8}"
@@ -255,7 +263,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.8}"
@@ -264,7 +273,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.4}"
@@ -276,7 +286,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_SIZE"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.fontSize.12}"
@@ -285,7 +296,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "LINE_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.lineHeight.16}"
@@ -298,7 +310,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "GAP"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.4}"
@@ -307,7 +320,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "WIDTH_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.96}"
@@ -316,7 +330,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "WIDTH_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.dimension.32}"
@@ -326,7 +341,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "WIDTH_HEIGHT"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.32}"
@@ -337,7 +353,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.16}"
@@ -346,7 +363,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.16}"
@@ -357,7 +375,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.8}"
@@ -366,7 +385,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.16}"
@@ -377,7 +397,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.16}"
@@ -386,7 +407,8 @@
                     "$extensions": {
                       "com.figma.scopes": [
                         "GAP"
-                      ]
+                      ],
+                      "com.figma.hiddenFromPublishing": true
                     },
                     "$type": "number",
                     "$value": "{sn.primitive.dimension.8}"
@@ -398,7 +420,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "FONT_SIZE"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.fontSize.14}"
@@ -407,7 +430,8 @@
                   "$extensions": {
                     "com.figma.scopes": [
                       "LINE_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.primitive.font.lineHeight.20}"

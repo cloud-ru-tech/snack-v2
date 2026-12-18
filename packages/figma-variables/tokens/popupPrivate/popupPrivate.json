@@ -69,7 +69,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}"
+              "$value": "{sn.density.spacing.padding.l}"
             },
             "headline": {
               "gap": {
@@ -99,14 +99,14 @@
                     "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
-                  "$value": "{sn.density.spacing.interval.l}"
+                  "$value": "{sn.density.spacing.padding.l}"
                 },
                 "paddingRight": {
                   "$extensions": {
                     "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
-                  "$value": "{sn.density.spacing.interval.l}"
+                  "$value": "{sn.density.spacing.padding.l}"
                 }
               },
               "paddingHorizontal": {
@@ -114,7 +114,7 @@
                   "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
-                "$value": "{sn.density.spacing.interval.s}"
+                "$value": "{sn.density.spacing.padding.s}"
               }
             },
             "subHeadlineWrapper": {
@@ -123,7 +123,7 @@
                   "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
-                "$value": "{sn.density.spacing.interval.l}"
+                "$value": "{sn.density.spacing.padding.l}"
               }
             }
           },
@@ -133,14 +133,14 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}"
+              "$value": "{sn.density.spacing.padding.l}"
             },
             "paddingBottom": {
               "$extensions": {
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}"
+              "$value": "{sn.density.spacing.padding.l}"
             }
           },
           "media": {
@@ -178,7 +178,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.m}"
+              "$value": "{sn.density.spacing.padding.m}"
             },
             "headline": {
               "gap": {
@@ -201,20 +201,21 @@
                     "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
-                  "$value": "{sn.density.spacing.interval.l}"
+                  "$value": "{sn.density.spacing.padding.l}"
                 },
                 "paddingRight": {
                   "$extensions": {
                     "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
-                  "$value": "{sn.density.spacing.interval.l}"
+                  "$value": "{sn.density.spacing.padding.l}"
                 },
                 "minHeight": {
                   "$extensions": {
                     "com.figma.scopes": [
                       "WIDTH_HEIGHT"
-                    ]
+                    ],
+                    "com.figma.hiddenFromPublishing": true
                   },
                   "$type": "number",
                   "$value": "{sn.density.size.m}",
@@ -226,14 +227,14 @@
                   "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
-                "$value": "{sn.density.spacing.interval.s}"
+                "$value": "{sn.density.spacing.padding.s}"
               },
               "paddingRight": {
                 "$extensions": {
                   "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
-                "$value": "{sn.density.spacing.interval.s}"
+                "$value": "{sn.density.spacing.padding.s}"
               }
             },
             "paddingTop": {
@@ -241,7 +242,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.m}"
+              "$value": "{sn.density.spacing.padding.m}"
             },
             "subHeadlineWrapper": {
               "paddingHorizontal": {
@@ -249,7 +250,7 @@
                   "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
-                "$value": "{sn.density.spacing.interval.l}"
+                "$value": "{sn.density.spacing.padding.l}"
               }
             },
             "secondWrapper": {
@@ -258,7 +259,7 @@
                   "com.figma.hiddenFromPublishing": true
                 },
                 "$type": "number",
-                "$value": "{sn.popupPrivate.anatomy.bottomSheet.header.headline.headlineWrapper.gap}"
+                "$value": "{sn.density.spacing.padding.s}"
               }
             }
           },
@@ -268,21 +269,21 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}"
+              "$value": "{sn.density.spacing.padding.l}"
             },
             "paddingTop": {
               "$extensions": {
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}"
+              "$value": "{sn.density.spacing.padding.l}"
             },
             "paddingBottom": {
               "$extensions": {
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}"
+              "$value": "{sn.density.spacing.padding.l}"
             }
           }
         },

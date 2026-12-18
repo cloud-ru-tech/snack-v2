@@ -232,7 +232,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.primitive.dimension.32}"
@@ -241,7 +242,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "WIDTH_HEIGHT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.primitive.dimension.32}"
@@ -250,7 +252,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "GAP"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.primitive.dimension.4}"
@@ -259,7 +262,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "CORNER_RADIUS"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.brand.anatomy.radius.button.m}"
@@ -268,7 +272,8 @@
               "$extensions": {
                 "com.figma.scopes": [
                   "STROKE_FLOAT"
-                ]
+                ],
+                "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
               "$value": "{sn.brand.anatomy.line.button.strokeWeight}"

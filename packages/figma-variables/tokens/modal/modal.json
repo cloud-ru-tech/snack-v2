@@ -7,28 +7,28 @@
             "com.figma.hiddenFromPublishing": true
           },
           "$type": "number",
-          "$value": "{sn.density.spacing.interval.l}"
+          "$value": "{sn.density.spacing.padding.l}"
         },
         "paddingRight": {
           "$extensions": {
             "com.figma.hiddenFromPublishing": true
           },
           "$type": "number",
-          "$value": "{sn.density.spacing.interval.l}"
+          "$value": "{sn.density.spacing.padding.l}"
         },
         "paddingTop": {
           "$extensions": {
             "com.figma.hiddenFromPublishing": true
           },
           "$type": "number",
-          "$value": "{sn.density.spacing.interval.3xl}"
+          "$value": "{sn.density.spacing.padding.3xl}"
         },
         "paddingBottom": {
           "$extensions": {
             "com.figma.hiddenFromPublishing": true
           },
           "$type": "number",
-          "$value": "{sn.density.spacing.interval.3xl}"
+          "$value": "{sn.density.spacing.padding.3xl}"
         },
         "container": {
           "borderTopLeftRadius": {
@@ -119,14 +119,14 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.l}"
+              "$value": "{sn.density.spacing.padding.l}"
             },
             "paddingBottom": {
               "$extensions": {
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.density.spacing.interval.m}"
+              "$value": "{sn.density.spacing.padding.m}"
             }
           }
         }
