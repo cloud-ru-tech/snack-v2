@@ -35,6 +35,9 @@ test.describe('CodeEditor — visual regression', () => {
     await waitForFonts();
     await waitForMonacoTokenization(page);
 
+    // После обновления value Monaco может оставить активной последнюю строку.
+    await getByTestId(TEST_IDS.root).locator('.view-line').first().click();
+
     const copyButton = getByTestId(TEST_IDS.copyButton);
     const frame = getByTestId(TEST_IDS.root).or(page.getByRole('tooltip'));
     await assertInteractionStatesSnapshot(page, {
