@@ -3702,8 +3702,7 @@
                   "LINE_HEIGHT",
                   "LETTER_SPACING",
                   "PARAGRAPH_SPACING",
-                  "PARAGRAPH_INDENT",
-                  "FONT_VARIATIONS"
+                  "PARAGRAPH_INDENT"
                 ],
                 "com.figma.hiddenFromPublishing": true
               },
@@ -3726,8 +3725,7 @@
                   "LINE_HEIGHT",
                   "LETTER_SPACING",
                   "PARAGRAPH_SPACING",
-                  "PARAGRAPH_INDENT",
-                  "FONT_VARIATIONS"
+                  "PARAGRAPH_INDENT"
                 ],
                 "com.figma.hiddenFromPublishing": true
               },

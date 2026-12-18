@@ -1847,7 +1847,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.4}"
+              "$value": "{sn.primitive.dimension.2}"
             },
             "xs": {
               "$extensions": {
@@ -1857,7 +1857,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.8}"
+              "$value": "{sn.primitive.dimension.4}"
             },
             "s": {
               "$extensions": {
@@ -1877,7 +1877,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.24}"
+              "$value": "{sn.primitive.dimension.20}"
             },
             "l": {
               "$extensions": {
@@ -1887,7 +1887,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.32}"
+              "$value": "{sn.primitive.dimension.28}"
             },
             "xl": {
               "$extensions": {
@@ -1897,7 +1897,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.40}"
+              "$value": "{sn.primitive.dimension.36}"
             },
             "2xl": {
               "$extensions": {
@@ -3173,7 +3173,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.6}"
+              "$value": "{sn.primitive.dimension.2}"
             },
             "xs": {
               "$extensions": {
@@ -3183,7 +3183,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.12}"
+              "$value": "{sn.primitive.dimension.4}"
             },
             "s": {
               "$extensions": {
@@ -3203,7 +3203,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.32}"
+              "$value": "{sn.primitive.dimension.24}"
             },
             "l": {
               "$extensions": {
@@ -3213,7 +3213,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.40}"
+              "$value": "{sn.primitive.dimension.32}"
             },
             "xl": {
               "$extensions": {
@@ -3223,7 +3223,7 @@
                 "com.figma.hiddenFromPublishing": true
               },
               "$type": "number",
-              "$value": "{sn.primitive.dimension.48}"
+              "$value": "{sn.primitive.dimension.40}"
             },
             "2xl": {
               "$extensions": {
