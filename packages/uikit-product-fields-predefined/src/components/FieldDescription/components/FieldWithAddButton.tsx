@@ -1,5 +1,5 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
-import { Button, ICON_POSITION, VIEW } from '@ds/button';
+import { APPEARANCE, Button, ICON_POSITION, VIEW } from '@ds/button';
 import { FieldTextAreaProps } from '@ds/fields';
 import { PlusSVG } from '@ds/icons/interface/system';
 import { ReactNode, RefObject, useCallback, useEffect, useState } from 'react';
@@ -9,11 +9,11 @@ import { fieldsPredefinedLocale } from '../../../locale';
 
 export function FieldWithAddButton({
   children,
-  size = 'm',
+  size,
   autoFocusRef,
 }: {
   children: ReactNode;
-  size?: FieldTextAreaProps['size'];
+  size: NonNullable<FieldTextAreaProps['size']>;
   autoFocusRef: RefObject<HTMLTextAreaElement | null>;
 }) {
   const { t } = fieldsPredefinedLocale.useTranslations();
@@ -39,6 +39,7 @@ export function FieldWithAddButton({
     <div>
       <Button
         view={VIEW.Function}
+        appearance={APPEARANCE.Neutral}
         icon={<PlusSVG />}
         iconPosition={ICON_POSITION.Before}
         label={t('FieldDescription.addButton')}

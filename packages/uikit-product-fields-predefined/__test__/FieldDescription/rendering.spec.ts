@@ -11,7 +11,9 @@ const KEY_SIZES = ['s', 'm', 'l'] as const;
 test.describe('FieldDescription — rendering', () => {
   test('renders with default props', async ({ gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions());
-    await expect(getByTestId(TEST_IDS.fieldDescription)).toBeVisible();
+    const field = getByTestId(TEST_IDS.fieldDescription);
+    await expect(field).toBeVisible();
+    await expect(field).toHaveAttribute('data-size', 'l');
   });
 
   for (const size of KEY_SIZES) {
@@ -30,11 +32,16 @@ test.describe('FieldDescription — rendering', () => {
   // Поведение collapse→reveal покрыто step'ом в tests/FieldDescription.InteractionTest (test-runner).
   test('add-button example renders the collapsed add button', async ({ gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions(undefined, FIELD_DESCRIPTION_STORIES.withAddButton));
-    await expect(getByTestId(TEST_IDS.fieldDescriptionAddButton)).toBeVisible();
+    const button = getByTestId(TEST_IDS.fieldDescriptionAddButton);
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute('data-size', 'l');
+    await expect(button).toHaveAttribute('data-appearance', 'neutral');
   });
 
   test('RHF variant renders inside a form', async ({ gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions(undefined, FIELD_DESCRIPTION_STORIES.rhf));
-    await expect(getByTestId(TEST_IDS.fieldDescription)).toBeVisible();
+    const field = getByTestId(TEST_IDS.fieldDescription);
+    await expect(field).toBeVisible();
+    await expect(field).toHaveAttribute('data-size', 'l');
   });
 });

@@ -1,5 +1,5 @@
 import { isMobileLayout, useAdaptiveLayout } from '@ds/adaptive';
-import { Button, ButtonProps } from '@ds/button';
+import { Button, ButtonProps, SIZE, VIEW } from '@ds/button';
 import { Dropdown } from '@ds/dropdown';
 import { ChevronDownSVG, ChevronUpSVG } from '@ds/icons/interface/system';
 import { WithSupportProps } from '@ds/utils';
@@ -92,9 +92,7 @@ export function QuotaWidget({
       }
     >
       <Button
-        // На мобилке триггер бордюрный (`outline` — как в макете кнопки квот),
-        // на desktop — плоский `function`. Переопределяется через `buttonProps.view`.
-        view={isMobile ? 'outline' : 'function'}
+        view={VIEW.Simple}
         label={t('quotas')}
         appearance='neutral'
         iconPosition='after'
@@ -104,7 +102,8 @@ export function QuotaWidget({
             ? { 'data-test-id': TEST_IDS.quotaWidgetCounter, value: exhaustedCount, appearance: 'red' }
             : undefined
         }
-        size='m'
+        size={SIZE.M}
+        minWidth={false}
         data-test-id={triggerTestId}
         {...buttonProps}
       />

@@ -1,4 +1,4 @@
-import { FieldTextArea } from '@ds/fields';
+import { FieldTextArea, SIZE } from '@ds/fields';
 import mergeRefs from 'merge-refs';
 import { forwardRef, useMemo, useRef } from 'react';
 import { Controller } from 'react-hook-form';
@@ -18,7 +18,7 @@ export const FieldDescriptionRHF = forwardRef<HTMLTextAreaElement, FieldDescript
     {
       controllerProps,
       customSchema,
-      size = 'm',
+      size = SIZE.L,
       required = false,
       maxLength = DEFAULT_MAX_LENGTH,
       addButton,

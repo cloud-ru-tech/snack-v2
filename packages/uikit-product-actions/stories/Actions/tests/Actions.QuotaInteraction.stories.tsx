@@ -76,7 +76,11 @@ export const QuotaInteractionTest: StoryObj<typeof Actions> = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     await step('Видимая квота открывает виджет с данными проекта', async () => {
-      await userEvent.click(canvas.getByTestId(TEST_IDS.widgetTrigger));
+      const trigger = canvas.getByTestId(TEST_IDS.widgetTrigger);
+      await expect(trigger).toHaveAttribute('data-view', 'simple');
+      await expect(trigger).toHaveAttribute('data-size', 'm');
+      await expect(trigger).not.toHaveAttribute('data-min-width');
+      await userEvent.click(trigger);
       await waitFor(() => expect(body.getByTestId(TEST_IDS.widgetContent)).toBeVisible());
       await expect(body.getByTestId(TEST_IDS.widgetContent)).toHaveTextContent('Тестовый проект');
       await expect(opened).toHaveBeenCalledOnce();

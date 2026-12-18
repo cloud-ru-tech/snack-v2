@@ -15,7 +15,7 @@ const meta: Meta<typeof FieldDescription> = {
     maxLength: 255,
     resizable: true,
     addButton: false,
-    size: 'm',
+    size: 'l',
     'data-test-id': TEST_IDS.fieldDescription,
   },
   argTypes: {

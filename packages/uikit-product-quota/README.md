@@ -51,7 +51,7 @@ import { QuotaWidget, QuotaWidgetMini, QuotaWidgetCard } from '@ds/uikit-product
 
 #### Триггер
 
-`Button view='function'` с label «Квоты» и chevron-иконкой; counter показывает число исчерпанных квот (`remains <= 0`). Внешний вид настраивается через `buttonProps` (`size`, `appearance`, `label`, `fullWidth`, `disabled`, `className`).
+Кнопка «Квоты» со стрелкой по умолчанию использует `view='simple'` и `size='m'` на всех раскладках. Счётчик показывает число исчерпанных квот (`remains <= 0`). Внешний вид настраивается через `buttonProps` (`view`, `size`, `appearance`, `label`, `fullWidth`, `disabled`, `className`).
 
 #### Шапка проекта
 
