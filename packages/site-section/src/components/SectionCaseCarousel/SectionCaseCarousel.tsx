@@ -68,9 +68,11 @@ export function SectionCaseCarousel({
 
   function renderCard(item: SectionCaseCarouselItem, index: number) {
     const hidden = index < page || index >= page + showItems;
+    // React 18 передаёт inert как строку, а React 19 удаляет атрибут при пустой строке.
+    const hiddenProps = hidden ? { inert: 'inert', 'aria-hidden': true } : undefined;
 
     return (
-      <div key={item.id} className={styles.slide} {...(hidden && { inert: '', 'aria-hidden': true })}>
+      <div key={item.id} className={styles.slide} {...hiddenProps}>
         <ChildThemeProvider value={CARD_THEME} className={styles.theme}>
           <CaseCard item={item} titleTag={cardTitleTag} />
         </ChildThemeProvider>

@@ -42,6 +42,7 @@ test('keeps the outgoing card visible during a transition, including on hover', 
   if (supportsHover) {
     await cards.nth(1).hover();
     await expect(outgoing).toBeHidden();
+    await expect(cards.last()).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   } else {
     await expect(outgoing).not.toBeInViewport();

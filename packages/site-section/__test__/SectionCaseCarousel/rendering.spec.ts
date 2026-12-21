@@ -91,7 +91,8 @@ test.describe('SectionCaseCarousel', () => {
     await gotoStory(buildStoryOptions());
     const root = getByTestId(TEST_IDS.root);
     const logo = root.getByTestId(TEST_IDS.logo).first();
-    await expect(logo).toHaveCSS('object-fit', 'cover');
+    await expect(logo).toHaveCSS('object-fit', 'contain');
+    await expect(logo).toHaveCSS('object-position', '0% 50%');
     const item = {
       id: 'sever',
       logo: { src: await logo.getAttribute('src'), alt: 'Север' },
