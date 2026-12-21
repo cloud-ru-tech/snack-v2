@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.1.8 (2026-12-21)
+
+### Bug Fixes
+
+- **FL-1120:** reveal the selected PageSidebar item after search and navigation ([e565a9d](https://github.com/cloud-ru-tech/snack-v2/commit/e565a9d45d2671478071e7b12fa32bc88b96da10))
+
 ## 3.1.7 (2026-12-21)
 
 **Note:** Version bump only for package @ds/uikit-product-page-layout
