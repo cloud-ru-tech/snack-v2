@@ -36,6 +36,7 @@
   right: base.$sn-primitive-dimension-4;
 
   display: flex;
+
   max-width: calc(100% - #{base.$sn-primitive-dimension-8});
 }
 
@@ -89,10 +90,13 @@
 }
 
 .description,
+.option {
+  color: base.$sn-theme-color-available-version-textSecondary;
+}
+
+.description,
 .option,
 .parameter dt {
-  color: base.$sn-theme-color-available-version-textSecondary;
-
   @include base.composite-var(base.$sn-thin, 'body', 'm');
 }
 
@@ -107,6 +111,10 @@
   display: flex;
   flex-direction: column;
   gap: base.$sn-primitive-dimension-2;
+
+  dt {
+    color: base.$sn-theme-color-available-version-textTertiary;
+  }
 
   dd {
     margin: 0;
