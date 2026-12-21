@@ -7,6 +7,9 @@ export { INTERNAL_TEST_IDS, TEST_IDS };
 
 export const PAGE_SIDEBAR_TEST_ID = TEST_IDS.pageSidebar.root;
 
+// Формат getBaseItemTestId из @ds/list. Его точка входа импортирует CSS, недоступный в Playwright.
+export const listItemTestId = (id: string) => `list__base-item_${id}`;
+
 const PAGE_LAYOUT_CATEGORY = 'uikit-product';
 const PAGE_LAYOUT_GROUP = 'pagelayout';
 

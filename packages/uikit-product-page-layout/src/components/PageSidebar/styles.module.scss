@@ -16,8 +16,23 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
   box-sizing: border-box;
   width: $width;
 
+  // Граница лежит поверх панели и не отнимает ширину у строк списка.
+  &::after {
+    pointer-events: none;
+    content: '';
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    box-sizing: border-box;
+    width: inherit;
+    border-right: base.$sn-primitive-strokeWeight-strokeRegular solid
+      base.$sn-theme-color-material-stateLayer-neutral-border-default-borderColor;
+  }
+
   &[data-collapsed] {
-    width: 0;
+    width: base.$sn-primitive-strokeWeight-strokeRegular;
   }
 
   .body {
@@ -68,9 +83,6 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
 
     box-sizing: border-box;
     padding: base.$sn-primitive-dimension-4 0;
-    // Правый разделитель = stateLayer/borderOnBackground color.
-    border-right: base.$sn-primitive-strokeWeight-strokeRegular solid
-      base.$sn-theme-color-material-stateLayer-neutral-border-default-borderColor;
 
     background-color: base.$sn-theme-color-neutral-background;
 
@@ -83,7 +95,6 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
 
       width: $width;
       margin: $panelMargin 0 $panelMargin $panelMargin;
-      border-right: none;
       border-radius: base.$sn-density-radius-2xs;
 
       box-shadow: base.$sn-boxShadow-elevation-level3;
@@ -91,6 +102,13 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
   }
 
   .list {
+    // В Sidebar у listItemL текст 14/20 и поля по 6 в compact.
+    // Ограничиваем переопределения этой панелью до синхронизации токенов List.
+    --sn-regular-body-l-fontSize: #{base.$sn-regular-body-m-fontSize};
+    --sn-regular-body-l-lineHeight: #{base.$sn-regular-body-m-lineHeight};
+    --sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: #{base.$sn-regular-body-m-lineHeight};
+    --sn-list-anatomy-size-l-listItem-contentWrapper-paddingVertical: #{base.$sn-primitive-dimension-6};
+
     position: relative;
 
     overflow-y: auto;
@@ -110,9 +128,9 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
   }
 
   .expandButton {
-    position: fixed;
-    bottom: base.$sn-primitive-dimension-8;
-    left: base.$sn-primitive-dimension-8;
+    position: absolute;
+    bottom: base.$sn-primitive-dimension-4;
+    left: base.$sn-primitive-dimension-4;
   }
 }
 
@@ -120,22 +138,30 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
   background-color: base.$sn-theme-color-neutral-background2Level;
 }
 
-// Высота строки шапки 48px. 44 − 1px: разделитель-полоску listItemGroup (1px)
-// добавляет сверху хост @ds/list.
+// Внутри List текстовый контейнер обрезает содержимое. Переносим поля
+// на слот, чтобы в них помещалась обводка фокуса поиска и кнопки.
+.pinnedHeaderRow {
+  --sn-list-anatomy-size-l-listItem-paddingHorizontal: #{base.$sn-primitive-dimension-0};
+  --sn-list-anatomy-size-l-listItem-paddingVertical: #{base.$sn-primitive-dimension-0};
+}
+
 .pinnedHeaderSlot {
   display: flex;
-  flex-direction: row;
   gap: base.$sn-primitive-dimension-8;
   align-items: center;
 
-  min-height: calc(base.$sn-primitive-dimension-44 - base.$sn-primitive-strokeWeight-strokeRegular);
+  padding-block: base.$sn-density-spacing-control-container-vertical-l;
+  padding-inline: base.$sn-primitive-dimension-4 base.$sn-density-spacing-control-container-horizontal-l;
 
-  // Вместе с паддингом строки @ds/list (4) даёт отступ шапки 8, как в мастере.
-  padding-inline: base.$sn-primitive-dimension-4;
+  &[data-search-opened] {
+    --sn-regular-body-m-fontSize: #{base.$sn-regular-body-s-fontSize};
+    --sn-regular-body-m-lineHeight: #{base.$sn-regular-body-s-lineHeight};
+
+    padding-inline-start: base.$sn-density-spacing-control-container-horizontal-l;
+  }
 }
 
 .pinnedHeaderContent {
-  display: flex;
   flex-grow: 1;
   min-width: 0;
 }

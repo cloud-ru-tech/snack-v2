@@ -33,7 +33,7 @@ export type PageSidebarProps = WithSupportProps<{
 
 function PrivateSideBar({
   open: openProp,
-  defaultOpen,
+  defaultOpen = true,
   onOpenChanged,
   className,
   items,
@@ -51,7 +51,7 @@ function PrivateSideBar({
   pageContainerId,
   ...otherProps
 }: PageSidebarProps) {
-  const [open, setOpenState] = useUncontrolledProp(openProp, defaultOpen || true, onOpenChanged);
+  const [open, setOpenState] = useUncontrolledProp(openProp, defaultOpen, onOpenChanged);
   const [hoverOff, setHoverOff] = useState(false);
 
   const toggleOpen = useCallback(
@@ -110,7 +110,7 @@ function PrivateSideBar({
             <List
               data-test-id={TEST_IDS.pageSidebarList}
               selection={{ mode: 'single', value: selected }}
-              size='m'
+              size='l'
               items={list}
               pinTop={pinTop}
               pinBottom={footerList}

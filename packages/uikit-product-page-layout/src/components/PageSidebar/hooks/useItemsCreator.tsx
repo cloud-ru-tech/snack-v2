@@ -37,11 +37,12 @@ export function useTopPinnedContent(
           pinTop: [
             {
               'data-test-id': TEST_IDS.useItemsCreatorPinTop,
+              className: styles.pinnedHeaderRow,
               // Кнопка поиска живёт в `content` рядом с заголовком/полем, а не в `afterContent`:
               // отдельный слот `afterContent` центрируется по-своему и ломает вертикальное
               // выравнивание кнопки с полем.
               content: (
-                <div className={styles.pinnedHeaderSlot}>
+                <div className={styles.pinnedHeaderSlot} data-search-opened={showSearch || undefined}>
                   <div
                     role='presentation'
                     className={styles.pinnedHeaderContent}
