@@ -54,6 +54,12 @@ for (const [width, layoutType, imageWidth, imageHeight] of [
     if (width === 1440) {
       expect(link.y).toBe(first.y);
       expect(link.width).toBeCloseTo(236, 0);
+      expect(link.height).toBe(first.height);
+      const title = await getByTestId(TEST_IDS.allCases).getByText('99 кейсов').boundingBox();
+      if (!title) throw new Error('SectionPartners is missing the catalog link title');
+      expect(title.x - link.x).toBeCloseTo(24, 0);
+      expect(link.y + link.height - title.y - title.height).toBeCloseTo(24, 0);
+      expect(link.x + link.width - title.x - title.width).toBeCloseTo(56, 0);
     } else {
       expect(link.y).toBeGreaterThanOrEqual(fourth.y + fourth.height);
     }

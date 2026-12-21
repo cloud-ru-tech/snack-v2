@@ -78,7 +78,7 @@
   }
 
   &[data-size='m'] {
-    justify-content: center;
+    justify-content: var(--cta-accent-card-justify-content, center);
     min-height: 88px;
   }
 

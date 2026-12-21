@@ -240,6 +240,8 @@ $radius: base.$sn-density-radius-2xs;
 }
 
 .logos + .allCases {
+  --cta-accent-card-justify-content: flex-end;
+
   flex: 0 1 auto;
   width: fit-content;
   min-width: min(236px, 26%);
