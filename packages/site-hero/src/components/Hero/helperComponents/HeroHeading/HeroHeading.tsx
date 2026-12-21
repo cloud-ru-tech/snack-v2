@@ -3,10 +3,13 @@ import { RichText } from '@ds/site-rich-text';
 import { TEST_IDS } from '../../../../constants';
 import type { HeroProps } from '../../Hero';
 import styles from '../../styles.module.scss';
+import { TitleWithTooltip, TitleWithTooltipProps } from '../TitleWithTooltip';
 
-type HeroHeadingProps = Pick<HeroProps, 'title' | 'subtitle' | 'description'>;
+export type HeroHeadingProps = TitleWithTooltipProps & Pick<HeroProps, 'subtitle' | 'description'>;
 
-export function HeroHeading({ title, subtitle, description }: HeroHeadingProps) {
+export function HeroHeading({ subtitle, description, ...titleProps }: HeroHeadingProps) {
+  const title = titleProps.tooltipText?.trim() ? <TitleWithTooltip {...titleProps} /> : titleProps.title;
+
   return (
     <div className={styles.heading}>
       {subtitle && <RichText content={subtitle} className={styles.subtitle} data-test-id={TEST_IDS.subtitle} />}

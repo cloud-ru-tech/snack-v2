@@ -53,6 +53,33 @@ test('keeps zero visible and removes event information when the type changes', a
   await expect(card.getByText('0', { exact: true })).toHaveCount(0);
   await setStoryArgs({ hasRecording: false });
   await expect(card.getByText('Есть запись')).toHaveCount(0);
+  await expect(card.getByText('·', { exact: true })).toHaveCount(0);
+});
+
+test('keeps the separator on the metadata line when the recording wraps', async ({ page, gotoStory, waitForFonts }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await gotoStory({
+    ...PLAYGROUND,
+    props: { type: 'eventPast', hasRecording: true },
+    globals: { layoutType: 'mobile', language: 'ru-RU' },
+  });
+  await waitForFonts();
+
+  const card = page.getByRole('article');
+  const meta = await card.getByText('Вебинар · Онлайн').boundingBox();
+  const separator = await card.getByText('·', { exact: true }).boundingBox();
+  const recording = card.getByText('Есть запись');
+  const icon = await recording.locator('svg').boundingBox();
+
+  if (!meta || !separator || !icon) {
+    throw new Error('Expected visible metadata, separator and recording icon');
+  }
+
+  expect(icon).toMatchObject({ width: 24, height: 24 });
+  expect(separator.x).toBeGreaterThan(meta.x);
+  expect(separator.y + separator.height / 2).toBeCloseTo(meta.y + meta.height / 2, 0);
+  expect(icon.y).toBeGreaterThan(separator.y + separator.height);
+  expect(icon.x).toBe(meta.x);
 });
 
 test('uses the localized course action unless the material provides its own label and target', async ({

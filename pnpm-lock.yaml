@@ -2626,6 +2626,9 @@ importers:
       '@ds/toaster':
         specifier: workspace:^
         version: link:../toaster
+      '@ds/tooltip':
+        specifier: workspace:^
+        version: link:../tooltip
       '@ds/typography':
         specifier: workspace:^
         version: link:../typography

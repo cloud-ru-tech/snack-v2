@@ -121,6 +121,10 @@
   @include base.composite-var(base.$sn-thin, 'display', 'm');
 }
 
+.titleTooltip {
+  white-space: nowrap;
+}
+
 .narrow .title {
   @include base.composite-var(base.$sn-thin, 'headline', 'l');
 }

@@ -160,6 +160,33 @@
         "type": "string",
         "required": true,
         "description": "Заголовок страницы (h1). Поддерживает строчную HTML-разметку."
+      },
+      "tooltipPlacement": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "bottom",
+          "bottom-end",
+          "bottom-start",
+          "left",
+          "left-end",
+          "left-start",
+          "right",
+          "right-end",
+          "right-start",
+          "top",
+          "top-end",
+          "top-start"
+        ],
+        "description": "Положение подсказки относительно значка. По умолчанию `top`.",
+        "typeRefs": [
+          "Placement"
+        ]
+      },
+      "tooltipText": {
+        "type": "string",
+        "required": false,
+        "description": "Текст подсказки в конце заголовка. Если текст пустой, значок скрыт."
       }
     },
     "relatedTypes": {
@@ -352,6 +379,24 @@
           }
         },
         "own": false
+      },
+      "Placement": {
+        "kind": "union",
+        "values": [
+          "bottom",
+          "bottom-end",
+          "bottom-start",
+          "left",
+          "left-end",
+          "left-start",
+          "right",
+          "right-end",
+          "right-start",
+          "top",
+          "top-end",
+          "top-start"
+        ],
+        "own": false
       }
     }
   },
@@ -397,6 +442,30 @@
         "type": "string",
         "required": true,
         "description": "Заголовок страницы (h1). Поддерживает строчную HTML-разметку."
+      },
+      "tooltipPlacement": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "bottom",
+          "bottom-end",
+          "bottom-start",
+          "left",
+          "left-end",
+          "left-start",
+          "right",
+          "right-end",
+          "right-start",
+          "top",
+          "top-end",
+          "top-start"
+        ],
+        "description": "Положение подсказки относительно значка. По умолчанию `top`."
+      },
+      "tooltipText": {
+        "type": "string",
+        "required": false,
+        "description": "Текст подсказки в конце заголовка. Если текст пустой, значок скрыт."
       }
     },
     "relatedTypes": {}
@@ -419,6 +488,30 @@
         "type": "string",
         "required": true,
         "description": "Заголовок страницы (h1). Поддерживает строчную HTML-разметку."
+      },
+      "tooltipPlacement": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "bottom",
+          "bottom-end",
+          "bottom-start",
+          "left",
+          "left-end",
+          "left-start",
+          "right",
+          "right-end",
+          "right-start",
+          "top",
+          "top-end",
+          "top-start"
+        ],
+        "description": "Положение подсказки относительно значка. По умолчанию `top`."
+      },
+      "tooltipText": {
+        "type": "string",
+        "required": false,
+        "description": "Текст подсказки в конце заголовка. Если текст пустой, значок скрыт."
       }
     },
     "relatedTypes": {}
@@ -1129,6 +1222,42 @@
         "type": "string",
         "required": false,
         "description": "URL фотографии. При отсутствии фотографии аватар показывает инициалы."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "TitleWithTooltip": {
+    "displayName": "TitleWithTooltip",
+    "propsTypeName": null,
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true,
+        "description": "Заголовок страницы (h1). Поддерживает строчную HTML-разметку."
+      },
+      "tooltipPlacement": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "bottom",
+          "bottom-end",
+          "bottom-start",
+          "left",
+          "left-end",
+          "left-start",
+          "right",
+          "right-end",
+          "right-start",
+          "top",
+          "top-end",
+          "top-start"
+        ],
+        "description": "Положение подсказки относительно значка. По умолчанию `top`."
+      },
+      "tooltipText": {
+        "type": "string",
+        "required": false,
+        "description": "Текст подсказки в конце заголовка. Если текст пустой, значок скрыт."
       }
     },
     "relatedTypes": {}

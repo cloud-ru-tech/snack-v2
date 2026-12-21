@@ -16,7 +16,7 @@ test('the pagination resumes its elapsed interval and advances when the fill fin
   await fill.evaluate(element => {
     element.getAnimations()[0].currentTime = 2500;
   });
-  await expect(fill).toHaveCSS('transform', 'matrix(0.5, 0, 0, 1, 0, 0)');
+  await expect(fill).toHaveCSS('transform', 'matrix(0.575, 0, 0, 1, 0, 0)');
 
   await page.mouse.move(0, 0);
   await expect(fill).toHaveCSS('animation-play-state', 'running');
@@ -30,7 +30,12 @@ test('the pagination resumes its elapsed interval and advances when the fill fin
     element.getAnimations()[0].currentTime = 2500;
   });
   await active.click();
-  await expect(fill).toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
+  await expect(fill).toHaveCSS('transform', 'matrix(0.15, 0, 0, 1, 0, 0)');
+
+  await page.getByTestId(TEST_IDS.next).click();
+  await expect.poll(() => active.getAttribute('aria-label')).toBe(label);
+  await expect(fill).toHaveCSS('animation-play-state', 'paused');
+  await expect(fill).toHaveCSS('transform', 'matrix(0.15, 0, 0, 1, 0, 0)');
 });
 
 test('keyboard focus pauses autoplay until it leaves the carousel', async ({ page, gotoStory }) => {
@@ -45,7 +50,7 @@ test('keyboard focus pauses autoplay until it leaves the carousel', async ({ pag
     element.getAnimations()[0].currentTime = 2500;
   });
   await page.keyboard.press('Tab');
-  await expect(fill).toHaveCSS('transform', 'matrix(0.5, 0, 0, 1, 0, 0)');
+  await expect(fill).toHaveCSS('transform', 'matrix(0.575, 0, 0, 1, 0, 0)');
 
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');

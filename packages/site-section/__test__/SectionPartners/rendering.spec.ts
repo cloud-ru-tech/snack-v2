@@ -123,27 +123,40 @@ test('logos show their colors on selection, hover and keyboard focus', async ({ 
   await expect(logo).toHaveCSS('filter', 'none');
 });
 
-test('cycles through cases, pauses, and resumes without moving focus', async ({
+test('cases resume only after both hover and keyboard focus leave the section', async ({
   page,
   gotoStory,
   getByTestId,
-  setStoryArgs,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.mouse.move(0, 0);
-  await gotoStory(buildStoryOptions({ autoPlayInterval: 0, defaultValue: 'liniya' }));
+  await gotoStory(buildStoryOptions({ defaultValue: 'liniya' }));
   const logos = getByTestId(TEST_IDS.logos);
-  await expect(logos.getByRole('button', { name: 'Линия' })).toHaveAttribute('aria-pressed', 'true');
-  await setStoryArgs({ autoPlayInterval: 900 });
+  const progress = logos.locator('[data-animate]');
   const first = logos.getByRole('button', { name: 'Север' });
+  const second = logos.getByRole('button', { name: 'Орбита' });
+
+  await expect(getByTestId(TEST_IDS.rotation)).toHaveCount(0);
+  await expect(progress).toHaveCSS('animation-duration', '6s');
+  await expect(logos.getByRole('button', { name: 'Линия' })).toHaveAttribute('aria-pressed', 'true');
+  await progress.evaluate(element => element.getAnimations()[0].finish());
   await expect(first).toHaveAttribute('aria-pressed', 'true');
+
   await first.hover();
-  await page.getByRole('button', { name: 'Приостановить смену кейсов' }).click();
+  await expect(progress).toHaveCSS('animation-play-state', 'paused');
+  await getByTestId(TEST_IDS.caseLink).press('Tab');
+  await expect(first).toBeFocused();
   await page.mouse.move(0, 0);
-  await expect(first.locator('[data-animate]')).toHaveCSS('animation-play-state', 'paused');
-  await page.getByRole('button', { name: 'Продолжить смену кейсов' }).press('Enter');
-  await expect(logos.getByRole('button', { name: 'Орбита' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: 'Приостановить смену кейсов' })).toBeFocused();
+  await expect(progress).toHaveCSS('animation-play-state', 'paused');
+  await page.keyboard.press('Tab');
+  await expect(second).toBeFocused();
+  await expect(progress).toHaveCSS('animation-play-state', 'paused');
+
+  await getByTestId(TEST_IDS.allCases).press('Tab');
+  await expect(progress).toHaveCSS('animation-play-state', 'running');
+  await progress.evaluate(element => element.getAnimations()[0].finish());
+  await expect(second).toHaveAttribute('aria-pressed', 'true');
+  await expect(second).not.toBeFocused();
 });
 
 test('reduced motion leaves the selected case available for manual switching', async ({

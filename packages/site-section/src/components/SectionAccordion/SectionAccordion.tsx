@@ -5,7 +5,7 @@ import { WithSupportProps } from '@ds/utils';
 import { ReactNode, useEffect, useRef } from 'react';
 
 import { CONTAINER, TEST_IDS } from '../../constants';
-import { SectionBasic } from '../SectionBasic';
+import { SectionBasic, SectionBasicProps } from '../SectionBasic';
 import styles from './styles.module.scss';
 
 export type SectionAccordionItem = {
@@ -19,8 +19,10 @@ type SectionAccordionBase = {
   id?: string;
   /** Заголовок секции. */
   title: string;
-  /** Описание секции под заголовком. */
+  /** Описание секции. */
   description?: string;
+  /** Расположение описания относительно заголовка. */
+  titleType?: SectionBasicProps['titleType'];
   /** CSS-класс корня. */
   className?: string;
   /** Пункты аккордеона. */
@@ -91,6 +93,7 @@ function AccordionItem({ item, index }: { item: SectionAccordionItem; index: num
 export function SectionAccordion({
   id,
   title,
+  titleType,
   description,
   className,
   items,
@@ -109,6 +112,7 @@ export function SectionAccordion({
     <SectionBasic
       id={id}
       title={title}
+      titleType={titleType}
       description={description}
       className={className}
       container={CONTAINER.New}

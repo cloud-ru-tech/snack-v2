@@ -24,7 +24,13 @@ import sectionDoc from './props.json';
 
 ## Замена прежнего компонента
 
-Меняется импорт: `SectionLeading` и `SectionLeadingProps` доступны из `@ds/site-section` вместо `@cloud-ru/uikit-product-site-section`. Обязательным остаётся только `items`; формат элементов сохраняется. Проп `layoutType` убран: секция читает раскладку из общего `AdaptiveProvider`. Новый обязательный `container` не добавляется.
+При переходе с `@cloud-ru/uikit-product-site-section` импортируйте `SectionLeading` и `SectionLeadingProps` из `@ds/site-section`. Формат обязательного пропа `items` сохраняется. Уберите проп `layoutType`. Секция получает раскладку из общего `AdaptiveProvider`.
+
+Обязательно укажите контейнер. Для новой сетки передайте `container='new'`, для страниц с прежней шириной контента и отступами — `container='old'`.
+
+На широких экранах описание по умолчанию располагается справа от заголовка. Чтобы вывести его под заголовком на всех экранах, передайте `titleType='descriptionUnderTitle'`.
+
+Чтобы разместить кнопку под сноской на фоне секции, передайте `moreButton` с текстом `label` и идентификатором `data-test-id`. Для перехода на другую страницу укажите `href`. Обработчик `onClick` работает и у ссылки, и у обычной кнопки.
 
 `items` принимает массив `CardLeadingItem[]`. Поля карточки — `value`, `label`, `description`, `image`, `data-test-id` и ARIA-атрибуты. `value` и `label` объединяются в заголовок карточки, `description` выводится под ним; `image` — URL иллюстрации. Для заголовка без значения можно передать `value: ''`.
 

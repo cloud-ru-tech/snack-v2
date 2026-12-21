@@ -44,7 +44,7 @@
   min-width: 0;
 }
 
-.more {
+.copy .more {
   pointer-events: none;
   align-self: flex-start;
   margin-top: auto;
@@ -72,6 +72,9 @@
 
 .description {
   @include base.composite-var(base.$sn-thin, 'body', 'm');
+
+  --sn-thin-body-m-fontWeight: #{base.$sn-primitive-font-fontWeightValue-300};
+  --sn-thin-body-s-fontWeight: #{base.$sn-primitive-font-fontWeightValue-300};
 
   margin-top: base.$sn-primitive-dimension-4;
   color: base.$sn-theme-color-available-version-textSecondary;

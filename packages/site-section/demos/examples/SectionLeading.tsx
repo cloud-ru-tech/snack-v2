@@ -1,4 +1,4 @@
-import { SECTION_COLORS, SectionLeading } from '@ds/site-section';
+import { CONTAINER, SECTION_COLORS, SectionLeading } from '@ds/site-section';
 
 import ai from '../assets/leading/ai.png?url';
 import iaas from '../assets/leading/iaas.png?url';
@@ -13,6 +13,7 @@ const ITEMS = [
 export function SectionLeadingDemo() {
   return (
     <SectionLeading
+      container={CONTAINER.New}
       title='Cloud.ru — ведущий провайдер облачных и AI-технологий'
       backgroundColor={SECTION_COLORS.NeutralBackground}
       items={ITEMS}

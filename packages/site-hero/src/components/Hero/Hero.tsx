@@ -3,6 +3,7 @@ import { BreadcrumbsProps } from '@ds/breadcrumbs';
 import { SiteImage } from '@ds/site-media';
 import { NavBarProps } from '@ds/site-navbar';
 import { ChildThemeProvider, COLOR_SCHEME, ColorScheme } from '@ds/theme';
+import { QuestionTooltipProps } from '@ds/tooltip';
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { CSSProperties, ReactNode } from 'react';
@@ -28,6 +29,10 @@ type HeroComposition =
 export type HeroProps = WithSupportProps<{
   /** Заголовок страницы (h1). Поддерживает строчную HTML-разметку. */
   title: string;
+  /** Текст подсказки в конце заголовка. Если текст пустой, значок скрыт. */
+  tooltipText?: string;
+  /** Положение подсказки относительно значка. По умолчанию `top`. */
+  tooltipPlacement?: QuestionTooltipProps['placement'];
   /** Надзаголовок со строчной HTML-разметкой. */
   subtitle?: string;
   /** Описание под заголовком. Поддерживает HTML-разметку. */

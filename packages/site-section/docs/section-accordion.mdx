@@ -16,6 +16,8 @@ import siteSectionDoc from './props.json'
 
 Секция с вопросами и ответами. Ширина и фон как у `SectionBasic` с `container="new"`. Пункт — `title` и `description`: строка описания это HTML из CMS, компонент рисует её через `RichText`. По умолчанию открыто может быть несколько пунктов. Изначально открытые задаются `expandedDefault` — тем же значением, что `id` пункта: `accordion-item-${title}-${index}`.
 
+По умолчанию описание секции расположено справа от заголовка на широком экране. При `titleType="descriptionUnderTitle"` оно отображается под заголовком на всех экранах.
+
 ## Props
 
 <PropsTable data={siteSectionDoc.SectionAccordion} />

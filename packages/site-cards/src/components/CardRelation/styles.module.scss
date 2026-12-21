@@ -81,6 +81,10 @@
   min-height: base.$sn-primitive-dimension-24;
 }
 
+.separator {
+  margin-inline-start: base.$sn-primitive-dimension-4;
+}
+
 .detail svg {
   width: base.$sn-primitive-dimension-24;
   height: base.$sn-primitive-dimension-24;

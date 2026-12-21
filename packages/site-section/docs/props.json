@@ -879,7 +879,7 @@
       "description": {
         "type": "string",
         "required": false,
-        "description": "Описание секции под заголовком."
+        "description": "Описание секции."
       },
       "expandedDefault": {
         "type": "string | string[]",
@@ -915,6 +915,20 @@
         "type": "string",
         "required": true,
         "description": "Заголовок секции."
+      },
+      "titleType": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
+        ],
+        "description": "Расположение описания относительно заголовка.",
+        "typeRefs": [
+          "SectionTitleType"
+        ]
       }
     },
     "relatedTypes": {
@@ -935,6 +949,16 @@
           }
         },
         "own": true
+      },
+      "SectionTitleType": {
+        "kind": "union",
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
+        ],
+        "own": false
       }
     }
   },
@@ -4824,6 +4848,18 @@
         "required": false,
         "description": "CSS-класс корня."
       },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна.\nВременная настройка на период редизайна, задаётся явно.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
       "data-test-id": {
         "type": "string",
         "required": true,
@@ -4864,6 +4900,14 @@
           "CardLeadingItem"
         ]
       },
+      "moreButton": {
+        "type": "SectionMoreButton",
+        "required": false,
+        "description": "Кнопка «Показать еще» в футере.",
+        "typeRefs": [
+          "SectionMoreButton"
+        ]
+      },
       "title": {
         "type": "string",
         "required": false,
@@ -4881,6 +4925,20 @@
         "description": "Тег заголовка.",
         "typeRefs": [
           "SectionTitleTag"
+        ]
+      },
+      "titleType": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
+        ],
+        "description": "Раскладка заголовка.",
+        "typeRefs": [
+          "SectionTitleType"
         ]
       }
     },
@@ -4925,6 +4983,45 @@
         ],
         "own": true
       },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
+      "SectionMoreButton": {
+        "kind": "interface",
+        "props": {
+          "className": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "CSS-класс кнопки."
+          },
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          },
+          "href": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Ссылка. Если задана, кнопка рендерится как `<a>`."
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Текст кнопки. По умолчанию — «Показать еще» из локали пакета."
+          },
+          "onClick": {
+            "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
+            "required": false,
+            "description": "Колбэк клика."
+          }
+        },
+        "own": true
+      },
       "SectionTitleTag": {
         "kind": "union",
         "values": [
@@ -4932,6 +5029,16 @@
           "h2",
           "h3",
           "h4"
+        ],
+        "own": false
+      },
+      "SectionTitleType": {
+        "kind": "union",
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
         ],
         "own": false
       }

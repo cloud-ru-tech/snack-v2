@@ -4,10 +4,11 @@ import { ColorScheme, RootThemeProvider } from '@ds/theme';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { SectionLeading, SectionLeadingProps } from '../src';
+import { CONTAINER, SectionLeading, SectionLeadingProps } from '../src';
 
 const PROPS: SectionLeadingProps = {
   id: 'legacy-section-leading',
+  container: CONTAINER.New,
   title: 'Достижения компании',
   description: 'Результаты исследований рынка',
   titleTag: 'h3',

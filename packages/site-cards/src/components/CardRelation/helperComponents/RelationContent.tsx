@@ -1,7 +1,7 @@
 import { LAYOUT_TYPE, useAdaptiveLayout } from '@ds/adaptive';
 import { Button } from '@ds/button';
 import { UsersSVG } from '@ds/icons/interface/product';
-import { PlayPlayerSVG } from '@ds/icons/interface/web';
+import { PlaySVG } from '@ds/icons/interface/system';
 import { SiteImage } from '@ds/site-media';
 
 import { CARD_RELATION_TEST_IDS, CARD_RELATION_TYPE } from '../../../constants';
@@ -16,6 +16,7 @@ export function RelationContent(props: CardRelationProps) {
 
   const compact = layoutType === LAYOUT_TYPE.Tablet || layoutType === LAYOUT_TYPE.Mobile;
   const upcoming = type === CARD_RELATION_TYPE.EventUpcoming;
+  const showRecording = type === CARD_RELATION_TYPE.EventPast && props.hasRecording;
   const action = actionLabel?.trim() || t(type);
 
   return (
@@ -24,17 +25,23 @@ export function RelationContent(props: CardRelationProps) {
       <div className={styles.content}>
         <div className={styles.body}>
           <div className={styles.meta}>
-            <span>{meta}</span>
+            <span>
+              {meta}
+              {showRecording && (
+                <span className={styles.separator} aria-hidden>
+                  ·
+                </span>
+              )}
+            </span>
             {upcoming && props.participantsCount !== undefined && (
               <span className={styles.detail}>
                 <UsersSVG aria-label={t('participants')} role='img' />
                 {props.participantsCount}
               </span>
             )}
-            {type === CARD_RELATION_TYPE.EventPast && props.hasRecording && (
+            {showRecording && (
               <span className={styles.detail}>
-                <span aria-hidden>·</span>
-                <PlayPlayerSVG aria-hidden />
+                <PlaySVG aria-hidden />
                 {t('recording')}
               </span>
             )}

@@ -17,6 +17,8 @@ export const TEST_IDS = {
   root: 'hero',
   breadcrumbs: 'hero__breadcrumbs',
   title: 'hero__title',
+  titleText: 'hero__title-text',
+  titleTooltip: 'hero-tooltip',
   subtitle: 'hero__subtitle',
   description: 'hero__description',
   tags: 'hero__tags',

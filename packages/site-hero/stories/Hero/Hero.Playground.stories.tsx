@@ -33,6 +33,7 @@ const meta: Meta<StoryArgs> = {
   },
   argTypes: {
     layout: { control: 'radio', options: Object.values(HERO_LAYOUT) },
+    tooltipPlacement: { if: { arg: 'tooltipText', truthy: true } },
     background: { control: 'text' },
     contentBackground: { control: 'text' },
     media: { control: 'object', if: { arg: 'layout', eq: HERO_LAYOUT.Split } },

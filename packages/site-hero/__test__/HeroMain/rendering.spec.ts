@@ -69,13 +69,20 @@ for (const { layoutType, width, height, cards, cardWidth, typography } of [
     await expect(image).toHaveCSS('width', layoutType === 'mobile' ? '112px' : '224px');
     await expect(image).toHaveCSS('height', layoutType === 'mobile' ? '77px' : '154px');
 
+    const promoDescription = visibleCards.first().getByTestId(TEST_IDS.promoDescription);
+    await expect(promoDescription).toHaveCSS('font-family', /SB Sans Text/);
+    await expect(promoDescription).toHaveCSS('font-weight', '300');
+    await expect(promoDescription).toHaveCSS('font-size', layoutType === 'mobile' ? '14px' : '16px');
+    await expect(promoDescription).toHaveCSS('line-height', layoutType === 'mobile' ? '20px' : '24px');
+    await expect(promoDescription).toHaveCSS('letter-spacing', '0.1px');
+
     const more = visibleCards.first().getByTestId(TEST_IDS.promoMore);
     if (layoutType === 'mobile') {
       expect(card.height).toBe(189);
       await expect(more).toHaveCount(0);
       const picture = await visibleBounds(image);
       const title = await visibleBounds(visibleCards.first().getByTestId(TEST_IDS.promoTitle));
-      const description = await visibleBounds(visibleCards.first().getByTestId(TEST_IDS.promoDescription));
+      const description = await visibleBounds(promoDescription);
       expect(title.y - (picture.y + picture.height)).toBe(12);
       expect(picture.x).toBe(title.x);
       expect(title.x).toBe(card.x + 16);
@@ -98,12 +105,31 @@ for (const { layoutType, width, height, cards, cardWidth, typography } of [
     }
     if (layoutType === 'desktop' || layoutType === 'desktopSmall') {
       await expect(root.getByTestId(TEST_IDS.pagination).getByRole('button')).toHaveCount(4 / cards);
-      await expect(root.getByTestId(TEST_IDS.previous)).toHaveCSS('background-color', 'rgb(30, 30, 30)');
+      for (const id of [TEST_IDS.previous, TEST_IDS.next]) {
+        const arrow = root.getByTestId(id);
+        await expect(arrow).toHaveCSS('background-color', 'rgb(30, 30, 30)');
+        await expect(arrow).toHaveCSS('height', `${card.height}px`);
+      }
     } else {
       await expect(root.getByTestId(TEST_IDS.previous)).toHaveCount(0);
     }
   });
 }
+
+test('HeroMain keeps both promo actions at the bottom when Button styles load last', async ({ page, gotoStory }) => {
+  await page.setViewportSize({ width: 1472, height: 900 });
+  await gotoStory({ ...buildStoryOptions(), props: { autoSwipe: 0 } });
+  await page.addStyleTag({ content: '[data-view="function"] { margin: 0; }' });
+  await page.getByTestId(TEST_IDS.next).click();
+
+  for (const name of ['Облачные сервисы', 'Вычислительные ресурсы']) {
+    const promo = page.getByRole('link', { name });
+    await expect(promo).toBeVisible();
+    const card = await visibleBounds(promo);
+    const more = await visibleBounds(promo.getByTestId(TEST_IDS.promoMore));
+    expect(card.y + card.height - more.y - more.height).toBe(16);
+  }
+});
 
 test('HeroMain accounts for viewport and the external header height', async ({ page, gotoStory }) => {
   await gotoStory(buildStoryOptions('figma-layout'));
@@ -199,6 +225,7 @@ test('HeroMain — arrows show hover and focus states from Figma', async ({ page
   await page.mouse.move(0, 0);
   await arrow.focus();
   await expect(arrow).toHaveCSS('outline-style', 'solid');
+  await expect(arrow).toHaveCSS('background-color', 'rgb(37, 37, 37)');
 });
 
 test('HeroMain keeps the focused promo visible when the page size changes', async ({ page, gotoStory }) => {

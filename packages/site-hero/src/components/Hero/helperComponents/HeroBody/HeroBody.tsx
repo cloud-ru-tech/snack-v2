@@ -6,25 +6,14 @@ import type { HeroProps } from '../../Hero';
 import styles from '../../styles.module.scss';
 import { isAllowedHref } from '../../utils';
 import { Action } from '../Action';
-import { HeroHeading } from '../HeroHeading';
+import { HeroHeading, HeroHeadingProps } from '../HeroHeading';
 
-type HeroBodyProps = Pick<
-  HeroProps,
-  'title' | 'subtitle' | 'description' | 'breadcrumbs' | 'tags' | 'primaryAction' | 'secondaryAction'
-> & {
-  centered: boolean;
-};
+type HeroBodyProps = HeroHeadingProps &
+  Pick<HeroProps, 'breadcrumbs' | 'tags' | 'primaryAction' | 'secondaryAction'> & {
+    centered: boolean;
+  };
 
-export function HeroBody({
-  title,
-  subtitle,
-  description,
-  breadcrumbs,
-  tags,
-  primaryAction,
-  secondaryAction,
-  centered,
-}: HeroBodyProps) {
+export function HeroBody({ breadcrumbs, tags, primaryAction, secondaryAction, centered, ...heading }: HeroBodyProps) {
   const items = useMemo(
     () =>
       breadcrumbs?.map(item =>
@@ -52,7 +41,7 @@ export function HeroBody({
             {tags}
           </div>
         )}
-        <HeroHeading title={title} subtitle={subtitle} description={description} />
+        <HeroHeading {...heading} />
       </div>
       {(primaryAction || secondaryAction) && (
         <div className={styles.actions}>

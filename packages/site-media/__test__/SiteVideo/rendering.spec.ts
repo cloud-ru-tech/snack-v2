@@ -8,6 +8,12 @@ test.describe('SiteVideo — rendering', () => {
     await expect(getByTestId(TEST_IDS.player)).toHaveAttribute('role', 'region');
     await expect(getByTestId(TEST_IDS.nativeVideo)).toBeAttached();
   });
+  test('keeps the play icon white in both site themes', async ({ gotoStory, getByTestId }) => {
+    for (const theme of ['light', 'dark']) {
+      await gotoStory({ ...buildStoryOptions(), globals: { brand: 'siteGreen', theme } });
+      await expect(getByTestId(TEST_IDS.playButton).locator('svg')).toHaveCSS('color', 'rgb(255, 255, 255)');
+    }
+  });
   test('controls=false removes the overlay', async ({ gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions({ controls: false }));
     await expect(getByTestId(TEST_IDS.playButton)).toHaveCount(0);

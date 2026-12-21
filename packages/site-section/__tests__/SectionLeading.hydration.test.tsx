@@ -5,11 +5,18 @@ import { hydrateRoot, Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { expect, test, vi } from 'vitest';
 
-import { SectionLeading } from '../src';
+import { CONTAINER, SectionLeading } from '../src';
 
 test('hydrates the original paragraphs and list inside the section description', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const view = <SectionLeading title='О компании' items={[]} description='<p>Награды</p><ul><li>Рейтинги</li></ul>' />;
+  const view = (
+    <SectionLeading
+      container={CONTAINER.New}
+      title='О компании'
+      items={[]}
+      description='<p>Награды</p><ul><li>Рейтинги</li></ul>'
+    />
+  );
   // eslint-disable-next-line @cloud-ru/ssr-safe-react/domApi -- The hydration test runs in jsdom.
   const container = document.createElement('div');
   container.innerHTML = renderToString(view);

@@ -90,6 +90,33 @@ test.describe('Hero — rendering', () => {
     }
   });
 
+  test('keeps the tooltip inside the formatted title and omits it for empty text', async ({
+    page,
+    gotoStory,
+    setStoryArgs,
+  }) => {
+    await gotoStory(buildStoryOptions());
+    await setStoryArgs({
+      layout: 'centered',
+      title: 'Cloud.ru<br/><em>Облачные сервисы</em>',
+      tooltipText: 'Источник данных',
+      tooltipPlacement: 'top-end',
+      showTags: false,
+    });
+
+    const title = page.getByRole('heading', { level: 1 });
+    const trigger = title.getByRole('button');
+
+    await expect(title.locator('br')).toHaveCount(1);
+    await expect(title.locator('em')).toHaveText('Облачные сервисы');
+    await expect(trigger).toHaveAccessibleDescription('Источник данных');
+    await expect(page.getByTestId(TEST_IDS.tags)).toHaveCount(0);
+
+    await setStoryArgs({ tooltipText: '   ' });
+    await expect(trigger).toHaveCount(0);
+    await expect(title.locator('em')).toHaveText('Облачные сервисы');
+  });
+
   test('renders a configured navigation bar and removes it when its items are empty', async ({
     page,
     gotoStory,

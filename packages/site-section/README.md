@@ -359,6 +359,8 @@ export function OldContainer() {
 
 Секция с вопросами и ответами. Ширина и фон как у `SectionBasic` с `container="new"`. Пункт — `title` и `description`: строка описания это HTML из CMS, компонент рисует её через `RichText`. По умолчанию открыто может быть несколько пунктов. Изначально открытые задаются `expandedDefault` — тем же значением, что `id` пункта: `accordion-item-${title}-${index}`.
 
+По умолчанию описание секции расположено справа от заголовка на широком экране. При `titleType="descriptionUnderTitle"` оно отображается под заголовком на всех экранах.
+
 ### Props
 
 **SectionAccordionProps**
@@ -367,13 +369,14 @@ export function OldContainer() {
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корня. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
-| `description` | `string` | — | Описание секции под заголовком. |
+| `description` | `string` | — | Описание секции. |
 | `expandedDefault` | `string \| string[]` | — |  |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionAccordionItem` | — | Пункты аккордеона. |
 | `onExpandedChange` | `((value: string[]) => void) \| ((value: string) => void) \| undefined` | — |  |
 | `selectionMode` | `"multiple"` \| `"single"` | `multiple` |  |
 | `title` | `string` | — | Заголовок секции. |
+| `titleType` | `"centered"` \| `"descriptionRight"` \| `"descriptionUnderTitle"` \| `"small"` | — | Расположение описания относительно заголовка. |
 
 ##### Related types
 
@@ -2353,7 +2356,7 @@ export function AboutBenefits({ items, ...props }: SectionCardsBenefitsPromoProp
 #### Достижения компании
 
 ```tsx
-import { SECTION_COLORS, SectionLeading } from '@ds/site-section';
+import { CONTAINER, SECTION_COLORS, SectionLeading } from '@ds/site-section';
 
 import ai from '../assets/leading/ai.png?url';
 import iaas from '../assets/leading/iaas.png?url';
@@ -2368,6 +2371,7 @@ const ITEMS = [
 export function SectionLeadingDemo() {
   return (
     <SectionLeading
+      container={CONTAINER.New}
       title='Cloud.ru — ведущий провайдер облачных и AI-технологий'
       backgroundColor={SECTION_COLORS.NeutralBackground}
       items={ITEMS}
@@ -2385,14 +2389,17 @@ export function SectionLeadingDemo() {
 |------|------|---------|-------------|
 | `backgroundColor` | `"graphite-accent-default"` \| `"neutral-background"` \| `"neutral-background1-level"` | `neutral-background1-level` | Фон секции. Нейтральные варианты следуют теме страницы, graphite-accent-default задаёт тёмную тему. По умолчанию neutral-background1-level. |
 | `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `footerDescription` | `string` | — | Сноска под карточками, например название источника исследования. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `itemTitleTag` | `"h3"` \| `"h4"` \| `"h5"` \| `"h6"` | `h3` | HTML-тег заголовков карточек. По умолчанию h3. |
 | `items` | `CardLeadingItem` | — | Массив `CardLeadingItem[]` в порядке отображения. Секция показывает первые три карточки. При пустом массиве карточки скрыты. |
+| `moreButton` | `SectionMoreButton` | — | Кнопка «Показать еще» в футере. |
 | `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
 | `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+| `titleType` | `"centered"` \| `"descriptionRight"` \| `"descriptionUnderTitle"` \| `"small"` | — | Раскладка заголовка. |
 
 ##### Related types
 
@@ -2408,9 +2415,27 @@ export function SectionLeadingDemo() {
 
 - `SectionColor` = `"graphite-accent-default"` \| `"neutral-background"` \| `"neutral-background1-level"`
 
+- `SectionContainer` = `"new"` \| `"old"`
+
+**SectionMoreButton**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string \| undefined` | — | CSS-класс кнопки. |
+| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
+| `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
+| `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
+| `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+
 ### Замена прежнего компонента
 
-Меняется импорт: `SectionLeading` и `SectionLeadingProps` доступны из `@ds/site-section` вместо `@cloud-ru/uikit-product-site-section`. Обязательным остаётся только `items`; формат элементов сохраняется. Проп `layoutType` убран: секция читает раскладку из общего `AdaptiveProvider`. Новый обязательный `container` не добавляется.
+При переходе с `@cloud-ru/uikit-product-site-section` импортируйте `SectionLeading` и `SectionLeadingProps` из `@ds/site-section`. Формат обязательного пропа `items` сохраняется. Уберите проп `layoutType`. Секция получает раскладку из общего `AdaptiveProvider`.
+
+Обязательно укажите контейнер. Для новой сетки передайте `container='new'`, для страниц с прежней шириной контента и отступами — `container='old'`.
+
+На широких экранах описание по умолчанию располагается справа от заголовка. Чтобы вывести его под заголовком на всех экранах, передайте `titleType='descriptionUnderTitle'`.
+
+Чтобы разместить кнопку под сноской на фоне секции, передайте `moreButton` с текстом `label` и идентификатором `data-test-id`. Для перехода на другую страницу укажите `href`. Обработчик `onClick` работает и у ссылки, и у обычной кнопки.
 
 `items` принимает массив `CardLeadingItem[]`. Поля карточки — `value`, `label`, `description`, `image`, `data-test-id` и ARIA-атрибуты. `value` и `label` объединяются в заголовок карточки, `description` выводится под ним; `image` — URL иллюстрации. Для заголовка без значения можно передать `value: ''`.
 
@@ -2547,7 +2572,7 @@ const partner: SectionPartnersItem = {
 
 По умолчанию секция показывает первого партнёра. Чтобы открыть другую историю при первом показе, передайте её `value` в `defaultValue`. Если выбранного партнёра хранит родительский компонент, передайте его идентификатор в `value`. При ручном и автоматическом переходе `onChange` получает идентификатор следующего партнёра.
 
-Секция автоматически переходит к следующей истории каждые шесть секунд. Посетитель может остановить и возобновить переключение кнопкой паузы или выбрать историю по логотипу. При включённой системной настройке уменьшения движения истории переключаются вручную.
+Секция автоматически переходит к следующей истории каждые шесть секунд. Автопоказ приостанавливается, пока указатель мыши или клавиатурный фокус находится в блоке с кейсами. Когда оба покидают блок, автопоказ продолжается. При включённой системной настройке уменьшения движения посетитель переключает истории вручную по логотипам.
 
 `autoPlayInterval` задаёт интервал в миллисекундах. Значение `0` отключает автоматическое переключение.
 

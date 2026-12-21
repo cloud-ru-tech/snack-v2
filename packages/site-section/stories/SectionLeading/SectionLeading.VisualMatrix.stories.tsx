@@ -1,11 +1,11 @@
 import { LAYOUT_TYPE, LayoutType } from '@ds/adaptive';
-import { SECTION_COLORS, SectionLeading, SectionLeadingProps } from '@ds/site-section';
+import { CONTAINER, SECTION_COLORS, SectionLeading, SectionLeadingProps } from '@ds/site-section';
 import { ChildThemeProvider, COLOR_SCHEME, ColorScheme, DENSITY, Density, PLATFORM } from '@ds/theme';
 import { Meta, StoryObj } from '@storybook/react';
 
 import { LayoutScope, StoryTable } from '#storybook/components';
 
-import { ITEMS } from './fixtures';
+import { AWARDS_LINK, ITEMS } from './fixtures';
 import styles from './styles.module.scss';
 import { TEST_IDS } from './testIds';
 
@@ -28,6 +28,7 @@ const VARIANTS: Partial<SectionLeadingProps>[] = [
       description: 'Подробное описание исследования, подтверждающего лидерство компании на рынке облачных сервисов.',
     })),
   },
+  { container: CONTAINER.Old, moreButton: AWARDS_LINK },
 ];
 
 type MatrixExampleProps = Partial<SectionLeadingProps> & {
@@ -52,6 +53,7 @@ function MatrixExample({ layoutType, density, colorScheme = COLOR_SCHEME.Light, 
         >
           <div data-test-id={TEST_IDS.matrixTheme}>
             <SectionLeading
+              container={CONTAINER.New}
               backgroundColor={SECTION_COLORS.NeutralBackground}
               title='Заголовок'
               items={ITEMS}

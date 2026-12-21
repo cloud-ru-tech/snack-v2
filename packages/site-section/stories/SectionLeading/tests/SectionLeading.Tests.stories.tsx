@@ -1,14 +1,15 @@
 import { LAYOUT_TYPE } from '@ds/adaptive';
-import { LEADING_TEST_IDS as TEST_IDS, SectionLeading, SectionLeadingProps } from '@ds/site-section';
+import { CONTAINER, LEADING_TEST_IDS as TEST_IDS, SectionLeading, SectionLeadingProps } from '@ds/site-section';
 import { ChildThemeProvider, COLOR_SCHEME, ColorScheme } from '@ds/theme';
 import { StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { LayoutScope } from '#storybook/components';
 
-import { ITEMS, LEGACY_PROPS } from '../fixtures';
+import { AWARDS_LINK, ITEMS, LEGACY_PROPS } from '../fixtures';
 import { settings } from '../storySettings';
+import { TEST_IDS as STORY_TEST_IDS } from '../testIds';
 
 const meta = { ...settings, title: 'Site/Section/SectionLeading/Tests' };
 
@@ -52,6 +53,29 @@ export const ThemeSwitch: Story = {
     await expect(card.isConnected).toBe(true);
   },
 };
+
+export const WithMoreButton: Story = {
+  tags: ['dev', 'test'],
+  args: {
+    ...LEGACY_PROPS,
+    container: CONTAINER.Old,
+    moreButton: { ...AWARDS_LINK, 'data-test-id': STORY_TEST_IDS.moreButton },
+  },
+};
+
+export const MoreButtonAction: Story = {
+  tags: ['dev', 'test'],
+  args: { moreButton: { onClick: fn(), 'data-test-id': STORY_TEST_IDS.moreButton } },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByTestId(STORY_TEST_IDS.moreButton);
+
+    await expect(button).toHaveRole('button');
+    await expect(button).toHaveAccessibleName('Показать еще');
+    await userEvent.click(button);
+    await expect(args.moreButton?.onClick).toHaveBeenCalledTimes(1);
+  },
+};
+
 export const WithoutFootnote: Story = { tags: ['dev', 'test'], args: { footerDescription: undefined } };
 export const WithoutHeader: Story = { tags: ['dev', 'test'], args: { title: undefined } };
 export const Empty: Story = {
@@ -73,13 +97,17 @@ export const LegacyProps: Story = {
   tags: ['dev', 'test'],
   args: LEGACY_PROPS,
   render: args => <SectionLeading {...args} />,
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const root = canvas.getByTestId(TEST_IDS.root);
+    const heading = canvas.getByRole('heading', { name: args.title });
+
     await expect(root).toHaveAttribute('id', 'leading-legacy');
+    await expect(root).toHaveAttribute('data-container', args.container);
     await expect(root).toHaveClass('legacy-leading');
     await expect(canvas.getByRole('heading', { name: '№1 по темпам роста IaaS' })).toBeVisible();
-    await expect(canvas.getByRole('heading', { name: LEGACY_PROPS.title, level: 2 })).toBeVisible();
+    await expect(heading).toBeVisible();
+    await expect(heading).toHaveProperty('tagName', (args.titleTag ?? 'h2').toUpperCase());
     await expect(canvas.getByTestId('legacy-iaas')).toHaveAttribute(
       'data-layout-type',
       root.getAttribute('data-layout-type'),

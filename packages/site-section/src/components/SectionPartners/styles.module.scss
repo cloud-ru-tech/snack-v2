@@ -10,7 +10,6 @@ $radius: base.$sn-density-radius-2xs;
 }
 
 .panel {
-  position: relative;
   min-width: 0;
 }
 
@@ -107,18 +106,6 @@ $radius: base.$sn-density-radius-2xs;
   height: 100%;
 
   object-fit: cover;
-}
-
-.rotation {
-  position: absolute;
-  inset-block-start: base.$sn-primitive-dimension-12;
-  inset-inline-end: base.$sn-primitive-dimension-12;
-}
-
-@media (hover: hover) {
-  .content:not(:hover, :focus-within) .rotation {
-    opacity: 0;
-  }
 }
 
 .navigation {

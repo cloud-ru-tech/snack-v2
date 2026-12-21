@@ -1,12 +1,9 @@
 import { useAdaptiveLayout, useMatchMediaGeneric } from '@ds/adaptive';
-import { Button } from '@ds/button';
-import { PausePlayerSVG, PlayPlayerSVG } from '@ds/icons/interface/web';
 import { CTA_ACCENT_CARD_SIZE, CtaAccentCard } from '@ds/site-cta-accent-card';
 import { ChildThemeProvider, COLOR_SCHEME } from '@ds/theme';
 import { useValueControl, WithSupportProps } from '@ds/utils';
-import { useEffect, useId, useState } from 'react';
+import { FocusEvent, useEffect, useId, useState } from 'react';
 
-import { siteSectionLocale } from '../../locale';
 import { SectionBasic, SectionBasicProps } from '../SectionBasic';
 import { PARTNERS_TEST_IDS } from './constants';
 import { PartnerLogos, PartnerTestimonial } from './helperComponents';
@@ -58,7 +55,6 @@ export function SectionPartners({
 }: SectionPartnersProps) {
   const { layoutType } = useAdaptiveLayout();
   const { allowsMotion } = useMatchMediaGeneric(MOTION_QUERY);
-  const { t } = siteSectionLocale.useTranslations();
   const panelId = useId();
 
   const [selection, setSelection] = useValueControl({ value, defaultValue });
@@ -89,6 +85,18 @@ export function SectionPartners({
     return () => document.removeEventListener('visibilitychange', syncVisibility);
   }, [canRotate]);
 
+  function handleFocus(event: FocusEvent<HTMLDivElement>) {
+    if (event.target.matches(':focus-visible')) {
+      setPaused(true);
+    }
+  }
+
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setPaused(false);
+    }
+  }
+
   function select(next: string) {
     if (next === currentValue) {
       return;
@@ -106,27 +114,12 @@ export function SectionPartners({
             className={styles.content}
             data-layout-type={layoutType}
             data-paused={paused || undefined}
-            onFocusCapture={event => {
-              if (event.target.matches(':focus-visible') && !event.target.closest('[data-rotation-control]')) {
-                setPaused(true);
-              }
-            }}
+            onFocusCapture={handleFocus}
+            onBlurCapture={handleBlur}
           >
             {current && (
               <div className={styles.panel} id={panelId} data-test-id={PARTNERS_TEST_IDS.panel}>
                 <PartnerTestimonial item={current} announce={!canRotate || paused} />
-                {canRotate && (
-                  <Button
-                    className={styles.rotation}
-                    size='s'
-                    appearance='neutral'
-                    data-rotation-control
-                    data-test-id={PARTNERS_TEST_IDS.rotation}
-                    aria-label={paused ? t('partnersResume') : t('partnersPause')}
-                    icon={paused ? <PlayPlayerSVG /> : <PausePlayerSVG />}
-                    onClick={() => setPaused(previous => !previous)}
-                  />
-                )}
               </div>
             )}
             <div className={styles.navigation}>

@@ -1,8 +1,9 @@
 import { expect, test } from '#playwright-tooling/fixtures';
 import { waitForImages } from '#playwright-tooling/utils';
 
-import { TEST_IDS as TITLE_TEST_IDS } from '../../../site-section-title/src/constants';
+import { SECTION_TITLE_TYPE, TEST_IDS as TITLE_TEST_IDS } from '../../../site-section-title/src/constants';
 import { LEADING_TEST_IDS as TEST_IDS } from '../../src/components/SectionLeading/constants';
+import { TEST_IDS as SECTION_TEST_IDS } from '../../src/constants';
 import { TEST_IDS as STORY_TEST_IDS } from '../../stories/SectionLeading/testIds';
 import { buildStoryOptions } from './helpers';
 
@@ -43,6 +44,14 @@ for (const { layoutType, width, height, cardHeight, fontSize } of [
   });
 }
 
+for (const titleType of Object.values(SECTION_TITLE_TYPE)) {
+  test(`SectionLeading — passes titleType=${titleType} to the section heading`, async ({ page, gotoStory }) => {
+    await gotoStory({ ...buildStoryOptions('legacy-props'), props: { titleType } });
+
+    await expect(page.getByTestId(SECTION_TEST_IDS.sectionTitle)).toHaveAttribute('data-type', titleType);
+  });
+}
+
 test('SectionLeading — legacy props preserve layout, data and heading tags', async ({ page, gotoStory }) => {
   const options = buildStoryOptions('legacy-props');
   await gotoStory({
@@ -52,12 +61,45 @@ test('SectionLeading — legacy props preserve layout, data and heading tags', a
   });
 
   const root = page.getByTestId(TEST_IDS.root);
+
   await expect(root).toHaveAttribute('id', 'leading-legacy');
+  await expect(root).toHaveAttribute('data-container', 'new');
   await expect(root).toHaveAttribute('data-layout-type', 'mobile');
+  await expect(root.getByTestId(SECTION_TEST_IDS.sectionTitle)).toHaveAttribute(
+    'data-type',
+    SECTION_TITLE_TYPE.DescriptionRight,
+  );
   await expect(root).toHaveClass(/legacy-leading/);
   await expect(root.getByRole('heading', { level: 4 })).toBeVisible();
   await expect(page.getByTestId('legacy-iaas').getByTestId(TEST_IDS.cardTitle)).toHaveJSProperty('tagName', 'H5');
   await expect(page.getByTestId('legacy-iaas')).toContainText('№1 по темпам роста IaaS');
+});
+
+test('SectionLeading — the awards link stays inside the old container below the footnote', async ({
+  page,
+  gotoStory,
+}) => {
+  await gotoStory(buildStoryOptions('with-more-button'));
+
+  const root = page.getByTestId(TEST_IDS.root);
+  const link = root.getByTestId(STORY_TEST_IDS.moreButton);
+
+  await expect(root).toHaveAttribute('data-container', 'old');
+  await expect(link).toHaveRole('link');
+  await expect(link).toHaveAccessibleName('Смотреть все награды');
+  await expect(link).toHaveAttribute('href', '/awards');
+
+  const footnote = await root.getByTestId(TEST_IDS.footnote).boundingBox();
+  const button = await link.boundingBox();
+  const section = await root.boundingBox();
+
+  if (!footnote || !button || !section) {
+    throw new Error('Expected a visible section, footnote and link');
+  }
+
+  expect(button.x + button.width / 2).toBeCloseTo(section.x + section.width / 2, 0);
+  expect(button.y).toBeGreaterThan(footnote.y + footnote.height);
+  expect(button.y + button.height).toBeLessThan(section.y + section.height);
 });
 
 test('SectionLeading — three mobile cards remain accessible without horizontal scrolling', async ({
