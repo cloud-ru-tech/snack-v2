@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.7 (2026-12-21)
+
+### Bug Fixes
+
+- **MKP-4300:** remove MarkdownEditor debounce ([08a667d](https://github.com/cloud-ru-tech/snack-v2/commit/08a667d09c16008c1c78f4ef08bdc922eddc2572))
+
 ## 2.0.6 (2026-12-16)
 
 **Note:** Version bump only for package @ds/markdown
