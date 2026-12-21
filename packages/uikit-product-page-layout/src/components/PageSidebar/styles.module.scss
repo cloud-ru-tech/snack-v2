@@ -102,13 +102,6 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
   }
 
   .list {
-    // В Sidebar у listItemL текст 14/20 и поля по 6 в compact.
-    // Ограничиваем переопределения этой панелью до синхронизации токенов List.
-    --sn-regular-body-l-fontSize: #{base.$sn-regular-body-m-fontSize};
-    --sn-regular-body-l-lineHeight: #{base.$sn-regular-body-m-lineHeight};
-    --sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: #{base.$sn-regular-body-m-lineHeight};
-    --sn-list-anatomy-size-l-listItem-contentWrapper-paddingVertical: #{base.$sn-primitive-dimension-6};
-
     position: relative;
 
     overflow-y: auto;
