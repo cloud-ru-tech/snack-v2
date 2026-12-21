@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.9.1 (2026-12-21)
+
+### Bug Fixes
+
+- **SITE-12668:** prevent cropped case logos and hidden slides appearing on hover ([2b61f8d](https://github.com/cloud-ru-tech/snack-v2/commit/2b61f8d7e7c11b19145daa91d121da48a5ec490c))
+- **SITE-12671:** align desktop partners CTA with design ([8f48b2b](https://github.com/cloud-ru-tech/snack-v2/commit/8f48b2bf45d89b136e49e15d7e09c1262de68694))
+
 # 2.9.0 (2026-12-21)
 
 ### Features

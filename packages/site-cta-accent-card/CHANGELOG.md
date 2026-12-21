@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.1.5 (2026-12-21)
+
+### Bug Fixes
+
+- **SITE-12671:** align desktop partners CTA with design ([8f48b2b](https://github.com/cloud-ru-tech/snack-v2/commit/8f48b2bf45d89b136e49e15d7e09c1262de68694))
+
 ## 2.1.4 (2026-12-16)
 
 **Note:** Version bump only for package @ds/site-cta-accent-card
