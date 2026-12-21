@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.9.2 (2026-12-21)
+
+### Bug Fixes
+
+- **SITE-12630:** increase contrast between tariff parameter labels and values ([8cfdede](https://github.com/cloud-ru-tech/snack-v2/commit/8cfdede728872e9124325f75a09073369b6b2453))
+
 ## 2.9.1 (2026-12-21)
 
 ### Bug Fixes
