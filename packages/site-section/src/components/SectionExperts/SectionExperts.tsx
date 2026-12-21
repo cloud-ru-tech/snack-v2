@@ -31,7 +31,9 @@ export function SectionExperts({ id, title, className, items, ...rest }: Section
   useLayoutEffect(() => {
     const node = trackRef.current;
 
-    if (!node) return;
+    if (!node) {
+      return;
+    }
 
     const update = () => {
       const next = getShowItems(node.getBoundingClientRect().width);
@@ -63,6 +65,7 @@ export function SectionExperts({ id, title, className, items, ...rest }: Section
             gap={`${CAROUSEL_GAP}px`}
             layoutPresets={{ [LAYOUT_TYPE.Tablet]: { arrows: false } }}
             arrows={isDesktop}
+            pagination={items.length > showItems}
           >
             {items.map((item, index) => (
               <ExpertCard

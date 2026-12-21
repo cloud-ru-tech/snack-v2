@@ -9,6 +9,7 @@ test.describe('SectionExperts — rendering', () => {
 
     await expect(getByTestId(TEST_IDS.root)).toBeVisible();
     await expect(getByTestId(TEST_IDS.card0)).toBeVisible();
+    await expect(getByTestId(TEST_IDS.card0).locator('img')).toHaveCSS('object-fit', 'contain');
   });
 
   test('keeps a valid page when the carousel widens or the list shrinks', async ({
@@ -29,8 +30,20 @@ test.describe('SectionExperts — rendering', () => {
     await expect(getByTestId(getSliderItemTestId(3))).toHaveAttribute('aria-current', 'true');
     await expect(getByTestId(TEST_IDS.card4)).toBeInViewport();
 
-    await setStoryArgs({ items: [{ name: 'Имя', surname: 'Фамилия', position: 'Инженер' }] });
-    await expect(getByTestId(getSliderItemTestId(1))).toHaveAttribute('aria-current', 'true');
+    const expert = { name: 'Имя', surname: 'Фамилия', position: 'Инженер' };
+    const firstPage = getByTestId(getSliderItemTestId(1));
+
+    await setStoryArgs({ items: [expert, { ...expert, name: 'Алексей' }] });
+
+    await expect(firstPage).not.toBeAttached();
+
+    await page.setViewportSize({ width: 360, height: 800 });
+
+    await expect(getByTestId(getSliderItemTestId(2))).toBeVisible();
+
+    await setStoryArgs({ items: [expert] });
+
+    await expect(firstPage).not.toBeAttached();
     await expect(getByTestId(TEST_IDS.card0)).toBeInViewport();
   });
 });
