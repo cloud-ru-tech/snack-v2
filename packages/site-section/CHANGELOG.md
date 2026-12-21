@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.8.0 (2026-12-21)
+
+### Bug Fixes
+
+- **SITE-12630:** hide pagination when all expert cards fit and keep portraits uncropped ([db6c3e0](https://github.com/cloud-ru-tech/snack-v2/commit/db6c3e062a422fdb6ac1a5190fee9fd8a6cc0317))
+
+### Features
+
+- **SITE-12630:** extend hero and section layouts and fix media and card controls ([f803b30](https://github.com/cloud-ru-tech/snack-v2/commit/f803b30df8c6eb14e25a0db1cbc15cc5efdde22e))
+
 # 2.7.0 (2026-12-18)
 
 ### Features

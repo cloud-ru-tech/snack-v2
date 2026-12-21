@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.1.0 (2026-12-21)
+
+### Features
+
+- **SITE-12630:** extend hero and section layouts and fix media and card controls ([f803b30](https://github.com/cloud-ru-tech/snack-v2/commit/f803b30df8c6eb14e25a0db1cbc15cc5efdde22e))
+
 ## 2.0.7 (2026-12-18)
 
 **Note:** Version bump only for package @ds/site-media

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.8 (2026-12-21)
+
+### Bug Fixes
+
+- **PDS-4891:** hide the ChipChoiceRow divider before the clear button ([0325fa2](https://github.com/cloud-ru-tech/snack-v2/commit/0325fa2671c1df63c1e08a38cbca00c213ef3754))
+
 ## 2.0.7 (2026-12-16)
 
 ### Bug Fixes
