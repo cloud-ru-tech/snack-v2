@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.1.0 (2026-12-21)
+
+### Features
+
+- **PDS-4873:** show full clipboard values in CopyLine and CopyButton tooltips ([47bc209](https://github.com/cloud-ru-tech/snack-v2/commit/47bc20993ad983091827a8a17923432c132e2874))
+
 ## 2.0.4 (2026-12-16)
 
 **Note:** Version bump only for package @ds/uikit-product-copy
