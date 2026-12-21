@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.9.0 (2026-12-21)
+
+### Features
+
+- **SITE-12668:** add SectionCaseCarousel to site-section ([cadf78d](https://github.com/cloud-ru-tech/snack-v2/commit/cadf78dcf02e0128399297671f852455c1fefc49))
+
 # 2.8.0 (2026-12-21)
 
 ### Bug Fixes
