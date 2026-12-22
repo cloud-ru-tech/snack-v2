@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 3.2.0 (2026-12-22)
+
+### Features
+
+- **LK-8676:** binary quota status in quota widget ([53de20b](https://github.com/cloud-ru-tech/snack-v2/commit/53de20b85bcf0bab59304dd15542140533407f5c))
+
 ## 3.1.8 (2026-12-21)
 
 ### Bug Fixes
