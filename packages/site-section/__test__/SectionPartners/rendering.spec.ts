@@ -31,24 +31,33 @@ for (const [width, layoutType, imageWidth, imageHeight] of [
     await expect(highlight).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(quote).toHaveCSS('color', 'rgb(255, 255, 255)');
     const logos = getByTestId(TEST_IDS.logos);
+    const frame = getByTestId(TEST_IDS.imageFrame);
+    const image = getByTestId(TEST_IDS.image);
     const positions = await Promise.all([
       quote.boundingBox(),
-      panel.locator('img').boundingBox(),
+      frame.boundingBox(),
+      image.boundingBox(),
       logos.getByRole('button').first().boundingBox(),
       logos.getByRole('button').nth(3).boundingBox(),
       getByTestId(TEST_IDS.allCases).boundingBox(),
     ]);
-    const [quoteBox, photo, first, fourth, link] = positions;
-    if (!quoteBox || !photo || !first || !fourth || !link) throw new Error('SectionPartners is missing case content');
-    expect(photo.width).toBeCloseTo(imageWidth, 0);
-    expect(photo.height).toBeCloseTo(imageHeight, 0);
+    const [quoteBox, frameBox, photo, first, fourth, link] = positions;
+    if (!quoteBox || !frameBox || !photo || !first || !fourth || !link) {
+      throw new Error('SectionPartners is missing case content');
+    }
+    expect(frameBox.width).toBeCloseTo(imageWidth, 0);
+    expect(frameBox.height).toBeCloseTo(imageHeight, 0);
+    expect(photo.height).toBeCloseTo(frameBox.height, 0);
+    expect(photo.x).toBeGreaterThanOrEqual(frameBox.x);
+    expect(photo.x + photo.width).toBeLessThanOrEqual(frameBox.x + frameBox.width);
+    expect(photo.x + photo.width / 2).toBeCloseTo(frameBox.x + frameBox.width / 2, 0);
     expect(first.height).toBe(width === 1440 ? 104 : 64);
     if (width === 360) {
-      expect(photo.y + photo.height).toBeLessThanOrEqual(quoteBox.y);
+      expect(frameBox.y + frameBox.height).toBeLessThanOrEqual(quoteBox.y);
       expect(fourth.y - first.y).toBe(68);
       expect(fourth.width).toBeGreaterThan(first.width);
     } else {
-      expect(quoteBox.x + quoteBox.width).toBeLessThanOrEqual(photo.x);
+      expect(quoteBox.x + quoteBox.width).toBeLessThanOrEqual(frameBox.x);
       expect(fourth.y).toBe(first.y);
     }
     if (width === 1440) {
@@ -80,7 +89,8 @@ test('a long tablet quote stays within six lines and its image stays within the 
   const gutter = await section.evaluate(element => innerWidth - element.getBoundingClientRect().width);
   await page.setViewportSize({ width: 768 + gutter, height: 1000 });
   const panel = getByTestId(TEST_IDS.panel);
-  const image = panel.locator('img');
+  const image = getByTestId(TEST_IDS.image);
+  const frame = getByTestId(TEST_IDS.imageFrame);
   const src = await image.getAttribute('src');
   if (!src) throw new Error('Missing case image');
   const quote =
@@ -104,9 +114,15 @@ test('a long tablet quote stays within six lines and its image stays within the 
   });
   await expect(text).toHaveCSS('height', '288px');
   expect(await text.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
-  await expect(image).toHaveCSS('width', '434px');
+  await expect(frame).toHaveCSS('width', '434px');
+  const frameBox = await frame.boundingBox();
   const photo = await image.boundingBox();
-  expect(photo?.height).toBeGreaterThan(262);
+  if (!frameBox || !photo) throw new Error('SectionPartners is missing case image');
+  expect(frameBox.height).toBeGreaterThan(262);
+  expect(photo.height).toBeCloseTo(frameBox.height, 0);
+  expect(photo.width).toBeLessThanOrEqual(frameBox.width);
+  expect(photo.x).toBeGreaterThanOrEqual(frameBox.x);
+  expect(photo.x + photo.width).toBeLessThanOrEqual(frameBox.x + frameBox.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

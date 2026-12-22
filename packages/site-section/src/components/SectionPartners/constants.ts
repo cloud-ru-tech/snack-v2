@@ -7,6 +7,7 @@ export const PARTNERS_TEST_IDS = {
   logo: 'section-partners__logo',
   caseLink: 'section-partners__case-link',
   image: 'section-partners__image',
+  imageFrame: 'section-partners__image-frame',
   rotation: 'section-partners__rotation',
   allCases: 'section-partners__all-cases',
 } as const;

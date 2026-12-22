@@ -41,7 +41,7 @@ export function PartnerTestimonial({ item: { image, quote, caseLink }, announce 
           )}
         </div>
       </Card>
-      <div className={styles.imageFrame}>
+      <div className={styles.imageFrame} data-test-id={PARTNERS_TEST_IDS.imageFrame}>
         <SiteImage {...image} className={styles.image} data-test-id={PARTNERS_TEST_IDS.image} />
       </div>
     </div>

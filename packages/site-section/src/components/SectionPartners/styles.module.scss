@@ -85,6 +85,7 @@ $radius: base.$sn-density-radius-2xs;
 .imageFrame {
   position: relative;
   overflow: hidden;
+  background: #CCD0D3;
 
   .content[data-layout-type='tablet'] & {
     aspect-ratio: 434 / 262;
@@ -100,9 +101,10 @@ $radius: base.$sn-density-radius-2xs;
 
 .image {
   position: absolute;
-  inset: 0;
+  inset: 50%;
+  transform: translate(-50%, -50%);
 
-  width: 100%;
+  width: auto;
   height: 100%;
 
   object-fit: cover;
