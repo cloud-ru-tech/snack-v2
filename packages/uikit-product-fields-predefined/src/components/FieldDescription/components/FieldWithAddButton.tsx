@@ -9,11 +9,11 @@ import { fieldsPredefinedLocale } from '../../../locale';
 
 export function FieldWithAddButton({
   children,
-  size,
+  size = 'm',
   autoFocusRef,
 }: {
   children: ReactNode;
-  size: NonNullable<FieldTextAreaProps['size']>;
+  size?: FieldTextAreaProps['size'];
   autoFocusRef: RefObject<HTMLTextAreaElement | null>;
 }) {
   const { t } = fieldsPredefinedLocale.useTranslations();

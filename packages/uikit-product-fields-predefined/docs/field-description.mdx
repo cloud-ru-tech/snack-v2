@@ -45,9 +45,9 @@ import fieldsDoc from './props.json'
 - `FieldDescription` — локальный стейт, ошибка отдаётся через `onValidationError(error)`.
 - `FieldDescriptionRHF` — `controllerProps` для react-hook-form.
 
-### Размер поля и кнопки
+### Size (default `m`)
 
-Параметр `size` задаёт размер поля и кнопки «Добавить описание». Доступны `s`, `m` и `l`. По умолчанию используется `l`.
+Размер поля наследуется от `FieldTextArea`: `s`, `m`, `l`.
 
 ## Примеры использования
 
@@ -71,7 +71,7 @@ import fieldsDoc from './props.json'
 <FieldDescription autoFocus layoutPresets={{ mobile: { autoFocus: true } }} />
 ```
 
-Размер поля и кнопки сохраняется при смене раскладки.
+`size` от раскладки не зависит — задаётся пропом (по умолчанию `m`) одинаково на всех раскладках.
 
 ## Props
 

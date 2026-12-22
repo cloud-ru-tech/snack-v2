@@ -977,7 +977,7 @@
           "m",
           "s"
         ],
-        "defaultValue": "l",
+        "defaultValue": "m",
         "description": "Размер",
         "typeRefs": [
           "Size"
@@ -1471,7 +1471,7 @@
           "m",
           "s"
         ],
-        "defaultValue": "l",
+        "defaultValue": "m",
         "description": "Размер",
         "typeRefs": [
           "Size"
@@ -5886,12 +5886,13 @@
       },
       "size": {
         "type": "enum",
-        "required": true,
+        "required": false,
         "values": [
           "l",
           "m",
           "s"
-        ]
+        ],
+        "defaultValue": "m"
       }
     },
     "relatedTypes": {}

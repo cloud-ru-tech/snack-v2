@@ -556,9 +556,9 @@ export function FieldNameRHFExample() {
 - `FieldDescription` — локальный стейт, ошибка отдаётся через `onValidationError(error)`.
 - `FieldDescriptionRHF` — `controllerProps` для react-hook-form.
 
-#### Размер поля и кнопки
+#### Size (default `m`)
 
-Параметр `size` задаёт размер поля и кнопки «Добавить описание». Доступны `s`, `m` и `l`. По умолчанию используется `l`.
+Размер поля наследуется от `FieldTextArea`: `s`, `m`, `l`.
 
 ### Примеры использования
 
@@ -654,7 +654,7 @@ export function FieldDescriptionRHFExample() {
 | `showCopyButton` | `boolean` | `true` | Кнопка копирования (видна при непустом value в режиме readonly, как у остальных полей) |
 | `showCopyButtonInEditMode` | `boolean` | `false` | Показывать кнопку копирования и в обычном (не readonly) режиме — рядом с кнопкой очистки. <br/> Опция только для textarea: в многострочном поле копирование значения осмысленно и при вводе. |
 | `showHintIcon` | `boolean` | — | Отображение статус-иконки у подсказки (по умолчанию `true`) |
-| `size` | `"l"` \| `"m"` \| `"s"` | `l` | Размер |
+| `size` | `"l"` \| `"m"` \| `"s"` | `m` | Размер |
 | `spellCheck` | `boolean` | — | Проверка орфографии |
 | `validationState` | `"default"` \| `"error"` \| `"success"` \| `"warning"` | — | Состояние валидации |
 | `value` | `string` | — | Значение (controlled-режим) |
@@ -667,7 +667,7 @@ export function FieldDescriptionRHFExample() {
 <FieldDescription autoFocus layoutPresets={{ mobile: { autoFocus: true } }} />
 ```
 
-Размер поля и кнопки сохраняется при смене раскладки.
+`size` от раскладки не зависит — задаётся пропом (по умолчанию `m`) одинаково на всех раскладках.
 
 ## FieldSelectCreate
 
@@ -1270,7 +1270,7 @@ export function FieldDescriptionRHFExample() {
 | `showCopyButton` | `boolean` | `true` | Кнопка копирования (видна при непустом value в режиме readonly, как у остальных полей) |
 | `showCopyButtonInEditMode` | `boolean` | `false` | Показывать кнопку копирования и в обычном (не readonly) режиме — рядом с кнопкой очистки. <br/> Опция только для textarea: в многострочном поле копирование значения осмысленно и при вводе. |
 | `showHintIcon` | `boolean` | — | Отображение статус-иконки у подсказки (по умолчанию `true`) |
-| `size` | `"l"` \| `"m"` \| `"s"` | `l` | Размер |
+| `size` | `"l"` \| `"m"` \| `"s"` | `m` | Размер |
 | `spellCheck` | `boolean` | — | Проверка орфографии |
 | `validationState` | `"default"` \| `"error"` \| `"success"` \| `"warning"` | — | Состояние валидации |
 | `value` | `string` | — | Значение (controlled-режим) |

@@ -1,4 +1,4 @@
-import { FieldTextArea, SIZE } from '@ds/fields';
+import { FieldTextArea } from '@ds/fields';
 import mergeRefs from 'merge-refs';
 import { FocusEvent, forwardRef, useMemo, useRef, useState } from 'react';
 import { string, ValidationError } from 'yup';
@@ -14,7 +14,7 @@ import { FieldDescriptionProps } from './types';
  */
 export const FieldDescription = forwardRef<HTMLTextAreaElement, FieldDescriptionProps>(function FieldDescription(
   {
-    size = SIZE.L,
+    size = 'm',
     required = false,
     maxLength = DEFAULT_MAX_LENGTH,
     customSchema,
