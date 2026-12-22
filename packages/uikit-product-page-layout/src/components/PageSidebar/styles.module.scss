@@ -133,9 +133,8 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
 
 // Внутри List текстовый контейнер обрезает содержимое. Переносим поля
 // на слот, чтобы в них помещалась обводка фокуса поиска и кнопки.
-.pinnedHeaderRow {
-  --sn-list-anatomy-size-l-listItem-paddingHorizontal: #{base.$sn-primitive-dimension-0};
-  --sn-list-anatomy-size-l-listItem-paddingVertical: #{base.$sn-primitive-dimension-0};
+.list .pinnedHeaderRow > li {
+  padding: 0;
 }
 
 .pinnedHeaderSlot {
@@ -147,10 +146,11 @@ $delayedAnimation: left 0.15s 0.35s ease-in-out;
   padding-inline: base.$sn-primitive-dimension-4 base.$sn-density-spacing-control-container-horizontal-l;
 
   &[data-search-opened] {
-    --sn-regular-body-m-fontSize: #{base.$sn-regular-body-s-fontSize};
-    --sn-regular-body-m-lineHeight: #{base.$sn-regular-body-s-lineHeight};
-
     padding-inline-start: base.$sn-density-spacing-control-container-horizontal-l;
+
+    .pinnedHeaderContent input {
+      @include base.composite-var(base.$sn-regular, 'body', 's');
+    }
   }
 }
 
