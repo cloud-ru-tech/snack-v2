@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 3.2.0 (2026-12-22)
+
+### Features
+
+- **FF-9764:** remove empty states required data-test-id ([2cc4c9b](https://github.com/cloud-ru-tech/snack-v2/commit/2cc4c9bbb973a0dcc14c0fb1812abb7e0d8b1d6d))
+
 ## 3.1.8 (2026-12-21)
 
 **Note:** Version bump only for package @ds/uikit-product-notification
