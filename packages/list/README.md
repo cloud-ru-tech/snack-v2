@@ -1044,7 +1044,6 @@ export function DroplistWithHeader() {
 |------|------|---------|-------------|
 | `className` | `string \| undefined` | — | Дополнительный класс |
 | `content` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Подзаголовок |
-| `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `footer` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Вложенный контент (например ButtonGroup) |
 | `icon` | `IconPredefinedProps` | — | Иконка |
 

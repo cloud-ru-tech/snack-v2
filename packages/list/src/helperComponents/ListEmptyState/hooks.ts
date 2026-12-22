@@ -18,7 +18,6 @@ export function useEmptyState({
 
   return useMemo(() => {
     const noDataState: EmptyStateProps = {
-      'data-test-id': TEST_IDS.noDataState,
       icon: {
         'data-test-id': TEST_IDS.listEmptyStateSearchIcon,
         icon: SearchSVG,
@@ -30,13 +29,11 @@ export function useEmptyState({
     };
 
     const noResultsState: EmptyStateProps = {
-      'data-test-id': TEST_IDS.noResultsState,
       content: t('noResults.description'),
       ...noResultsStateProp,
     };
 
     const errorDataState: EmptyStateProps = {
-      'data-test-id': TEST_IDS.errorDataState,
       icon: {
         'data-test-id': TEST_IDS.listEmptyStateCrossIcon,
         icon: CrossSVG,

@@ -1349,11 +1349,6 @@
             "required": false,
             "description": "Подзаголовок"
           },
-          "data-test-id": {
-            "type": "string",
-            "required": true,
-            "description": "Идентификатор для поиска элемента в автотестах."
-          },
           "footer": {
             "type": "string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined",
             "required": false,
