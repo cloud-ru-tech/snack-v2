@@ -64,8 +64,9 @@ export const InteractionTest: Story = {
     const card = canvas.getByTestId(TEST_IDS.root);
 
     await step('disabled link prevents navigation and callbacks', async () => {
-      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-      await expect(canvas.getByTestId(TEST_IDS.disabledLink).dispatchEvent(event)).toBe(false);
+      const disabledLink = canvas.getByTestId(TEST_IDS.disabledLink);
+      await expect(disabledLink).not.toHaveAttribute('href');
+      await userEvent.click(disabledLink);
       await expect(args.onClick).not.toHaveBeenCalled();
     });
 

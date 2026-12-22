@@ -76,7 +76,7 @@ export const DisabledLinks: Story = {
         await expect(link).toHaveAttribute('aria-disabled', 'true');
         await expect(link).toHaveAttribute('tabindex', '-1');
         await expect(link).not.toHaveAttribute('href');
-        await expect(fireEvent.click(link)).toBe(false);
+        await fireEvent.click(link);
         link.focus();
         await userEvent.keyboard('{Enter}');
         await expect(onClick).not.toHaveBeenCalled();

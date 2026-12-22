@@ -31,8 +31,7 @@ export function Card<T extends ElementType = 'div'>({
   // Disabled по макету теряет уровень подложки — это уровень материала, а не фон поверх акрила.
   const acrylicLevel = disabled ? ACRYLIC_LEVEL.Default : level;
 
-  const polymorphicProps =
-    Component === 'a' || typeof Component !== 'string' ? getLinkElementProps(Component, rest, disabled) : rest;
+  const polymorphicProps = getLinkElementProps(Component, rest, disabled);
 
   return (
     <CardContext.Provider value={{ radius, disabled }}>

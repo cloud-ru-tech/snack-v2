@@ -82,22 +82,26 @@ function getAnchorAttributes({ href, role, target }: Record<string, unknown>, in
 }
 
 /**
- * Возвращает пропсы нативной или пользовательской ссылки. При disabled отменяет переход,
- * исключает ссылку из порядка табуляции и отключает обработчики клика.
+ * При disabled исключает элемент из порядка табуляции и отключает обработчики клика.
+ * У ссылки убирает href, кнопке задаёт disabled. Для пользовательского компонента
+ * отменяет переход через preventDefault, поскольку тот может сам задать href.
  * @function helper
  */
 export function getLinkElementProps(element: ElementType, props: Record<string, unknown>, disabled: boolean) {
   const result = element === 'a' ? { ...props, ...getAnchorAttributes(props, disabled) } : props;
   if (!disabled) return result;
 
+  const handleClick = typeof element === 'string' ? undefined : preventEventDefault;
+
   return {
     ...result,
+    ...(element === 'button' && { disabled: true }),
     'aria-disabled': true,
     tabIndex: -1,
     onClickCapture: undefined,
-    onClick: preventEventDefault,
+    onClick: handleClick,
     onAuxClickCapture: undefined,
-    onAuxClick: preventEventDefault,
+    onAuxClick: handleClick,
   };
 }
 

@@ -1,8 +1,8 @@
 import { Button } from '@ds/button';
 import { Card, CardProps, useCardContext } from '@ds/card';
 import { Meta, StoryObj } from '@storybook/react';
-import { ComponentProps, forwardRef, MouseEvent } from 'react';
-import { expect, fireEvent, fn, userEvent, within } from 'storybook/test';
+import { ComponentProps, forwardRef, HTMLAttributes } from 'react';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
@@ -15,6 +15,7 @@ function ContextProbe() {
   const { radius, disabled } = useCardContext();
   return <span data-test-id={CONTEXT_PROBE_TEST_ID} data-context-radius={radius} data-context-disabled={disabled} />;
 }
+const BUTTON_CARD_TEST_ID = `${TEST_IDS.root}-button`;
 const ANCHOR_CARD_TEST_ID = `${TEST_IDS.root}-anchor`;
 const CUSTOM_LINK_TEST_ID = `${TEST_IDS.root}-custom-link`;
 
@@ -71,12 +72,68 @@ export const InteractionTest: Story = {
   },
 };
 
+type ClickHandlers = Pick<
+  HTMLAttributes<HTMLElement>,
+  'onClick' | 'onClickCapture' | 'onAuxClick' | 'onAuxClickCapture'
+>;
+
+export const DisabledCard: StoryObj<ClickHandlers> = {
+  tags: ['test', 'dev'],
+  args: {
+    onClick: fn(),
+    onClickCapture: fn(),
+    onAuxClick: fn(),
+    onAuxClickCapture: fn(),
+  },
+  render: args => (
+    <DemoPage>
+      <DemoPanel>
+        <Card {...args} disabled tabIndex={0} data-test-id={TEST_IDS.root}>
+          <input type='checkbox' aria-label='Выбрать' data-test-id={TEST_IDS.nestedCheckbox} />
+          Карточка
+        </Card>
+        <Card {...args} as='button' type='button' disabled tabIndex={0} data-test-id={BUTTON_CARD_TEST_ID}>
+          Карточка-кнопка
+        </Card>
+      </DemoPanel>
+    </DemoPage>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const card = canvas.getByTestId(TEST_IDS.root);
+    const button = canvas.getByTestId(BUTTON_CARD_TEST_ID);
+    const checkbox = canvas.getByTestId(TEST_IDS.nestedCheckbox);
+
+    await expect(button).toBeDisabled();
+    for (const element of [card, button]) {
+      await expect(element).toHaveAttribute('aria-disabled', 'true');
+      await expect(element).toHaveAttribute('tabindex', '-1');
+      await userEvent.click(element);
+      await userEvent.pointer({ target: element, keys: '[MouseMiddle]' });
+    }
+    await userEvent.click(checkbox);
+    await expect(checkbox).toBeChecked();
+    await expect(args.onClick).not.toHaveBeenCalled();
+    await expect(args.onClickCapture).not.toHaveBeenCalled();
+    await expect(args.onAuxClick).not.toHaveBeenCalled();
+    await expect(args.onAuxClickCapture).not.toHaveBeenCalled();
+  },
+};
+
 type AnchorStoryArgs = CardProps<'a'> & { 'data-test-id'?: string };
 
-async function expectDisabledLink(card: HTMLElement, onClick: AnchorStoryArgs['onClick']) {
+async function expectDisabledLink(
+  card: HTMLElement,
+  onClick: AnchorStoryArgs['onClick'],
+  shouldPreventDefault: boolean,
+) {
   await expect(card).toHaveAttribute('aria-disabled', 'true');
   await expect(card).toHaveAttribute('tabindex', '-1');
-  await expect(fireEvent.click(card)).toBe(false);
+  for (const type of ['click', 'auxclick']) {
+    const event = new MouseEvent(type, { bubbles: true, cancelable: true, button: type === 'click' ? 0 : 1 });
+    card.dispatchEvent(event);
+    await expect(event.defaultPrevented).toBe(shouldPreventDefault);
+  }
   card.focus();
   await userEvent.keyboard('{Enter}');
   await expect(onClick).not.toHaveBeenCalled();
@@ -112,7 +169,7 @@ export const AsAnchorDisabled: StoryObj<AnchorStoryArgs> = {
 
     await step('disabled anchor ignores click and Enter', async () => {
       await expect(card).not.toHaveAttribute('href');
-      await expectDisabledLink(card, args.onClick);
+      await expectDisabledLink(card, args.onClick, false);
     });
   },
 };
@@ -121,8 +178,8 @@ export const AsAnchorDisabled: StoryObj<AnchorStoryArgs> = {
 // достаточно, чтобы зафиксировать контракт полиморфизма: Card пробрасывает все
 // нестандартные props (`to`) на целевой компонент без модификаций.
 type MockLinkProps = ComponentProps<'a'> & { to: string };
-const MockLink = forwardRef<HTMLAnchorElement, MockLinkProps>(({ to, onClick, children, ...rest }, ref) => (
-  <a ref={ref} href={to} onClick={onClick as (e: MouseEvent<HTMLAnchorElement>) => void} {...rest}>
+const MockLink = forwardRef<HTMLAnchorElement, MockLinkProps>(({ to, children, ...rest }, ref) => (
+  <a ref={ref} href={to} {...rest}>
     {children}
   </a>
 ));
@@ -179,6 +236,8 @@ export const AsCustomLinkDisabled: StoryObj<CustomLinkStoryArgs> = {
   ...AsCustomLink,
   args: { ...AsCustomLink.args, to: '#profile', disabled: true },
   play: async ({ args, canvasElement }) => {
-    await expectDisabledLink(within(canvasElement).getByTestId(CUSTOM_LINK_TEST_ID), args.onClick);
+    const card = within(canvasElement).getByTestId(CUSTOM_LINK_TEST_ID);
+    await expect(card).toHaveAttribute('href', args.to);
+    await expectDisabledLink(card, args.onClick, true);
   },
 };

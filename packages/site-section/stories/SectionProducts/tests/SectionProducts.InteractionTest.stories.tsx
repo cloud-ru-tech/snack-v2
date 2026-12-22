@@ -304,7 +304,7 @@ export const DisabledProducts: Story = {
     const card = canvas.getByRole('link', { name: ITEMS[0].title });
     await expect(card).toHaveAttribute('aria-disabled', 'true');
     await expect(card).toHaveAttribute('tabindex', '-1');
-    await expect(card.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))).toBe(false);
+    await expect(card).not.toHaveAttribute('href');
     await userEvent.click(card);
     await expect(args.categories[0].items[0].onClick).not.toHaveBeenCalled();
     await userEvent.click(canvas.getByTestId(PRODUCTS_TEST_IDS.promo));
