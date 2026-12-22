@@ -1,7 +1,8 @@
 import { AdaptiveProvider, LAYOUT_TYPE } from '@ds/adaptive';
 import { Hero, HERO_LAYOUT } from '@ds/site-hero';
-import { BRAND, ChildThemeProvider, DENSITY, PLATFORM } from '@ds/theme';
+import { ChildThemeProvider, DENSITY, PLATFORM } from '@ds/theme';
 import { Meta, StoryObj } from '@storybook/react';
+import { fn } from 'storybook/test';
 
 import { StoryTable } from '#storybook/components';
 
@@ -11,6 +12,7 @@ import styles from './styles.module.scss';
 const meta: Meta<typeof Hero> = {
   title: 'Site/Hero',
   component: Hero,
+  globals: { brand: 'siteGreen', language: 'ru-RU' },
   parameters: { layout: 'fullscreen', controls: { disable: true } },
 };
 
@@ -36,11 +38,17 @@ export const VisualMatrix: Story = {
           variantLabel: `${device} · ${layout}`,
           cells: [
             <AdaptiveProvider key={device} layoutType={device}>
-              <ChildThemeProvider value={{ brand: BRAND.SiteGreen, platform, density }} className={styles[device]}>
+              <ChildThemeProvider value={{ platform, density }} className={styles[device]}>
                 {layout === HERO_LAYOUT.Split ? (
-                  <Hero {...PRODUCT} media={MEDIA} tags={<ProductTags />} navBar={PRODUCT_NAV_BAR} />
+                  <Hero
+                    {...PRODUCT}
+                    media={MEDIA}
+                    tags={<ProductTags />}
+                    navBar={PRODUCT_NAV_BAR}
+                    pageActions={{ saved: false, onSavedChange: fn() }}
+                  />
                 ) : (
-                  <Hero {...SUPPORT} layout={layout} />
+                  <Hero {...SUPPORT} layout={layout} pageActions={{ saved: true, onSavedChange: fn() }} />
                 )}
               </ChildThemeProvider>
             </AdaptiveProvider>,

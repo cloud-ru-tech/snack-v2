@@ -1,0 +1,18 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.top {
+  display: flex;
+  gap: base.$sn-primitive-dimension-16;
+  align-items: center;
+}
+
+.crumbs {
+  flex: 1;
+  min-width: 0;
+}
+
+.pageActions {
+  display: flex;
+  flex: none;
+  margin-inline-start: auto;
+}

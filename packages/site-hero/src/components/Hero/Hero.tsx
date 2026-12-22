@@ -1,18 +1,22 @@
-import { LAYOUT_TYPE, useAdaptiveLayout } from '@ds/adaptive';
-import { BreadcrumbsProps } from '@ds/breadcrumbs';
+import { useAdaptiveLayout } from '@ds/adaptive';
+import { Breadcrumbs, BreadcrumbsProps } from '@ds/breadcrumbs';
 import { SiteImage } from '@ds/site-media';
 import { NavBarProps } from '@ds/site-navbar';
 import { ChildThemeProvider, COLOR_SCHEME, ColorScheme } from '@ds/theme';
 import { QuestionTooltipProps } from '@ds/tooltip';
 import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
-import { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ReactNode, useMemo } from 'react';
 
 import { HERO_ASPECT_RATIO, HERO_LAYOUT, TEST_IDS } from '../../constants';
-import { HeroAction, HeroMedia } from '../../types';
+import { HeroAction, HeroMedia, HeroPageActionOptions } from '../../types';
+import { BookmarkButton } from '../shared/BookmarkButton';
+import { HeroTop } from '../shared/HeroTop';
+import { isTabletOrMobileLayout } from '../shared/utils';
 import { HeroBody } from './helperComponents/HeroBody';
 import { HeroNavigation } from './helperComponents/HeroNavigation';
 import styles from './styles.module.scss';
+import { isAllowedHref } from './utils';
 
 type HeroComposition =
   | {
@@ -39,6 +43,8 @@ export type HeroProps = WithSupportProps<{
   description?: string;
   /** Путь к текущей странице. Последний пункт обозначает текущую страницу. */
   breadcrumbs?: BreadcrumbsProps['items'];
+  /** Настройки кнопки «Добавить в закладки» в верхней строке. */
+  pageActions?: HeroPageActionOptions;
   /** Теги перед заголовочным блоком, например несколько элементов PromoTag. */
   tags?: ReactNode;
   /** Основное действие. */
@@ -64,6 +70,8 @@ export type HeroProps = WithSupportProps<{
 export function Hero({
   layout = HERO_LAYOUT.Split,
   media,
+  breadcrumbs,
+  pageActions,
   navBar,
   background,
   contentBackground,
@@ -74,15 +82,33 @@ export function Hero({
   ...body
 }: HeroProps) {
   const { layoutType } = useAdaptiveLayout();
-  const narrow = layoutType === LAYOUT_TYPE.Tablet || layoutType === LAYOUT_TYPE.Mobile;
 
+  const isTabletOrMobile = isTabletOrMobileLayout(layoutType);
   const centered = layout === HERO_LAYOUT.Centered;
   const scheme = colorScheme ?? (centered ? COLOR_SCHEME.Dark : undefined);
+
+  const items = useMemo(
+    () =>
+      breadcrumbs?.map(item =>
+        item.href && !isAllowedHref(item.href) ? { ...item, href: undefined, onClick: undefined } : item,
+      ),
+    [breadcrumbs],
+  );
+
+  const crumbChain = items && items.length > 0 && (
+    <Breadcrumbs
+      className={styles.crumbChain}
+      items={items}
+      size='xs'
+      inactiveLastItem
+      data-test-id={TEST_IDS.breadcrumbs}
+    />
+  );
 
   return (
     <section
       id={id}
-      className={cn(styles.hero, narrow && styles.narrow, centered && styles.centered, className)}
+      className={cn(styles.hero, isTabletOrMobile && styles.narrow, centered && styles.centered, className)}
       style={{ background }}
       data-layout={layout}
       data-layout-type={layoutType}
@@ -91,9 +117,14 @@ export function Hero({
     >
       <ChildThemeProvider value={{ colorScheme: scheme }}>
         <div className={styles.surface} style={{ background: contentBackground }} data-color-scheme={scheme}>
-          {centered && Boolean(body.breadcrumbs?.length) && <span className={styles.breadcrumbsScrim} aria-hidden />}
+          {centered && crumbChain && <span className={styles.breadcrumbsScrim} aria-hidden />}
+          {pageActions && (
+            <HeroTop breadcrumbs={crumbChain} className={styles.top}>
+              <BookmarkButton pageActions={pageActions} compact={isTabletOrMobile} testId={TEST_IDS.bookmark} />
+            </HeroTop>
+          )}
           <div className={styles.row}>
-            <HeroBody {...body} centered={centered} />
+            <HeroBody {...body} centered={centered} breadcrumbs={!pageActions && crumbChain} />
             {!centered && media && (
               <div className={styles.mediaFrame} data-aspect-ratio={media.aspectRatio ?? HERO_ASPECT_RATIO.Landscape}>
                 <SiteImage className={styles.media} src={media.src} alt={media.alt} data-test-id={TEST_IDS.media} />

@@ -5,6 +5,8 @@ import { webinarEn, webinarRu } from './webinar';
 const SITE_HERO_MESSAGES = defineMessages({
   'en-GB': {
     ...webinarEn,
+    save: 'Add to bookmarks',
+    saved: 'Bookmarked',
     carousel: 'Featured offers',
     learnMore: 'Learn more',
     previous: 'Previous offers',
@@ -14,6 +16,8 @@ const SITE_HERO_MESSAGES = defineMessages({
   },
   'ru-RU': {
     ...webinarRu,
+    save: 'Добавить в закладки',
+    saved: 'В закладках',
     carousel: 'Предложения',
     learnMore: 'Подробнее',
     previous: 'Предыдущие предложения',

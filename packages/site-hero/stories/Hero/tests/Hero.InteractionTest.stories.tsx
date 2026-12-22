@@ -21,11 +21,17 @@ type Story = StoryObj<typeof Hero>;
 
 export const InteractionTest: Story = {
   tags: ['test', 'dev'],
-  render: () => (
+  globals: { language: 'ru-RU' },
+  args: {
+    title: 'Управление сервисом',
+    pageActions: { saved: false, onSavedChange: fn() },
+  },
+  render: ({ title, pageActions }) => (
     <Hero
+      title={title}
+      pageActions={pageActions}
       layout='centered'
       colorScheme='light'
-      title='Управление сервисом'
       primaryAction={{ label: 'Подключить', onClick: onPrimaryClick }}
       secondaryAction={{ label: 'Изменить тариф', href: '#change-plan', disabled: true, onClick: onDisabledClick }}
       breadcrumbs={[
@@ -39,8 +45,9 @@ export const InteractionTest: Story = {
       }
     />
   ),
-  play: async ({ canvasElement, step }) => {
+  play: async ({ args, canvasElement, step }) => {
     const canvas = within(canvasElement);
+    const bookmark = canvas.getByRole('button', { name: 'Добавить в закладки' });
     const primary = canvas.getByRole('button', { name: 'Подключить' });
     const disabledLink = canvas.getByRole('link', { name: 'Изменить тариф' });
     const navLink = canvas.getByRole('link', { name: 'Подробнее' });
@@ -53,6 +60,8 @@ export const InteractionTest: Story = {
       crumb.focus();
       await userEvent.keyboard('{Enter}');
       await expect(onLinkClick).toHaveBeenCalledOnce();
+      await userEvent.tab();
+      await expect(bookmark).toHaveFocus();
       await userEvent.tab();
       await expect(primary).toHaveFocus();
       await userEvent.keyboard('{Enter}');
@@ -70,6 +79,14 @@ export const InteractionTest: Story = {
       await userEvent.click(disabledLink, { pointerEventsCheck: 0 });
       await expect(location.hash).toBe(hash);
       await expect(onDisabledClick).not.toHaveBeenCalled();
+    });
+    await step('Enter запрашивает добавление закладки, кнопка ждёт обновления saved', async () => {
+      bookmark.focus();
+      await userEvent.keyboard('{Enter}');
+      await expect(args.pageActions?.onSavedChange).toHaveBeenCalledOnce();
+      await expect(args.pageActions?.onSavedChange).toHaveBeenCalledWith(true);
+      await expect(bookmark).toHaveAttribute('aria-pressed', 'false');
+      await expect(bookmark).toHaveAccessibleName('Добавить в закладки');
     });
   },
 };

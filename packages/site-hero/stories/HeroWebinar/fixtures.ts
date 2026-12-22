@@ -27,7 +27,6 @@ export const WEBINAR = {
     { label: 'Продукты', href: '#products' },
     { label: 'Материалы', href: '#materials' },
   ],
-  pageActions: {},
 } satisfies HeroWebinarProps;
 
 export function getFixtureForStatus(status: HeroWebinarProps['status']) {

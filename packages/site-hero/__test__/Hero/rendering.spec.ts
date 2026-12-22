@@ -67,6 +67,7 @@ test.describe('Hero — rendering', () => {
       subtitle: '',
       description: '',
       showBreadcrumbs: false,
+      showPageActions: false,
       showTags: false,
       showMedia: false,
       showNavBar: false,
@@ -80,6 +81,7 @@ test.describe('Hero — rendering', () => {
       TEST_IDS.subtitle,
       TEST_IDS.description,
       TEST_IDS.breadcrumbs,
+      TEST_IDS.bookmark,
       TEST_IDS.tags,
       TEST_IDS.primaryAction,
       TEST_IDS.secondaryAction,
@@ -201,6 +203,45 @@ test.describe('Hero — rendering', () => {
     await setStoryArgs({ media: { src: missingImage, alt: 'Схема платформы', aspectRatio: '16/10' } });
     await expect.poll(() => media.boundingBox()).toEqual(box);
   });
+
+  for (const [layoutType, width, inset, gap] of [
+    ['desktop', 1440, 48, 32],
+    ['desktopSmall', 1024, 48, 32],
+    ['tablet', 768, 40, 24],
+    ['mobile', 360, 16, 16],
+  ] as const) {
+    test(`закладка в верхней строке Hero на ${layoutType}`, async ({ page, gotoStory, setStoryArgs, waitForFonts }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoStory({ ...buildStoryOptions(), globals: { layoutType, language: 'ru-RU' } });
+      const hero = page.getByTestId(TEST_IDS.root);
+      const bookmark = hero.getByTestId(TEST_IDS.bookmark);
+
+      await expect(bookmark).toHaveAccessibleName('Добавить в закладки');
+      await expect(hero.getByRole('button', { name: 'Поделиться' })).toHaveCount(0);
+      if (layoutType === 'tablet' || layoutType === 'mobile') {
+        await expect(bookmark).toHaveAttribute('data-variant', 'icon-only');
+      } else {
+        await expect(bookmark).toHaveText('Добавить в закладки');
+      }
+
+      await waitForFonts();
+      const section = await hero.boundingBox();
+      const button = await bookmark.boundingBox();
+      const tags = await hero.getByTestId(TEST_IDS.tags).boundingBox();
+      if (!section || !button || !tags) {
+        throw new Error('Не удалось измерить Hero, закладку и теги');
+      }
+
+      expect(section.x + section.width - button.x - button.width).toBeCloseTo(inset);
+      expect(tags.y - button.y - button.height).toBeCloseTo(gap);
+
+      await setStoryArgs({ layout: 'centered', showBreadcrumbs: false, saved: true });
+      await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
+      await expect(bookmark).toHaveAccessibleName('В закладках');
+      await expect(hero.getByTestId(TEST_IDS.breadcrumbs)).toHaveCount(0);
+      await expect(hero.getByTestId(TEST_IDS.media)).toHaveCount(0);
+    });
+  }
 
   test('scales the split illustration and centers wide Hero content', async ({ page, gotoStory, waitForFonts }) => {
     await gotoStory({

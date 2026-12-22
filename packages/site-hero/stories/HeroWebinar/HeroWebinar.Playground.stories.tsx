@@ -1,6 +1,7 @@
 import { Button } from '@ds/button';
 import { HeroWebinar, HeroWebinarProps } from '@ds/site-hero';
 import { Meta, StoryObj } from '@storybook/react';
+import { useArgs } from 'storybook/preview-api';
 import { fn } from 'storybook/test';
 
 import { getFixtureForStatus, START_AT, WEBINAR } from './fixtures';
@@ -10,6 +11,8 @@ type StoryProps = HeroWebinarProps & {
   showBreadcrumbs: boolean;
   showSpeakers: boolean;
   showPageActions: boolean;
+  saved: boolean;
+  shareUrl?: string;
   showNavigation: boolean;
 };
 
@@ -24,6 +27,7 @@ const meta: Meta<StoryProps> = {
     showBreadcrumbs: true,
     showSpeakers: true,
     showPageActions: true,
+    saved: false,
     showNavigation: true,
     sticky: true,
     onAddToCalendar: fn(),
@@ -36,6 +40,9 @@ const meta: Meta<StoryProps> = {
     showBreadcrumbs: { name: '[Stories]: showBreadcrumbs', control: 'boolean' },
     showSpeakers: { name: '[Stories]: showSpeakers', control: 'boolean' },
     showPageActions: { name: '[Stories]: showPageActions', control: 'boolean' },
+    pageActions: { table: { disable: true } },
+    saved: { name: 'pageActions.saved', control: 'boolean', if: { arg: 'showPageActions' } },
+    shareUrl: { name: 'pageActions.shareUrl', control: 'text', if: { arg: 'showPageActions' } },
     showNavigation: { name: '[Stories]: showNavigation', control: 'boolean' },
   },
 };
@@ -45,7 +52,16 @@ type Story = StoryObj<StoryProps>;
 
 export const Playground: Story = {
   tags: ['dev', 'test'],
-  render: ({ showBreadcrumbs, showSpeakers, showPageActions, showNavigation, ...args }) => {
+  render: function Render({
+    showBreadcrumbs,
+    showSpeakers,
+    showPageActions,
+    saved,
+    shareUrl,
+    showNavigation,
+    ...args
+  }) {
+    const [, updateArgs] = useArgs<StoryProps>();
     const announce = args.status === 'announce';
     const formId = args.formId ?? (announce ? 'form' : 'form-materials');
     const fixture = getFixtureForStatus(args.status);
@@ -59,7 +75,11 @@ export const Playground: Story = {
           formatLabel={args.formatLabel ?? fixture.formatLabel}
           breadcrumbs={showBreadcrumbs ? args.breadcrumbs : undefined}
           speakers={showSpeakers ? args.speakers : undefined}
-          pageActions={showPageActions ? args.pageActions : undefined}
+          pageActions={
+            showPageActions
+              ? { saved, shareUrl, onSavedChange: nextSaved => updateArgs({ saved: nextSaved }) }
+              : undefined
+          }
           navigation={showNavigation ? args.navigation : undefined}
         />
         {showNavigation && (

@@ -33,7 +33,6 @@ $poster-max-width: 720px;
   border-radius: inherit;
 }
 
-.top,
 .buttons,
 .meta,
 .meta > span,
@@ -41,21 +40,6 @@ $poster-max-width: 720px;
 .registered {
   display: flex;
   align-items: center;
-}
-
-.top,
-.meta {
-  gap: base.$sn-primitive-dimension-16;
-}
-
-.crumbs {
-  flex: 1;
-  min-width: 0;
-}
-
-.pageActions {
-  flex: none;
-  margin-inline-start: auto;
 }
 
 .stage {
@@ -104,6 +88,7 @@ $poster-max-width: 720px;
 
 .meta {
   flex-wrap: wrap;
+  gap: base.$sn-primitive-dimension-16;
   color: base.$sn-theme-color-available-version-textSecondary;
 
   @include base.composite-var(base.$sn-thin, 'body', 'm');

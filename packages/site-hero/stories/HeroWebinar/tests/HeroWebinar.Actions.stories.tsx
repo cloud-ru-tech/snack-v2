@@ -12,7 +12,7 @@ const meta: Meta<typeof HeroWebinar> = {
   args: {
     ...WEBINAR,
     speakers: [...WEBINAR.speakers, { name: 'Алексей Иванов', description: 'Архитектор' }],
-    pageActions: { onSavedChange: fn() },
+    pageActions: { saved: true, onSavedChange: fn() },
     sticky: false,
   },
 };
@@ -25,12 +25,14 @@ export const Actions: Story = {
   play: async ({ args, canvasElement, step }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
-    await step('Закладка переключается с клавиатуры', async () => {
-      const bookmark = canvas.getByRole('button', { name: 'Добавить в закладки' });
+    await step('Enter запрашивает снятие закладки, кнопка ждёт обновления saved', async () => {
+      const bookmark = canvas.getByRole('button', { name: 'В закладках' });
       bookmark.focus();
       await userEvent.keyboard('{Enter}');
+      await expect(args.pageActions?.onSavedChange).toHaveBeenCalledOnce();
+      await expect(args.pageActions?.onSavedChange).toHaveBeenCalledWith(false);
       await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
-      await expect(args.pageActions?.onSavedChange).toHaveBeenCalledWith(true);
+      await expect(bookmark).toHaveAccessibleName('В закладках');
     });
     await step('Список спикеров открывается по Enter и закрывается по Escape', async () => {
       const speakers = canvas.getByRole('button', { name: '2 спикера' });

@@ -10,6 +10,7 @@ const MATERIALS = ['Презентация', 'Код примеров', 'Чек-
 type MaterialsProps = Pick<HeroWebinarProps, 'poster' | 'video' | 'startTime' | 'sticky'>;
 
 export function Materials({ poster, video, startTime, sticky = false }: MaterialsProps) {
+  const [saved, setSaved] = useState(false);
   const [requested, setRequested] = useState<string[]>([]);
   const [showSelectionError, setShowSelectionError] = useState(false);
 
@@ -27,7 +28,7 @@ export function Materials({ poster, video, startTime, sticky = false }: Material
           { name: 'Мария Иванова', description: 'Архитектор облачных решений' },
           { name: 'Алексей Петров', description: 'Инженер баз данных' },
         ]}
-        pageActions={{}}
+        pageActions={{ saved, onSavedChange: setSaved }}
         formId='webinar-materials'
         sticky={sticky}
       />

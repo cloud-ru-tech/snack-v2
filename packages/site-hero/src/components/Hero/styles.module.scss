@@ -12,6 +12,8 @@
 }
 
 .surface {
+  --hero-inset: #{base.$sn-primitive-dimension-32};
+
   isolation: isolate;
   position: relative;
 
@@ -22,7 +24,7 @@
   min-width: 0;
   max-width: 1824px;
   margin-inline: auto;
-  padding: base.$sn-primitive-dimension-32 base.$sn-primitive-dimension-32 0;
+  padding: var(--hero-inset) var(--hero-inset) 0;
   border-radius: base.$sn-primitive-dimension-4;
 
   color: base.$sn-theme-color-available-version-textMain;
@@ -31,11 +33,15 @@
 }
 
 .narrow .surface {
-  padding: base.$sn-primitive-dimension-24 base.$sn-primitive-dimension-24 0;
+  --hero-inset: #{base.$sn-primitive-dimension-24};
 }
 
 .hero[data-layout-type='mobile'] .surface {
-  padding: base.$sn-primitive-dimension-16 base.$sn-primitive-dimension-16 0;
+  --hero-inset: #{base.$sn-primitive-dimension-16};
+}
+
+.top {
+  margin-block-end: var(--hero-inset);
 }
 
 // Закреплённая панель должна оставаться поверх следующих секций страницы.

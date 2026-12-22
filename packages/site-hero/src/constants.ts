@@ -16,6 +16,7 @@ export type HeroAspectRatio = ValueOf<typeof HERO_ASPECT_RATIO>;
 export const TEST_IDS = {
   root: 'hero',
   breadcrumbs: 'hero__breadcrumbs',
+  bookmark: 'hero__bookmark',
   title: 'hero__title',
   titleText: 'hero__title-text',
   titleTooltip: 'hero-tooltip',

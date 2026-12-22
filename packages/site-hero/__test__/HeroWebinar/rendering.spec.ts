@@ -14,6 +14,26 @@ test('постер сменяется одним SiteVideo только для �
   await expect(player).toHaveCount(0);
 });
 
+test('без pageActions в верхней строке и закреплённой панели нет кнопок закладки и отправки ссылки', async ({
+  page,
+  gotoStory,
+  setStoryArgs,
+}) => {
+  await gotoStory(buildStoryOptions());
+  const { bookmark, share, stickyBookmark, stickyShare, breadcrumbs, stickyBar } = WEBINAR_TEST_IDS;
+
+  await expect(page.getByTestId(bookmark)).toBeVisible();
+  await expect(page.getByTestId(stickyBookmark)).toBeAttached();
+
+  await setStoryArgs({ showPageActions: false });
+
+  for (const id of [bookmark, share, stickyBookmark, stickyShare]) {
+    await expect(page.getByTestId(id)).toHaveCount(0);
+  }
+  await expect(page.getByTestId(breadcrumbs)).toBeVisible();
+  await expect(page.getByTestId(stickyBar)).toBeAttached();
+});
+
 test('на мобильном экране секция помещается по ширине', async ({ page, gotoStory }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   const story = buildStoryOptions({ status: 'record' });

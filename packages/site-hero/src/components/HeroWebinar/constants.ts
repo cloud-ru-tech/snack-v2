@@ -19,7 +19,6 @@ export const WEBINAR_TEST_IDS = {
   stickyShare: `${WEBINAR_PREFIX}__sticky-share`,
   bookmark: `${WEBINAR_PREFIX}__bookmark`,
   stickyBookmark: `${WEBINAR_PREFIX}__sticky-bookmark`,
-  bookmarkToast: `${WEBINAR_PREFIX}__bookmark-toast`,
   shareToast: `${WEBINAR_PREFIX}__share-toast`,
   speakerAvatar: (index: number) => `${WEBINAR_PREFIX}__speaker-avatar-${index}`,
   speakerName: (index: number) => `${WEBINAR_PREFIX}__speaker-name-${index}`,

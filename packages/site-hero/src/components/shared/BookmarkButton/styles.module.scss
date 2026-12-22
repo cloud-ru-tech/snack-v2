@@ -1,0 +1,7 @@
+@use '@ds/figma-variables/build/scss/styles/styles.module' as base;
+
+.savedIcon {
+  color: base.$sn-theme-color-primary-accent;
+  background-color: currentcolor;
+  clip-path: polygon(17.5% 14%, 82.5% 14%, 82.5% 89%, 50% 70%, 17.5% 89%);
+}

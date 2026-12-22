@@ -2,6 +2,8 @@ import type { BreadcrumbsProps } from '@ds/breadcrumbs';
 import type { VideoPlayerProps } from '@ds/site-media';
 import type { WithSupportProps } from '@ds/utils';
 
+import { HeroPageActionOptions } from '../../types';
+
 export type WebinarSpeaker = {
   /** Имя и фамилия спикера. */
   name: string;
@@ -11,16 +13,11 @@ export type WebinarSpeaker = {
   photo?: string;
 };
 
-export type WebinarPageActionOptions = {
-  /** Управляемое состояние закладки. */
-  saved?: boolean;
-  /** Вызывается при добавлении или удалении закладки. */
-  onSavedChange?(value: boolean): void;
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- Для пересечения типов генератор README выводит два варианта pageActions вместо одного.
+export interface WebinarPageActionOptions extends HeroPageActionOptions {
   /** Адрес вебинара для меню «Поделиться». По умолчанию используется адрес текущей страницы. */
   shareUrl?: string;
-  /** Открывает закладки из уведомления. */
-  onOpenBookmarks?(): void;
-};
+}
 
 export type HeroWebinarProps = WithSupportProps<{
   /** Заголовок страницы вебинара. */

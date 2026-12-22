@@ -3,6 +3,13 @@ import { MouseEvent, ReactNode } from 'react';
 
 import { HeroAspectRatio } from './constants';
 
+export type HeroPageActionOptions = {
+  /** Показывает, добавлена ли страница в закладки. */
+  saved: boolean;
+  /** При нажатии передаёт приложению новое значение. Кнопка обновится после изменения saved. */
+  onSavedChange(saved: boolean): void;
+};
+
 export type HeroAction = WithSupportProps<{
   /** Подпись действия. */
   label: string;

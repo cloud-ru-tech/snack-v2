@@ -1,5 +1,6 @@
 import { Hero, HERO_LAYOUT, HeroProps } from '@ds/site-hero';
 import { Meta, StoryObj } from '@storybook/react';
+import { useArgs } from 'storybook/preview-api';
 import { expect, within } from 'storybook/test';
 
 import { MEDIA, PRODUCT, PRODUCT_NAV_BAR, ProductTags } from './fixtures';
@@ -7,6 +8,8 @@ import { TEST_IDS } from './testIds';
 
 type StoryArgs = HeroProps & {
   showBreadcrumbs: boolean;
+  showPageActions: boolean;
+  saved: boolean;
   showTags: boolean;
   showPrimaryAction: boolean;
   showSecondaryAction: boolean;
@@ -17,6 +20,7 @@ type StoryArgs = HeroProps & {
 const meta: Meta<StoryArgs> = {
   title: 'Site/Hero',
   component: Hero,
+  globals: { brand: 'siteGreen', language: 'ru-RU' },
   parameters: { layout: 'fullscreen' },
   args: {
     ...PRODUCT,
@@ -24,6 +28,8 @@ const meta: Meta<StoryArgs> = {
     media: MEDIA,
     navBar: PRODUCT_NAV_BAR,
     showBreadcrumbs: true,
+    showPageActions: true,
+    saved: false,
     showTags: true,
     showPrimaryAction: true,
     showSecondaryAction: true,
@@ -44,10 +50,13 @@ const meta: Meta<StoryArgs> = {
     },
     showTags: { name: '[Stories] Показывать теги', control: 'boolean' },
     showBreadcrumbs: { name: '[Stories] Показывать хлебные крошки', control: 'boolean' },
+    showPageActions: { name: '[Stories] Показывать кнопку закладки', control: 'boolean' },
     showPrimaryAction: { name: '[Stories] Показывать основное действие', control: 'boolean' },
     showSecondaryAction: { name: '[Stories] Показывать вторичное действие', control: 'boolean' },
     showNavBar: { name: '[Stories] Показывать навигацию', control: 'boolean' },
     breadcrumbs: { control: 'object', if: { arg: 'showBreadcrumbs' } },
+    pageActions: { table: { disable: true } },
+    saved: { name: 'pageActions.saved', control: 'boolean', if: { arg: 'showPageActions' } },
     primaryAction: { control: 'object', if: { arg: 'showPrimaryAction' } },
     secondaryAction: { control: 'object', if: { arg: 'showSecondaryAction' } },
     tags: { table: { disable: true } },
@@ -60,7 +69,7 @@ type Story = StoryObj<StoryArgs>;
 
 export const Playground: Story = {
   tags: ['dev', 'test'],
-  render: ({
+  render: function Render({
     layout,
     media,
     showMedia,
@@ -69,18 +78,27 @@ export const Playground: Story = {
     showPrimaryAction,
     showSecondaryAction,
     showBreadcrumbs,
+    showPageActions,
+    saved,
     ...args
-  }: StoryArgs) => (
-    <Hero
-      {...args}
-      {...(layout === HERO_LAYOUT.Centered ? { layout } : { layout, media: showMedia ? media : undefined })}
-      breadcrumbs={showBreadcrumbs ? args.breadcrumbs : undefined}
-      primaryAction={showPrimaryAction ? args.primaryAction : undefined}
-      secondaryAction={showSecondaryAction ? args.secondaryAction : undefined}
-      tags={showTags && <ProductTags />}
-      navBar={showNavBar ? args.navBar : undefined}
-    />
-  ),
+  }: StoryArgs) {
+    const [, updateArgs] = useArgs<StoryArgs>();
+
+    return (
+      <Hero
+        {...args}
+        {...(layout === HERO_LAYOUT.Centered ? { layout } : { layout, media: showMedia ? media : undefined })}
+        breadcrumbs={showBreadcrumbs ? args.breadcrumbs : undefined}
+        pageActions={
+          showPageActions ? { saved, onSavedChange: nextSaved => updateArgs({ saved: nextSaved }) } : undefined
+        }
+        primaryAction={showPrimaryAction ? args.primaryAction : undefined}
+        secondaryAction={showSecondaryAction ? args.secondaryAction : undefined}
+        tags={showTags && <ProductTags />}
+        navBar={showNavBar ? args.navBar : undefined}
+      />
+    );
+  },
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     await expect(within(canvasElement).getByRole('heading', { level: 1 })).toBeVisible();
   },

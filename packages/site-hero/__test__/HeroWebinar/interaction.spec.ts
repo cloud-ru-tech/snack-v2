@@ -1,5 +1,6 @@
 import { expect, test } from '#playwright-tooling/fixtures';
 
+import { TEST_IDS as TOASTER_TEST_IDS } from '../../../toaster/src/constants';
 import { WEBINAR_TEST_IDS } from '../../src/components/HeroWebinar/constants';
 import { buildStoryOptions } from './helpers';
 
@@ -16,8 +17,7 @@ test('поделиться записью можно с текущего тай�
   const video = page.getByTestId('site-video__native-video');
   const share = page.getByTestId(WEBINAR_TEST_IDS.share);
   const copy = page.getByRole('menuitem', { name: 'Копировать ссылку' });
-  const clipboardTime = () =>
-    page.evaluate(async () => new URL(await navigator.clipboard.readText()).searchParams.get('t'));
+  const clipboardLink = () => page.evaluate(() => navigator.clipboard.readText());
 
   await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.readyState)).toBeGreaterThan(0);
   await video.evaluate((node: HTMLVideoElement) => {
@@ -44,9 +44,10 @@ test('поделиться записью можно с текущего тай�
 
   await share.click();
   await copy.click();
-  await expect.poll(clipboardTime).toBe('4');
+  await expect(page.getByText('Ссылка на 0:04 скопирована')).toBeVisible();
 
-  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const link = await clipboardLink();
+  expect(new URL(link).searchParams.get('t')).toBe('4');
   await page.goto(link);
   await expect(page.getByTestId(WEBINAR_TEST_IDS.root)).toBeVisible();
   await setStoryArgs({ status: 'record', startTime: 1 });
@@ -54,9 +55,11 @@ test('поделиться записью можно с текущего тай�
   await video.evaluate((node: HTMLVideoElement) => {
     node.currentTime = 0;
   });
+  const shareUrl = new URL('/events/webinar/', page.url()).href;
+  await setStoryArgs({ shareUrl: `${shareUrl}?t=4` });
   await share.click();
   await copy.click();
-  await expect.poll(clipboardTime).toBeNull();
+  await expect.poll(clipboardLink).toBe(shareUrl);
 });
 
 test('ссылки из hero и панели приводят к форме под панелью', async ({ page, gotoStory, setStoryArgs }) => {
@@ -105,16 +108,23 @@ test('ссылки из hero и панели приводят к форме по
   await expect(cta).toHaveAccessibleName('Перейти к событию');
 });
 
-test('уведомление об удалённой закладке помещается в одну строку и позволяет вернуть её', async ({
-  page,
-  gotoStory,
-}) => {
+test('закладка синхронизируется между панелями без уведомлений от HeroWebinar', async ({ page, gotoStory }) => {
   await gotoStory(buildStoryOptions());
   const bookmark = page.getByTestId(WEBINAR_TEST_IDS.bookmark);
+  const stickyBookmark = page.getByTestId(WEBINAR_TEST_IDS.stickyBookmark);
+  const toast = page.getByTestId(TOASTER_TEST_IDS.userActionRoot);
+
   await bookmark.click();
-  await bookmark.click();
-  const toast = page.getByTestId('toast-user-action').filter({ hasText: 'Удалено из закладок' });
-  await expect(toast).toHaveCSS('height', '48px');
-  await toast.getByTestId('toast-user-action__link').click();
   await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
+  // Проверяем сразу, иначе Playwright может дождаться автоматического закрытия уведомления.
+  expect(await toast.count()).toBe(0);
+
+  await page.locator('#products').scrollIntoViewIfNeeded();
+  await expect(stickyBookmark).toBeInViewport();
+  await expect(stickyBookmark).toHaveAttribute('aria-pressed', 'true');
+
+  await stickyBookmark.click();
+  await expect(stickyBookmark).toHaveAttribute('aria-pressed', 'false');
+  expect(await toast.count()).toBe(0);
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'false');
 });

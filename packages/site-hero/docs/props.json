@@ -37,6 +37,25 @@
     },
     "relatedTypes": {}
   },
+  "BookmarkButton": {
+    "displayName": "BookmarkButton",
+    "propsTypeName": null,
+    "props": {
+      "compact": {
+        "type": "boolean",
+        "required": true
+      },
+      "pageActions": {
+        "type": "HeroPageActionOptions",
+        "required": true
+      },
+      "testId": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
   "Countdown": {
     "displayName": "Countdown",
     "propsTypeName": null,
@@ -128,6 +147,14 @@
         "description": "Настройки NavBar со ссылками на разделы страницы или собственная панель навигации.",
         "typeRefs": [
           "NavBarProps"
+        ]
+      },
+      "pageActions": {
+        "type": "HeroPageActionOptions",
+        "required": false,
+        "description": "Настройки кнопки «Добавить в закладки» в верхней строке.",
+        "typeRefs": [
+          "HeroPageActionOptions"
         ]
       },
       "primaryAction": {
@@ -275,6 +302,22 @@
         },
         "own": true
       },
+      "HeroPageActionOptions": {
+        "kind": "interface",
+        "props": {
+          "onSavedChange": {
+            "type": "(saved: boolean) => void",
+            "required": true,
+            "description": "При нажатии передаёт приложению новое значение. Кнопка обновится после изменения saved."
+          },
+          "saved": {
+            "type": "boolean",
+            "required": true,
+            "description": "Показывает, добавлена ли страница в закладки."
+          }
+        },
+        "own": true
+      },
       "Item": {
         "kind": "interface",
         "props": {
@@ -405,9 +448,8 @@
     "propsTypeName": null,
     "props": {
       "breadcrumbs": {
-        "type": "Item[]",
-        "required": false,
-        "description": "Путь к текущей странице. Последний пункт обозначает текущую страницу."
+        "type": "ReactNode",
+        "required": false
       },
       "centered": {
         "type": "boolean",
@@ -939,6 +981,21 @@
     },
     "relatedTypes": {}
   },
+  "HeroTop": {
+    "displayName": "HeroTop",
+    "propsTypeName": null,
+    "props": {
+      "breadcrumbs": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "className": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "relatedTypes": {}
+  },
   "HeroWebinar": {
     "displayName": "HeroWebinar",
     "propsTypeName": "HeroWebinarProps",
@@ -1154,20 +1211,15 @@
       "WebinarPageActionOptions": {
         "kind": "interface",
         "props": {
-          "onOpenBookmarks": {
-            "type": "(() => void) | undefined",
-            "required": false,
-            "description": "Открывает закладки из уведомления."
-          },
           "onSavedChange": {
-            "type": "((value: boolean) => void) | undefined",
-            "required": false,
-            "description": "Вызывается при добавлении или удалении закладки."
+            "type": "(saved: boolean) => void",
+            "required": true,
+            "description": "При нажатии передаёт приложению новое значение. Кнопка обновится после изменения saved."
           },
           "saved": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Управляемое состояние закладки."
+            "type": "boolean",
+            "required": true,
+            "description": "Показывает, добавлена ли страница в закладки."
           },
           "shareUrl": {
             "type": "string | undefined",
@@ -1325,21 +1377,9 @@
         "type": "(() => number)",
         "required": false
       },
-      "onOpenBookmarks": {
-        "type": "(() => void)",
-        "required": false
-      },
-      "onSavedChange": {
-        "type": "((saved: boolean) => void)",
-        "required": false
-      },
-      "saved": {
-        "type": "boolean",
-        "required": false
-      },
-      "shareUrl": {
-        "type": "string",
-        "required": false
+      "pageActions": {
+        "type": "WebinarPageActionOptions",
+        "required": true
       },
       "sticky": {
         "type": "boolean",

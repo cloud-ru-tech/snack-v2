@@ -4,11 +4,12 @@ import { CalendarSVG } from '@ds/icons/interface/system';
 import { LocationSVG } from '@ds/icons/interface/web';
 import { PromoTag } from '@ds/promo-tag';
 import { ChildThemeProvider, COLOR_SCHEME } from '@ds/theme';
-import { extractSupportProps, useValueControl } from '@ds/utils';
+import { extractSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { MouseEventHandler, useCallback, useEffect, useRef, useState } from 'react';
 
 import { siteHeroLocale } from '../../locale';
+import { HeroTop } from '../shared/HeroTop';
 import {
   WebinarActions,
   WebinarNav,
@@ -66,12 +67,6 @@ export function HeroWebinar(props: HeroWebinarProps) {
   const activeHref = useWebinarNavigation(navigation, stickyBar);
   const [scrolledPast, setScrolledPast] = useState(false);
 
-  const [isSaved, setSaved] = useValueControl({
-    value: pageActions?.saved,
-    defaultValue: false,
-    onChange: pageActions?.onSavedChange,
-  });
-
   const announce = status === 'announce';
   const record = status === 'record';
   const thumbnail = record ? (video?.poster ?? poster) : poster;
@@ -106,13 +101,15 @@ export function HeroWebinar(props: HeroWebinarProps) {
     offsetWebinarAnchor(event, stickyBar.current);
   }, []);
 
-  const pageActionProps = {
-    ...pageActions,
-    saved: Boolean(isSaved),
-    onSavedChange: setSaved,
+  const pageActionProps = pageActions && {
+    pageActions,
     getShareTime: record ? () => mediaRef.current?.querySelector('video')?.currentTime : undefined,
   };
 
+  const crumbChain = breadcrumbs?.length ? (
+    <Breadcrumbs data-test-id={WEBINAR_TEST_IDS.breadcrumbs} items={breadcrumbs} size='xs' />
+  ) : null;
+  const topActions = pageActionProps && <WebinarPageActions {...pageActionProps} />;
   const nav = navigation?.length ? <WebinarNav items={navigation} activeHref={activeHref} /> : undefined;
 
   const mediaFirst = isMobileLayout(layoutType) || (record && layoutType === LAYOUT_TYPE.Tablet);
@@ -186,20 +183,7 @@ export function HeroWebinar(props: HeroWebinarProps) {
     >
       <ChildThemeProvider value={HERO_THEME} className={styles.surface}>
         <div className={styles.inner}>
-          {(Boolean(breadcrumbs?.length) || pageActions) && (
-            <div className={styles.top}>
-              {breadcrumbs && breadcrumbs.length > 0 && (
-                <div className={styles.crumbs}>
-                  <Breadcrumbs data-test-id={WEBINAR_TEST_IDS.breadcrumbs} items={breadcrumbs} size='xs' />
-                </div>
-              )}
-              {pageActions && (
-                <div className={styles.pageActions}>
-                  <WebinarPageActions {...pageActionProps} />
-                </div>
-              )}
-            </div>
-          )}
+          {(crumbChain || topActions) && <HeroTop breadcrumbs={crumbChain}>{topActions}</HeroTop>}
           <div className={styles.stage} data-record={record || undefined} data-grid={showStageGrid || undefined}>
             {mediaFirst ? [media, details] : [details, media]}
           </div>
@@ -218,7 +202,7 @@ export function HeroWebinar(props: HeroWebinarProps) {
               thumbnail={thumbnail}
               navigation={nav}
               compactActions={
-                pageActions && (
+                pageActionProps && (
                   // При скрытии панели закрываем и меню, которое Droplist выводит в портал.
                   <WebinarPageActions key={scrolledPast ? 'visible' : 'hidden'} {...pageActionProps} sticky />
                 )

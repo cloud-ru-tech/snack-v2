@@ -55,6 +55,7 @@ export const VisualMatrix: Story = {
                 startAt={START_AT}
                 status={status}
                 registered={registered}
+                pageActions={{ saved: false, onSavedChange: fn() }}
                 sticky={false}
                 formId={status === 'announce' ? 'form' : 'form-materials'}
                 onAddToCalendar={fn()}
