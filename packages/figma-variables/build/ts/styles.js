@@ -200,8 +200,8 @@ export const themeVars = {
               vertical: {
                 xs: 'var(--sn-platform-compact-spacing-control-wrapper-vertical-xs, 2px)',
                 s: 'var(--sn-platform-compact-spacing-control-wrapper-vertical-s, 2px)',
-                m: 'var(--sn-platform-compact-spacing-control-wrapper-vertical-m, 4px)',
-                l: 'var(--sn-platform-compact-spacing-control-wrapper-vertical-l, 4px)'
+                m: 'var(--sn-platform-compact-spacing-control-wrapper-vertical-m, 6px)',
+                l: 'var(--sn-platform-compact-spacing-control-wrapper-vertical-l, 6px)'
               },
               horizontal: {
                 xs: 'var(--sn-platform-compact-spacing-control-wrapper-horizontal-xs, 2px)',
@@ -221,7 +221,17 @@ export const themeVars = {
             '2xl': 'var(--sn-platform-compact-spacing-interval-2xl, 40px)',
             '3xl': 'var(--sn-platform-compact-spacing-interval-3xl, 48px)'
           },
-          headToggleOffset: 'var(--sn-platform-compact-spacing-headToggleOffset, 4px)'
+          headToggleOffset: 'var(--sn-platform-compact-spacing-headToggleOffset, 4px)',
+          padding: {
+            '2xs': 'var(--sn-platform-compact-spacing-padding-2xs, 2px)',
+            xs: 'var(--sn-platform-compact-spacing-padding-xs, 4px)',
+            s: 'var(--sn-platform-compact-spacing-padding-s, 8px)',
+            m: 'var(--sn-platform-compact-spacing-padding-m, 16px)',
+            l: 'var(--sn-platform-compact-spacing-padding-l, 24px)',
+            xl: 'var(--sn-platform-compact-spacing-padding-xl, 32px)',
+            '2xl': 'var(--sn-platform-compact-spacing-padding-2xl, 40px)',
+            '3xl': 'var(--sn-platform-compact-spacing-padding-3xl, 48px)'
+          }
         },
         icon: {
           '2xs': 'var(--sn-platform-compact-icon-2xs, 8px)',
@@ -275,11 +285,11 @@ export const themeVars = {
             lineHeightS: 'var(--sn-platform-compact-typography-roleLabel-lineHeightS, 14px)'
           },
           roleBody: {
-            fontSizeL: 'var(--sn-platform-compact-typography-roleBody-fontSizeL, 16px)',
-            lineHeightL: 'var(--sn-platform-compact-typography-roleBody-lineHeightL, 24px)',
-            fontSizeM: 'var(--sn-platform-compact-typography-roleBody-fontSizeM, 14px)',
-            lineHeightM: 'var(--sn-platform-compact-typography-roleBody-lineHeightM, 20px)',
-            fontSizeS: 'var(--sn-platform-compact-typography-roleBody-fontSizeS, 12px)',
+            fontSizeL: 'var(--sn-platform-compact-typography-roleBody-fontSizeL, 14px)',
+            lineHeightL: 'var(--sn-platform-compact-typography-roleBody-lineHeightL, 20px)',
+            fontSizeM: 'var(--sn-platform-compact-typography-roleBody-fontSizeM, 12px)',
+            lineHeightM: 'var(--sn-platform-compact-typography-roleBody-lineHeightM, 16px)',
+            fontSizeS: 'var(--sn-platform-compact-typography-roleBody-fontSizeS, 11px)',
             lineHeightS: 'var(--sn-platform-compact-typography-roleBody-lineHeightS, 16px)'
           }
         },
@@ -395,16 +405,26 @@ export const themeVars = {
             }
           },
           interval: {
-            '2xs': 'var(--sn-platform-comfort-spacing-interval-2xs, 4px)',
-            xs: 'var(--sn-platform-comfort-spacing-interval-xs, 8px)',
+            '2xs': 'var(--sn-platform-comfort-spacing-interval-2xs, 2px)',
+            xs: 'var(--sn-platform-comfort-spacing-interval-xs, 4px)',
             s: 'var(--sn-platform-comfort-spacing-interval-s, 12px)',
-            m: 'var(--sn-platform-comfort-spacing-interval-m, 24px)',
-            l: 'var(--sn-platform-comfort-spacing-interval-l, 32px)',
-            xl: 'var(--sn-platform-comfort-spacing-interval-xl, 40px)',
+            m: 'var(--sn-platform-comfort-spacing-interval-m, 20px)',
+            l: 'var(--sn-platform-comfort-spacing-interval-l, 28px)',
+            xl: 'var(--sn-platform-comfort-spacing-interval-xl, 36px)',
             '2xl': 'var(--sn-platform-comfort-spacing-interval-2xl, 48px)',
             '3xl': 'var(--sn-platform-comfort-spacing-interval-3xl, 56px)'
           },
-          headToggleOffset: 'var(--sn-platform-comfort-spacing-headToggleOffset, 0px)'
+          headToggleOffset: 'var(--sn-platform-comfort-spacing-headToggleOffset, 0px)',
+          padding: {
+            '2xs': 'var(--sn-platform-comfort-spacing-padding-2xs, 4px)',
+            xs: 'var(--sn-platform-comfort-spacing-padding-xs, 8px)',
+            s: 'var(--sn-platform-comfort-spacing-padding-s, 12px)',
+            m: 'var(--sn-platform-comfort-spacing-padding-m, 24px)',
+            l: 'var(--sn-platform-comfort-spacing-padding-l, 32px)',
+            xl: 'var(--sn-platform-comfort-spacing-padding-xl, 40px)',
+            '2xl': 'var(--sn-platform-comfort-spacing-padding-2xl, 48px)',
+            '3xl': 'var(--sn-platform-comfort-spacing-padding-3xl, 56px)'
+          }
         },
         icon: {
           '2xs': 'var(--sn-platform-comfort-icon-2xs, 16px)',
@@ -571,16 +591,26 @@ export const themeVars = {
             }
           },
           interval: {
-            '2xs': 'var(--sn-platform-spacious-spacing-interval-2xs, 6px)',
-            xs: 'var(--sn-platform-spacious-spacing-interval-xs, 12px)',
+            '2xs': 'var(--sn-platform-spacious-spacing-interval-2xs, 2px)',
+            xs: 'var(--sn-platform-spacious-spacing-interval-xs, 4px)',
             s: 'var(--sn-platform-spacious-spacing-interval-s, 16px)',
-            m: 'var(--sn-platform-spacious-spacing-interval-m, 32px)',
-            l: 'var(--sn-platform-spacious-spacing-interval-l, 40px)',
-            xl: 'var(--sn-platform-spacious-spacing-interval-xl, 48px)',
+            m: 'var(--sn-platform-spacious-spacing-interval-m, 24px)',
+            l: 'var(--sn-platform-spacious-spacing-interval-l, 32px)',
+            xl: 'var(--sn-platform-spacious-spacing-interval-xl, 40px)',
             '2xl': 'var(--sn-platform-spacious-spacing-interval-2xl, 56px)',
             '3xl': 'var(--sn-platform-spacious-spacing-interval-3xl, 64px)'
           },
-          headToggleOffset: 'var(--sn-platform-spacious-spacing-headToggleOffset, 0px)'
+          headToggleOffset: 'var(--sn-platform-spacious-spacing-headToggleOffset, 0px)',
+          padding: {
+            '2xs': 'var(--sn-platform-spacious-spacing-padding-2xs, 6px)',
+            xs: 'var(--sn-platform-spacious-spacing-padding-xs, 12px)',
+            s: 'var(--sn-platform-spacious-spacing-padding-s, 16px)',
+            m: 'var(--sn-platform-spacious-spacing-padding-m, 32px)',
+            l: 'var(--sn-platform-spacious-spacing-padding-l, 40px)',
+            xl: 'var(--sn-platform-spacious-spacing-padding-xl, 48px)',
+            '2xl': 'var(--sn-platform-spacious-spacing-padding-2xl, 56px)',
+            '3xl': 'var(--sn-platform-spacious-spacing-padding-3xl, 64px)'
+          }
         },
         icon: {
           '2xs': 'var(--sn-platform-spacious-icon-2xs, 16px)',
@@ -831,14 +861,14 @@ export const themeVars = {
           }
         },
         interval: {
-          xs: 'var(--sn-density-spacing-interval-xs, 8px)',
+          xs: 'var(--sn-density-spacing-interval-xs, 4px)',
           s: 'var(--sn-density-spacing-interval-s, 12px)',
-          m: 'var(--sn-density-spacing-interval-m, 24px)',
-          l: 'var(--sn-density-spacing-interval-l, 32px)',
-          xl: 'var(--sn-density-spacing-interval-xl, 40px)',
+          m: 'var(--sn-density-spacing-interval-m, 20px)',
+          l: 'var(--sn-density-spacing-interval-l, 28px)',
+          xl: 'var(--sn-density-spacing-interval-xl, 36px)',
           '2xl': 'var(--sn-density-spacing-interval-2xl, 48px)',
           '3xl': 'var(--sn-density-spacing-interval-3xl, 56px)',
-          '2xs': 'var(--sn-density-spacing-interval-2xs, 4px)'
+          '2xs': 'var(--sn-density-spacing-interval-2xs, 2px)'
         },
         block: {
           s: {
@@ -850,6 +880,16 @@ export const themeVars = {
           l: {
             padding: 'var(--sn-density-spacing-block-l-padding, 32px)'
           }
+        },
+        padding: {
+          '2xs': 'var(--sn-density-spacing-padding-2xs, 4px)',
+          xs: 'var(--sn-density-spacing-padding-xs, 8px)',
+          s: 'var(--sn-density-spacing-padding-s, 12px)',
+          m: 'var(--sn-density-spacing-padding-m, 24px)',
+          l: 'var(--sn-density-spacing-padding-l, 32px)',
+          xl: 'var(--sn-density-spacing-padding-xl, 40px)',
+          '2xl': 'var(--sn-density-spacing-padding-2xl, 48px)',
+          '3xl': 'var(--sn-density-spacing-padding-3xl, 56px)'
         }
       },
       radius: {

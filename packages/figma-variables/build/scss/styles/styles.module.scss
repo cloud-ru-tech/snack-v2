@@ -272,14 +272,14 @@ $base-styles: (
               "vertical": (
                 "xs": var(--sn-platform-compact-spacing-control-wrapper-vertical-xs, var(--sn-primitive-dimension-2, 2px)),
                 "s": var(--sn-platform-compact-spacing-control-wrapper-vertical-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px))),
-                "m": var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))),
-                "l": var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)))
+                "m": var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-m, var(--sn-primitive-dimension-6, 6px))),
+                "l": var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-m, var(--sn-primitive-dimension-6, 6px)))
               ),
               "horizontal": (
                 "xs": var(--sn-platform-compact-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-2, 2px)),
-                "s": var(--sn-platform-compact-spacing-control-wrapper-horizontal-s, var(--sn-platform-compact-spacing-control-wrapper-vertical-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px)))),
-                "m": var(--sn-platform-compact-spacing-control-wrapper-horizontal-m, var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)))),
-                "l": var(--sn-platform-compact-spacing-control-wrapper-horizontal-l, var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))))
+                "s": var(--sn-platform-compact-spacing-control-wrapper-horizontal-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px))),
+                "m": var(--sn-platform-compact-spacing-control-wrapper-horizontal-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))),
+                "l": var(--sn-platform-compact-spacing-control-wrapper-horizontal-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)))
               )
             )
           ),
@@ -293,7 +293,17 @@ $base-styles: (
             "2xl": var(--sn-platform-compact-spacing-interval-2xl, var(--sn-primitive-dimension-40, 40px)),
             "3xl": var(--sn-platform-compact-spacing-interval-3xl, var(--sn-primitive-dimension-48, 48px))
           ),
-          "headToggleOffset": var(--sn-platform-compact-spacing-headToggleOffset, var(--sn-primitive-dimension-4, 4px))
+          "headToggleOffset": var(--sn-platform-compact-spacing-headToggleOffset, var(--sn-primitive-dimension-4, 4px)),
+          "padding": (
+            "2xs": var(--sn-platform-compact-spacing-padding-2xs, var(--sn-primitive-dimension-2, 2px)),
+            "xs": var(--sn-platform-compact-spacing-padding-xs, var(--sn-primitive-dimension-4, 4px)),
+            "s": var(--sn-platform-compact-spacing-padding-s, var(--sn-primitive-dimension-8, 8px)),
+            "m": var(--sn-platform-compact-spacing-padding-m, var(--sn-primitive-dimension-16, 16px)),
+            "l": var(--sn-platform-compact-spacing-padding-l, var(--sn-primitive-dimension-24, 24px)),
+            "xl": var(--sn-platform-compact-spacing-padding-xl, var(--sn-primitive-dimension-32, 32px)),
+            "2xl": var(--sn-platform-compact-spacing-padding-2xl, var(--sn-primitive-dimension-40, 40px)),
+            "3xl": var(--sn-platform-compact-spacing-padding-3xl, var(--sn-primitive-dimension-48, 48px))
+          )
         ),
         "icon": (
           "2xs": var(--sn-platform-compact-icon-2xs, var(--sn-primitive-dimension-8, 8px)),
@@ -347,11 +357,11 @@ $base-styles: (
             "lineHeightS": var(--sn-platform-compact-typography-roleLabel-lineHeightS, var(--sn-primitive-font-lineHeight-14, 14px))
           ),
           "roleBody": (
-            "fontSizeL": var(--sn-platform-compact-typography-roleBody-fontSizeL, var(--sn-primitive-font-fontSize-16, 16px)),
-            "lineHeightL": var(--sn-platform-compact-typography-roleBody-lineHeightL, var(--sn-primitive-font-lineHeight-24, 24px)),
-            "fontSizeM": var(--sn-platform-compact-typography-roleBody-fontSizeM, var(--sn-primitive-font-fontSize-14, 14px)),
-            "lineHeightM": var(--sn-platform-compact-typography-roleBody-lineHeightM, var(--sn-primitive-font-lineHeight-20, 20px)),
-            "fontSizeS": var(--sn-platform-compact-typography-roleBody-fontSizeS, var(--sn-primitive-font-fontSize-12, 12px)),
+            "fontSizeL": var(--sn-platform-compact-typography-roleBody-fontSizeL, var(--sn-primitive-font-fontSize-14, 14px)),
+            "lineHeightL": var(--sn-platform-compact-typography-roleBody-lineHeightL, var(--sn-primitive-font-lineHeight-20, 20px)),
+            "fontSizeM": var(--sn-platform-compact-typography-roleBody-fontSizeM, var(--sn-primitive-font-fontSize-12, 12px)),
+            "lineHeightM": var(--sn-platform-compact-typography-roleBody-lineHeightM, var(--sn-primitive-font-lineHeight-16, 16px)),
+            "fontSizeS": var(--sn-platform-compact-typography-roleBody-fontSizeS, var(--sn-primitive-font-fontSize-11, 11px)),
             "lineHeightS": var(--sn-platform-compact-typography-roleBody-lineHeightS, var(--sn-primitive-font-lineHeight-16, 16px))
           )
         ),
@@ -460,23 +470,33 @@ $base-styles: (
               ),
               "horizontal": (
                 "xs": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-4, 4px)),
-                "s": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
-                "m": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
-                "l": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))
+                "s": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))),
+                "m": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))),
+                "l": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))
               )
             )
           ),
           "interval": (
-            "2xs": var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-4, 4px)),
-            "xs": var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-8, 8px)),
+            "2xs": var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px)),
+            "xs": var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px)),
             "s": var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px)),
-            "m": var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px)),
-            "l": var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px)),
-            "xl": var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px)),
+            "m": var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-20, 20px)),
+            "l": var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-28, 28px)),
+            "xl": var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-36, 36px)),
             "2xl": var(--sn-platform-comfort-spacing-interval-2xl, var(--sn-primitive-dimension-48, 48px)),
             "3xl": var(--sn-platform-comfort-spacing-interval-3xl, var(--sn-primitive-dimension-56, 56px))
           ),
-          "headToggleOffset": var(--sn-platform-comfort-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px))
+          "headToggleOffset": var(--sn-platform-comfort-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px)),
+          "padding": (
+            "2xs": var(--sn-platform-comfort-spacing-padding-2xs, var(--sn-primitive-dimension-4, 4px)),
+            "xs": var(--sn-platform-comfort-spacing-padding-xs, var(--sn-primitive-dimension-8, 8px)),
+            "s": var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px)),
+            "m": var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px)),
+            "l": var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px)),
+            "xl": var(--sn-platform-comfort-spacing-padding-xl, var(--sn-primitive-dimension-40, 40px)),
+            "2xl": var(--sn-platform-comfort-spacing-padding-2xl, var(--sn-primitive-dimension-48, 48px)),
+            "3xl": var(--sn-platform-comfort-spacing-padding-3xl, var(--sn-primitive-dimension-56, 56px))
+          )
         ),
         "icon": (
           "2xs": var(--sn-platform-comfort-icon-2xs, var(--sn-primitive-dimension-16, 16px)),
@@ -636,23 +656,33 @@ $base-styles: (
               ),
               "horizontal": (
                 "xs": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-8, 8px)),
-                "s": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-s, var(--sn-platform-spacious-spacing-control-wrapper-vertical-s, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)))),
-                "m": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-m, var(--sn-platform-spacious-spacing-control-wrapper-vertical-m, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)))),
-                "l": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-l, var(--sn-platform-spacious-spacing-control-wrapper-vertical-l, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))))
+                "s": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-s, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))),
+                "m": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-m, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))),
+                "l": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-l, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)))
               )
             )
           ),
           "interval": (
-            "2xs": var(--sn-platform-spacious-spacing-interval-2xs, var(--sn-primitive-dimension-6, 6px)),
-            "xs": var(--sn-platform-spacious-spacing-interval-xs, var(--sn-primitive-dimension-12, 12px)),
+            "2xs": var(--sn-platform-spacious-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px)),
+            "xs": var(--sn-platform-spacious-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px)),
             "s": var(--sn-platform-spacious-spacing-interval-s, var(--sn-primitive-dimension-16, 16px)),
-            "m": var(--sn-platform-spacious-spacing-interval-m, var(--sn-primitive-dimension-32, 32px)),
-            "l": var(--sn-platform-spacious-spacing-interval-l, var(--sn-primitive-dimension-40, 40px)),
-            "xl": var(--sn-platform-spacious-spacing-interval-xl, var(--sn-primitive-dimension-48, 48px)),
+            "m": var(--sn-platform-spacious-spacing-interval-m, var(--sn-primitive-dimension-24, 24px)),
+            "l": var(--sn-platform-spacious-spacing-interval-l, var(--sn-primitive-dimension-32, 32px)),
+            "xl": var(--sn-platform-spacious-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px)),
             "2xl": var(--sn-platform-spacious-spacing-interval-2xl, var(--sn-primitive-dimension-56, 56px)),
             "3xl": var(--sn-platform-spacious-spacing-interval-3xl, var(--sn-primitive-dimension-64, 64px))
           ),
-          "headToggleOffset": var(--sn-platform-spacious-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px))
+          "headToggleOffset": var(--sn-platform-spacious-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px)),
+          "padding": (
+            "2xs": var(--sn-platform-spacious-spacing-padding-2xs, var(--sn-primitive-dimension-6, 6px)),
+            "xs": var(--sn-platform-spacious-spacing-padding-xs, var(--sn-primitive-dimension-12, 12px)),
+            "s": var(--sn-platform-spacious-spacing-padding-s, var(--sn-primitive-dimension-16, 16px)),
+            "m": var(--sn-platform-spacious-spacing-padding-m, var(--sn-primitive-dimension-32, 32px)),
+            "l": var(--sn-platform-spacious-spacing-padding-l, var(--sn-primitive-dimension-40, 40px)),
+            "xl": var(--sn-platform-spacious-spacing-padding-xl, var(--sn-primitive-dimension-48, 48px)),
+            "2xl": var(--sn-platform-spacious-spacing-padding-2xl, var(--sn-primitive-dimension-56, 56px)),
+            "3xl": var(--sn-platform-spacious-spacing-padding-3xl, var(--sn-primitive-dimension-64, 64px))
+          )
         ),
         "icon": (
           "2xs": var(--sn-platform-spacious-icon-2xs, var(--sn-primitive-dimension-16, 16px)),
@@ -889,9 +919,9 @@ $base-styles: (
           ),
           "wrapper": (
             "horizontal": (
-              "s": var(--sn-density-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))),
-              "m": var(--sn-density-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))),
-              "l": var(--sn-density-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))),
+              "s": var(--sn-density-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
+              "m": var(--sn-density-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
+              "l": var(--sn-density-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
               "xs": var(--sn-density-spacing-control-wrapper-horizontal-xs, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-4, 4px)))
             ),
             "vertical": (
@@ -903,25 +933,35 @@ $base-styles: (
           )
         ),
         "interval": (
-          "xs": var(--sn-density-spacing-interval-xs, var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-8, 8px))),
+          "xs": var(--sn-density-spacing-interval-xs, var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px))),
           "s": var(--sn-density-spacing-interval-s, var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px))),
-          "m": var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px))),
-          "l": var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px))),
-          "xl": var(--sn-density-spacing-interval-xl, var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px))),
+          "m": var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-20, 20px))),
+          "l": var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-28, 28px))),
+          "xl": var(--sn-density-spacing-interval-xl, var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-36, 36px))),
           "2xl": var(--sn-density-spacing-interval-2xl, var(--sn-platform-comfort-spacing-interval-2xl, var(--sn-primitive-dimension-48, 48px))),
           "3xl": var(--sn-density-spacing-interval-3xl, var(--sn-platform-comfort-spacing-interval-3xl, var(--sn-primitive-dimension-56, 56px))),
-          "2xs": var(--sn-density-spacing-interval-2xs, var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-4, 4px)))
+          "2xs": var(--sn-density-spacing-interval-2xs, var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px)))
         ),
         "block": (
           "s": (
-            "padding": var(--sn-density-spacing-block-s-padding, var(--sn-density-spacing-interval-s, var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px))))
+            "padding": var(--sn-density-spacing-block-s-padding, var(--sn-density-spacing-padding-s, var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px))))
           ),
           "m": (
-            "padding": var(--sn-density-spacing-block-m-padding, var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px))))
+            "padding": var(--sn-density-spacing-block-m-padding, var(--sn-density-spacing-padding-m, var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px))))
           ),
           "l": (
-            "padding": var(--sn-density-spacing-block-l-padding, var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px))))
+            "padding": var(--sn-density-spacing-block-l-padding, var(--sn-density-spacing-padding-l, var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px))))
           )
+        ),
+        "padding": (
+          "2xs": var(--sn-density-spacing-padding-2xs, var(--sn-platform-comfort-spacing-padding-2xs, var(--sn-primitive-dimension-4, 4px))),
+          "xs": var(--sn-density-spacing-padding-xs, var(--sn-platform-comfort-spacing-padding-xs, var(--sn-primitive-dimension-8, 8px))),
+          "s": var(--sn-density-spacing-padding-s, var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px))),
+          "m": var(--sn-density-spacing-padding-m, var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px))),
+          "l": var(--sn-density-spacing-padding-l, var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px))),
+          "xl": var(--sn-density-spacing-padding-xl, var(--sn-platform-comfort-spacing-padding-xl, var(--sn-primitive-dimension-40, 40px))),
+          "2xl": var(--sn-density-spacing-padding-2xl, var(--sn-platform-comfort-spacing-padding-2xl, var(--sn-primitive-dimension-48, 48px))),
+          "3xl": var(--sn-density-spacing-padding-3xl, var(--sn-platform-comfort-spacing-padding-3xl, var(--sn-primitive-dimension-56, 56px)))
         )
       ),
       "radius": (
@@ -2851,14 +2891,14 @@ $sn-platform: (
           "vertical": (
             "xs": var(--sn-platform-compact-spacing-control-wrapper-vertical-xs, var(--sn-primitive-dimension-2, 2px)),
             "s": var(--sn-platform-compact-spacing-control-wrapper-vertical-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px))),
-            "m": var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))),
-            "l": var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)))
+            "m": var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-m, var(--sn-primitive-dimension-6, 6px))),
+            "l": var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-m, var(--sn-primitive-dimension-6, 6px)))
           ),
           "horizontal": (
             "xs": var(--sn-platform-compact-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-2, 2px)),
-            "s": var(--sn-platform-compact-spacing-control-wrapper-horizontal-s, var(--sn-platform-compact-spacing-control-wrapper-vertical-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px)))),
-            "m": var(--sn-platform-compact-spacing-control-wrapper-horizontal-m, var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)))),
-            "l": var(--sn-platform-compact-spacing-control-wrapper-horizontal-l, var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))))
+            "s": var(--sn-platform-compact-spacing-control-wrapper-horizontal-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px))),
+            "m": var(--sn-platform-compact-spacing-control-wrapper-horizontal-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))),
+            "l": var(--sn-platform-compact-spacing-control-wrapper-horizontal-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)))
           )
         )
       ),
@@ -2872,7 +2912,17 @@ $sn-platform: (
         "2xl": var(--sn-platform-compact-spacing-interval-2xl, var(--sn-primitive-dimension-40, 40px)),
         "3xl": var(--sn-platform-compact-spacing-interval-3xl, var(--sn-primitive-dimension-48, 48px))
       ),
-      "headToggleOffset": var(--sn-platform-compact-spacing-headToggleOffset, var(--sn-primitive-dimension-4, 4px))
+      "headToggleOffset": var(--sn-platform-compact-spacing-headToggleOffset, var(--sn-primitive-dimension-4, 4px)),
+      "padding": (
+        "2xs": var(--sn-platform-compact-spacing-padding-2xs, var(--sn-primitive-dimension-2, 2px)),
+        "xs": var(--sn-platform-compact-spacing-padding-xs, var(--sn-primitive-dimension-4, 4px)),
+        "s": var(--sn-platform-compact-spacing-padding-s, var(--sn-primitive-dimension-8, 8px)),
+        "m": var(--sn-platform-compact-spacing-padding-m, var(--sn-primitive-dimension-16, 16px)),
+        "l": var(--sn-platform-compact-spacing-padding-l, var(--sn-primitive-dimension-24, 24px)),
+        "xl": var(--sn-platform-compact-spacing-padding-xl, var(--sn-primitive-dimension-32, 32px)),
+        "2xl": var(--sn-platform-compact-spacing-padding-2xl, var(--sn-primitive-dimension-40, 40px)),
+        "3xl": var(--sn-platform-compact-spacing-padding-3xl, var(--sn-primitive-dimension-48, 48px))
+      )
     ),
     "icon": (
       "2xs": var(--sn-platform-compact-icon-2xs, var(--sn-primitive-dimension-8, 8px)),
@@ -2926,11 +2976,11 @@ $sn-platform: (
         "lineHeightS": var(--sn-platform-compact-typography-roleLabel-lineHeightS, var(--sn-primitive-font-lineHeight-14, 14px))
       ),
       "roleBody": (
-        "fontSizeL": var(--sn-platform-compact-typography-roleBody-fontSizeL, var(--sn-primitive-font-fontSize-16, 16px)),
-        "lineHeightL": var(--sn-platform-compact-typography-roleBody-lineHeightL, var(--sn-primitive-font-lineHeight-24, 24px)),
-        "fontSizeM": var(--sn-platform-compact-typography-roleBody-fontSizeM, var(--sn-primitive-font-fontSize-14, 14px)),
-        "lineHeightM": var(--sn-platform-compact-typography-roleBody-lineHeightM, var(--sn-primitive-font-lineHeight-20, 20px)),
-        "fontSizeS": var(--sn-platform-compact-typography-roleBody-fontSizeS, var(--sn-primitive-font-fontSize-12, 12px)),
+        "fontSizeL": var(--sn-platform-compact-typography-roleBody-fontSizeL, var(--sn-primitive-font-fontSize-14, 14px)),
+        "lineHeightL": var(--sn-platform-compact-typography-roleBody-lineHeightL, var(--sn-primitive-font-lineHeight-20, 20px)),
+        "fontSizeM": var(--sn-platform-compact-typography-roleBody-fontSizeM, var(--sn-primitive-font-fontSize-12, 12px)),
+        "lineHeightM": var(--sn-platform-compact-typography-roleBody-lineHeightM, var(--sn-primitive-font-lineHeight-16, 16px)),
+        "fontSizeS": var(--sn-platform-compact-typography-roleBody-fontSizeS, var(--sn-primitive-font-fontSize-11, 11px)),
         "lineHeightS": var(--sn-platform-compact-typography-roleBody-lineHeightS, var(--sn-primitive-font-lineHeight-16, 16px))
       )
     ),
@@ -3039,23 +3089,33 @@ $sn-platform: (
           ),
           "horizontal": (
             "xs": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-4, 4px)),
-            "s": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
-            "m": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
-            "l": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))
+            "s": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))),
+            "m": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))),
+            "l": var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))
           )
         )
       ),
       "interval": (
-        "2xs": var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-4, 4px)),
-        "xs": var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-8, 8px)),
+        "2xs": var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px)),
+        "xs": var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px)),
         "s": var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px)),
-        "m": var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px)),
-        "l": var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px)),
-        "xl": var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px)),
+        "m": var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-20, 20px)),
+        "l": var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-28, 28px)),
+        "xl": var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-36, 36px)),
         "2xl": var(--sn-platform-comfort-spacing-interval-2xl, var(--sn-primitive-dimension-48, 48px)),
         "3xl": var(--sn-platform-comfort-spacing-interval-3xl, var(--sn-primitive-dimension-56, 56px))
       ),
-      "headToggleOffset": var(--sn-platform-comfort-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px))
+      "headToggleOffset": var(--sn-platform-comfort-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px)),
+      "padding": (
+        "2xs": var(--sn-platform-comfort-spacing-padding-2xs, var(--sn-primitive-dimension-4, 4px)),
+        "xs": var(--sn-platform-comfort-spacing-padding-xs, var(--sn-primitive-dimension-8, 8px)),
+        "s": var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px)),
+        "m": var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px)),
+        "l": var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px)),
+        "xl": var(--sn-platform-comfort-spacing-padding-xl, var(--sn-primitive-dimension-40, 40px)),
+        "2xl": var(--sn-platform-comfort-spacing-padding-2xl, var(--sn-primitive-dimension-48, 48px)),
+        "3xl": var(--sn-platform-comfort-spacing-padding-3xl, var(--sn-primitive-dimension-56, 56px))
+      )
     ),
     "icon": (
       "2xs": var(--sn-platform-comfort-icon-2xs, var(--sn-primitive-dimension-16, 16px)),
@@ -3215,23 +3275,33 @@ $sn-platform: (
           ),
           "horizontal": (
             "xs": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-8, 8px)),
-            "s": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-s, var(--sn-platform-spacious-spacing-control-wrapper-vertical-s, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)))),
-            "m": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-m, var(--sn-platform-spacious-spacing-control-wrapper-vertical-m, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)))),
-            "l": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-l, var(--sn-platform-spacious-spacing-control-wrapper-vertical-l, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))))
+            "s": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-s, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))),
+            "m": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-m, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))),
+            "l": var(--sn-platform-spacious-spacing-control-wrapper-horizontal-l, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)))
           )
         )
       ),
       "interval": (
-        "2xs": var(--sn-platform-spacious-spacing-interval-2xs, var(--sn-primitive-dimension-6, 6px)),
-        "xs": var(--sn-platform-spacious-spacing-interval-xs, var(--sn-primitive-dimension-12, 12px)),
+        "2xs": var(--sn-platform-spacious-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px)),
+        "xs": var(--sn-platform-spacious-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px)),
         "s": var(--sn-platform-spacious-spacing-interval-s, var(--sn-primitive-dimension-16, 16px)),
-        "m": var(--sn-platform-spacious-spacing-interval-m, var(--sn-primitive-dimension-32, 32px)),
-        "l": var(--sn-platform-spacious-spacing-interval-l, var(--sn-primitive-dimension-40, 40px)),
-        "xl": var(--sn-platform-spacious-spacing-interval-xl, var(--sn-primitive-dimension-48, 48px)),
+        "m": var(--sn-platform-spacious-spacing-interval-m, var(--sn-primitive-dimension-24, 24px)),
+        "l": var(--sn-platform-spacious-spacing-interval-l, var(--sn-primitive-dimension-32, 32px)),
+        "xl": var(--sn-platform-spacious-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px)),
         "2xl": var(--sn-platform-spacious-spacing-interval-2xl, var(--sn-primitive-dimension-56, 56px)),
         "3xl": var(--sn-platform-spacious-spacing-interval-3xl, var(--sn-primitive-dimension-64, 64px))
       ),
-      "headToggleOffset": var(--sn-platform-spacious-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px))
+      "headToggleOffset": var(--sn-platform-spacious-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px)),
+      "padding": (
+        "2xs": var(--sn-platform-spacious-spacing-padding-2xs, var(--sn-primitive-dimension-6, 6px)),
+        "xs": var(--sn-platform-spacious-spacing-padding-xs, var(--sn-primitive-dimension-12, 12px)),
+        "s": var(--sn-platform-spacious-spacing-padding-s, var(--sn-primitive-dimension-16, 16px)),
+        "m": var(--sn-platform-spacious-spacing-padding-m, var(--sn-primitive-dimension-32, 32px)),
+        "l": var(--sn-platform-spacious-spacing-padding-l, var(--sn-primitive-dimension-40, 40px)),
+        "xl": var(--sn-platform-spacious-spacing-padding-xl, var(--sn-primitive-dimension-48, 48px)),
+        "2xl": var(--sn-platform-spacious-spacing-padding-2xl, var(--sn-primitive-dimension-56, 56px)),
+        "3xl": var(--sn-platform-spacious-spacing-padding-3xl, var(--sn-primitive-dimension-64, 64px))
+      )
     ),
     "icon": (
       "2xs": var(--sn-platform-spacious-icon-2xs, var(--sn-primitive-dimension-16, 16px)),
@@ -3469,9 +3539,9 @@ $sn-density: (
       ),
       "wrapper": (
         "horizontal": (
-          "s": var(--sn-density-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))),
-          "m": var(--sn-density-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))),
-          "l": var(--sn-density-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))))),
+          "s": var(--sn-density-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
+          "m": var(--sn-density-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
+          "l": var(--sn-density-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))),
           "xs": var(--sn-density-spacing-control-wrapper-horizontal-xs, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-4, 4px)))
         ),
         "vertical": (
@@ -3483,25 +3553,35 @@ $sn-density: (
       )
     ),
     "interval": (
-      "xs": var(--sn-density-spacing-interval-xs, var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-8, 8px))),
+      "xs": var(--sn-density-spacing-interval-xs, var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px))),
       "s": var(--sn-density-spacing-interval-s, var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px))),
-      "m": var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px))),
-      "l": var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px))),
-      "xl": var(--sn-density-spacing-interval-xl, var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px))),
+      "m": var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-20, 20px))),
+      "l": var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-28, 28px))),
+      "xl": var(--sn-density-spacing-interval-xl, var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-36, 36px))),
       "2xl": var(--sn-density-spacing-interval-2xl, var(--sn-platform-comfort-spacing-interval-2xl, var(--sn-primitive-dimension-48, 48px))),
       "3xl": var(--sn-density-spacing-interval-3xl, var(--sn-platform-comfort-spacing-interval-3xl, var(--sn-primitive-dimension-56, 56px))),
-      "2xs": var(--sn-density-spacing-interval-2xs, var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-4, 4px)))
+      "2xs": var(--sn-density-spacing-interval-2xs, var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px)))
     ),
     "block": (
       "s": (
-        "padding": var(--sn-density-spacing-block-s-padding, var(--sn-density-spacing-interval-s, var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px))))
+        "padding": var(--sn-density-spacing-block-s-padding, var(--sn-density-spacing-padding-s, var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px))))
       ),
       "m": (
-        "padding": var(--sn-density-spacing-block-m-padding, var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px))))
+        "padding": var(--sn-density-spacing-block-m-padding, var(--sn-density-spacing-padding-m, var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px))))
       ),
       "l": (
-        "padding": var(--sn-density-spacing-block-l-padding, var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px))))
+        "padding": var(--sn-density-spacing-block-l-padding, var(--sn-density-spacing-padding-l, var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px))))
       )
+    ),
+    "padding": (
+      "2xs": var(--sn-density-spacing-padding-2xs, var(--sn-platform-comfort-spacing-padding-2xs, var(--sn-primitive-dimension-4, 4px))),
+      "xs": var(--sn-density-spacing-padding-xs, var(--sn-platform-comfort-spacing-padding-xs, var(--sn-primitive-dimension-8, 8px))),
+      "s": var(--sn-density-spacing-padding-s, var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px))),
+      "m": var(--sn-density-spacing-padding-m, var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px))),
+      "l": var(--sn-density-spacing-padding-l, var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px))),
+      "xl": var(--sn-density-spacing-padding-xl, var(--sn-platform-comfort-spacing-padding-xl, var(--sn-primitive-dimension-40, 40px))),
+      "2xl": var(--sn-density-spacing-padding-2xl, var(--sn-platform-comfort-spacing-padding-2xl, var(--sn-primitive-dimension-48, 48px))),
+      "3xl": var(--sn-density-spacing-padding-3xl, var(--sn-platform-comfort-spacing-padding-3xl, var(--sn-primitive-dimension-56, 56px)))
     )
   ),
   "radius": (
@@ -5390,12 +5470,12 @@ $sn-platform-compact-spacing-control-container-horizontal-m: var(--sn-platform-c
 $sn-platform-compact-spacing-control-container-horizontal-l: var(--sn-platform-compact-spacing-control-container-horizontal-l, var(--sn-platform-compact-scale-050-s, var(--sn-primitive-dimension-8, 8px)));
 $sn-platform-compact-spacing-control-wrapper-vertical-xs: var(--sn-platform-compact-spacing-control-wrapper-vertical-xs, var(--sn-primitive-dimension-2, 2px));
 $sn-platform-compact-spacing-control-wrapper-vertical-s: var(--sn-platform-compact-spacing-control-wrapper-vertical-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px)));
-$sn-platform-compact-spacing-control-wrapper-vertical-m: var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)));
-$sn-platform-compact-spacing-control-wrapper-vertical-l: var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)));
+$sn-platform-compact-spacing-control-wrapper-vertical-m: var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-m, var(--sn-primitive-dimension-6, 6px)));
+$sn-platform-compact-spacing-control-wrapper-vertical-l: var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-m, var(--sn-primitive-dimension-6, 6px)));
 $sn-platform-compact-spacing-control-wrapper-horizontal-xs: var(--sn-platform-compact-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-2, 2px));
-$sn-platform-compact-spacing-control-wrapper-horizontal-s: var(--sn-platform-compact-spacing-control-wrapper-horizontal-s, var(--sn-platform-compact-spacing-control-wrapper-vertical-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px))));
-$sn-platform-compact-spacing-control-wrapper-horizontal-m: var(--sn-platform-compact-spacing-control-wrapper-horizontal-m, var(--sn-platform-compact-spacing-control-wrapper-vertical-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))));
-$sn-platform-compact-spacing-control-wrapper-horizontal-l: var(--sn-platform-compact-spacing-control-wrapper-horizontal-l, var(--sn-platform-compact-spacing-control-wrapper-vertical-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px))));
+$sn-platform-compact-spacing-control-wrapper-horizontal-s: var(--sn-platform-compact-spacing-control-wrapper-horizontal-s, var(--sn-platform-compact-scale-025-xs, var(--sn-primitive-dimension-2, 2px)));
+$sn-platform-compact-spacing-control-wrapper-horizontal-m: var(--sn-platform-compact-spacing-control-wrapper-horizontal-m, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)));
+$sn-platform-compact-spacing-control-wrapper-horizontal-l: var(--sn-platform-compact-spacing-control-wrapper-horizontal-l, var(--sn-platform-compact-scale-025-s, var(--sn-primitive-dimension-4, 4px)));
 $sn-platform-compact-spacing-interval-2xs: var(--sn-platform-compact-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px));
 $sn-platform-compact-spacing-interval-xs: var(--sn-platform-compact-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px));
 $sn-platform-compact-spacing-interval-s: var(--sn-platform-compact-spacing-interval-s, var(--sn-primitive-dimension-8, 8px));
@@ -5405,6 +5485,14 @@ $sn-platform-compact-spacing-interval-xl: var(--sn-platform-compact-spacing-inte
 $sn-platform-compact-spacing-interval-2xl: var(--sn-platform-compact-spacing-interval-2xl, var(--sn-primitive-dimension-40, 40px));
 $sn-platform-compact-spacing-interval-3xl: var(--sn-platform-compact-spacing-interval-3xl, var(--sn-primitive-dimension-48, 48px));
 $sn-platform-compact-spacing-headToggleOffset: var(--sn-platform-compact-spacing-headToggleOffset, var(--sn-primitive-dimension-4, 4px));
+$sn-platform-compact-spacing-padding-2xs: var(--sn-platform-compact-spacing-padding-2xs, var(--sn-primitive-dimension-2, 2px));
+$sn-platform-compact-spacing-padding-xs: var(--sn-platform-compact-spacing-padding-xs, var(--sn-primitive-dimension-4, 4px));
+$sn-platform-compact-spacing-padding-s: var(--sn-platform-compact-spacing-padding-s, var(--sn-primitive-dimension-8, 8px));
+$sn-platform-compact-spacing-padding-m: var(--sn-platform-compact-spacing-padding-m, var(--sn-primitive-dimension-16, 16px));
+$sn-platform-compact-spacing-padding-l: var(--sn-platform-compact-spacing-padding-l, var(--sn-primitive-dimension-24, 24px));
+$sn-platform-compact-spacing-padding-xl: var(--sn-platform-compact-spacing-padding-xl, var(--sn-primitive-dimension-32, 32px));
+$sn-platform-compact-spacing-padding-2xl: var(--sn-platform-compact-spacing-padding-2xl, var(--sn-primitive-dimension-40, 40px));
+$sn-platform-compact-spacing-padding-3xl: var(--sn-platform-compact-spacing-padding-3xl, var(--sn-primitive-dimension-48, 48px));
 $sn-platform-compact-icon-2xs: var(--sn-platform-compact-icon-2xs, var(--sn-primitive-dimension-8, 8px));
 $sn-platform-compact-icon-xs: var(--sn-platform-compact-icon-xs, var(--sn-primitive-dimension-16, 16px));
 $sn-platform-compact-icon-s: var(--sn-platform-compact-icon-s, var(--sn-primitive-dimension-24, 24px));
@@ -5441,11 +5529,11 @@ $sn-platform-compact-typography-roleLabel-fontSizeM: var(--sn-platform-compact-t
 $sn-platform-compact-typography-roleLabel-lineHeightM: var(--sn-platform-compact-typography-roleLabel-lineHeightM, var(--sn-primitive-font-lineHeight-16, 16px));
 $sn-platform-compact-typography-roleLabel-fontSizeS: var(--sn-platform-compact-typography-roleLabel-fontSizeS, var(--sn-primitive-font-fontSize-11, 11px));
 $sn-platform-compact-typography-roleLabel-lineHeightS: var(--sn-platform-compact-typography-roleLabel-lineHeightS, var(--sn-primitive-font-lineHeight-14, 14px));
-$sn-platform-compact-typography-roleBody-fontSizeL: var(--sn-platform-compact-typography-roleBody-fontSizeL, var(--sn-primitive-font-fontSize-16, 16px));
-$sn-platform-compact-typography-roleBody-lineHeightL: var(--sn-platform-compact-typography-roleBody-lineHeightL, var(--sn-primitive-font-lineHeight-24, 24px));
-$sn-platform-compact-typography-roleBody-fontSizeM: var(--sn-platform-compact-typography-roleBody-fontSizeM, var(--sn-primitive-font-fontSize-14, 14px));
-$sn-platform-compact-typography-roleBody-lineHeightM: var(--sn-platform-compact-typography-roleBody-lineHeightM, var(--sn-primitive-font-lineHeight-20, 20px));
-$sn-platform-compact-typography-roleBody-fontSizeS: var(--sn-platform-compact-typography-roleBody-fontSizeS, var(--sn-primitive-font-fontSize-12, 12px));
+$sn-platform-compact-typography-roleBody-fontSizeL: var(--sn-platform-compact-typography-roleBody-fontSizeL, var(--sn-primitive-font-fontSize-14, 14px));
+$sn-platform-compact-typography-roleBody-lineHeightL: var(--sn-platform-compact-typography-roleBody-lineHeightL, var(--sn-primitive-font-lineHeight-20, 20px));
+$sn-platform-compact-typography-roleBody-fontSizeM: var(--sn-platform-compact-typography-roleBody-fontSizeM, var(--sn-primitive-font-fontSize-12, 12px));
+$sn-platform-compact-typography-roleBody-lineHeightM: var(--sn-platform-compact-typography-roleBody-lineHeightM, var(--sn-primitive-font-lineHeight-16, 16px));
+$sn-platform-compact-typography-roleBody-fontSizeS: var(--sn-platform-compact-typography-roleBody-fontSizeS, var(--sn-primitive-font-fontSize-11, 11px));
 $sn-platform-compact-typography-roleBody-lineHeightS: var(--sn-platform-compact-typography-roleBody-lineHeightS, var(--sn-primitive-font-lineHeight-16, 16px));
 $sn-platform-compact-radius-3xs: var(--sn-platform-compact-radius-3xs, var(--sn-primitive-dimension-2, 2px));
 $sn-platform-compact-radius-2xs: var(--sn-platform-compact-radius-2xs, var(--sn-primitive-dimension-4, 4px));
@@ -5508,18 +5596,26 @@ $sn-platform-comfort-spacing-control-wrapper-vertical-s: var(--sn-platform-comfo
 $sn-platform-comfort-spacing-control-wrapper-vertical-m: var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)));
 $sn-platform-comfort-spacing-control-wrapper-vertical-l: var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)));
 $sn-platform-comfort-spacing-control-wrapper-horizontal-xs: var(--sn-platform-comfort-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-4, 4px));
-$sn-platform-comfort-spacing-control-wrapper-horizontal-s: var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
-$sn-platform-comfort-spacing-control-wrapper-horizontal-m: var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
-$sn-platform-comfort-spacing-control-wrapper-horizontal-l: var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
-$sn-platform-comfort-spacing-interval-2xs: var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-4, 4px));
-$sn-platform-comfort-spacing-interval-xs: var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-8, 8px));
+$sn-platform-comfort-spacing-control-wrapper-horizontal-s: var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)));
+$sn-platform-comfort-spacing-control-wrapper-horizontal-m: var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)));
+$sn-platform-comfort-spacing-control-wrapper-horizontal-l: var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)));
+$sn-platform-comfort-spacing-interval-2xs: var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px));
+$sn-platform-comfort-spacing-interval-xs: var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px));
 $sn-platform-comfort-spacing-interval-s: var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px));
-$sn-platform-comfort-spacing-interval-m: var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px));
-$sn-platform-comfort-spacing-interval-l: var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px));
-$sn-platform-comfort-spacing-interval-xl: var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px));
+$sn-platform-comfort-spacing-interval-m: var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-20, 20px));
+$sn-platform-comfort-spacing-interval-l: var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-28, 28px));
+$sn-platform-comfort-spacing-interval-xl: var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-36, 36px));
 $sn-platform-comfort-spacing-interval-2xl: var(--sn-platform-comfort-spacing-interval-2xl, var(--sn-primitive-dimension-48, 48px));
 $sn-platform-comfort-spacing-interval-3xl: var(--sn-platform-comfort-spacing-interval-3xl, var(--sn-primitive-dimension-56, 56px));
 $sn-platform-comfort-spacing-headToggleOffset: var(--sn-platform-comfort-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px));
+$sn-platform-comfort-spacing-padding-2xs: var(--sn-platform-comfort-spacing-padding-2xs, var(--sn-primitive-dimension-4, 4px));
+$sn-platform-comfort-spacing-padding-xs: var(--sn-platform-comfort-spacing-padding-xs, var(--sn-primitive-dimension-8, 8px));
+$sn-platform-comfort-spacing-padding-s: var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px));
+$sn-platform-comfort-spacing-padding-m: var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px));
+$sn-platform-comfort-spacing-padding-l: var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px));
+$sn-platform-comfort-spacing-padding-xl: var(--sn-platform-comfort-spacing-padding-xl, var(--sn-primitive-dimension-40, 40px));
+$sn-platform-comfort-spacing-padding-2xl: var(--sn-platform-comfort-spacing-padding-2xl, var(--sn-primitive-dimension-48, 48px));
+$sn-platform-comfort-spacing-padding-3xl: var(--sn-platform-comfort-spacing-padding-3xl, var(--sn-primitive-dimension-56, 56px));
 $sn-platform-comfort-icon-2xs: var(--sn-platform-comfort-icon-2xs, var(--sn-primitive-dimension-16, 16px));
 $sn-platform-comfort-icon-xs: var(--sn-platform-comfort-icon-xs, var(--sn-primitive-dimension-24, 24px));
 $sn-platform-comfort-icon-s: var(--sn-platform-comfort-icon-s, var(--sn-primitive-dimension-24, 24px));
@@ -5622,18 +5718,26 @@ $sn-platform-spacious-spacing-control-wrapper-vertical-s: var(--sn-platform-spac
 $sn-platform-spacious-spacing-control-wrapper-vertical-m: var(--sn-platform-spacious-spacing-control-wrapper-vertical-m, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)));
 $sn-platform-spacious-spacing-control-wrapper-vertical-l: var(--sn-platform-spacious-spacing-control-wrapper-vertical-l, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)));
 $sn-platform-spacious-spacing-control-wrapper-horizontal-xs: var(--sn-platform-spacious-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-8, 8px));
-$sn-platform-spacious-spacing-control-wrapper-horizontal-s: var(--sn-platform-spacious-spacing-control-wrapper-horizontal-s, var(--sn-platform-spacious-spacing-control-wrapper-vertical-s, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))));
-$sn-platform-spacious-spacing-control-wrapper-horizontal-m: var(--sn-platform-spacious-spacing-control-wrapper-horizontal-m, var(--sn-platform-spacious-spacing-control-wrapper-vertical-m, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))));
-$sn-platform-spacious-spacing-control-wrapper-horizontal-l: var(--sn-platform-spacious-spacing-control-wrapper-horizontal-l, var(--sn-platform-spacious-spacing-control-wrapper-vertical-l, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px))));
-$sn-platform-spacious-spacing-interval-2xs: var(--sn-platform-spacious-spacing-interval-2xs, var(--sn-primitive-dimension-6, 6px));
-$sn-platform-spacious-spacing-interval-xs: var(--sn-platform-spacious-spacing-interval-xs, var(--sn-primitive-dimension-12, 12px));
+$sn-platform-spacious-spacing-control-wrapper-horizontal-s: var(--sn-platform-spacious-spacing-control-wrapper-horizontal-s, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)));
+$sn-platform-spacious-spacing-control-wrapper-horizontal-m: var(--sn-platform-spacious-spacing-control-wrapper-horizontal-m, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)));
+$sn-platform-spacious-spacing-control-wrapper-horizontal-l: var(--sn-platform-spacious-spacing-control-wrapper-horizontal-l, var(--sn-platform-spacious-scale-025-xs, var(--sn-primitive-dimension-6, 6px)));
+$sn-platform-spacious-spacing-interval-2xs: var(--sn-platform-spacious-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px));
+$sn-platform-spacious-spacing-interval-xs: var(--sn-platform-spacious-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px));
 $sn-platform-spacious-spacing-interval-s: var(--sn-platform-spacious-spacing-interval-s, var(--sn-primitive-dimension-16, 16px));
-$sn-platform-spacious-spacing-interval-m: var(--sn-platform-spacious-spacing-interval-m, var(--sn-primitive-dimension-32, 32px));
-$sn-platform-spacious-spacing-interval-l: var(--sn-platform-spacious-spacing-interval-l, var(--sn-primitive-dimension-40, 40px));
-$sn-platform-spacious-spacing-interval-xl: var(--sn-platform-spacious-spacing-interval-xl, var(--sn-primitive-dimension-48, 48px));
+$sn-platform-spacious-spacing-interval-m: var(--sn-platform-spacious-spacing-interval-m, var(--sn-primitive-dimension-24, 24px));
+$sn-platform-spacious-spacing-interval-l: var(--sn-platform-spacious-spacing-interval-l, var(--sn-primitive-dimension-32, 32px));
+$sn-platform-spacious-spacing-interval-xl: var(--sn-platform-spacious-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px));
 $sn-platform-spacious-spacing-interval-2xl: var(--sn-platform-spacious-spacing-interval-2xl, var(--sn-primitive-dimension-56, 56px));
 $sn-platform-spacious-spacing-interval-3xl: var(--sn-platform-spacious-spacing-interval-3xl, var(--sn-primitive-dimension-64, 64px));
 $sn-platform-spacious-spacing-headToggleOffset: var(--sn-platform-spacious-spacing-headToggleOffset, var(--sn-primitive-dimension-0, 0px));
+$sn-platform-spacious-spacing-padding-2xs: var(--sn-platform-spacious-spacing-padding-2xs, var(--sn-primitive-dimension-6, 6px));
+$sn-platform-spacious-spacing-padding-xs: var(--sn-platform-spacious-spacing-padding-xs, var(--sn-primitive-dimension-12, 12px));
+$sn-platform-spacious-spacing-padding-s: var(--sn-platform-spacious-spacing-padding-s, var(--sn-primitive-dimension-16, 16px));
+$sn-platform-spacious-spacing-padding-m: var(--sn-platform-spacious-spacing-padding-m, var(--sn-primitive-dimension-32, 32px));
+$sn-platform-spacious-spacing-padding-l: var(--sn-platform-spacious-spacing-padding-l, var(--sn-primitive-dimension-40, 40px));
+$sn-platform-spacious-spacing-padding-xl: var(--sn-platform-spacious-spacing-padding-xl, var(--sn-primitive-dimension-48, 48px));
+$sn-platform-spacious-spacing-padding-2xl: var(--sn-platform-spacious-spacing-padding-2xl, var(--sn-primitive-dimension-56, 56px));
+$sn-platform-spacious-spacing-padding-3xl: var(--sn-platform-spacious-spacing-padding-3xl, var(--sn-primitive-dimension-64, 64px));
 $sn-platform-spacious-icon-2xs: var(--sn-platform-spacious-icon-2xs, var(--sn-primitive-dimension-16, 16px));
 $sn-platform-spacious-icon-xs: var(--sn-platform-spacious-icon-xs, var(--sn-primitive-dimension-24, 24px));
 $sn-platform-spacious-icon-s: var(--sn-platform-spacious-icon-s, var(--sn-primitive-dimension-24, 24px));
@@ -5776,25 +5880,33 @@ $sn-density-spacing-control-container-vertical-s: var(--sn-density-spacing-contr
 $sn-density-spacing-control-container-vertical-m: var(--sn-density-spacing-control-container-vertical-m, var(--sn-platform-comfort-spacing-control-container-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
 $sn-density-spacing-control-container-vertical-l: var(--sn-density-spacing-control-container-vertical-l, var(--sn-platform-comfort-spacing-control-container-vertical-l, var(--sn-platform-comfort-scale-025-s, var(--sn-primitive-dimension-6, 6px))));
 $sn-density-spacing-control-container-vertical-xs: var(--sn-density-spacing-control-container-vertical-xs, var(--sn-platform-comfort-spacing-control-container-vertical-xs, var(--sn-primitive-dimension-2, 2px)));
-$sn-density-spacing-control-wrapper-horizontal-s: var(--sn-density-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))));
-$sn-density-spacing-control-wrapper-horizontal-m: var(--sn-density-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))));
-$sn-density-spacing-control-wrapper-horizontal-l: var(--sn-density-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px)))));
+$sn-density-spacing-control-wrapper-horizontal-s: var(--sn-density-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
+$sn-density-spacing-control-wrapper-horizontal-m: var(--sn-density-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
+$sn-density-spacing-control-wrapper-horizontal-l: var(--sn-density-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
 $sn-density-spacing-control-wrapper-horizontal-xs: var(--sn-density-spacing-control-wrapper-horizontal-xs, var(--sn-platform-comfort-spacing-control-wrapper-horizontal-xs, var(--sn-primitive-dimension-4, 4px)));
 $sn-density-spacing-control-wrapper-vertical-s: var(--sn-density-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-spacing-control-wrapper-vertical-s, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
 $sn-density-spacing-control-wrapper-vertical-m: var(--sn-density-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-spacing-control-wrapper-vertical-m, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
 $sn-density-spacing-control-wrapper-vertical-l: var(--sn-density-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-spacing-control-wrapper-vertical-l, var(--sn-platform-comfort-scale-025-xs, var(--sn-primitive-dimension-4, 4px))));
 $sn-density-spacing-control-wrapper-vertical-xs: var(--sn-density-spacing-control-wrapper-vertical-xs, var(--sn-platform-comfort-spacing-control-wrapper-vertical-xs, var(--sn-primitive-dimension-2, 2px)));
-$sn-density-spacing-interval-xs: var(--sn-density-spacing-interval-xs, var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-8, 8px)));
+$sn-density-spacing-interval-xs: var(--sn-density-spacing-interval-xs, var(--sn-platform-comfort-spacing-interval-xs, var(--sn-primitive-dimension-4, 4px)));
 $sn-density-spacing-interval-s: var(--sn-density-spacing-interval-s, var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px)));
-$sn-density-spacing-interval-m: var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px)));
-$sn-density-spacing-interval-l: var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px)));
-$sn-density-spacing-interval-xl: var(--sn-density-spacing-interval-xl, var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-40, 40px)));
+$sn-density-spacing-interval-m: var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-20, 20px)));
+$sn-density-spacing-interval-l: var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-28, 28px)));
+$sn-density-spacing-interval-xl: var(--sn-density-spacing-interval-xl, var(--sn-platform-comfort-spacing-interval-xl, var(--sn-primitive-dimension-36, 36px)));
 $sn-density-spacing-interval-2xl: var(--sn-density-spacing-interval-2xl, var(--sn-platform-comfort-spacing-interval-2xl, var(--sn-primitive-dimension-48, 48px)));
 $sn-density-spacing-interval-3xl: var(--sn-density-spacing-interval-3xl, var(--sn-platform-comfort-spacing-interval-3xl, var(--sn-primitive-dimension-56, 56px)));
-$sn-density-spacing-interval-2xs: var(--sn-density-spacing-interval-2xs, var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-4, 4px)));
-$sn-density-spacing-block-s-padding: var(--sn-density-spacing-block-s-padding, var(--sn-density-spacing-interval-s, var(--sn-platform-comfort-spacing-interval-s, var(--sn-primitive-dimension-12, 12px))));
-$sn-density-spacing-block-m-padding: var(--sn-density-spacing-block-m-padding, var(--sn-density-spacing-interval-m, var(--sn-platform-comfort-spacing-interval-m, var(--sn-primitive-dimension-24, 24px))));
-$sn-density-spacing-block-l-padding: var(--sn-density-spacing-block-l-padding, var(--sn-density-spacing-interval-l, var(--sn-platform-comfort-spacing-interval-l, var(--sn-primitive-dimension-32, 32px))));
+$sn-density-spacing-interval-2xs: var(--sn-density-spacing-interval-2xs, var(--sn-platform-comfort-spacing-interval-2xs, var(--sn-primitive-dimension-2, 2px)));
+$sn-density-spacing-block-s-padding: var(--sn-density-spacing-block-s-padding, var(--sn-density-spacing-padding-s, var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px))));
+$sn-density-spacing-block-m-padding: var(--sn-density-spacing-block-m-padding, var(--sn-density-spacing-padding-m, var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px))));
+$sn-density-spacing-block-l-padding: var(--sn-density-spacing-block-l-padding, var(--sn-density-spacing-padding-l, var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px))));
+$sn-density-spacing-padding-2xs: var(--sn-density-spacing-padding-2xs, var(--sn-platform-comfort-spacing-padding-2xs, var(--sn-primitive-dimension-4, 4px)));
+$sn-density-spacing-padding-xs: var(--sn-density-spacing-padding-xs, var(--sn-platform-comfort-spacing-padding-xs, var(--sn-primitive-dimension-8, 8px)));
+$sn-density-spacing-padding-s: var(--sn-density-spacing-padding-s, var(--sn-platform-comfort-spacing-padding-s, var(--sn-primitive-dimension-12, 12px)));
+$sn-density-spacing-padding-m: var(--sn-density-spacing-padding-m, var(--sn-platform-comfort-spacing-padding-m, var(--sn-primitive-dimension-24, 24px)));
+$sn-density-spacing-padding-l: var(--sn-density-spacing-padding-l, var(--sn-platform-comfort-spacing-padding-l, var(--sn-primitive-dimension-32, 32px)));
+$sn-density-spacing-padding-xl: var(--sn-density-spacing-padding-xl, var(--sn-platform-comfort-spacing-padding-xl, var(--sn-primitive-dimension-40, 40px)));
+$sn-density-spacing-padding-2xl: var(--sn-density-spacing-padding-2xl, var(--sn-platform-comfort-spacing-padding-2xl, var(--sn-primitive-dimension-48, 48px)));
+$sn-density-spacing-padding-3xl: var(--sn-density-spacing-padding-3xl, var(--sn-platform-comfort-spacing-padding-3xl, var(--sn-primitive-dimension-56, 56px)));
 $sn-density-radius-s: var(--sn-density-radius-s, var(--sn-platform-comfort-radius-s, var(--sn-primitive-dimension-12, 12px)));
 $sn-density-radius-l: var(--sn-density-radius-l, var(--sn-platform-comfort-radius-l, var(--sn-primitive-dimension-20, 20px)));
 $sn-density-radius-m: var(--sn-density-radius-m, var(--sn-platform-comfort-radius-m, var(--sn-primitive-dimension-16, 16px)));

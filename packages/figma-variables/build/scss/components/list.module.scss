@@ -26,7 +26,7 @@ $sn-list-anatomy-size-s-listItem-nestingLevel-paddingLeft: var(--sn-list-anatomy
 $sn-list-anatomy-size-s-subtitle-paddingTop: var(--sn-list-anatomy-size-s-subtitle-paddingTop, #{st.$sn-primitive-dimension-8});
 $sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-paddingHorizontal: var(--sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-paddingHorizontal, #{st.$sn-density-spacing-control-wrapper-horizontal-m});
 $sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-gap: var(--sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-gap, #{st.$sn-primitive-dimension-0});
-$sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-minHeight, #{st.$sn-primitive-font-lineHeight-20});
+$sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-minHeight, #{st.$sn-density-typography-roleLabel-lineHeightM});
 $sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-gap: var(--sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-gap, #{st.$sn-density-spacing-control-wrapper-horizontal-m});
 $sn-list-anatomy-size-m-listItem-contentWrapper-paddingVertical: var(--sn-list-anatomy-size-m-listItem-contentWrapper-paddingVertical, #{st.$sn-density-spacing-control-wrapper-vertical-m});
 $sn-list-anatomy-size-m-listItem-paddingHorizontal: var(--sn-list-anatomy-size-m-listItem-paddingHorizontal, #{st.$sn-density-spacing-control-container-horizontal-m});
@@ -45,7 +45,7 @@ $sn-list-anatomy-size-m-listItem-nestingLevel-paddingLeft: var(--sn-list-anatomy
 $sn-list-anatomy-size-m-subtitle-paddingTop: var(--sn-list-anatomy-size-m-subtitle-paddingTop, #{st.$sn-primitive-dimension-10});
 $sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-paddingHorizontal: var(--sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-paddingHorizontal, #{st.$sn-density-spacing-control-wrapper-horizontal-l});
 $sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-gap: var(--sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-gap, #{st.$sn-primitive-dimension-2});
-$sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight, #{st.$sn-primitive-font-lineHeight-24});
+$sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight, #{st.$sn-density-typography-roleLabel-lineHeightL});
 $sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-gap: var(--sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-gap, #{st.$sn-density-spacing-control-wrapper-horizontal-l});
 $sn-list-anatomy-size-l-listItem-contentWrapper-paddingVertical: var(--sn-list-anatomy-size-l-listItem-contentWrapper-paddingVertical, #{st.$sn-density-spacing-control-wrapper-vertical-l});
 $sn-list-anatomy-size-l-listItem-paddingHorizontal: var(--sn-list-anatomy-size-l-listItem-paddingHorizontal, #{st.$sn-density-spacing-control-container-horizontal-l});

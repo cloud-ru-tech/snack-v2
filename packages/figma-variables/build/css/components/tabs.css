@@ -37,7 +37,7 @@
   --sn-tabs-anatomy-secondary-tabsHorizontal-tabContainer-marker-borderRadius: var(--sn-brand-anatomy-radius-button-m, 2px);
   --sn-tabs-anatomy-secondary-tabsHorizontal-tabContainer-marker-height: var(--sn-primitive-dimension-2, 2px);
   --sn-tabs-anatomy-secondary-tabsHorizontal-tabContainer-paddingHorizontal: var(--sn-primitive-dimension-0, 0px);
-  --sn-tabs-anatomy-secondary-tabsHorizontal-tabListWrapper-slot-gap: var(--sn-density-spacing-interval-l, 32px);
+  --sn-tabs-anatomy-secondary-tabsHorizontal-tabListWrapper-slot-gap: var(--sn-density-spacing-interval-l, 28px);
   --sn-tabs-anatomy-secondary-tabsHorizontal-gap: var(--sn-primitive-dimension-8, 8px);
   --sn-tabs-anatomy-secondary-tabsVertical-tabContainer-textWrapper-minWidth: var(--sn-primitive-dimension-0, 0px);
   --sn-tabs-anatomy-secondary-tabsVertical-tabContainer-textWrapper-gap: var(--sn-density-spacing-control-wrapper-horizontal-m, 4px);

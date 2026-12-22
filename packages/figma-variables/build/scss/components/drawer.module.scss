@@ -6,7 +6,7 @@
 @use '../styles/styles.module' as st;
 
 $sn-drawer-anatomy-container-vertical-positionLeft-paddingBottom: var(--sn-drawer-anatomy-container-vertical-positionLeft-paddingBottom, #{st.$sn-primitive-dimension-0});
-$sn-drawer-anatomy-container-vertical-positionLeft-paddingRight: var(--sn-drawer-anatomy-container-vertical-positionLeft-paddingRight, #{st.$sn-density-spacing-interval-l});
+$sn-drawer-anatomy-container-vertical-positionLeft-paddingRight: var(--sn-drawer-anatomy-container-vertical-positionLeft-paddingRight, #{st.$sn-density-spacing-padding-l});
 $sn-drawer-anatomy-container-vertical-positionLeft-paddingLeft: var(--sn-drawer-anatomy-container-vertical-positionLeft-paddingLeft, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-vertical-positionLeft-paddingTop: var(--sn-drawer-anatomy-container-vertical-positionLeft-paddingTop, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-vertical-positionLeft-container-borderTopRightRadius: var(--sn-drawer-anatomy-container-vertical-positionLeft-container-borderTopRightRadius, #{st.$sn-brand-anatomy-radius-window-m});
@@ -20,19 +20,19 @@ $sn-drawer-anatomy-container-vertical-positionRight-container-borderTopLeftRadiu
 $sn-drawer-anatomy-container-vertical-positionRight-container-borderTopRightRadius: var(--sn-drawer-anatomy-container-vertical-positionRight-container-borderTopRightRadius, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-vertical-positionRight-container-borderBottomRightRadius: var(--sn-drawer-anatomy-container-vertical-positionRight-container-borderBottomRightRadius, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-vertical-positionRight-container-borderBottomLeftRadius: var(--sn-drawer-anatomy-container-vertical-positionRight-container-borderBottomLeftRadius, #{st.$sn-brand-anatomy-radius-window-m});
-$sn-drawer-anatomy-container-vertical-positionRight-paddingLeft: var(--sn-drawer-anatomy-container-vertical-positionRight-paddingLeft, #{st.$sn-density-spacing-interval-l});
+$sn-drawer-anatomy-container-vertical-positionRight-paddingLeft: var(--sn-drawer-anatomy-container-vertical-positionRight-paddingLeft, #{st.$sn-density-spacing-padding-l});
 $sn-drawer-anatomy-container-vertical-positionRight-paddingBottom: var(--sn-drawer-anatomy-container-vertical-positionRight-paddingBottom, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-vertical-positionRight-paddingRight: var(--sn-drawer-anatomy-container-vertical-positionRight-paddingRight, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-vertical-positionRight-paddingTop: var(--sn-drawer-anatomy-container-vertical-positionRight-paddingTop, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-horizontal-positionTop-paddingTop: var(--sn-drawer-anatomy-container-horizontal-positionTop-paddingTop, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-horizontal-positionTop-paddingRight: var(--sn-drawer-anatomy-container-horizontal-positionTop-paddingRight, #{st.$sn-primitive-dimension-0});
-$sn-drawer-anatomy-container-horizontal-positionTop-paddingBottom: var(--sn-drawer-anatomy-container-horizontal-positionTop-paddingBottom, #{st.$sn-density-spacing-interval-l});
+$sn-drawer-anatomy-container-horizontal-positionTop-paddingBottom: var(--sn-drawer-anatomy-container-horizontal-positionTop-paddingBottom, #{st.$sn-density-spacing-padding-l});
 $sn-drawer-anatomy-container-horizontal-positionTop-paddingLeft: var(--sn-drawer-anatomy-container-horizontal-positionTop-paddingLeft, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-horizontal-positionTop-container-borderTopLeftRadius: var(--sn-drawer-anatomy-container-horizontal-positionTop-container-borderTopLeftRadius, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-horizontal-positionTop-container-borderTopRightRadius: var(--sn-drawer-anatomy-container-horizontal-positionTop-container-borderTopRightRadius, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-horizontal-positionTop-container-borderBottomRightRadius: var(--sn-drawer-anatomy-container-horizontal-positionTop-container-borderBottomRightRadius, #{st.$sn-brand-anatomy-radius-window-m});
 $sn-drawer-anatomy-container-horizontal-positionTop-container-borderBottomLeftRadius: var(--sn-drawer-anatomy-container-horizontal-positionTop-container-borderBottomLeftRadius, #{st.$sn-brand-anatomy-radius-window-m});
-$sn-drawer-anatomy-container-horizontal-positionBottom-paddingTop: var(--sn-drawer-anatomy-container-horizontal-positionBottom-paddingTop, #{st.$sn-density-spacing-interval-l});
+$sn-drawer-anatomy-container-horizontal-positionBottom-paddingTop: var(--sn-drawer-anatomy-container-horizontal-positionBottom-paddingTop, #{st.$sn-density-spacing-padding-l});
 $sn-drawer-anatomy-container-horizontal-positionBottom-paddingRight: var(--sn-drawer-anatomy-container-horizontal-positionBottom-paddingRight, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-horizontal-positionBottom-paddingBottom: var(--sn-drawer-anatomy-container-horizontal-positionBottom-paddingBottom, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-horizontal-positionBottom-paddingLeft: var(--sn-drawer-anatomy-container-horizontal-positionBottom-paddingLeft, #{st.$sn-primitive-dimension-0});
@@ -42,8 +42,8 @@ $sn-drawer-anatomy-container-horizontal-positionBottom-container-borderBottomRig
 $sn-drawer-anatomy-container-horizontal-positionBottom-container-borderBottomLeftRadius: var(--sn-drawer-anatomy-container-horizontal-positionBottom-container-borderBottomLeftRadius, #{st.$sn-primitive-dimension-0});
 $sn-drawer-anatomy-container-safeArea-paddingTop: var(--sn-drawer-anatomy-container-safeArea-paddingTop, #{st.$sn-primitive-dimension-24});
 $sn-drawer-anatomy-container-safeArea-paddingBottom: var(--sn-drawer-anatomy-container-safeArea-paddingBottom, #{st.$sn-primitive-dimension-8});
-$sn-drawer-anatomy-container-bodyWrapper-paddingHorizontal: var(--sn-drawer-anatomy-container-bodyWrapper-paddingHorizontal, #{st.$sn-density-spacing-interval-l});
-$sn-drawer-anatomy-container-bodyWrapper-paddingBottom: var(--sn-drawer-anatomy-container-bodyWrapper-paddingBottom, #{st.$sn-density-spacing-interval-m});
+$sn-drawer-anatomy-container-bodyWrapper-paddingHorizontal: var(--sn-drawer-anatomy-container-bodyWrapper-paddingHorizontal, #{st.$sn-density-spacing-padding-l});
+$sn-drawer-anatomy-container-bodyWrapper-paddingBottom: var(--sn-drawer-anatomy-container-bodyWrapper-paddingBottom, #{st.$sn-density-spacing-padding-m});
 
 $drawer: (
   "anatomy": (

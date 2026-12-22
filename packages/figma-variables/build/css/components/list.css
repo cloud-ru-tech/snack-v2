@@ -24,7 +24,7 @@
   --sn-list-anatomy-size-s-subtitle-paddingTop: var(--sn-primitive-dimension-8, 8px);
   --sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-paddingHorizontal: var(--sn-density-spacing-control-wrapper-horizontal-m, 4px);
   --sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-gap: var(--sn-primitive-dimension-0, 0px);
-  --sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-primitive-font-lineHeight-20, 20px);
+  --sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-density-typography-roleLabel-lineHeightM, 20px);
   --sn-list-anatomy-size-m-listItem-contentWrapper-textWrapper-textContent-headline-gap: var(--sn-density-spacing-control-wrapper-horizontal-m, 4px);
   --sn-list-anatomy-size-m-listItem-contentWrapper-paddingVertical: var(--sn-density-spacing-control-wrapper-vertical-m, 4px);
   --sn-list-anatomy-size-m-listItem-paddingHorizontal: var(--sn-density-spacing-control-container-horizontal-m, 8px);
@@ -43,7 +43,7 @@
   --sn-list-anatomy-size-m-subtitle-paddingTop: var(--sn-primitive-dimension-10, 10px);
   --sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-paddingHorizontal: var(--sn-density-spacing-control-wrapper-horizontal-l, 4px);
   --sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-gap: var(--sn-primitive-dimension-2, 2px);
-  --sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-primitive-font-lineHeight-24, 24px);
+  --sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-density-typography-roleLabel-lineHeightL, 24px);
   --sn-list-anatomy-size-l-listItem-contentWrapper-textWrapper-textContent-headline-gap: var(--sn-density-spacing-control-wrapper-horizontal-l, 4px);
   --sn-list-anatomy-size-l-listItem-contentWrapper-paddingVertical: var(--sn-density-spacing-control-wrapper-vertical-l, 4px);
   --sn-list-anatomy-size-l-listItem-paddingHorizontal: var(--sn-density-spacing-control-container-horizontal-l, 12px);

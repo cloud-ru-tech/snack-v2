@@ -5,10 +5,10 @@
 @forward '../styles/styles.module';
 @use '../styles/styles.module' as st;
 
-$sn-modal-anatomy-paddingLeft: var(--sn-modal-anatomy-paddingLeft, #{st.$sn-density-spacing-interval-l});
-$sn-modal-anatomy-paddingRight: var(--sn-modal-anatomy-paddingRight, #{st.$sn-density-spacing-interval-l});
-$sn-modal-anatomy-paddingTop: var(--sn-modal-anatomy-paddingTop, #{st.$sn-density-spacing-interval-3xl});
-$sn-modal-anatomy-paddingBottom: var(--sn-modal-anatomy-paddingBottom, #{st.$sn-density-spacing-interval-3xl});
+$sn-modal-anatomy-paddingLeft: var(--sn-modal-anatomy-paddingLeft, #{st.$sn-density-spacing-padding-l});
+$sn-modal-anatomy-paddingRight: var(--sn-modal-anatomy-paddingRight, #{st.$sn-density-spacing-padding-l});
+$sn-modal-anatomy-paddingTop: var(--sn-modal-anatomy-paddingTop, #{st.$sn-density-spacing-padding-3xl});
+$sn-modal-anatomy-paddingBottom: var(--sn-modal-anatomy-paddingBottom, #{st.$sn-density-spacing-padding-3xl});
 $sn-modal-anatomy-container-borderTopLeftRadius: var(--sn-modal-anatomy-container-borderTopLeftRadius, #{st.$sn-brand-anatomy-radius-window-m});
 $sn-modal-anatomy-container-borderTopRightRadius: var(--sn-modal-anatomy-container-borderTopRightRadius, #{st.$sn-brand-anatomy-radius-window-m});
 $sn-modal-anatomy-container-width-s-maxWidth: 464px;
@@ -19,8 +19,8 @@ $sn-modal-anatomy-container-borderBottomRightRadius: var(--sn-modal-anatomy-cont
 $sn-modal-anatomy-container-borderBottomLeftRadius: var(--sn-modal-anatomy-container-borderBottomLeftRadius, #{st.$sn-brand-anatomy-radius-window-m});
 $sn-modal-anatomy-container-safeArea-paddingBottom: var(--sn-modal-anatomy-container-safeArea-paddingBottom, #{st.$sn-primitive-dimension-8});
 $sn-modal-anatomy-container-safeArea-paddingTop: var(--sn-modal-anatomy-container-safeArea-paddingTop, #{st.$sn-primitive-dimension-24});
-$sn-modal-anatomy-container-bodyWrapper-paddingHorizontal: var(--sn-modal-anatomy-container-bodyWrapper-paddingHorizontal, #{st.$sn-density-spacing-interval-l});
-$sn-modal-anatomy-container-bodyWrapper-paddingBottom: var(--sn-modal-anatomy-container-bodyWrapper-paddingBottom, #{st.$sn-density-spacing-interval-m});
+$sn-modal-anatomy-container-bodyWrapper-paddingHorizontal: var(--sn-modal-anatomy-container-bodyWrapper-paddingHorizontal, #{st.$sn-density-spacing-padding-l});
+$sn-modal-anatomy-container-bodyWrapper-paddingBottom: var(--sn-modal-anatomy-container-bodyWrapper-paddingBottom, #{st.$sn-density-spacing-padding-m});
 
 $modal: (
   "anatomy": (

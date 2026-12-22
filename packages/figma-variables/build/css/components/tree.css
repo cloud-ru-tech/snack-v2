@@ -5,7 +5,7 @@
 .sn-tree {
   --sn-tree-anatomy-size-l-treeItem-contentWrapper-textWrapper-textContent-gap: var(--sn-primitive-dimension-2, 2px);
   --sn-tree-anatomy-size-l-treeItem-contentWrapper-textWrapper-textContent-paddingHorizontal: var(--sn-density-spacing-control-wrapper-horizontal-l, 4px);
-  --sn-tree-anatomy-size-l-treeItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-primitive-font-lineHeight-24, 24px);
+  --sn-tree-anatomy-size-l-treeItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-density-typography-roleLabel-lineHeightL, 24px);
   --sn-tree-anatomy-size-l-treeItem-contentWrapper-textWrapper-textContent-headline-gap: var(--sn-density-spacing-control-wrapper-horizontal-l, 4px);
   --sn-tree-anatomy-size-l-treeItem-contentWrapper-textWrapper-paddingVertical: var(--sn-density-spacing-control-wrapper-vertical-l, 4px);
   --sn-tree-anatomy-size-l-treeItem-toggleButton-maxWidth: var(--sn-density-icon-s, 24px);
@@ -43,7 +43,7 @@
   --sn-tree-anatomy-size-m-treeItem-centeredWrapper-paddingRight: var(--sn-primitive-dimension-12, 12px);
   --sn-tree-anatomy-size-m-treeItem-contentWrapper-textWrapper-paddingVertical: var(--sn-density-spacing-control-wrapper-vertical-m, 4px);
   --sn-tree-anatomy-size-m-treeItem-contentWrapper-textWrapper-textContent-paddingHorizontal: var(--sn-density-spacing-control-wrapper-horizontal-m, 4px);
-  --sn-tree-anatomy-size-m-treeItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-primitive-font-lineHeight-20, 20px);
+  --sn-tree-anatomy-size-m-treeItem-contentWrapper-textWrapper-textContent-headline-minHeight: var(--sn-density-typography-roleLabel-lineHeightM, 20px);
   --sn-tree-anatomy-size-m-treeItem-contentWrapper-textWrapper-textContent-headline-gap: var(--sn-density-spacing-control-wrapper-horizontal-m, 4px);
   --sn-tree-anatomy-size-m-treeItem-contentWrapper-textWrapper-textContent-gap: var(--sn-primitive-dimension-0, 0px);
   --sn-tree-anatomy-size-m-treeItem-paddingVertical: var(--sn-density-spacing-control-container-vertical-m, 4px);

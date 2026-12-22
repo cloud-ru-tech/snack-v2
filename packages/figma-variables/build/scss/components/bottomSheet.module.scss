@@ -12,9 +12,9 @@ $sn-bottomSheet-anatomy-badgeHandle-handle-borderRadius: var(--sn-bottomSheet-an
 $sn-bottomSheet-anatomy-badgeHandle-handle-width: var(--sn-bottomSheet-anatomy-badgeHandle-handle-width, #{st.$sn-primitive-dimension-32});
 $sn-bottomSheet-anatomy-badgeHandle-handle-minHeight: var(--sn-bottomSheet-anatomy-badgeHandle-handle-minHeight, #{st.$sn-primitive-dimension-4});
 $sn-bottomSheet-anatomy-badgeHandle-height: var(--sn-bottomSheet-anatomy-badgeHandle-height, #{st.$sn-primitive-dimension-12});
-$sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingHorizontal: var(--sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingHorizontal, #{st.$sn-density-spacing-interval-l});
-$sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingBottom: var(--sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingBottom, #{st.$sn-density-spacing-interval-l});
-$sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingTop: var(--sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingTop, #{st.$sn-density-spacing-interval-m});
+$sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingHorizontal: var(--sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingHorizontal, #{st.$sn-density-spacing-padding-l});
+$sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingBottom: var(--sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingBottom, #{st.$sn-density-spacing-padding-l});
+$sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingTop: var(--sn-bottomSheet-anatomy-container-content-bodyWrapper-paddingTop, #{st.$sn-density-spacing-padding-m});
 $sn-bottomSheet-anatomy-container-borderTopRightRadius: var(--sn-bottomSheet-anatomy-container-borderTopRightRadius, #{st.$sn-brand-anatomy-radius-window-m});
 $sn-bottomSheet-anatomy-container-borderTopLeftRadius: var(--sn-bottomSheet-anatomy-container-borderTopLeftRadius, #{st.$sn-brand-anatomy-radius-window-m});
 

@@ -16,7 +16,7 @@
   --sn-status-anatomy-status-size-xs-container-gap: var(--sn-primitive-dimension-0, 0px);
   --sn-status-anatomy-status-size-xs-loaderSpinner-square: var(--sn-primitive-dimension-16, 16px);
   --sn-status-anatomy-status-size-s-text-fontFamily: var(--sn-brand-font-fontFamily-regular-label, SB Sans Text);
-  --sn-status-anatomy-status-size-s-text-fontSize: var(--sn-primitive-font-fontSize-12, 12px);
+  --sn-status-anatomy-status-size-s-text-fontSize: var(--sn-primitive-font-fontSize-11, 11px);
   --sn-status-anatomy-status-size-s-text-lineHeight: var(--sn-primitive-font-lineHeight-14, 14px);
   --sn-status-anatomy-status-size-s-text-fontWeight: var(--sn-theme-typography-fontWeight-regular-label-s, 500);
   --sn-status-anatomy-status-size-s-text-letterSpacing: var(--sn-primitive-font-letterSpacing-s, 0px);

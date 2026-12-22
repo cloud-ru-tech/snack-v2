@@ -221,6 +221,16 @@ export declare const themeVars: {
                         '3xl': string;
                     };
                     headToggleOffset: string;
+                    padding: {
+                        '2xs': string;
+                        xs: string;
+                        s: string;
+                        m: string;
+                        l: string;
+                        xl: string;
+                        '2xl': string;
+                        '3xl': string;
+                    };
                 };
                 icon: {
                     '2xs': string;
@@ -404,6 +414,16 @@ export declare const themeVars: {
                         '3xl': string;
                     };
                     headToggleOffset: string;
+                    padding: {
+                        '2xs': string;
+                        xs: string;
+                        s: string;
+                        m: string;
+                        l: string;
+                        xl: string;
+                        '2xl': string;
+                        '3xl': string;
+                    };
                 };
                 icon: {
                     '2xs': string;
@@ -580,6 +600,16 @@ export declare const themeVars: {
                         '3xl': string;
                     };
                     headToggleOffset: string;
+                    padding: {
+                        '2xs': string;
+                        xs: string;
+                        s: string;
+                        m: string;
+                        l: string;
+                        xl: string;
+                        '2xl': string;
+                        '3xl': string;
+                    };
                 };
                 icon: {
                     '2xs': string;
@@ -849,6 +879,16 @@ export declare const themeVars: {
                     l: {
                         padding: string;
                     };
+                };
+                padding: {
+                    '2xs': string;
+                    xs: string;
+                    s: string;
+                    m: string;
+                    l: string;
+                    xl: string;
+                    '2xl': string;
+                    '3xl': string;
                 };
             };
             radius: {
