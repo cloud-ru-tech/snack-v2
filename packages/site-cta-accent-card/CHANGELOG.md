@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.1.6 (2026-12-22)
+
+### Bug Fixes
+
+- **FF-9698:** prevent disabled card click handlers ([4c450e2](https://github.com/cloud-ru-tech/snack-v2/commit/4c450e235b03d61ca47ef6128d0d7935b0c898f8))
+
 ## 2.1.5 (2026-12-21)
 
 ### Bug Fixes

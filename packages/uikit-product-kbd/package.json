@@ -1,6 +1,6 @@
 {
   "name": "@ds/uikit-product-kbd",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Подсказка клавиши в теге kbd: клавиша или сочетание клавиш, модификаторы с отображением по ОС.",
   "repository": {
     "type": "git",

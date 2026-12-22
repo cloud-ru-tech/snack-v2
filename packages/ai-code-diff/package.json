@@ -1,6 +1,6 @@
 {
   "name": "@ds/ai-code-diff",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Количество добавленных и удаленных строк кода",
   "repository": {
     "type": "git",
