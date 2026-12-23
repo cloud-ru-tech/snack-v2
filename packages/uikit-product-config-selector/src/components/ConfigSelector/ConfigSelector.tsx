@@ -78,10 +78,10 @@ export function ConfigSelector({
         />
 
         <span className={styles.content}>
-          {!disabled && (
+          {!disabled && !checked && (
             <span
               className={styles.borderLayer}
-              data-state={checked || available ? undefined : 'borderOnBackground'}
+              data-state={available ? undefined : 'borderOnBackground'}
               aria-hidden
             />
           )}
@@ -89,7 +89,7 @@ export function ConfigSelector({
           {!disabled && (
             <span
               className={styles.stateLayer}
-              data-state={checked ? 'activatedOnBackground' : 'emptyNeutralOnBackground'}
+              data-state={checked ? 'emptyVersionOnColor' : 'emptyNeutralOnBackground'}
               aria-hidden
             />
           )}

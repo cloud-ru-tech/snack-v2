@@ -1,9 +1,3 @@
-/**
- * ConfigSelector — chip-toggle на скрытом `<input type=checkbox>`.
- * Анатомия — Figma configSelectorItem (3036:14250): min-height 32px, radius 2xs, padding horizontal/l.
- * Hover/pressed — @ds/materials state-layer (fill + border).
- * Focus — `:focus-visible` на скрытом input + соседний `.content`.
- */
 @use '@ds/figma-variables/build/scss/styles/styles.module' as base;
 @use '@ds/materials' as m;
 
@@ -66,7 +60,7 @@
     margin: 0;
     padding: 0 base.$sn-density-spacing-control-container-horizontal-l;
     border: none;
-    border-radius: base.$sn-density-radius-2xs;
+    border-radius: base.$sn-density-radius-3xs;
 
     color: base.$sn-theme-color-neutral-text;
     text-decoration: none;
@@ -79,22 +73,8 @@
     @include m.has-state-layer-as-child(#{borderLayer});
   }
 
-  // data-* на корневом <label> — единый источник для тестов и стилей.
-  &[data-checked] .content {
-    color: base.$sn-theme-color-primary-text;
-  }
-
-  // Figma: material/stateLayer/activated/default/borderColor — в sn-сборке нет SCSS-токена, цвет = primary-accent (#389f74).
-  // borderLayer без data-state (checked/available) — миксин не задаёт layout, позиционируем явно.
-  &[data-checked] .borderLayer,
   &[data-available] .borderLayer {
-    position: absolute;
-    inset: 0;
-
-    border-color: base.$sn-theme-color-primary-accent;
-    border-style: solid;
-    border-width: base.$sn-primitive-strokeWeight-strokeRegular;
-    border-radius: inherit;
+    border: base.$sn-primitive-strokeWeight-strokeRegular solid base.$sn-theme-color-primary-accent;
   }
 
   &[data-disabled] .content {
@@ -103,8 +83,12 @@
     background-color: base.$sn-theme-color-neutral-decor;
   }
 
+  &[data-checked]:not([data-disabled]) .content {
+    color: base.$sn-theme-color-primary-onAccent;
+    background-color: base.$sn-theme-color-primary-accent;
+  }
+
   .input:focus-visible + .content {
-    outline: base.$sn-primitive-strokeWeight-strokeSemiBold solid base.$sn-theme-color-available-complementary;
-    outline-offset: base.$sn-primitive-dimension-2;
+    @include m.focus-frame-styles('regular', 'outsideOffset');
   }
 }
