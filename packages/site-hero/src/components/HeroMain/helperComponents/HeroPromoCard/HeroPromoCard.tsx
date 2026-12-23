@@ -2,6 +2,7 @@ import { Card } from '@ds/card';
 
 import { TEST_IDS } from '../../constants';
 import { HeroPromo } from '../../types';
+import { getPlainText } from '../../utils';
 import { HeroPromoContent } from '../HeroPromoContent';
 import styles from './styles.module.scss';
 
@@ -26,7 +27,7 @@ export function HeroPromoCard(props: HeroPromoCardProps) {
     disabled,
     'data-promo-id': id,
     'data-test-id': TEST_IDS.promo,
-    'aria-label': title,
+    'aria-label': getPlainText(title),
     'aria-disabled': disabled || undefined,
   };
 

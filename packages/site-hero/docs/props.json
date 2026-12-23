@@ -607,7 +607,7 @@
       "backgroundImage": {
         "type": "string",
         "required": false,
-        "description": "URL фонового изображения. Заполняет весь hero с сохранением пропорций."
+        "description": "Фоновое изображение. Компонент масштабирует и смещает его по текущей раскладке."
       },
       "className": {
         "type": "string",
@@ -646,7 +646,7 @@
         "type": "HeroPromo[]",
         "required": false,
         "defaultValue": "[]",
-        "description": "До шести промокарточек. При ширине от 1280 px видны две карточки, ниже — одна.",
+        "description": "До шести промокарточек. При ширине от 1280 px и `container=\"new\"` видны две карточки, иначе — одна.",
         "typeRefs": [
           "HeroPromo"
         ]
@@ -655,7 +655,7 @@
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": "Включает нижний градиент на высоком desktop. При высоте hero до 680 px он включается автоматически."
+        "description": "Включает нижний градиент на всю ширину высокого desktop. При ширине меньше 1440 px и высоте hero до 680 px градиент включается автоматически."
       },
       "state": {
         "type": "{ page: number; onChange(page: number): void; }",
@@ -741,7 +741,7 @@
           "title": {
             "type": "string",
             "required": true,
-            "description": "Заголовок промокарточки."
+            "description": "Заголовок промокарточки. Поддерживает строчную HTML-разметку."
           }
         },
         "own": true
@@ -856,7 +856,7 @@
       "title": {
         "type": "string",
         "required": true,
-        "description": "Заголовок промокарточки."
+        "description": "Заголовок промокарточки. Поддерживает строчную HTML-разметку."
       }
     },
     "relatedTypes": {}
@@ -869,6 +869,15 @@
         "type": "number",
         "required": true,
         "description": "Интервал автоматического перелистывания в секундах."
+      },
+      "container": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "new",
+          "old"
+        ],
+        "description": "Ширина контейнера. На desktop при `old` видна одна карточка."
       },
       "promos": {
         "type": "HeroPromo[]",
@@ -912,7 +921,7 @@
       "title": {
         "type": "string",
         "required": true,
-        "description": "Заголовок промокарточки."
+        "description": "Заголовок промокарточки. Поддерживает строчную HTML-разметку."
       }
     },
     "relatedTypes": {}

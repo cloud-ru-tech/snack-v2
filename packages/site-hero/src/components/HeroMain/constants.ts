@@ -2,6 +2,11 @@ import { LAYOUT_TYPE } from '@ds/adaptive';
 
 export const MAX_PROMOS = 6;
 
+export const CONTAINER = {
+  New: 'new',
+  Old: 'old',
+} as const;
+
 export const PROMOS_PER_PAGE = {
   [LAYOUT_TYPE.Desktop]: 2,
   [LAYOUT_TYPE.DesktopSmall]: 1,

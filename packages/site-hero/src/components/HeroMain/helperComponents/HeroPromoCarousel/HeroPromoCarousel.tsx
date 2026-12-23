@@ -4,7 +4,7 @@ import { useLayoutEffect, useUncontrolledProp } from '@ds/utils';
 import { FocusEvent, useRef, useState } from 'react';
 
 import { siteHeroLocale } from '../../../../locale';
-import { PROMOS_PER_PAGE, TEST_IDS } from '../../constants';
+import { CONTAINER, PROMOS_PER_PAGE, TEST_IDS } from '../../constants';
 import { useHeroAutoplay } from '../../hooks/useHeroAutoplay';
 import { HeroPromo } from '../../types';
 import { HeroPagination } from '../HeroPagination';
@@ -19,17 +19,19 @@ export type HeroPromoCarouselProps = {
   state?: CarouselProps['state'];
   /** Интервал автоматического перелистывания в секундах. */
   autoSwipe: number;
+  /** Ширина контейнера. На desktop при `old` видна одна карточка. */
+  container: typeof CONTAINER.New | typeof CONTAINER.Old;
 };
 
 export function HeroPromoCarousel(props: HeroPromoCarouselProps) {
-  const { promos, state, autoSwipe } = props;
+  const { promos, state, autoSwipe, container } = props;
 
   const { layoutType } = useAdaptiveLayout();
   const { t } = siteHeroLocale.useTranslations();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const navigation = useRef<PageChange>();
-  const perPage = PROMOS_PER_PAGE[layoutType];
+  const perPage = layoutType === LAYOUT_TYPE.Desktop && container === CONTAINER.Old ? 1 : PROMOS_PER_PAGE[layoutType];
 
   const [previousPerPage, setPreviousPerPage] = useState(perPage);
   const [currentPage, setPage] = useUncontrolledProp(state?.page, 0, state?.onChange);

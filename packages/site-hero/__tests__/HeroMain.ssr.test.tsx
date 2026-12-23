@@ -24,10 +24,10 @@ const PROPS: HeroMainProps = {
   ],
 };
 
-function render(props: HeroMainProps) {
+function render(props: HeroMainProps, layoutType: 'desktop' | 'tablet' | 'mobile' = 'desktop') {
   return renderToStaticMarkup(
     <RootThemeProvider value={{ colorScheme: 'light' }}>
-      <AdaptiveProvider layoutType='desktop'>
+      <AdaptiveProvider layoutType={layoutType}>
         <HeroMain {...props} />
       </AdaptiveProvider>
     </RootThemeProvider>,
@@ -123,5 +123,16 @@ describe('HeroMain SSR', () => {
 
     expect(html).toContain('<em>для бизнеса</em>');
     expect(html).not.toContain('<script');
+  });
+
+  it('sanitizes inline markup in a promo title', () => {
+    const html = render({
+      title: 'Главная',
+      promos: [{ id: 'cloud', title: 'Облако<br>для бизнеса<script>alert(1)</script>', href: '/cloud' }],
+    });
+
+    expect(html).toContain('Облако<br>для бизнеса');
+    expect(html).not.toContain('<script');
+    expect(html).toContain('aria-label="Облако для бизнеса"');
   });
 });

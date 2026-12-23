@@ -2,6 +2,7 @@ import { LAYOUT_TYPE, useAdaptiveLayout } from '@ds/adaptive';
 import { Button } from '@ds/button';
 import { ChevronRightSVG } from '@ds/icons/interface/system';
 import { SiteImage } from '@ds/site-media';
+import { RichText } from '@ds/site-rich-text';
 
 import { siteHeroLocale } from '../../../../locale';
 import { TEST_IDS } from '../../constants';
@@ -30,9 +31,7 @@ export function HeroPromoContent(props: HeroPromoContentProps) {
         </span>
       )}
       <span className={styles.copy}>
-        <span className={styles.title} data-test-id={TEST_IDS.promoTitle}>
-          {title}
-        </span>
+        <RichText tag='span' content={title} className={styles.title} data-test-id={TEST_IDS.promoTitle} />
         {description && (
           <span className={styles.description} data-test-id={TEST_IDS.promoDescription}>
             {description}

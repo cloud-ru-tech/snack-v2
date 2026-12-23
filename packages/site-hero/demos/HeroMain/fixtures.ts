@@ -1,7 +1,7 @@
 import { LAYOUT_TYPE, LayoutType } from '@ds/adaptive';
 import { HeroPromo } from '@ds/site-hero';
 
-import background from './assets/background.jpg?url';
+import background from './assets/background.png?url';
 import cloud from './assets/cloud.png?url';
 import compute from './assets/compute.png?url';
 import gigachat from './assets/gigachat.png?url';

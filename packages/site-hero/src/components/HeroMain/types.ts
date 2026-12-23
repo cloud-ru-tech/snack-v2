@@ -3,7 +3,7 @@ import { HTMLAttributeAnchorTarget, MouseEvent } from 'react';
 export type HeroPromo = {
   /** Стабильный идентификатор промокарточки. */
   id: string;
-  /** Заголовок промокарточки. */
+  /** Заголовок промокарточки. Поддерживает строчную HTML-разметку. */
   title: string;
   /** Краткое описание промокарточки. */
   description?: string;

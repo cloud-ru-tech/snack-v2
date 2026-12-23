@@ -6,7 +6,7 @@ import { extractSupportProps, WithSupportProps } from '@ds/utils';
 import cn from 'classnames';
 import { ReactNode, useId } from 'react';
 
-import { MAX_PROMOS, TEST_IDS } from './constants';
+import { CONTAINER, MAX_PROMOS, TEST_IDS } from './constants';
 import { HeroIntro, HeroPromoCarousel } from './helperComponents';
 import styles from './styles.module.scss';
 import { HeroFact, HeroPromo } from './types';
@@ -26,16 +26,16 @@ export type HeroMainProps = WithSupportProps<{
    * Ширина контента и отступы, как у SectionBasic.
    * @default new
    */
-  container?: 'new' | 'old';
+  container?: typeof CONTAINER.New | typeof CONTAINER.Old;
   /**
-   * Включает нижний градиент на высоком desktop. При высоте hero до 680 px он включается автоматически.
+   * Включает нижний градиент на всю ширину высокого desktop. При ширине меньше 1440 px и высоте hero до 680 px градиент включается автоматически.
    * @default false
    */
   showCompactBackgroundFade?: boolean;
-  /** URL фонового изображения. Заполняет весь hero с сохранением пропорций. */
+  /** Фоновое изображение. Компонент масштабирует и смещает его по текущей раскладке. */
   backgroundImage?: string;
   /**
-   * До шести промокарточек. При ширине от 1280 px видны две карточки, ниже — одна.
+   * До шести промокарточек. При ширине от 1280 px и `container="new"` видны две карточки, иначе — одна.
    * @default []
    */
   promos?: HeroPromo[];
@@ -58,7 +58,7 @@ export function HeroMain(props: HeroMainProps) {
     subtitle,
     actions,
     facts,
-    container = 'new',
+    container = CONTAINER.New,
     showCompactBackgroundFade = false,
     backgroundImage,
     promos = [],
@@ -72,8 +72,7 @@ export function HeroMain(props: HeroMainProps) {
   const { layoutType } = useAdaptiveLayout();
 
   const titleId = useId();
-  const showContentFade =
-    Boolean(backgroundImage) && (layoutType === LAYOUT_TYPE.Tablet || layoutType === LAYOUT_TYPE.Mobile);
+  const showContentFade = Boolean(backgroundImage) && layoutType === LAYOUT_TYPE.Tablet;
 
   return (
     <ChildThemeProvider value={HERO_THEME} className={styles.theme}>
@@ -102,7 +101,12 @@ export function HeroMain(props: HeroMainProps) {
         <div className={cn(styles.container, showContentFade && styles.contentFade)}>
           <HeroIntro titleId={titleId} title={title} subtitle={subtitle} actions={actions} facts={facts} />
           {promos.length > 0 && (
-            <HeroPromoCarousel promos={promos.slice(0, MAX_PROMOS)} state={state} autoSwipe={autoSwipe} />
+            <HeroPromoCarousel
+              promos={promos.slice(0, MAX_PROMOS)}
+              state={state}
+              autoSwipe={autoSwipe}
+              container={container}
+            />
           )}
         </div>
       </section>

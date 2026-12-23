@@ -14,9 +14,25 @@ async function visibleBounds(locator: Locator) {
 
 const DESKTOP_TYPE = { title: [56, 64], subtitle: [28, 36] };
 
-for (const { layoutType, width, height, cards, cardWidth, typography } of [
-  { layoutType: 'desktop', width: 1440, height: 800, cards: 2, cardWidth: 626, typography: DESKTOP_TYPE },
-  { layoutType: 'desktopSmall', width: 1024, height: 800, cards: 1, cardWidth: 840, typography: DESKTOP_TYPE },
+for (const { layoutType, width, height, cards, cardWidth, typography, art } of [
+  {
+    layoutType: 'desktop',
+    width: 1440,
+    height: 700,
+    cards: 2,
+    cardWidth: 626,
+    typography: DESKTOP_TYPE,
+    art: { width: 1458.491, top: -305.677, left: -9.246 },
+  },
+  {
+    layoutType: 'desktopSmall',
+    width: 1024,
+    height: 700,
+    cards: 1,
+    cardWidth: 840,
+    typography: DESKTOP_TYPE,
+    art: { width: 1458.491, top: -305.677, left: -217.246 },
+  },
   {
     layoutType: 'tablet',
     width: 768,
@@ -24,6 +40,7 @@ for (const { layoutType, width, height, cards, cardWidth, typography } of [
     cards: 1,
     cardWidth: 720,
     typography: { title: [48, 60], subtitle: [24, 32] },
+    art: { width: 1183.567, top: -186.047, left: -207.784 },
   },
   {
     layoutType: 'mobile',
@@ -32,10 +49,12 @@ for (const { layoutType, width, height, cards, cardWidth, typography } of [
     cards: 1,
     cardWidth: 328,
     typography: { title: [32, 40], subtitle: [20, 28] },
+    art: { width: 507.295, top: -119.66, left: -67.648 },
   },
 ]) {
   test(`HeroMain — ${layoutType} matches Figma geometry`, async ({ page, gotoStory, waitForFonts }) => {
-    await page.setViewportSize({ width: width + 32, height: height + 16 });
+    const peek = layoutType === 'desktop' || layoutType === 'desktopSmall' ? 48 : 16;
+    await page.setViewportSize({ width: width + 32, height: height + peek });
     const options = buildStoryOptions('figma-layout');
     await gotoStory({ ...options, globals: { ...options.globals, layoutType }, props: { autoSwipe: 0 } });
     await waitForFonts();
@@ -47,6 +66,11 @@ for (const { layoutType, width, height, cards, cardWidth, typography } of [
 
     expect((await root.boundingBox())?.width).toBe(width);
     expect((await root.boundingBox())?.height).toBe(height);
+    const background = await visibleBounds(root.getByTestId(TEST_IDS.background));
+    const rootBox = await visibleBounds(root);
+    expect(background.width).toBeCloseTo(art.width, 1);
+    expect(background.y - rootBox.y).toBeCloseTo(art.top, 1);
+    expect(background.x - rootBox.x).toBeCloseTo(art.left, 1);
     await expect(visibleCards).toHaveCount(cards);
     const card = await visibleBounds(visibleCards.first());
     expect(card.width).toBe(cardWidth);
@@ -136,16 +160,25 @@ test('HeroMain accounts for viewport and the external header height', async ({ p
   const hero = page.getByTestId(TEST_IDS.root);
   await page.evaluate(() => document.documentElement.style.setProperty('--hero-header-height', '64px'));
   for (const [width, viewportHeight, heroHeight] of [
-    [1366, 650, 570],
-    [1536, 760, 680],
-    [1920, 960, 800],
+    [1366, 650, 538],
+    [1536, 760, 648],
+    [1920, 960, 700],
+    [1440, 982, 700],
   ]) {
     await page.setViewportSize({ width, height: viewportHeight });
     await expect(hero).toHaveCSS('height', `${heroHeight}px`);
   }
   await page.setViewportSize({ width: 1366, height: 650 });
   await page.evaluate(() => document.documentElement.style.setProperty('--hero-header-height', '80px'));
-  await expect(hero).toHaveCSS('height', '554px');
+  await expect(hero).toHaveCSS('height', '522px');
+
+  const options = buildStoryOptions('figma-layout');
+  await gotoStory({ ...options, globals: { ...options.globals, layoutType: 'tablet' } });
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(hero).toHaveCSS('height', '800px');
+  await gotoStory({ ...options, globals: { ...options.globals, layoutType: 'mobile' } });
+  await page.setViewportSize({ width: 360, height: 900 });
+  await expect(hero).toHaveCSS('height', '600px');
 });
 
 for (const { layoutType, width, inset } of [
@@ -175,23 +208,36 @@ for (const { layoutType, width, inset } of [
     expect(carousel?.x).toBe(title?.x);
 
     if (layoutType === 'desktop' && width === 1440) {
-      await expect(root.getByTestId(TEST_IDS.promo).first()).toHaveCSS('height', '204px');
+      const visibleCards = root
+        .locator(`[data-test-id="${TEST_IDS.page}"]:not([aria-hidden])`)
+        .getByTestId(TEST_IDS.promo);
+      await expect(visibleCards).toHaveCount(1);
+      await expect(visibleCards.first()).toHaveCSS('height', '186px');
     }
     expect(carousel?.width).toBe(width - 2 * inset);
   });
 }
 
-test('HeroMain crops the wide desktop background to the bottom of the hero', async ({ page, gotoStory }) => {
+test('HeroMain positions the artwork on the wide desktop hero', async ({ page, gotoStory }) => {
   await page.setViewportSize({ width: 1952, height: 960 });
   await gotoStory(buildStoryOptions('figma-layout'));
   const root = page.getByTestId(TEST_IDS.root);
   await expect(root).toHaveCSS('width', '1920px');
-  await expect(root).toHaveCSS('height', '800px');
-  const top = await root.evaluate(el => el.getBoundingClientRect().top);
+  await expect(root).toHaveCSS('height', '700px');
   const image = root.getByTestId(TEST_IDS.background);
-  await expect(image).toHaveCSS('width', '1710px');
-  expect(await image.evaluate(el => Math.round(el.getBoundingClientRect().height))).toBe(1277);
-  expect(await image.evaluate((el, offset) => Math.round(el.getBoundingClientRect().top - offset), top)).toBe(-477);
+  const artHeight = (1458.491 * 2178) / 2917;
+  expect(await image.evaluate(el => parseFloat(getComputedStyle(el).width))).toBeCloseTo(1458.491, 1);
+  expect(await image.evaluate(el => parseFloat(getComputedStyle(el).height))).toBeCloseTo(artHeight, 1);
+  const heroBox = await root.evaluate(el => {
+    const { top, left, width, height } = el.getBoundingClientRect();
+    return { top, left, width, height };
+  });
+  const imageBox = await image.evaluate(el => {
+    const { top, left } = el.getBoundingClientRect();
+    return { top, left };
+  });
+  expect(imageBox.top - heroBox.top).toBeCloseTo(heroBox.height / 2 - 111.22 - artHeight / 2, 1);
+  expect(imageBox.left - heroBox.left).toBeCloseTo(heroBox.width / 2 - 1458.491 / 2, 1);
 });
 
 test('HeroMain keeps actions and facts visible when the promo changes', async ({ page, gotoStory }) => {
