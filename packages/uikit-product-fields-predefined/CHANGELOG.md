@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 5.1.11 (2026-12-23)
+
+### Bug Fixes
+
+- **FF-9740:** align quota button and description field sizes and test create button sizing ([6e78cdc](https://github.com/cloud-ru-tech/snack-v2/commit/6e78cdca1a742345b4ca5bc66da685276bd7ff0e))
+- **FF-9740:** preserve description field sizing and use a neutral add button ([2d39a79](https://github.com/cloud-ru-tech/snack-v2/commit/2d39a79bdb43a498b388c74652d7f5e8de768d09))
+
 ## 5.1.10 (2026-12-23)
 
 **Note:** Version bump only for package @ds/uikit-product-fields-predefined

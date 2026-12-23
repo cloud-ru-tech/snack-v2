@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.1.3 (2026-12-23)
+
+### Bug Fixes
+
+- **FF-9740:** align quota button and description field sizes and test create button sizing ([6e78cdc](https://github.com/cloud-ru-tech/snack-v2/commit/6e78cdca1a742345b4ca5bc66da685276bd7ff0e))
+
 ## 3.1.2 (2026-12-23)
 
 **Note:** Version bump only for package @ds/uikit-product-quota
