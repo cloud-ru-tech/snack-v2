@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.7 (2026-12-23)
+
+### Bug Fixes
+
+- **FF-9769:** update ConfigSelector selection styles and corner radius ([ef7bdc8](https://github.com/cloud-ru-tech/snack-v2/commit/ef7bdc8f22a35542019546e0c61f4dd032489a1f))
+
 ## 2.0.6 (2026-12-23)
 
 **Note:** Version bump only for package @ds/uikit-product-config-selector
