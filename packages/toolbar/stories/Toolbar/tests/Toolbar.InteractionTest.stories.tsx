@@ -36,7 +36,7 @@ function InteractionDemo({ onRefresh, onCheck }: InteractionArgs) {
               <Toolbar
                 data-test-id={TEST_IDS.root}
                 search={{ value: search, onChange: setSearch, placeholder: 'Поиск' }}
-                onRefresh={onRefresh}
+                onRefresh={() => onRefresh()}
                 filterRow={{
                   open: filtersOpen,
                   onOpenChange: open => {
@@ -56,10 +56,10 @@ function InteractionDemo({ onRefresh, onCheck }: InteractionArgs) {
                   ],
                   defaultValue: {},
                 }}
-                checked
+                checked={false}
                 selectedCount={3}
-                totalCount={100}
-                onCheck={onCheck}
+                totalCount={2}
+                onCheck={() => onCheck()}
                 bulkActions={[
                   { label: 'Подтвердить', icon: CheckSVG, onClick: () => undefined },
                   { label: 'Отклонить', icon: CrossSVG, onClick: () => undefined },
@@ -75,9 +75,9 @@ function InteractionDemo({ onRefresh, onCheck }: InteractionArgs) {
           <LayoutScope layoutType={LAYOUT_TYPE.Mobile}>
             <Toolbar
               data-test-id={TEST_IDS.mobile}
-              checked
+              checked={false}
               selectedCount={3}
-              totalCount={100}
+              totalCount={0}
               bulkActions={[
                 {
                   label: 'Подтвердить',
@@ -130,6 +130,12 @@ export const InteractionTest: Story = {
     await step('click: refresh button calls onRefresh', async () => {
       await userEvent.click(desktop.getByTestId(TOOLBAR_TEST_IDS.refreshButton));
       expect(args.onRefresh).toHaveBeenCalledTimes(1);
+    });
+
+    await step('bulk actions stay visible with an unchecked checkbox and a smaller total', async () => {
+      expect(desktop.getByTestId(TOOLBAR_TEST_IDS.bulkActions)).toBeVisible();
+      expect(within(desktop.getByTestId(TOOLBAR_TEST_IDS.bulkTool)).getByText('3')).toBeVisible();
+      expect(desktop.getByTestId(`${TOOLBAR_TEST_IDS.checkbox}${NATIVE_INPUT_SUFFIX}`)).not.toBeChecked();
     });
 
     await step('click: bulk checkbox calls onCheck', async () => {

@@ -10,14 +10,14 @@ export function BulkActions({
   checked,
   onCheck,
   indeterminate,
-  selectedCount = 0,
+  selectedCount,
   totalCount,
   showBulkCheckbox = true,
   resizingContainerRef,
 }: BulkActionsComponentProps) {
   const { layoutType } = useAdaptiveLayout();
   const isMobile = isMobileLayout(layoutType);
-  const hasSelection = Boolean(checked || indeterminate);
+  const hasSelection = selectedCount === undefined ? Boolean(checked || indeterminate) : selectedCount > 0;
   const showActions = hasSelection && actions.length > 0;
   const showInlineActions = showActions && !isMobile;
   const showCheckboxInToolbar = showBulkCheckbox;
@@ -31,7 +31,7 @@ export function BulkActions({
               <BulkActionsCheckbox checked={checked} indeterminate={indeterminate} onCheck={onCheck} />
             </div>
           )}
-          <SelectionLabel selectedCount={selectedCount} totalCount={totalCount} hasSelection={hasSelection} />
+          <SelectionLabel selectedCount={selectedCount ?? 0} totalCount={totalCount} hasSelection={hasSelection} />
         </div>
 
         {showInlineActions && (
@@ -43,7 +43,7 @@ export function BulkActions({
         <MobileBulkActionsSheet
           open={hasSelection}
           actions={actions}
-          selectedCount={selectedCount}
+          selectedCount={selectedCount ?? 0}
           totalCount={totalCount}
           hasSelection={hasSelection}
           checked={checked}

@@ -1,3 +1,4 @@
+import { isMobileLayout } from '@ds/adaptive';
 import { Button } from '@ds/button';
 import { CrossSVG, DownloadSVG, PlaceholderSVG } from '@ds/icons/interface/system';
 import { TEST_IDS as TOOLBAR_TEST_IDS, Toolbar } from '@ds/toolbar';
@@ -263,7 +264,7 @@ type Story = StoryObj<ToolbarPlaygroundArgs>;
 
 export const Playground: Story = {
   tags: ['dev', 'test'],
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, globals }) => {
     const canvas = within(canvasElement);
 
     if (args.showSearch) {
@@ -283,9 +284,10 @@ export const Playground: Story = {
       await expect(canvas.getByTestId(TOOLBAR_TEST_IDS.moreActionsButton)).toBeVisible();
     }
 
-    // Тулбар-глобал `layoutType` по умолчанию desktop — refresh-кнопка видна.
-    if (args.showRefresh) {
+    if (args.showRefresh && !isMobileLayout(globals.layoutType)) {
       await expect(canvas.getByTestId(TOOLBAR_TEST_IDS.refreshButton)).toBeVisible();
+    } else {
+      await expect(canvas.queryByTestId(TOOLBAR_TEST_IDS.refreshButton)).not.toBeInTheDocument();
     }
   },
 };

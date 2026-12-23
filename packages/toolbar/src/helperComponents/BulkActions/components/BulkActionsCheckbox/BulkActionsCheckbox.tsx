@@ -28,6 +28,7 @@ export function BulkActionsCheckbox({ checked, indeterminate, onCheck, className
       tabIndex={-1}
       data-test-id={TEST_IDS.checkbox}
       className={cn(styles.checkbox, className)}
+      disabled={!onCheck}
       onClick={onCheck}
       aria-checked={getCheckboxAriaChecked(checked, indeterminate)}
     />

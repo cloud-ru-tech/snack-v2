@@ -21,9 +21,9 @@ export type BulkActionsProps = WithSupportProps<{
   indeterminate?: boolean;
   /** Показывать чекбокс слева (Figma: showBulkCheckbox) @default true */
   showBulkCheckbox?: boolean;
-  /** Количество выбранных элементов (для подписи Selected: N) */
+  /** Число выбранных элементов. При положительном значении панель показывает действия независимо от чекбокса. Без счётчика панель учитывает `checked` и `indeterminate`. */
   selectedCount?: number;
-  /** Общее количество элементов (для подписи Selected: N of M) */
+  /** Общее число элементов. Если оно меньше `selectedCount`, панель показывает только число выбранных. */
   totalCount?: number;
 }>;
 

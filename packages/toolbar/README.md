@@ -211,9 +211,9 @@ export function WithDataView() {
 | `persist` | `ToolbarPersistConfig` | — | Конфиг сохранения состояния в URL, localStorage и sessionStorage. <br> <br/> Поле id должно быть уникальным для каждого инстанса компонента. <br> |
 | `pinnedAfter` | `ReactNode` | — | Закреплённые элементы слота `after`: рендерятся в строке панели на любой раскладке, перед `after`. <br> <br/> Принимает то же, что `after`: один элемент, фрагмент или массив. На mobile в меню «⋯» не переносятся — <br/> каждая кнопка сужает поле поиска, поэтому закрепляйте только ключевые действия. |
 | `search` | `SearchProps` | — | Параметры отвечают за строку поиска <br> <br/> <strong>value</strong>: Значение строки поиска <br> <br/> <strong>onChange</strong>: Колбэк смены значения <br> <br/> <strong>onSubmit</strong>: Колбэк на подтверждение поиска по строке <br/> <strong>placeholder</strong>: Плейсхолдер <br> <br/> <strong>loading</strong>: Состояние загрузки <br> |
-| `selectedCount` | `number` | — | Количество выбранных элементов (для подписи Selected: N) |
+| `selectedCount` | `number` | — | Число выбранных элементов. При положительном значении панель показывает действия независимо от чекбокса. Без счётчика панель учитывает `checked` и `indeterminate`. |
 | `showBulkCheckbox` | `boolean` | `true` | Показывать чекбокс слева (Figma: showBulkCheckbox) |
-| `totalCount` | `number` | — | Общее количество элементов (для подписи Selected: N of M) |
+| `totalCount` | `number` | — | Общее число элементов. Если оно меньше `selectedCount`, панель показывает только число выбранных. |
 
 #### Related types
 

@@ -21,7 +21,7 @@ export function SelectionLabel({
   const { t } = toolbarLocale.useTranslations();
 
   const valueLabel =
-    totalCount != null
+    totalCount != null && selectedCount <= totalCount
       ? t('selectedCountOf', { count: selectedCount, total: totalCount })
       : t('selectedCount', { count: selectedCount });
 
