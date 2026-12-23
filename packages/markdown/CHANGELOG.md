@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.10 (2026-12-23)
+
+**Note:** Version bump only for package @ds/markdown
+
 ## 2.0.9 (2026-12-22)
 
 **Note:** Version bump only for package @ds/markdown

@@ -1,6 +1,6 @@
 {
   "name": "@ds/site-hero",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Первый экран страницы с заголовком, действиями и навигацией.",
   "repository": {
     "type": "git",

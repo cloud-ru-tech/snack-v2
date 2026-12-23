@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 3.3.0 (2026-12-23)
+
+### Features
+
+- **PDS-4885:** update icons ([e7fd328](https://github.com/cloud-ru-tech/snack-v2/commit/e7fd328a50713c7a18440ad2bd2cb565c44e724a))
+
 ## 3.2.1 (2026-12-22)
 
 **Note:** Version bump only for package @ds/icons
