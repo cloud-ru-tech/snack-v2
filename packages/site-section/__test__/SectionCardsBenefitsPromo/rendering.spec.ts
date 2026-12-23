@@ -61,7 +61,15 @@ test('SectionCardsBenefitsPromo — hover and keyboard focus reveal the desktop 
   await expect(card.getByTestId(TEST_IDS.cardTitle)).toHaveCSS('color', 'rgb(38, 208, 124)');
   await page.mouse.move(0, 0);
   await expect(reveal).toHaveCSS('opacity', '0');
-  await card.getByRole('link').focus();
+
+  const initialShift = await card.getByRole('link').evaluate(link => {
+    const top = link.getBoundingClientRect().top;
+    link.focus({ preventScroll: true });
+
+    return link.getBoundingClientRect().top - top;
+  });
+
+  expect(initialShift).toBe(0);
   await expect(reveal).toHaveCSS('opacity', '1');
   await expect(card).toHaveCSS('outline-style', 'solid');
   await expect(card).toHaveCSS('outline-color', 'rgb(38, 208, 124)');

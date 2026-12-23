@@ -209,6 +209,7 @@ $desktop-card-height: 312px;
 
   transition:
     grid-template-rows 0.3s ease,
+    min-height 0.3s ease,
     margin-top 0.3s ease,
     opacity 0.3s ease;
 
