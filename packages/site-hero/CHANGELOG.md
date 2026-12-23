@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.5.0 (2026-12-23)
+
+### Features
+
+- **SITE-12674:** add bookmark actions to site Hero ([5efb3ee](https://github.com/cloud-ru-tech/snack-v2/commit/5efb3eeaa75a064123673a4ca598448dace77c24))
+
 ## 1.4.4 (2026-12-23)
 
 **Note:** Version bump only for package @ds/site-hero
