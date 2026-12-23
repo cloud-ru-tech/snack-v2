@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.10.1 (2026-12-23)
+
+### Bug Fixes
+
+- **SITE-12677:** align the SectionLeading footnote with the cards ([b06afa0](https://github.com/cloud-ru-tech/snack-v2/commit/b06afa01eda1094a0ff7698b2f7ee88f3ebbc7b5))
+- **SITE-12677:** size case carousel logos by height across layouts ([6de24a7](https://github.com/cloud-ru-tech/snack-v2/commit/6de24a71e8b8501e6487ada63ca516487b28b5d3))
+- **SITE-12677:** smooth the promo benefit description transition ([56aad3f](https://github.com/cloud-ru-tech/snack-v2/commit/56aad3f6b72470dee0a69ed82147dcc5577262d6))
+
 # 2.10.0 (2026-12-23)
 
 ### Features
