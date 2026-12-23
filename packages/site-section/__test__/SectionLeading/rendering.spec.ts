@@ -22,6 +22,7 @@ for (const { layoutType, width, height, cardHeight, fontSize } of [
     const root = page.getByTestId(TEST_IDS.root);
     const cards = root.getByRole('listitem');
     await expect(cards).toHaveCount(3);
+    await expect(root.getByTestId(TEST_IDS.footnote)).toHaveCSS('text-align', 'start');
     expect((await root.boundingBox())?.width).toBe(width);
     expect((await root.boundingBox())?.height).toBe(height);
     await expect(page.getByRole('heading', { level: 2, name: 'Заголовок', exact: true })).toHaveCSS(

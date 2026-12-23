@@ -24,7 +24,7 @@
   border: none;
 
   color: base.$sn-theme-color-available-version-textTertiary;
-  text-align: center;
+  text-align: start;
   overflow-wrap: anywhere;
 
   @include base.composite-var(base.$sn-thin, 'body', 's');
