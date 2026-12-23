@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.10.0 (2026-12-23)
+
+### Features
+
+- **SITE-12671:** add background for image & align image to center ([ec844e1](https://github.com/cloud-ru-tech/snack-v2/commit/ec844e1135351f1e9a8afea85147a64f57ab4986))
+
 ## 2.9.5 (2026-12-23)
 
 **Note:** Version bump only for package @ds/site-section
