@@ -30,6 +30,10 @@ test.describe('SectionCaseCarousel', () => {
       await expect(root.getByTestId(CAROUSEL_TEST_IDS.arrowNext)).toHaveCount(arrows);
       await expect(pagination).toBeVisible();
 
+      const logo = root.getByTestId(TEST_IDS.logo).first();
+      await expect(logo).toHaveCSS('height', '48px');
+      expect((await logo.boundingBox())?.width).toBeGreaterThan(136);
+
       const items = Array.from({ length: cards + 1 }, (_, index) => ({
         id: String(index),
         title: `Кейс ${index + 1}`,

@@ -97,19 +97,9 @@
 
 .logo {
   flex: none;
-
-  width: base.$sn-primitive-dimension-136;
-  max-width: 100%;
   height: base.$sn-primitive-dimension-48;
-
   object-fit: contain;
   object-position: left center;
-
-  .content[data-layout-type='tablet'] &,
-  .content[data-layout-type='mobile'] & {
-    width: base.$sn-primitive-dimension-112;
-    height: base.$sn-primitive-dimension-40;
-  }
 }
 
 .text {
