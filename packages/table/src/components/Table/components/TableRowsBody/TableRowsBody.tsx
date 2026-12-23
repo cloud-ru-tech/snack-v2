@@ -44,6 +44,7 @@ export function TableRowsBody<TData extends object>({
             <BodyRow
               key={row.id}
               row={row}
+              isTopRow
               onRowClick={onRowClick}
               rowAutoHeight={rowAutoHeight}
               columnOrder={columnOrder}

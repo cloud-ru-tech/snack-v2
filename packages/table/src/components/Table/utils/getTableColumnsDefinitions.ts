@@ -1,6 +1,5 @@
 import { getSelectionCellColumnDef, getTreeColumnDef } from '../../../helperComponents';
-import { MasterSelectionOptions } from '../../../helpers';
-import { ColumnDefinition } from '../../../types';
+import { ColumnDefinition, MasterSelectionOptions } from '../../../types';
 import { RowAppearance, TableProps } from '../../types';
 
 type GetTableColumnsDefinitionsProps<TData extends object> = {

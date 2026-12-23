@@ -19,7 +19,12 @@ import {
   TEST_IDS,
   VIEW,
 } from '../../constants';
-import { CellAutoResizeContext, TableContext, useCellAutoResizeController } from '../../contexts';
+import {
+  CellAutoResizeContext,
+  SelectAllCheckboxContext,
+  TableContext,
+  useCellAutoResizeController,
+} from '../../contexts';
 import {
   getControlsAcrylicAttrs,
   getRowActionsColumnDef,
@@ -31,7 +36,8 @@ import {
   TablePagination,
   useEmptyState,
 } from '../../helperComponents';
-import { TableLayoutDefaults, TableProps, ToolbarCheckBoxMode } from '../types';
+import { getVisiblePinnedRows } from '../../helpers/masterSelection';
+import { ServerRowSelection, TableLayoutDefaults, TableProps, ToolbarCheckBoxMode } from '../types';
 import { getCardsListProps, TableCardsBody } from './components/TableCardsBody';
 import { TableChrome } from './components/TableChrome';
 import { TableRowsBody } from './components/TableRowsBody';
@@ -51,12 +57,15 @@ import {
   useStateControl,
   useTableInstance,
   useTableScroll,
+  useTableSelection,
   useTableToolbar,
   useTableView,
 } from './hooks';
 import { isFilterableColumn } from './hooks/useColumnSettings/utils';
 import styles from './styles.module.scss';
 import { alignOverlayToHeader, getColumnIdentifier, getPinnedGroups } from './utils';
+
+const DEFAULT_ROW_PINNING = { top: [] };
 
 const TABLE_CONTENT_ACRYLIC = getControlsAcrylicAttrs(BACKGROUND_PREDEFINED_FILL.NeutralBackground1Level);
 
@@ -85,17 +94,15 @@ export const TABLE_LAYOUT_PRESETS: LayoutPresets<TableLayoutDefaults> = {
   },
 };
 
-/** Компонент таблицы */
-export function Table<TData extends object, TFilters extends FiltersState = Record<string, unknown>>({
+export function TableInternal<TData extends object, TFilters extends FiltersState = Record<string, unknown>>({
   data,
-  rowPinning = {
-    top: [],
-  },
+  rowPinning = DEFAULT_ROW_PINNING,
   columnDefinitions,
   keepPinnedRows = false,
   copyPinnedRows = false,
   enableSelectPinned = false,
   rowSelection: rowSelectionProp,
+  externalSelection,
   search,
   sorting: sortingProp,
   columnFilters,
@@ -160,7 +167,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
   columnVirtualizerOptions,
   columnVirtualizerInstanceRef,
   ...rest
-}: TableProps<TData, TFilters>) {
+}: TableProps<TData, TFilters> & { externalSelection?: ServerRowSelection<TData> }) {
   const { layoutType } = useAdaptiveLayout();
   const isMobile = isMobileLayout(layoutType);
 
@@ -281,7 +288,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
   const columnsSettings = useMemo(() => getColumnsSettings(columnOrder), [columnOrder, getColumnsSettings]);
   const columnPinning = useMemo(() => buildColumnPinning(pinnedGroups), [pinnedGroups]);
 
-  const { table, loadingTable, bulkActions, handleOnRefresh, handleOnToolbarCheck } = useTableInstance({
+  const { table, loadingTable, blocked } = useTableInstance({
     data,
     rowPinning,
     keepPinnedRows,
@@ -314,9 +321,17 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
     columnOrder,
     enableColumnsOrderSortByDrag,
     setColumnOrder,
-    masterSelection,
     infiniteLoading,
     loading,
+    dataError,
+  });
+
+  const { bulkActions, handleOnRefresh, selection } = useTableSelection({
+    table,
+    rowSelectionProp,
+    externalSelection,
+    masterSelection,
+    blocked,
     onRefresh,
     bulkActionsProp,
   });
@@ -324,13 +339,8 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
   const tableRows = table.getRowModel().rows;
   const tableCenterRows = table.getCenterRows();
   const tableFilteredRows = table.getFilteredRowModel().rows;
-  const tableFilteredRowsIds = tableFilteredRows.map(row => row.id);
-  const topRows = table.getTopRows();
+  const filteredTopRows = getVisiblePinnedRows(table);
   const loadingTableRows = loadingTable.getRowModel().rows;
-
-  const filteredTopRows = table.getState().globalFilter
-    ? topRows.filter(tr => tableFilteredRowsIds.includes(tr.id))
-    : topRows;
 
   const centerRows = copyPinnedRows ? tableRows : tableCenterRows;
   const getCurrentExportRows = () => [...filteredTopRows, ...centerRows].map(row => row.original);
@@ -423,8 +433,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
     setFilterVisibility,
     enableSelection,
     multiRow,
-    masterSelection,
-    handleOnToolbarCheck,
+    selection,
     bulkActions,
     areColumnsSettingsEnabled,
     enabledColumns,
@@ -521,12 +530,14 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
   );
 
   const tableHeaderElement = showTableHeader ? (
-    <HeaderRow
-      rowAutoHeight={rowAutoHeight}
-      columnOrder={columnOrder}
-      enableColumnsOrderSortByDrag={enableColumnsOrderSortByDrag}
-      suppressSticky={usePageStickyHeader}
-    />
+    <SelectAllCheckboxContext.Provider value={selection}>
+      <HeaderRow
+        rowAutoHeight={rowAutoHeight}
+        columnOrder={columnOrder}
+        enableColumnsOrderSortByDrag={enableColumnsOrderSortByDrag}
+        suppressSticky={usePageStickyHeader}
+      />
+    </SelectAllCheckboxContext.Provider>
   ) : null;
 
   const tableRowsContent = (
@@ -613,6 +624,7 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
   const tableContextValue = useMemo(
     () => ({
       table: isLoadingState ? loadingTable : table,
+      pageRows: { top: filteredTopRows, center: centerRows },
       getRowBackgroundColor,
       suppressRowHover,
       headerRowBackgroundColor,
@@ -628,6 +640,8 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
       isLoadingState,
       loadingTable,
       table,
+      filteredTopRows,
+      centerRows,
       getRowBackgroundColor,
       suppressRowHover,
       headerRowBackgroundColor,
@@ -805,6 +819,15 @@ export function Table<TData extends object, TFilters extends FiltersState = Reco
       </TableContext.Provider>
     </div>
   );
+}
+
+/** Компонент таблицы */
+export function Table<TData extends object, TFilters extends FiltersState = Record<string, unknown>>({
+  suppressHeader = false,
+  outline = false,
+  ...props
+}: TableProps<TData, TFilters>) {
+  return <TableInternal {...props} suppressHeader={suppressHeader} outline={outline} />;
 }
 
 Table.getStatusColumnDef = getStatusColumnDef;

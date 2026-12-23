@@ -1,5 +1,5 @@
 import { APPEARANCE as BUTTON_APPEARANCE, Button, VIEW as BUTTON_VIEW } from '@ds/button';
-import { CopySVG, TrashSVG } from '@ds/icons/interface/system';
+import { CopySVG, PinnedSVG, TrashSVG, UnPinnedSVG } from '@ds/icons/interface/system';
 import { ArchiveSVG } from '@ds/icons/interface/web';
 import {
   ClientTableProps,
@@ -16,6 +16,7 @@ import {
 } from '@ds/table';
 import { Meta, StoryObj } from '@storybook/react';
 import { ComponentType, useEffect, useMemo, useState } from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { fn } from 'storybook/test';
 
 import { bulkActionPresets } from '../../../toolbar/stories/bulkActions';
@@ -36,6 +37,7 @@ type StoryToggles = {
   showSorting: boolean;
   showColumnSettings: boolean;
   showSelection: boolean;
+  pinnedRowIds: string[];
   showFilters: boolean;
   showBulkActions: boolean;
   showExport: boolean;
@@ -142,6 +144,9 @@ const meta: Meta<StoryArgs> = {
     pagination: { options: [5, 10, 20] },
     moreActions: [{ content: { label: 'Архивировать' }, icon: <ArchiveSVG />, onClick: fn() }],
     toolbarCheckBoxMode: ToolbarCheckBoxMode.PageRows,
+    pinnedRowIds: [],
+    keepPinnedRows: true,
+    enableSelectPinned: true,
     onRefresh: fn(),
     onRowClick: fn(),
     'data-test-id': TEST_IDS.table.root,
@@ -215,6 +220,14 @@ const meta: Meta<StoryArgs> = {
       options: Object.values(ToolbarCheckBoxMode),
       if: { arg: 'showSelection', eq: true },
     },
+    pinnedRowIds: {
+      name: 'rowPinning.top',
+      options: SAMPLE_USERS.map(user => user.id),
+      control: {
+        type: 'inline-check',
+        labels: Object.fromEntries(SAMPLE_USERS.map(user => [user.id, user.name])),
+      },
+    },
     defaultView: { table: { disable: true } },
     // headlineId / cardColumns / cardMinWidth имеют смысл только в режиме карточек
     headlineId: { if: { arg: 'view', eq: VIEW.Cards } },
@@ -244,7 +257,6 @@ const meta: Meta<StoryArgs> = {
     bulkActions: { table: { disable: true } },
     // search содержит controlled-пару state/onChange — контрол «ничего не делает»
     search: { table: { disable: true } },
-    // rowPinning конфликтует с expanding и требует согласованного getRowId
     rowPinning: { table: { disable: true } },
     expanding: { table: { disable: true } },
     savedState: { table: { disable: true } },
@@ -277,6 +289,8 @@ function PlaygroundRender({
   showSorting,
   showColumnSettings,
   showSelection,
+  pinnedRowIds,
+  onTogglePin,
   showFilters,
   showBulkActions,
   showExport,
@@ -291,7 +305,7 @@ function PlaygroundRender({
   view: viewFromArgs,
   onViewChange,
   ...rest
-}: StoryArgs) {
+}: StoryArgs & { onTogglePin(id: string): void }) {
   const [view, setView] = useState(viewFromArgs);
 
   useEffect(() => {
@@ -307,6 +321,11 @@ function PlaygroundRender({
 
   // Фильтрация — на стороне потребителя (Table только рисует filter-row).
   const data = useMemo(() => (showFilters ? filterUsers(SAMPLE_USERS, filters) : SAMPLE_USERS), [showFilters, filters]);
+  const rowPinning = useMemo(() => {
+    if (!pinnedRowIds.length) return;
+    const availableIds = new Set(data.map(user => user.id));
+    return { top: pinnedRowIds.filter(id => availableIds.has(id)) };
+  }, [data, pinnedRowIds]);
 
   const columns = useMemo<ColumnDefinition<User>[]>(() => {
     let cols = buildUserColumns({
@@ -327,7 +346,12 @@ function PlaygroundRender({
         ...cols,
         getRowActionsColumnDef<User>({
           pinned: true,
-          actionsGenerator: () => [
+          actionsGenerator: ({ row }) => [
+            {
+              content: { label: row.getIsPinned() ? 'Открепить строку' : 'Закрепить строку' },
+              beforeContent: row.getIsPinned() ? <UnPinnedSVG /> : <PinnedSVG />,
+              onClick: () => onTogglePin(row.id),
+            },
             { content: { label: 'Дублировать' }, beforeContent: <CopySVG />, onClick: rowActionClick },
             { content: { label: 'Удалить' }, beforeContent: <TrashSVG />, onClick: rowActionClick },
           ],
@@ -336,7 +360,7 @@ function PlaygroundRender({
     }
 
     return cols;
-  }, [showStatusColumn, showCopyColumn, showColumnSettings, wideColumns, showSorting, showRowActions]);
+  }, [showStatusColumn, showCopyColumn, showColumnSettings, wideColumns, showSorting, showRowActions, onTogglePin]);
 
   const bulkActions = useMemo<ClientTableProps<User>['bulkActions']>(
     () =>
@@ -369,6 +393,7 @@ function PlaygroundRender({
       data={data}
       columnDefinitions={columns}
       sorting={{}}
+      rowPinning={rowPinning}
       rowSelection={showSelection ? { enable: true, multiRow: true } : undefined}
       columnsSettings={showColumnSettings ? { enableDrag: true, enableSettingsMenu: true } : undefined}
       columnFilters={
@@ -386,7 +411,15 @@ function PlaygroundRender({
 
 export const Playground: Story = {
   tags: ['dev', 'test'],
-  render: (args, { updateArgs }) => (
-    <PlaygroundRender {...args} onViewChange={nextView => updateArgs({ view: nextView })} />
-  ),
+  render: function Render(args) {
+    const [, updateArgs] = useArgs<StoryArgs>();
+    const onTogglePin = (id: string) => {
+      const { pinnedRowIds } = args;
+      updateArgs({
+        pinnedRowIds: pinnedRowIds.includes(id) ? pinnedRowIds.filter(rowId => rowId !== id) : [...pinnedRowIds, id],
+      });
+    };
+
+    return <PlaygroundRender {...args} onTogglePin={onTogglePin} onViewChange={view => updateArgs({ view })} />;
+  },
 };

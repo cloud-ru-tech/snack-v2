@@ -4,6 +4,7 @@ import { CSSProperties, MouseEvent, useState } from 'react';
 import { RowAppearance } from '../../components';
 import { COLUMN_PIN_POSITION, TEST_IDS } from '../../constants';
 import { RowContext, useTableContext } from '../../contexts';
+import { getRowSelectionState } from '../../helpers/rowSelectionState';
 import { useRowCells } from '../../hooks';
 import { ColumnOrder } from '../../types';
 import { BodyCell } from '../Cells';
@@ -22,6 +23,7 @@ export type RowClickHandler<TData> = (e: MouseEvent<HTMLDivElement>, row: RowInf
 
 export type BodyRowProps<TData> = Pick<RowProps, 'rowAutoHeight'> & {
   row: TableRow<TData>;
+  isTopRow?: boolean;
   onRowClick?: RowClickHandler<TData>;
   columnOrder: ColumnOrder;
   enableColumnsOrderSortByDrag?: boolean;
@@ -30,6 +32,7 @@ export type BodyRowProps<TData> = Pick<RowProps, 'rowAutoHeight'> & {
 
 export function BodyRow<TData>({
   row,
+  isTopRow,
   onRowClick,
   rowAutoHeight,
   columnOrder,
@@ -38,8 +41,9 @@ export function BodyRow<TData>({
 }: BodyRowProps<TData>) {
   const { leftPinned, rightPinned, unpinned } = useRowCells(row);
   const [dropListOpened, setDropListOpen] = useState(false);
-  const disabled = !row.getCanSelect();
-  const { getRowBackgroundColor, suppressRowHover, columnVirtualPadding } = useTableContext();
+  const { table, getRowBackgroundColor, suppressRowHover, columnVirtualPadding } = useTableContext();
+  const selection = getRowSelectionState(table, row);
+  const { checked, disabled, toggleSelected } = selection;
 
   const handleRowClick = (e: MouseEvent<HTMLDivElement>) => {
     if (disabled && disabledRowAppearance === RowAppearance.Disabled) {
@@ -49,17 +53,16 @@ export function BodyRow<TData>({
     onRowClick?.(e, {
       id: row.id,
       data: row.original,
-      selected: row.getIsSelected(),
-      toggleSelected: row.toggleSelected,
+      selected: checked,
+      toggleSelected,
     });
   };
 
-  const isSelected =
-    row.getIsSelected() || (row.getIsSomeSelected() && !row.getCanMultiSelect() && !row.getIsExpanded());
+  const isSelected = checked || (!row.getCanMultiSelect() && !row.getIsExpanded() && row.getIsSomeSelected());
   const rowBackgroundColor = getRowBackgroundColor?.(row.original);
 
   return (
-    <RowContext.Provider value={{ dropListOpened, setDropListOpen, disabledRowAppearance }}>
+    <RowContext.Provider value={{ dropListOpened, setDropListOpen, disabledRowAppearance, selection, isTopRow }}>
       <Row
         onClick={handleRowClick}
         clickable={Boolean(onRowClick) && !(disabled && disabledRowAppearance === RowAppearance.Disabled)}

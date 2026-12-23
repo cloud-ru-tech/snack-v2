@@ -54,6 +54,9 @@ export type EntitiesTableHandle<T extends object> = {
   resetState(): void;
 };
 
+// Сохраняем зависимость между toolbarCheckBoxMode и rowSelection при исключении пропсов пресета.
+type DistributiveOmit<T, K extends keyof T> = T extends object ? Omit<T, K> : never;
+
 export type EntitiesTableProps<T extends object, P extends FiltersState = Record<string, unknown>> = {
   id: string;
   queryFn: EntityQueryFn<P, T>;
@@ -62,7 +65,7 @@ export type EntitiesTableProps<T extends object, P extends FiltersState = Record
   onPaginationOrDataChange?(data: T[]): void;
   searchPlaceholder?: string;
 } & UseEntitiesTableStateProps &
-  Omit<
+  DistributiveOmit<
     ServerTableProps<T, P>,
     | 'items'
     | 'loading'
@@ -80,7 +83,7 @@ export type EntitiesTableProps<T extends object, P extends FiltersState = Record
     | 'pagination'
   >;
 
-export type ToEntitiesTablePropsInput<T extends object, P extends FiltersState = Record<string, unknown>> = Omit<
-  EntitiesTableProps<T, P>,
-  'queryFn' | 'onQuerySuccess' | 'onPaginationOrDataChange'
->;
+export type ToEntitiesTablePropsInput<
+  T extends object,
+  P extends FiltersState = Record<string, unknown>,
+> = DistributiveOmit<EntitiesTableProps<T, P>, 'queryFn' | 'onQuerySuccess' | 'onPaginationOrDataChange'>;

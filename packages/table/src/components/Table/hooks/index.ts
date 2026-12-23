@@ -9,5 +9,6 @@ export * from './useColumnVirtualizer';
 export * from './useColumnSizes';
 export * from './useTableScroll';
 export * from './useTableInstance';
+export * from './useTableSelection';
 export * from './useTableToolbar';
 export * from './useTableView';

@@ -48,10 +48,11 @@ import doc from './props.json'
 
 ### Поиск (controlled)
 
-- `search.state` и `search.onChange` обязательны — значение поиска хранится снаружи, в отличие от `Table`.
-- `search.loading` — индикатор загрузки в строке поиска.
-- `search.initialValue` — начальное значение.
-- Ввод дебаунсится внутри компонента (500 мс, отдельный таймер на каждый инстанс) — `onChange` получает значение после паузы ввода. При смене запроса обычно сбрасывают `offset` в `0`.
+Передайте `search.state` и `search.onChange`. Поле сразу показывает введённый текст со всеми пробелами. Через 500 мс после последнего ввода таблица вызывает `search.onChange` со строкой без пробелов по краям. При очистке поля обработчик получает пустую строку.
+
+В течение этих 500 мс таблица игнорирует изменения `search.state`, включая внешний сброс. Они не сдвигают время отправки запроса. Например, если пользователь ввёл `lo`, а из URL пришло `l`, в поле останется `lo`. Следующая буква `w` даст `low`. Если пользователь очистил поле, запоздалое значение из URL не вернёт прежний текст.
+
+После вызова `search.onChange` таблица сохраняет ввод и снова принимает новые значения `search.state`. Например, при переходе по истории браузера поле обновится без повторного вызова `search.onChange`. Если ответы сервера приходят в другом порядке, отбрасывайте устаревшие ответы в сервисе. Для индикатора загрузки используйте `search.loading`.
 
 ### Серверная сортировка
 
@@ -59,22 +60,186 @@ import doc from './props.json'
 - Передайте управляемый `sorting.state` + `sorting.onChange`; при смене сортировки запросите новую страницу и сбросьте `offset` в `0`.
 - Колонки с `enableSorting: true` отображают индикатор сортировки; фактическое упорядочивание выполняет бэкенд.
 
+### Выбор строк
+
+По умолчанию `toolbarCheckBoxMode="pageRows"` работает по [правилам Table](/components/table/table). Счётчик, общий чекбокс и массовые действия учитывают доступные строки текущей страницы. Чтобы сохранить отметки при переходе между страницами, передайте стабильный `getRowId`.
+
+#### Выбор на нескольких страницах
+
+При `toolbarCheckBoxMode="allRows"` выбором управляет сервис. Передайте стабильный `getRowId`. В `rowSelection` укажите `enable`, `multiRow: true`, карту отметок `state`, обработчик `onChange` и оба счётчика, включая нулевые значения. Таблица не накапливает ID загруженных страниц. Поиск, фильтры, сортировка, смена страницы и обновление данных через `onRefresh` сами по себе не меняют выбор.
+
+В примере [All Rows — Across Searches](/storybook/?path=/story/components-table-servertable-examples-selection--all-rows) в Storybook пользователь собирает один список за несколько поисков. «Выбрать всё» добавляет к прежним отметкам все результаты текущего поиска.
+
+Сервис задаёт кнопку «Подтвердить выбор» через `bulkActions`. При нажатии обработчик `onApply` получает все отметки, включая скрытые поиском. После подтверждения строки остаются выбранными.
+
+В примере доступны все строки (`enable: true`). Помимо текущей страницы, сервис передаёт в `UsersTable` два значения.
+
+- `matchingIds` — ID пользователей со всех страниц текущего поиска с учётом фильтров.
+- `totalSelectableCount` — число пользователей до применения поиска и фильтров.
+
+```tsx
+import { CheckSVG } from '@ds/icons/interface/system';
+import { ServerTable, type RowSelectionState, type ServerTableProps } from '@ds/table';
+import { useState } from 'react';
+
+type User = { id: string; name: string; status: string };
+type UsersTableProps = Omit<
+  Extract<ServerTableProps<User>, { toolbarCheckBoxMode: 'allRows' }>,
+  'getRowId' | 'toolbarCheckBoxMode' | 'rowSelection' | 'bulkActions'
+> & {
+  matchingIds: string[];
+  totalSelectableCount: number;
+  onApply(state: RowSelectionState): void;
+};
+
+export function UsersTable(props: UsersTableProps) {
+  const { total, matchingIds, totalSelectableCount, onApply, ...pageProps } = props;
+  const [selected, setSelected] = useState<RowSelectionState>({});
+
+  return (
+    <ServerTable
+      {...pageProps}
+      total={total}
+      getRowId={row => row.id}
+      toolbarCheckBoxMode="allRows"
+      rowSelection={{
+        enable: true,
+        multiRow: true,
+        state: selected,
+        selectedCount: Object.values(selected).filter(Boolean).length,
+        totalCount: totalSelectableCount,
+        onChange(state, action) {
+          switch (action) {
+            case 'toggle':
+              setSelected(state);
+              break;
+            case 'selectAll':
+              setSelected(previous => ({
+                ...previous,
+                ...Object.fromEntries(matchingIds.map(id => [id, true])),
+              }));
+              break;
+            case 'clearAll':
+              setSelected({});
+              break;
+          }
+        },
+      }}
+      bulkActions={[
+        {
+          'data-test-id': 'table-selection-bulk-action',
+          label: 'Подтвердить выбор',
+          icon: CheckSVG,
+          onClick(state) {
+            onApply(state);
+          },
+        },
+      ]}
+    />
+  );
+}
+```
+
+`onChange(state, action)` получает обновлённую карту отметок известных строк и действие пользователя. Второй аргумент `action` принимает одно из трёх значений.
+
+- `toggle` — пользователь изменил отдельные отметки. Обработчик сохраняет полученную карту.
+- `selectAll` — пользователь нажал «Выбрать всё». Таблица добавляет в карту доступные ID из `items`. В примере обработчик использует `matchingIds`, чтобы учесть и незагруженные страницы.
+- `clearAll` — запрос на снятие выбора. Таблица передаёт пустую карту. В примере обработчик снимает все отметки, включая скрытые поиском.
+
+Чтобы запретить выбор заблокированных пользователей, замените `enable: true` на `enable: row => row.original.status !== 'blocked'`. Исключите таких пользователей из `matchingIds`, `totalSelectableCount` и карты отметок.
+
+#### Выбор в дереве
+
+В примере [All Rows — Tree](/storybook/?path=/story/components-table-servertable-examples-selection--all-rows-tree) сервис хранит только ID сотрудника. В команде один сотрудник, поэтому при его выборе отмечены и команда, и департамент. Чекбокс группы учитывает все доступные конечные строки на любой глубине. При раскрытии и сворачивании веток таблица не вызывает `rowSelection.onChange`.
+
+#### Пагинация и счётчики выбора
+
+Таблица рассчитывает количество страниц по `total` и `limit`. Счётчики в `rowSelection` определяют состояние общего чекбокса и показывают, сколько строк выбрано для массового действия.
+
+В таблице 15 пользователей. Отметьте Бориса и Веру, затем введите «анн» в поле поиска. Таблица покажет Анну и Жанну. Нажмите «Выбрать всё», чтобы добавить их к выбору.
+
+| Пропс | Что считает | После поиска | После «Выбрать всё» |
+| --- | --- | --- | --- |
+| `total` | Все строки по текущему запросу на всех страницах, включая недоступные для выбора | 2 | 2 |
+| `rowSelection.totalCount` | Все доступные для выбора строки в области массового действия. В примере это весь список | 15 | 15 |
+| `rowSelection.selectedCount` | Выбранные строки в той же области, включая скрытые поиском | 2 | 4 |
+
+После очистки поиска останутся выбранными 4 строки из 15. Если массовое действие должно затрагивать только результаты текущего запроса, рассчитывайте оба счётчика в `rowSelection` по доступным строкам этих результатов.
+
+**Оба счётчика должны относиться к одному набору записей на всех страницах.** Например, поиск нашёл A и B, по одной записи на странице. Выбраны A и скрытая поиском X. Во всём списке три записи.
+
+- Для действия над всем списком передайте `selectedCount: 2` и `totalCount: 3`.
+- Для действия над результатами поиска передайте `selectedCount: 1` и `totalCount: 2`.
+
+В обоих случаях общий чекбокс запросит `selectAll` на любой странице. Если передать число выбранных во всём списке и размер результатов поиска, получится «2 из 2». На странице A таблица не сможет определить, выбрана ли B, и может запросить `clearAll`. По данным одной страницы восстановить состав остальных результатов нельзя.
+
+#### Массовые действия
+
+При `selectedCount > 0` панель показывает переданные действия независимо от состояния общего чекбокса. Чтобы скрыть действия и сохранить выбор, передайте `bulkActions={[]}`. Если после поиска `selectedCount` превышает `totalCount`, панель показывает только число выбранных записей.
+
+Если следующий поиск не найдёт ни одной строки, кнопка «Подтвердить выбор» останется доступной. При нажатии таблица вызовет `onClick(state, resetRowSelection)`.
+
+1. `state` содержит отметки из `rowSelection.state`. В примере `onClick` передаёт в `onApply` карту всех четырёх отметок.
+2. `resetRowSelection` позволяет снять отметки. В примере обработчик сохраняет выбор, поэтому использует только `state`. Если нужно очистить выбор, вызовите `resetRowSelection()` после успешного выполнения действия. Таблица вызовет `rowSelection.onChange({}, 'clearAll')`.
+
+Если сервис передаёт в `rowSelection.state` только отметки текущей страницы, `onClick` получит только их. В этом случае для действия над всеми выбранными записями используйте полный набор ID из состояния сервиса. Восстановить эти ID по `selectedCount` невозможно.
+
+Пока активны `loading` или `dataError`, таблица блокирует выбор и массовые действия.
+
+#### Кто обрабатывает строки
+
+По умолчанию в `ServerTable` все три параметра равны `true`. Для каждой операции можно отдельно выбрать, где её выполнять.
+
+| Параметр | `true` — выполняет сервис | `false` — выполняет таблица |
+| --- | --- | --- |
+| `manualPagination` | Передаёт в `items` запрошенную страницу | Разбивает массив `items` на страницы. Передайте весь список |
+| `manualSorting` | Передаёт строки в нужном порядке | Сортирует только строки из `items` |
+| `manualFiltering` | Передаёт результаты поиска | Ищет только среди строк из `items` |
+
+Например, при `manualPagination={true}` и `manualFiltering={false}` сервис передал 10 строк из 246. Таблица ищет только среди этих 10 строк. Чтобы искать по всем 246, оставьте `manualFiltering={true}` и выполняйте поиск на сервере.
+
+В режиме `allRows` при любой комбинации этих параметров сервис передаёт `rowSelection.state`, `selectedCount` и `totalCount`. Если локальный поиск оставил на экране две строки, таблица сама не изменит общий выбор и его счётчики.
+
+### Миграция обёрток ServerTable и EntitiesTable
+
+Типы `ServerTableProps`, `EntitiesTableProps` и `ToEntitiesTablePropsInput` теперь объединяют два варианта пропсов для `pageRows` и `allRows`. Если обёртка расширяла один из этих типов через `interface extends`, TypeScript выдаст ошибку `TS2312`. Используйте пересечение типов. Чтобы исключить поля и сохранить связь между `toolbarCheckBoxMode` и `rowSelection`, примените `Omit` к каждому варианту отдельно.
+
+```ts
+import type { EntitiesTableProps, ServerTableProps, ToEntitiesTablePropsInput } from '@ds/table';
+
+type User = { id: string; name: string };
+type UsersTableProps = ServerTableProps<User> & { teamId: string };
+type UsersEntitiesProps = EntitiesTableProps<User> & { teamId: string };
+type UsersTableInput = ToEntitiesTablePropsInput<User> & { teamId: string };
+
+type DistributiveOmit<T, K extends keyof T> = T extends object ? Omit<T, K> : never;
+type UsersTableWithoutItems = DistributiveOmit<ServerTableProps<User>, 'items'>;
+```
+
+Если обёртка поддерживает только `pageRows`, сначала выделите этот вариант через `Extract`. В нём `toolbarCheckBoxMode` можно не передавать.
+
+```ts
+type PageProps = Extract<ServerTableProps<User>, { toolbarCheckBoxMode?: 'pageRows' }>;
+type PageWithoutItems = Omit<PageProps, 'items'>;
+```
+
 ### Интеграция с бэкендом
 
 Типичный контракт на стороне приложения:
 
 1. Хранить `items`, `total`, `loading`, `offset`, `limit`, `search`, `sorting` в state.
 2. В `useEffect` (или data-fetch хуке) запрашивать страницу при изменении `offset` / `limit` / `search` / `sorting`.
-3. В `onChangePage` обновлять `offset` и `limit`; в `search.onChange` и `sorting.onChange` — сбрасывать `offset` в `0`.
+3. В `onChangePage` обновлять `offset` и `limit`. При изменении поиска или сортировки сбрасывать `offset` в `0`.
 4. При параллельных запросах отбрасывать устаревшие ответы (счётчик `requestId` / `AbortController`) — иначе медленный ответ может перезаписать актуальные данные.
 5. Пробрасывать `loading` в `ServerTable` и в `search.loading` на время запроса.
 
 ### Отличия от Table
 
 - Данные передаются через `items` (вместо `data`) — только текущая страница.
-- Вырезаны `pageSize`, `pageCount`, `pagination.state`, `toolbarCheckBoxMode` — пагинацией управляет бэкенд через `limit` / `offset` / `total`.
+- Размер страницы и её положение задают `limit`, `offset` и `total`.
 - Серверная сортировка — `manualSorting` + управляемый `sorting.state` / `onChange`.
-- Остальное API — колонки, служебные колонки, выбор строк, дерево, режим карточек, тулбар — наследуется от `Table`.
+- В режиме `allRows` сервис управляет выбором строк и счётчиками.
+- Колонки, служебные колонки, дерево, режим карточек и панель инструментов наследуются от `Table`.
 
 ## Установка
 

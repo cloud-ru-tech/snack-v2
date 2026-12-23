@@ -88,6 +88,42 @@ export const TABLE_STICKY_CONTROLS_BACKGROUND_PREDEFINED_OPTIONS = [
   BACKGROUND_PREDEFINED_FILL.PinkBackground,
 ] as const satisfies readonly TableStickyControlsBackgroundPredefined[];
 
+/** Действие в режиме внешнего управления выбором ServerTable. */
+export const ROW_SELECTION_ACTION = {
+  Toggle: 'toggle',
+  SelectAll: 'selectAll',
+  ClearAll: 'clearAll',
+} as const;
+
+export type RowSelectionAction = ValueOf<typeof ROW_SELECTION_ACTION>;
+
+type RowSelection<TData> = {
+  initialState?: RowSelectionState;
+  state?: RowSelectionState;
+  enable?: RowSelectionOptions<TData>['enableRowSelection'];
+  multiRow?: boolean;
+  onChange?(state: RowSelectionState): void;
+  appearance?: RowAppearance;
+};
+
+/** В режиме `allRows` сервис управляет выбором записей на всех страницах. */
+export type ServerRowSelection<TData> = {
+  /** Отображение недоступных для выбора строк. */
+  appearance?: RowAppearance;
+  /** Доступность выбора для всех строк или для конкретной строки. */
+  enable: NonNullable<RowSelectionOptions<TData>['enableRowSelection']>;
+  /** Включает выбор нескольких строк. */
+  multiRow: true;
+  /** Отметки известных сервису строк по стабильным ID. */
+  state: RowSelectionState;
+  /** Число выбранных записей в области массового действия. */
+  selectedCount: number;
+  /** Число доступных для выбора записей в той же области. */
+  totalCount: number;
+  /** Новая карта известных ID и действие пользователя. Сервис возвращает обновлённые отметки и счётчики. */
+  onChange(state: RowSelectionState, action: RowSelectionAction): void;
+};
+
 type BulkAction = Omit<NonNullable<ToolbarProps<Record<string, string>>['bulkActions']>[number], 'onClick'> & {
   onClick?(selectionState: RowSelectionState, resetRowSelection: (defaultState?: boolean) => void): void;
 };
@@ -127,7 +163,7 @@ type BaseTableProps<TData extends object, TFilters extends FiltersState = Record
   keepPinnedRows?: boolean;
   /** Параметр отвечает за сохранение закрепленных строк в теле таблицы @default false */
   copyPinnedRows?: boolean;
-  /** Параметр отвечает за чекбокс выбора закрепленных строк */
+  /** Параметр отвечает за чекбокс выбора закрепленных строк @default false */
   enableSelectPinned?: boolean;
   /**
    * Параметры отвечают за возможность сортировки:
@@ -161,14 +197,7 @@ type BaseTableProps<TData extends object, TFilters extends FiltersState = Record
   /**
    * Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`.
    */
-  rowSelection?: {
-    initialState?: RowSelectionState;
-    state?: RowSelectionState;
-    enable?: RowSelectionOptions<TData>['enableRowSelection'];
-    multiRow?: boolean;
-    onChange?(state: RowSelectionState): void;
-    appearance?: RowAppearance;
-  };
+  rowSelection?: RowSelection<TData>;
   /**
    * Параметры глобального поиска: `initialState`, `state`, `placeholder`, `loading`, `onChange`.
    */
@@ -236,9 +265,9 @@ type BaseTableProps<TData extends object, TFilters extends FiltersState = Record
   renderCard?(context: RenderCardContext<TData>): ReactNode;
   /** CSS-класс */
   className?: string;
-  /** Состояние загрузки */
+  /** Состояние загрузки @default false */
   loading?: boolean;
-  /** Колбэк обновления данных */
+  /** Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. */
   onRefresh?(): void;
   /** Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. */
   onExport?(rows: TData[]): void;
@@ -267,21 +296,23 @@ type BaseTableProps<TData extends object, TFilters extends FiltersState = Record
   noResultsState?: EmptyStateProps;
   /** Экран при ошибке запроса */
   errorDataState?: EmptyStateProps;
-  /** Отключение тулбара */
+  /** Отключение тулбара @default false */
   suppressToolbar?: boolean;
   /** Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки */
   suppressHeader?: boolean;
-  /** Отключение поиска */
+  /** Отключение поиска @default false */
   suppressSearch?: boolean;
-  /** Список действий для массовых операций */
+  /** Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. */
   bulkActions?: BulkAction[];
   /** Элементы выпадающего списка кнопки с действиями */
   moreActions?: ToolbarProps<TFilters>['moreActions'];
   /** Дополнительный слот в `Toolbar` после строки поиска */
   toolbarAfter?: ReactNode;
+  /** @default false, в ServerTable и EntitiesTable — true */
   manualSorting?: boolean;
+  /** @default false, в ServerTable и EntitiesTable — true */
   manualFiltering?: boolean;
-  /** Функция получения уникального идентификатора строки */
+  /** Стабильный уникальный ID строки. */
   getRowId?: (originalRow: TData, index: number, parent?: Row<TData>) => string;
   /** Ссылка на элемент, обозначающий самый конец прокручиваемого списка */
   scrollRef?: Ref<HTMLElement>;
@@ -306,7 +337,7 @@ type BaseTableProps<TData extends object, TFilters extends FiltersState = Record
    * Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`.
    */
   layoutPresets?: LayoutPresets<TableLayoutDefaults>;
-  /** Определение, какие строки должны быть закреплены в таблице */
+  /** Определение, какие строки должны быть закреплены в таблице @default { top: [] } */
   rowPinning?: Pick<RowPinningState, 'top'>;
   /**
    * Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах.
@@ -379,7 +410,7 @@ export type InfiniteTableProps<
   autoResetPageIndex?: never;
   pageCount?: never;
   rowCount?: never;
-  /** Режим работы "бесконечной" загрузки */
+  /** Режим работы "бесконечной" загрузки @default false */
   infiniteLoading?: boolean;
   suppressPagination?: never;
   manualPagination?: never;
@@ -396,6 +427,7 @@ export type InfiniteTableProps<
    * Механизм подгрузки следующей порции данных.
    * - `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка.
    * - `'button'` — кнопка «Показать ещё» под таблицей.
+   * @default scroll
    */
   loadMoreTrigger?: LoadMoreTrigger;
 };
@@ -414,52 +446,70 @@ export type ClientTableProps<
     onChange?(state: PaginationState): void;
     optionsRender?(value: string | number, idx: number): string | number;
   };
-  /** Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки */
+  /** Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки @default false */
   autoResetPageIndex?: boolean;
   /** Кол-во страниц (для внешнего управления) */
   pageCount?: number;
   /** Общее количество строк при внешнем управлении пагинацией. */
   rowCount?: number;
-  /** Отключение пагинации */
+  /** Отключение пагинации @default false */
   suppressPagination?: boolean;
+  /** @default false, в ServerTable и EntitiesTable — true */
   manualPagination?: boolean;
   infiniteLoading?: never;
   onLoadMore?: never;
   hasMore?: never;
   loadMoreTrigger?: never;
-  /** Охват мастер-чекбокса выбора: текущая страница или все строки `data` (только клиентская таблица) */
+  /** Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор. @default pageRows */
   toolbarCheckBoxMode?: ToolbarCheckBoxMode;
 };
 
 export type TableProps<TData extends object, TFilters extends FiltersState = Record<string, unknown>> =
   InfiniteTableProps<TData, TFilters> | ClientTableProps<TData, TFilters>;
 
+type ServerSelectionProps<TData extends object> =
+  | {
+      /** `pageRows` учитывает доступные строки текущей страницы. @default pageRows */
+      toolbarCheckBoxMode?: typeof ToolbarCheckBoxMode.PageRows;
+      /** В `pageRows` доступны одиночный и множественный выбор. */
+      rowSelection?: RowSelection<TData>;
+    }
+  | {
+      /** В `allRows` выбором на нескольких страницах управляет сервис. */
+      toolbarCheckBoxMode: typeof ToolbarCheckBoxMode.AllRows;
+      /** Обязателен в режиме `allRows`. */
+      getRowId: NonNullable<ClientTableProps<TData>['getRowId']>;
+      /** В `allRows` сервис передаёт `state`, `onChange`, `selectedCount` и `totalCount`. */
+      rowSelection: ServerRowSelection<TData>;
+    };
+
 export type ServerTableProps<TData extends object, TFilters extends FiltersState = Record<string, unknown>> = Omit<
   ClientTableProps<TData, TFilters>,
-  'pageSize' | 'pageCount' | 'rowCount' | 'pagination' | 'search' | 'data' | 'toolbarCheckBoxMode'
-> & {
-  /** Данные для отрисовки */
-  items?: TData[];
-  /** Общее кол-во строк @default 10 */
-  total?: number;
-  /** Кол-во строк на страницу @default 10 */
-  limit?: number;
-  /** Смещение @default 0 */
-  offset?: number;
-  onChangePage(offset: number, limit: number): void;
-  /**
-   * Параметры глобального поиска: `initialState`, `state`, `placeholder`, `loading`, `onChange`.
-   */
-  search?: {
-    initialState?: string;
-    state: string;
-    placeholder?: string;
-    loading?: boolean;
-    onChange(value: string): void;
+  'pageSize' | 'pageCount' | 'rowCount' | 'pagination' | 'search' | 'data' | 'rowSelection' | 'toolbarCheckBoxMode'
+> &
+  ServerSelectionProps<TData> & {
+    /** Данные для отрисовки */
+    items?: TData[];
+    /** Общее кол-во строк @default 10 */
+    total?: number;
+    /** Кол-во строк на страницу @default 10 */
+    limit?: number;
+    /** Смещение @default 0 */
+    offset?: number;
+    onChangePage(offset: number, limit: number): void;
+    /**
+     * Параметры глобального поиска: `initialState`, `state`, `placeholder`, `loading`, `onChange`.
+     */
+    search?: {
+      initialState?: string;
+      state: string;
+      placeholder?: string;
+      loading?: boolean;
+      onChange(value: string): void;
+    };
+    /** Параметры пагинации: `options`, `optionsLabel` */
+    pagination?: {
+      options?: number[];
+      optionsLabel?: string;
+    };
   };
-  /** Параметры пагинации: `options`, `optionsLabel` */
-  pagination?: {
-    options?: number[];
-    optionsLabel?: string;
-  };
-};

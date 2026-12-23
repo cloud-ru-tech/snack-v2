@@ -85,6 +85,11 @@ export type ColumnDefinition<TData> =
 
 export type ColumnOrder = string[];
 
+/** Область общего чекбокса в заголовке таблицы и на панели действий. */
+export type MasterSelectionOptions = {
+  isAllRowsMode?: boolean;
+};
+
 export type {
   RowActionsColumnDefProps,
   StatusColumnDefinitionProps,

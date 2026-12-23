@@ -19,8 +19,8 @@ import {
 import { useCallback, useEffect, useMemo } from 'react';
 
 import { DEFAULT_PAGE_SIZE, TEST_IDS } from '../../../constants';
-import { getColumnId, MasterSelectionOptions, toggleMasterSelection } from '../../../helpers';
-import { ColumnDefinition } from '../../../types';
+import { getColumnId } from '../../../helpers';
+import { ColumnDefinition, MasterSelectionOptions } from '../../../types';
 import { fuzzyFilter } from '../../../utils';
 import { RowAppearance, TableProps } from '../../types';
 import { getTableColumnsDefinitions, PinnedGroupsState } from '../utils';
@@ -59,11 +59,9 @@ type UseTableInstanceParams<TData extends object> = {
   columnOrder: ColumnOrderState;
   enableColumnsOrderSortByDrag: boolean;
   setColumnOrder: OnChangeFn<ColumnOrderState>;
-  masterSelection: MasterSelectionOptions;
   infiniteLoading: boolean;
   loading: boolean;
-  onRefresh?: () => void;
-  bulkActionsProp?: TableProps<TData>['bulkActions'];
+  dataError?: boolean;
 };
 
 export function useTableInstance<TData extends object>({
@@ -99,31 +97,37 @@ export function useTableInstance<TData extends object>({
   columnOrder,
   enableColumnsOrderSortByDrag,
   setColumnOrder,
-  masterSelection,
   infiniteLoading,
   loading,
-  onRefresh,
-  bulkActionsProp,
+  dataError,
 }: UseTableInstanceParams<TData>) {
   const enableSelection = Boolean(rowSelectionProp?.enable);
 
+  const blocked = enableSelection && ((loading && !infiniteLoading) || Boolean(dataError));
+  const enable = rowSelectionProp?.enable;
   const enableRowSelection = useCallback(
     (row: Row<TData>) => {
+      if (blocked) return false;
       const parent = row.getParentRow();
       const isParentSelected = parent ? parent.getCanSelect() : true;
       let isCurrentRowSelected = true;
 
-      if (rowSelectionProp?.enable !== undefined) {
-        isCurrentRowSelected =
-          typeof rowSelectionProp.enable === 'boolean' ? rowSelectionProp.enable : rowSelectionProp.enable(row);
+      if (enable !== undefined) {
+        isCurrentRowSelected = typeof enable === 'boolean' ? enable : enable(row);
       }
 
       return (
         isParentSelected && isCurrentRowSelected && ((row.getIsPinned() && enableSelectPinned) || !row.getIsPinned())
       );
     },
-    [rowSelectionProp, enableSelectPinned],
+    [blocked, enable, enableSelectPinned],
   );
+
+  const rowPinningState = useMemo(() => {
+    if (expanding) return { top: [] };
+    // TanStack кэширует getTopRows по ссылке на top и не учитывает смену keepPinnedRows.
+    return keepPinnedRows && rowPinning.top?.length ? { top: [...rowPinning.top] } : rowPinning;
+  }, [expanding, keepPinnedRows, rowPinning]);
 
   const table = useReactTable({
     data,
@@ -135,7 +139,7 @@ export function useTableInstance<TData extends object>({
       rowSelection,
       sorting,
       pagination,
-      rowPinning: expanding ? { top: [] } : rowPinning,
+      rowPinning: rowPinningState,
       expanded,
     },
     pageCount,
@@ -168,7 +172,7 @@ export function useTableInstance<TData extends object>({
     onRowSelectionChange,
     enableGrouping: true,
     enableRowSelection,
-    enableMultiRowSelection: rowSelectionProp?.enable && rowSelectionProp?.multiRow,
+    enableMultiRowSelection: Boolean(enable && rowSelectionProp?.multiRow),
     enableFilters: true,
     getSubRows: expanding?.getSubRows,
     filterFromLeafRows: Boolean(expanding),
@@ -206,36 +210,7 @@ export function useTableInstance<TData extends object>({
     rowSelectionAppearance: rowSelectionProp?.appearance,
   });
 
-  const handleOnRefresh = useCallback(() => {
-    table.resetRowSelection();
-    onRefresh?.();
-  }, [onRefresh, table]);
-
-  const bulkActions = useMemo(
-    () =>
-      enableSelection
-        ? bulkActionsProp?.map(action => ({
-            ...action,
-            onClick: () => action.onClick?.(table.getState().rowSelection, table.resetRowSelection),
-          }))
-        : undefined,
-    [bulkActionsProp, enableSelection, table],
-  );
-
-  const handleOnToolbarCheck = useCallback(() => {
-    if (!loading && rowSelectionProp?.multiRow) {
-      toggleMasterSelection(table, masterSelection);
-    }
-  }, [loading, masterSelection, rowSelectionProp?.multiRow, table]);
-
-  return {
-    table,
-    loadingTable,
-    enableSelection,
-    bulkActions,
-    handleOnRefresh,
-    handleOnToolbarCheck,
-  };
+  return { table, loadingTable, blocked };
 }
 
 export function buildColumnPinning<TData extends object>(pinnedGroups: PinnedGroupsState<TData>) {

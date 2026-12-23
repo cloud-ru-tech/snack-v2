@@ -4,7 +4,6 @@ import { Table } from '@tanstack/react-table';
 import { Dispatch, SetStateAction, useCallback, useMemo } from 'react';
 
 import { VIEW, View } from '../../../constants';
-import { getMasterSelectionState, getSelectionCounts, MasterSelectionOptions } from '../../../helpers';
 import {
   type ColumnsSettingsToolbarSlotResult,
   type ExportToolbarSlotResult,
@@ -16,6 +15,7 @@ import {
 import { tableLocale } from '../../../locale';
 import { ColumnDefinition } from '../../../types';
 import { TableProps } from '../../types';
+import { TableSelection } from '../types';
 import {
   mapPaginationToRequestPayload,
   mapPaginationToTableState,
@@ -48,8 +48,7 @@ type UseTableToolbarParams<TData extends object, TFilters extends FiltersState> 
   setFilterVisibility: (value: string[]) => void;
   enableSelection: boolean;
   multiRow: boolean;
-  masterSelection: MasterSelectionOptions;
-  handleOnToolbarCheck: () => void;
+  selection: TableSelection;
   bulkActions?: TableProps<TData>['bulkActions'];
   areColumnsSettingsEnabled: boolean;
   enabledColumns: string[];
@@ -71,10 +70,10 @@ type UseTableToolbarResult<TFilters extends FiltersState> = {
     | {
         checked: boolean;
         indeterminate: boolean;
-        onCheck: () => void;
+        onCheck?(): void;
         bulkActions?: TableProps<object>['bulkActions'];
         selectedCount: number;
-        totalCount: number;
+        totalCount?: number;
         showBulkCheckbox: boolean;
       }
     | undefined;
@@ -112,8 +111,7 @@ export function useTableToolbar<TData extends object, TFilters extends FiltersSt
   setFilterVisibility,
   enableSelection,
   multiRow,
-  masterSelection,
-  handleOnToolbarCheck,
+  selection,
   bulkActions,
   areColumnsSettingsEnabled,
   enabledColumns,
@@ -216,15 +214,14 @@ export function useTableToolbar<TData extends object, TFilters extends FiltersSt
     search: suppressSearch ? undefined : globalFilter,
   });
 
-  const { checked, indeterminate } = getMasterSelectionState(table, masterSelection);
-  const { selectedCount, totalCount } = getSelectionCounts(table, masterSelection);
+  const { checked, indeterminate, selectedCount, totalCount } = selection;
 
   const toolbarBulkProps =
     enableSelection && multiRow
       ? {
           checked,
           indeterminate,
-          onCheck: handleOnToolbarCheck,
+          onCheck: selection.disabled ? undefined : selection.toggle,
           bulkActions,
           selectedCount,
           totalCount,

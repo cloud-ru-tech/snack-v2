@@ -1,11 +1,12 @@
 import { ValueOf } from '@ds/utils';
-import { Table } from '@tanstack/react-table';
+import { Row, Table } from '@tanstack/react-table';
 import { createContext, useContext } from 'react';
 
 import { TABLE_ROW_COLOR } from '../../constants';
 
 type TableContextValue<TData> = {
   table: Table<TData>;
+  pageRows?: { top: Row<TData>[]; center: Row<TData>[] };
   getRowBackgroundColor?: (data: TData) => ValueOf<typeof TABLE_ROW_COLOR> | undefined;
   suppressRowHover?: boolean;
   headerRowBackgroundColor?: ValueOf<typeof TABLE_ROW_COLOR>;

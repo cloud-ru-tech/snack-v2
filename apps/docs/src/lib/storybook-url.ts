@@ -1,6 +1,6 @@
-import { withBase } from './base-url';
+import { withBase } from './base-url.ts';
 
-const STORYBOOK_DEV_URL = 'http://localhost:6006';
+export const STORYBOOK_DEV_URL = 'http://localhost:6006';
 
 /**
  * Адрес Storybook: в проде — корень сайта (Astro `base`) + `/storybook`, в dev — локальный

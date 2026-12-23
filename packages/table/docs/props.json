@@ -63,6 +63,10 @@
         "type": "boolean",
         "required": false
       },
+      "isTopRow": {
+        "type": "boolean",
+        "required": false
+      },
       "onRowClick": {
         "type": "RowClickHandler<TData>",
         "required": false
@@ -146,12 +150,13 @@
       "autoResetPageIndex": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки"
       },
       "bulkActions": {
         "type": "BulkAction[]",
         "required": false,
-        "description": "Список действий для массовых операций"
+        "description": "Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области."
       },
       "cardColumns": {
         "type": "number",
@@ -251,6 +256,7 @@
       "enableSelectPinned": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Параметр отвечает за чекбокс выбора закрепленных строк"
       },
       "errorDataState": {
@@ -282,7 +288,7 @@
       "getRowId": {
         "type": "((originalRow: T, index: number, parent?: Row<T>) => string)",
         "required": false,
-        "description": "Функция получения уникального идентификатора строки"
+        "description": "Стабильный уникальный ID строки.\nОбязателен в режиме `allRows`."
       },
       "hasMore": {
         "type": "undefined",
@@ -333,15 +339,18 @@
       },
       "manualFiltering": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "manualPagination": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "manualSorting": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "moreActions": {
         "type": "Action[]",
@@ -409,12 +418,13 @@
       "rowPinning": {
         "type": "Pick<RowPinningState, \"top\">",
         "required": false,
+        "defaultValue": "{ top: [] }",
         "description": "Определение, какие строки должны быть закреплены в таблице"
       },
       "rowSelection": {
-        "type": "{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean | ((row: Row<T>) => boolean) | undefined; multiRow?: boolean | undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance | undefined; } | undefined",
+        "type": "RowSelection<T> | ServerRowSelection<T>",
         "required": false,
-        "description": "Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`."
+        "description": "В `pageRows` доступны одиночный и множественный выбор.\nВ `allRows` сервис передаёт `state`, `onChange`, `selectedCount` и `totalCount`."
       },
       "rowVirtualizerInstanceRef": {
         "type": "MutableRefObject<RowVirtualizer>",
@@ -459,6 +469,7 @@
       "suppressPagination": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение пагинации"
       },
       "suppressRowHover": {
@@ -469,17 +480,29 @@
       "suppressSearch": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение поиска"
       },
       "suppressToolbar": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение тулбара"
       },
       "toolbarAfter": {
         "type": "ReactNode",
         "required": false,
         "description": "Дополнительный слот в `Toolbar` после строки поиска"
+      },
+      "toolbarCheckBoxMode": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "allRows",
+          "pageRows"
+        ],
+        "defaultValue": "pageRows",
+        "description": "`pageRows` учитывает доступные строки текущей страницы.\nВ `allRows` выбором на нескольких страницах управляет сервис."
       },
       "view": {
         "type": "enum",
@@ -573,7 +596,7 @@
       "bulkActions": {
         "type": "BulkAction[]",
         "required": false,
-        "description": "Список действий для массовых операций",
+        "description": "Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области.",
         "typeRefs": [
           "BulkAction"
         ]
@@ -687,6 +710,7 @@
       "enableSelectPinned": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Параметр отвечает за чекбокс выбора закрепленных строк"
       },
       "errorDataState": {
@@ -781,6 +805,7 @@
           "button",
           "scroll"
         ],
+        "defaultValue": "scroll",
         "description": "Механизм подгрузки следующей порции данных.\n- `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка.\n- `'button'` — кнопка «Показать ещё» под таблицей.",
         "typeRefs": [
           "LoadMoreTrigger"
@@ -789,11 +814,13 @@
       "loading": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Состояние загрузки"
       },
       "manualFiltering": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "manualPagination": {
         "type": "undefined",
@@ -801,7 +828,8 @@
       },
       "manualSorting": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "moreActions": {
         "type": "Action[]",
@@ -840,7 +868,7 @@
       "onRefresh": {
         "type": "(() => void)",
         "required": false,
-        "description": "Колбэк обновления данных"
+        "description": "Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис."
       },
       "onRowClick": {
         "type": "RowClickHandler<TData>",
@@ -896,14 +924,15 @@
       "rowPinning": {
         "type": "Pick<RowPinningState, \"top\">",
         "required": false,
+        "defaultValue": "{ top: [] }",
         "description": "Определение, какие строки должны быть закреплены в таблице"
       },
       "rowSelection": {
-        "type": "{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean | ((row: Row<TData>) => boolean) | undefined; multiRow?: boolean | undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance | undefined; } | undefined",
+        "type": "RowSelection<TData>",
         "required": false,
         "description": "Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`.",
         "typeRefs": [
-          "RowAppearance"
+          "RowSelection"
         ]
       },
       "rowVirtualizerInstanceRef": {
@@ -973,11 +1002,13 @@
       "suppressSearch": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение поиска"
       },
       "suppressToolbar": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение тулбара"
       },
       "toolbarAfter": {
@@ -1285,17 +1316,46 @@
         },
         "own": true
       },
-      "RowAppearance": {
-        "kind": "union",
-        "values": [
-          "disabled",
-          "hide-toggler"
-        ],
-        "own": true
-      },
       "RowClickHandler": {
         "kind": "alias",
         "type": "(e: MouseEvent<HTMLDivElement>, row: RowInfo<TData>) => void",
+        "own": true
+      },
+      "RowSelection": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "RowAppearance | undefined",
+            "required": false,
+            "values": [
+              "disabled",
+              "hide-toggler"
+            ],
+            "typeRefs": [
+              "RowAppearance"
+            ]
+          },
+          "enable": {
+            "type": "boolean | ((row: Row<TData>) => boolean) | undefined",
+            "required": false
+          },
+          "initialState": {
+            "type": "RowSelectionState | undefined",
+            "required": false
+          },
+          "multiRow": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((state: RowSelectionState) => void) | undefined",
+            "required": false
+          },
+          "state": {
+            "type": "RowSelectionState | undefined",
+            "required": false
+          }
+        },
         "own": true
       },
       "RowVirtualizer": {
@@ -1557,12 +1617,13 @@
       "autoResetPageIndex": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки"
       },
       "bulkActions": {
         "type": "BulkAction[]",
         "required": false,
-        "description": "Список действий для массовых операций",
+        "description": "Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области.",
         "typeRefs": [
           "BulkAction"
         ]
@@ -1672,6 +1733,7 @@
       "enableSelectPinned": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Параметр отвечает за чекбокс выбора закрепленных строк"
       },
       "errorDataState": {
@@ -1715,7 +1777,7 @@
       "getRowId": {
         "type": "((originalRow: TData, index: number, parent?: Row<TData>) => string)",
         "required": false,
-        "description": "Функция получения уникального идентификатора строки"
+        "description": "Стабильный уникальный ID строки.\nОбязателен в режиме `allRows`."
       },
       "hasMore": {
         "type": "undefined",
@@ -1781,6 +1843,7 @@
       "loading": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Состояние загрузки"
       },
       "manualFiltering": {
@@ -1844,7 +1907,7 @@
       "onRefresh": {
         "type": "(() => void)",
         "required": false,
-        "description": "Колбэк обновления данных"
+        "description": "Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис."
       },
       "onRowClick": {
         "type": "RowClickHandler<TData>",
@@ -1881,14 +1944,16 @@
       "rowPinning": {
         "type": "Pick<RowPinningState, \"top\">",
         "required": false,
+        "defaultValue": "{ top: [] }",
         "description": "Определение, какие строки должны быть закреплены в таблице"
       },
       "rowSelection": {
-        "type": "{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean | ((row: Row<TData>) => boolean) | undefined; multiRow?: boolean | undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance | undefined; } | undefined",
+        "type": "RowSelection<TData> | ServerRowSelection<TData>",
         "required": false,
-        "description": "Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`.",
+        "description": "В `pageRows` доступны одиночный и множественный выбор.\nВ `allRows` сервис передаёт `state`, `onChange`, `selectedCount` и `totalCount`.",
         "typeRefs": [
-          "RowAppearance"
+          "RowSelection",
+          "ServerRowSelection"
         ]
       },
       "rowVirtualizerInstanceRef": {
@@ -1954,6 +2019,7 @@
       "suppressPagination": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение пагинации"
       },
       "suppressRowHover": {
@@ -1964,17 +2030,29 @@
       "suppressSearch": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение поиска"
       },
       "suppressToolbar": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение тулбара"
       },
       "toolbarAfter": {
         "type": "ReactNode",
         "required": false,
         "description": "Дополнительный слот в `Toolbar` после строки поиска"
+      },
+      "toolbarCheckBoxMode": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "allRows",
+          "pageRows"
+        ],
+        "defaultValue": "pageRows",
+        "description": "`pageRows` учитывает доступные строки текущей страницы.\nВ `allRows` выбором на нескольких страницах управляет сервис."
       },
       "total": {
         "type": "number",
@@ -2227,80 +2305,6 @@
         },
         "own": false
       },
-      "IconPredefinedProps": {
-        "kind": "interface",
-        "props": {
-          "appearance": {
-            "type": "Appearance | undefined",
-            "required": false,
-            "values": [
-              "blue",
-              "green",
-              "neutral",
-              "orange",
-              "pink",
-              "primary",
-              "red",
-              "violet",
-              "yellow"
-            ],
-            "description": "Внешний вид",
-            "typeRefs": [
-              "Appearance"
-            ]
-          },
-          "background": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Наличие цветной подложки"
-          },
-          "className": {
-            "type": "string | undefined",
-            "required": false,
-            "description": "CSS-класс"
-          },
-          "data-test-id": {
-            "type": "string",
-            "required": true,
-            "description": "Идентификатор для поиска элемента в автотестах."
-          },
-          "icon": {
-            "type": "((props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => ReactNode) | (new (props: { size?: number; className?: string; }, deprecatedLegacyContext?: any) => Component<any, any>)",
-            "required": true,
-            "description": "JSX иконки"
-          },
-          "innerRef": {
-            "type": "Ref<HTMLDivElement> | undefined",
-            "required": false,
-            "description": "Ref на корневой DOM-элемент.\nИспользуем явный проп, чтобы не зависеть от `forwardRef` и не тащить type-assertions на экспорт."
-          },
-          "shape": {
-            "type": "\"rounded\" | \"squared\" | undefined",
-            "required": false,
-            "values": [
-              "rounded",
-              "squared"
-            ],
-            "description": "Форма: круглая или квадратная"
-          },
-          "size": {
-            "type": "Size | undefined",
-            "required": false,
-            "values": [
-              "3xl",
-              "5xl",
-              "l",
-              "m",
-              "s"
-            ],
-            "description": "Размер",
-            "typeRefs": [
-              "Size"
-            ]
-          }
-        },
-        "own": false
-      },
       "LayoutPresets": {
         "kind": "interface",
         "props": {
@@ -2323,22 +2327,99 @@
         },
         "own": false
       },
-      "RowAppearance": {
-        "kind": "union",
-        "values": [
-          "disabled",
-          "hide-toggler"
-        ],
-        "own": true
-      },
       "RowClickHandler": {
         "kind": "alias",
         "type": "(e: MouseEvent<HTMLDivElement>, row: RowInfo<TData>) => void",
         "own": true
       },
+      "RowSelection": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "RowAppearance | undefined",
+            "required": false,
+            "values": [
+              "disabled",
+              "hide-toggler"
+            ],
+            "typeRefs": [
+              "RowAppearance"
+            ]
+          },
+          "enable": {
+            "type": "boolean | ((row: Row<TData>) => boolean) | undefined",
+            "required": false
+          },
+          "initialState": {
+            "type": "RowSelectionState | undefined",
+            "required": false
+          },
+          "multiRow": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((state: RowSelectionState) => void) | undefined",
+            "required": false
+          },
+          "state": {
+            "type": "RowSelectionState | undefined",
+            "required": false
+          }
+        },
+        "own": true
+      },
       "RowVirtualizer": {
         "kind": "alias",
         "type": "Virtualizer<HTMLElement, Element> | null",
+        "own": true
+      },
+      "ServerRowSelection": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "RowAppearance | undefined",
+            "required": false,
+            "values": [
+              "disabled",
+              "hide-toggler"
+            ],
+            "description": "Отображение недоступных для выбора строк.",
+            "typeRefs": [
+              "RowAppearance"
+            ]
+          },
+          "enable": {
+            "type": "boolean | ((row: Row<TData>) => boolean)",
+            "required": true,
+            "description": "Доступность выбора для всех строк или для конкретной строки."
+          },
+          "multiRow": {
+            "type": "true",
+            "required": true,
+            "description": "Включает выбор нескольких строк."
+          },
+          "onChange": {
+            "type": "(state: RowSelectionState, action: RowSelectionAction) => void",
+            "required": true,
+            "description": "Новая карта известных ID и действие пользователя. Сервис возвращает обновлённые отметки и счётчики."
+          },
+          "selectedCount": {
+            "type": "number",
+            "required": true,
+            "description": "Число выбранных записей в области массового действия."
+          },
+          "state": {
+            "type": "{ [x: string]: boolean; }",
+            "required": true,
+            "description": "Отметки известных сервису строк по стабильным ID."
+          },
+          "totalCount": {
+            "type": "number",
+            "required": true,
+            "description": "Число доступных для выбора записей в той же области."
+          }
+        },
         "own": true
       },
       "StickyControls": {
@@ -2648,6 +2729,7 @@
       "loading": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Состояние загрузки"
       },
       "noDataState": {
@@ -2669,7 +2751,7 @@
       "onRefresh": {
         "type": "(() => void)",
         "required": false,
-        "description": "Колбэк обновления данных"
+        "description": "Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис."
       },
       "onRowClick": {
         "type": "RowClickHandler<TData>",
@@ -2691,6 +2773,7 @@
       "rowPinning": {
         "type": "Pick<RowPinningState, \"top\">",
         "required": false,
+        "defaultValue": "{ top: [] }",
         "description": "Определение, какие строки должны быть закреплены в таблице"
       },
       "suppressHeader": {
@@ -2905,7 +2988,7 @@
       "bulkActions": {
         "type": "BulkAction[]",
         "required": false,
-        "description": "Список действий для массовых операций",
+        "description": "Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области.",
         "typeRefs": [
           "BulkAction"
         ]
@@ -3064,7 +3147,7 @@
       "getRowId": {
         "type": "((originalRow: TData, index: number, parent?: Row<TData>) => string)",
         "required": false,
-        "description": "Функция получения уникального идентификатора строки"
+        "description": "Стабильный уникальный ID строки."
       },
       "hasMore": {
         "type": "boolean",
@@ -3137,17 +3220,17 @@
       "manualFiltering": {
         "type": "boolean",
         "required": false,
-        "defaultValue": "false"
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "manualPagination": {
         "type": "boolean",
         "required": false,
-        "defaultValue": "false"
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "manualSorting": {
         "type": "boolean",
         "required": false,
-        "defaultValue": "false"
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "moreActions": {
         "type": "Action[]",
@@ -3186,7 +3269,7 @@
       "onRefresh": {
         "type": "(() => void)",
         "required": false,
-        "description": "Колбэк обновления данных"
+        "description": "Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис."
       },
       "onRowClick": {
         "type": "RowClickHandler<TData>",
@@ -3240,15 +3323,15 @@
       "rowPinning": {
         "type": "Pick<RowPinningState, \"top\">",
         "required": false,
-        "defaultValue": "{\n    top: [],\n  }",
+        "defaultValue": "{ top: [] }",
         "description": "Определение, какие строки должны быть закреплены в таблице"
       },
       "rowSelection": {
-        "type": "{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean | ((row: Row<TData>) => boolean) | undefined; multiRow?: boolean | undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance | undefined; } | undefined",
+        "type": "RowSelection<TData>",
         "required": false,
         "description": "Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`.",
         "typeRefs": [
-          "RowAppearance"
+          "RowSelection"
         ]
       },
       "rowVirtualizerInstanceRef": {
@@ -3347,7 +3430,8 @@
           "allRows",
           "pageRows"
         ],
-        "description": "Охват мастер-чекбокса выбора: текущая страница или все строки `data` (только клиентская таблица)"
+        "defaultValue": "pageRows",
+        "description": "Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор."
       },
       "view": {
         "type": "enum",
@@ -3479,27 +3563,6 @@
       "Except": {
         "kind": "alias",
         "type": "{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }",
-        "own": true
-      },
-      "ExportMenuItem": {
-        "kind": "interface",
-        "props": {
-          "disabled": {
-            "type": "boolean | undefined",
-            "required": false,
-            "description": "Отключить команду"
-          },
-          "label": {
-            "type": "string",
-            "required": true,
-            "description": "Название команды"
-          },
-          "onClick": {
-            "type": "(options: ExportActionData<TData>) => void | string | Promise<void | string>",
-            "required": true,
-            "description": "Выполнить экспорт"
-          }
-        },
         "own": true
       },
       "ExportSettings": {
@@ -3656,6 +3719,43 @@
       "RowClickHandler": {
         "kind": "alias",
         "type": "(e: MouseEvent<HTMLDivElement>, row: RowInfo<TData>) => void",
+        "own": true
+      },
+      "RowSelection": {
+        "kind": "interface",
+        "props": {
+          "appearance": {
+            "type": "RowAppearance | undefined",
+            "required": false,
+            "values": [
+              "disabled",
+              "hide-toggler"
+            ],
+            "typeRefs": [
+              "RowAppearance"
+            ]
+          },
+          "enable": {
+            "type": "boolean | ((row: Row<TData>) => boolean) | undefined",
+            "required": false
+          },
+          "initialState": {
+            "type": "RowSelectionState | undefined",
+            "required": false
+          },
+          "multiRow": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((state: RowSelectionState) => void) | undefined",
+            "required": false
+          },
+          "state": {
+            "type": "RowSelectionState | undefined",
+            "required": false
+          }
+        },
         "own": true
       },
       "RowVirtualizer": {
@@ -4089,6 +4189,419 @@
     },
     "relatedTypes": {}
   },
+  "TableInternal": {
+    "displayName": "TableInternal",
+    "propsTypeName": null,
+    "props": {
+      "autoResetPageIndex": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки"
+      },
+      "bulkActions": {
+        "type": "BulkAction[]",
+        "required": false,
+        "description": "Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области."
+      },
+      "cardColumns": {
+        "type": "number",
+        "required": false,
+        "description": "Желаемое число колонок карточного вида (`view='cards'`).\nНа широком контейнере рисуется ровно столько колонок; при сужении сетка\nсхлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число\nколонок определяется только шириной контейнера и `cardMinWidth` (auto-fill)."
+      },
+      "cardMinWidth": {
+        "type": "number",
+        "required": false,
+        "defaultValue": "320",
+        "description": "Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого\nколонки схлопываются. Карточка ужимается до ширины контейнера, если он уже."
+      },
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс"
+      },
+      "columnDefinitions": {
+        "type": "ColumnDefinition<TData>[]",
+        "required": true,
+        "description": "Определение внешнего вида и функционала колонок"
+      },
+      "columnFilters": {
+        "type": "(Omit<ChipChoiceRowProps<TFilters>, \"data-test-id\" | \"size\"> & { open?: boolean; initialOpen?: boolean; onOpenChange?(isOpen: boolean): void; } & { ...; }) | undefined",
+        "required": false,
+        "description": "Фильтры"
+      },
+      "columnVirtualizerInstanceRef": {
+        "type": "MutableRefObject<ColumnVirtualizer>",
+        "required": false,
+        "description": "Ref на инстанс column-virtualizer'а для управления прокруткой снаружи"
+      },
+      "columnVirtualizerOptions": {
+        "type": "Partial<VirtualizerOptions<HTMLElement, Element>>",
+        "required": false,
+        "description": "Дополнительные параметры column-virtualizer'а (`@tanstack/react-virtual`).\nПереопределяют дефолты (overscan=3)."
+      },
+      "columnsSettings": {
+        "type": "{ enableDrag?: boolean; enableSettingsMenu?: boolean; } | undefined",
+        "required": false,
+        "description": "Настройки колонок: `enableDrag` — переупорядочивание (заголовки таблицы и строки в меню настроек);\n`enableSettingsMenu` — меню показа колонок."
+      },
+      "copyPinnedRows": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Параметр отвечает за сохранение закрепленных строк в теле таблицы"
+      },
+      "data": {
+        "type": "TData[]",
+        "required": true,
+        "description": "Данные для отрисовки"
+      },
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "dataError": {
+        "type": "boolean",
+        "required": false,
+        "description": "Флаг, показывающий что произошла ошибка запроса при пустых данных"
+      },
+      "dataFiltered": {
+        "type": "boolean",
+        "required": false,
+        "description": "Флаг, показывающий что данные были отфильтрованы при пустых данных"
+      },
+      "defaultView": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "cards",
+          "table"
+        ],
+        "defaultValue": "'table' (на mobile — `cards`)",
+        "description": "Начальный режим отображения (uncontrolled).\nЕсли не задан — дефолт по раскладке: `table` на desktop, `cards` на mobile (`TABLE_LAYOUT_PRESETS`)."
+      },
+      "enableColumnVirtualization": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Включает виртуализацию колонок (windowing по горизонтали).\nРекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`.\nPinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки."
+      },
+      "enableFuzzySearch": {
+        "type": "boolean",
+        "required": false,
+        "description": "Включить нечеткий поиск"
+      },
+      "enableRowVirtualization": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Включает виртуализацию строк (windowing по вертикали).\nРекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется.\n\n🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в\nрасчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с\nостальными вместо растягивания по содержимому."
+      },
+      "enableSelectPinned": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Параметр отвечает за чекбокс выбора закрепленных строк"
+      },
+      "errorDataState": {
+        "type": "EmptyStateProps",
+        "required": false,
+        "description": "Экран при ошибке запроса"
+      },
+      "expanding": {
+        "type": "{ getSubRows: (element: TData) => TData[]; expandingColumnDefinition: TreeColumnDefinitionProps<TData>; initialState?: ExpandedState; state?: ExpandedState | undefined; onChange?(state: ExpandedState): void; } | undefined",
+        "required": false,
+        "description": "Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`,\n`initialState`, `state`, `onChange`."
+      },
+      "exportSettings": {
+        "type": "ExportSettings<TData>",
+        "required": false,
+        "description": "Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет."
+      },
+      "externalSelection": {
+        "type": "ServerRowSelection<TData>",
+        "required": false
+      },
+      "fullWidth": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Растягивать таблицу на всю ширину контейнера.\nПри `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`).\nЯвный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`)."
+      },
+      "getRowBackgroundColor": {
+        "type": "((data: TData) => TableRowColor)",
+        "required": false,
+        "description": "Функция определения цвета фона строки по её данным.\nРаботает только в `view='table'` — карточки (`view='cards'`) не тонируются.\n@param data данные строки\n@returns цвет фона строки или `undefined`"
+      },
+      "getRowId": {
+        "type": "((originalRow: TData, index: number, parent?: Row<TData>) => string)",
+        "required": false,
+        "description": "Стабильный уникальный ID строки."
+      },
+      "hasMore": {
+        "type": "boolean",
+        "required": false,
+        "description": "Есть ли ещё данные для загрузки. Управляет видимостью кнопки / активностью observer-а."
+      },
+      "headerRowBackgroundColor": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "blue",
+          "green",
+          "neutral",
+          "orange",
+          "pink",
+          "red",
+          "violet",
+          "yellow"
+        ],
+        "description": "Accent-тон фона строки заголовков колонок (`tableHeadLine`).\nРаботает только в `view='table'`."
+      },
+      "headlineId": {
+        "type": "string",
+        "required": false,
+        "description": "Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`.\nИмеет смысл только при `view='cards'`."
+      },
+      "infiniteLoading": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Режим работы \"бесконечной\" загрузки"
+      },
+      "keepPinnedRows": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Параметр отвечает за отображение закрепленных строк на всех страницах таблицы"
+      },
+      "layoutPresets": {
+        "type": "Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>",
+        "required": false,
+        "description": "Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`).\n`stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля.\nEscape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`."
+      },
+      "loadMoreTrigger": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "button",
+          "scroll"
+        ],
+        "defaultValue": "scroll",
+        "description": "Механизм подгрузки следующей порции данных.\n- `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка.\n- `'button'` — кнопка «Показать ещё» под таблицей."
+      },
+      "loading": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Состояние загрузки"
+      },
+      "manualFiltering": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false"
+      },
+      "manualPagination": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false"
+      },
+      "manualSorting": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false"
+      },
+      "moreActions": {
+        "type": "Action[]",
+        "required": false,
+        "description": "Элементы выпадающего списка кнопки с действиями"
+      },
+      "noDataState": {
+        "type": "EmptyStateProps",
+        "required": false,
+        "description": "Экран при отсутствии данных"
+      },
+      "noResultsState": {
+        "type": "EmptyStateProps",
+        "required": false,
+        "description": "Экран при отсутствии результатов поиска или фильтров"
+      },
+      "onExport": {
+        "type": "((rows: TData[]) => void)",
+        "required": false,
+        "description": "Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые."
+      },
+      "onLoadMore": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Колбэк дозагрузки следующей порции данных.\nВ режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка;\nв режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё»."
+      },
+      "onRefresh": {
+        "type": "(() => void)",
+        "required": false,
+        "description": "Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис."
+      },
+      "onRowClick": {
+        "type": "RowClickHandler<TData>",
+        "required": false,
+        "description": "Колбэк клика по строке"
+      },
+      "onViewChange": {
+        "type": "((view: View) => void)",
+        "required": false,
+        "description": "Колбэк на смену режима отображения"
+      },
+      "outline": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Внешний бордер для тулбара и таблицы"
+      },
+      "pageCount": {
+        "type": "number",
+        "required": false,
+        "description": "Кол-во страниц (для внешнего управления)"
+      },
+      "pageSize": {
+        "type": "number",
+        "required": false,
+        "defaultValue": "10",
+        "description": "Максимальное кол-во строк на страницу"
+      },
+      "pagination": {
+        "type": "{ state?: PaginationState; options?: number[]; optionsLabel?: string | undefined; onChange?(state: PaginationState): void; optionsRender?(value: string | number, idx: number): string | number; } | undefined",
+        "required": false,
+        "description": "Параметры пагинации: `state`, `options`, `optionsLabel`, `onChange`, `optionsRender`."
+      },
+      "renderCard": {
+        "type": "((context: RenderCardContext<TData>) => ReactNode)",
+        "required": false,
+        "description": "Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack\n`row` / `table` и `defaultRender` (готовый элемент дефолтной карточки —\nможно обернуть). Возврат заменяет дефолтную карточку."
+      },
+      "rowAutoHeight": {
+        "type": "boolean",
+        "required": false
+      },
+      "rowCount": {
+        "type": "number",
+        "required": false,
+        "description": "Общее количество строк при внешнем управлении пагинацией."
+      },
+      "rowPinning": {
+        "type": "Pick<RowPinningState, \"top\">",
+        "required": false,
+        "defaultValue": "{ top: [] }",
+        "description": "Определение, какие строки должны быть закреплены в таблице"
+      },
+      "rowSelection": {
+        "type": "RowSelection<TData>",
+        "required": false,
+        "description": "Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`."
+      },
+      "rowVirtualizerInstanceRef": {
+        "type": "MutableRefObject<RowVirtualizer>",
+        "required": false,
+        "description": "Ref на инстанс row-virtualizer'а для управления прокруткой снаружи"
+      },
+      "rowVirtualizerOptions": {
+        "type": "Partial<VirtualizerOptions<HTMLElement, Element>>",
+        "required": false,
+        "description": "Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`).\nПереопределяют дефолты (overscan=10, estimateSize=40)."
+      },
+      "savedState": {
+        "type": "(Pick<ToolbarPersistConfig<TFilters>, \"serializer\" | \"parser\" | \"storages\"> & { id: string; filterQueryKey?: string; resize?: boolean; columnSettings?: boolean | undefined; }) | undefined",
+        "required": false,
+        "description": "Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах.\nПо умолчанию URL и localStorage; storages: [] отключает сохранение этого состояния.\nДля сохранения необходимы id и filterQueryKey. Изменение storages после монтирования не поддерживается.\n`id` должен быть уникальным для разных таблиц в рамках приложения.\nЗначение `filterQueryKey` записывается в URL с однократным кодированием."
+      },
+      "scrollContainerRef": {
+        "type": "RefObject<HTMLElement>",
+        "required": false,
+        "description": "Ссылка на контейнер, который скроллится"
+      },
+      "scrollRef": {
+        "type": "Ref<HTMLElement>",
+        "required": false,
+        "description": "Ссылка на элемент, обозначающий самый конец прокручиваемого списка"
+      },
+      "search": {
+        "type": "{ initialState?: string; state?: string; placeholder?: string | undefined; loading?: boolean | undefined; onChange?(value: string): void; } | undefined",
+        "required": false,
+        "description": "Параметры глобального поиска: `initialState`, `state`, `placeholder`, `loading`, `onChange`."
+      },
+      "showDataView": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Показывать переключатель вида (таблица/карточки) в тулбаре.\nУправляет только видимостью тоггла; сам вид задаётся `view` / `defaultView`.\nПо умолчанию тоггла нет — таблица показывает один вид (`defaultView` либо\nадаптивный дефолт). Включите `showDataView`, чтобы дать пользователю\nпереключать table/cards."
+      },
+      "sorting": {
+        "type": "{ initialState?: SortingState; state?: SortingState; onChange?(state: SortingState): void; } | undefined",
+        "required": false,
+        "description": "Параметры отвечают за возможность сортировки:\n`initialState` — начальное состояние; `state` — управляемое снаружи; `onChange` — колбэк на изменение."
+      },
+      "stickyControls": {
+        "type": "StickyControls",
+        "required": false,
+        "description": "Sticky-хром при скролле страницы: при `enabled: true` тулбар и пагинация липнут к верху/низу\nviewport, в table-view заголовок колонок — под тулбаром; тело растёт по контенту.\nПри `enabled: false` все блоки идут сплошным потоком без sticky.\n\nДефолты: desktop — `enabled: false` (offsets не применяются);\nmobile — `{ enabled: true, offsetTop: 0, offsetBottom: 0 }` (`TABLE_LAYOUT_PRESETS`);\n`backgroundPredefined` — `neutralBackground1Level` на всех раскладках.\n\nЯвный проп = desktop-значение; mobile-override — `layoutPresets.mobile`.\n@example `stickyControls={{ enabled: true, offsetTop: 64 }}` — sticky на desktop, app header 64px."
+      },
+      "suppressHeader": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки"
+      },
+      "suppressPagination": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Отключение пагинации"
+      },
+      "suppressRowHover": {
+        "type": "boolean",
+        "required": false,
+        "description": "Отключает подсветку строк при наведении в табличном виде."
+      },
+      "suppressSearch": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Отключение поиска"
+      },
+      "suppressToolbar": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Отключение тулбара"
+      },
+      "toolbarAfter": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Дополнительный слот в `Toolbar` после строки поиска"
+      },
+      "toolbarCheckBoxMode": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "allRows",
+          "pageRows"
+        ],
+        "defaultValue": "pageRows",
+        "description": "Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор."
+      },
+      "view": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "cards",
+          "table"
+        ],
+        "defaultValue": "'table' (на mobile — `cards`)",
+        "description": "Режим отображения таблицы (controlled).\n`table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`).\nПереключатель вида в тулбаре включается отдельным пропом `showDataView`."
+      }
+    },
+    "relatedTypes": {}
+  },
   "TablePagination": {
     "displayName": "TablePagination",
     "propsTypeName": null,
@@ -4370,7 +4883,7 @@
       "selectedCount": {
         "type": "number",
         "required": false,
-        "description": "Количество выбранных элементов (для подписи Selected: N)"
+        "description": "Число выбранных элементов. При положительном значении панель показывает действия независимо от чекбокса. Без счётчика панель учитывает `checked` и `indeterminate`."
       },
       "showBulkCheckbox": {
         "type": "boolean",
@@ -4381,7 +4894,7 @@
       "totalCount": {
         "type": "number",
         "required": false,
-        "description": "Общее количество элементов (для подписи Selected: N of M)"
+        "description": "Общее число элементов. Если оно меньше `selectedCount`, панель показывает только число выбранных."
       }
     },
     "relatedTypes": {}
@@ -4444,12 +4957,13 @@
       "autoResetPageIndex": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки"
       },
       "bulkActions": {
         "type": "BulkAction[]",
         "required": false,
-        "description": "Список действий для массовых операций",
+        "description": "Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области.",
         "typeRefs": [
           "BulkAction"
         ]
@@ -4530,6 +5044,7 @@
       "enableSelectPinned": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Параметр отвечает за чекбокс выбора закрепленных строк"
       },
       "errorDataState": {
@@ -4626,19 +5141,23 @@
       "loading": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Состояние загрузки"
       },
       "manualFiltering": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "manualPagination": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "manualSorting": {
         "type": "boolean",
-        "required": false
+        "required": false,
+        "defaultValue": "false, в ServerTable и EntitiesTable — true"
       },
       "moreActions": {
         "type": "Action[]",
@@ -4680,7 +5199,7 @@
       "onRefresh": {
         "type": "(() => void)",
         "required": false,
-        "description": "Колбэк обновления данных"
+        "description": "Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис."
       },
       "onRowClick": {
         "type": "RowClickHandler<TData>",
@@ -4798,6 +5317,7 @@
       "suppressPagination": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение пагинации"
       },
       "suppressRowHover": {
@@ -4808,11 +5328,13 @@
       "suppressSearch": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение поиска"
       },
       "suppressToolbar": {
         "type": "boolean",
         "required": false,
+        "defaultValue": "false",
         "description": "Отключение тулбара"
       },
       "toolbarAfter": {
@@ -4827,7 +5349,8 @@
           "allRows",
           "pageRows"
         ],
-        "description": "Охват мастер-чекбокса выбора: текущая страница или все строки `data` (только клиентская таблица)",
+        "defaultValue": "pageRows",
+        "description": "Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор.",
         "typeRefs": [
           "ToolbarCheckBoxMode"
         ]
@@ -5662,8 +6185,7 @@
       },
       "isAllRowsMode": {
         "type": "boolean",
-        "required": false,
-        "description": "Режим «выбрать все строки» вместо только текущей страницы"
+        "required": false
       },
       "minSize": {
         "type": "number",
@@ -5917,10 +6439,6 @@
         "type": "boolean",
         "required": true
       },
-      "bulkActionsProp": {
-        "type": "BulkAction[]",
-        "required": false
-      },
       "columnOrder": {
         "type": "ColumnOrderState",
         "required": true
@@ -5932,6 +6450,10 @@
       "data": {
         "type": "TData[]",
         "required": true
+      },
+      "dataError": {
+        "type": "boolean",
+        "required": false
       },
       "enableColumnsOrderSortByDrag": {
         "type": "boolean",
@@ -5993,10 +6515,6 @@
         "type": "boolean",
         "required": true
       },
-      "masterSelection": {
-        "type": "MasterSelectionOptions",
-        "required": true
-      },
       "onExpandedChange": {
         "type": "OnChangeFn<ExpandedState>",
         "required": true
@@ -6008,10 +6526,6 @@
       "onPaginationChange": {
         "type": "OnChangeFn<PaginationState>",
         "required": true
-      },
-      "onRefresh": {
-        "type": "(() => void)",
-        "required": false
       },
       "onRowSelectionChange": {
         "type": "OnChangeFn<RowSelectionState>",
@@ -6050,7 +6564,7 @@
         "required": true
       },
       "rowSelectionProp": {
-        "type": "{ initialState?: RowSelectionState | undefined; state?: RowSelectionState | undefined; enable?: boolean | ((row: Row<TData>) => boolean) | undefined; multiRow?: boolean | undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance | undefined; } | undefined",
+        "type": "RowSelection<TData> | undefined",
         "required": true
       },
       "setColumnOrder": {

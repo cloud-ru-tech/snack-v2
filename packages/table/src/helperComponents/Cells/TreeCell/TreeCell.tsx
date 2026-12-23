@@ -1,23 +1,16 @@
 import { FileSVG, FolderOpenSVG, FolderSVG } from '@ds/icons/interface/system';
 import { Checkbox, Radio } from '@ds/toggles';
 import { TruncateString } from '@ds/truncate-string';
-import { useHierarchicalSelection } from '@ds/utils';
 import { CellContext, HeaderContext } from '@tanstack/react-table';
-import { MouseEvent, ReactNode, useCallback, useEffect, useMemo } from 'react';
+import { MouseEvent, ReactNode, useCallback, useMemo } from 'react';
 
 import { RowAppearance } from '../../../components/types';
 import { COLUMN_PIN_POSITION, TEST_IDS } from '../../../constants';
-import { useCellResize } from '../../../contexts';
-import {
-  MasterSelectionOptions,
-  renderMasterSelectionToggle,
-  rowSelectionStateToSelectedIds,
-  selectedIdsToRowSelectionState,
-} from '../../../helpers';
-import { ColumnDefinition } from '../../../types';
+import { useCellResize, useRowContext, useTableContext } from '../../../contexts';
+import { getRowSelectionState, renderMasterSelectionToggle } from '../../../helpers';
+import { ColumnDefinition, MasterSelectionOptions } from '../../../types';
 import { TreeChevronButton } from '../../TreeChevronButton';
 import { TREE_CELL_ID } from './constants';
-import { getRowHierarchicalSelectionContext } from './rowHierarchicalSelection';
 import styles from './styles.module.scss';
 import { TreeLine } from './TreeLine';
 
@@ -166,39 +159,22 @@ export function getTreeColumnDef<TData>({
   const masterSelection: MasterSelectionOptions = { isAllRowsMode };
   const cell = function TreeCell(ctx: CellContext<TData, unknown>) {
     const { row, cell, table } = ctx;
+    const context = useTableContext();
+    const { selection } = useRowContext();
 
     const isExpanded = row.getIsExpanded();
     const isExpandable = row.getCanExpand();
     const isMultiSelect = row.getCanMultiSelect();
     const parent = row.getParentRow();
-    const isRowsSelectionEnabled = row.getCanSelect();
-    const isRowSelected = row.getIsSelected();
+    const { checked, indeterminate, disabled, toggleSelected } =
+      context.table === table && selection ? selection : getRowSelectionState(table, row);
     const isLastChildRow = parent?.subRows.at(-1)?.id === row.id;
     const depth = row.depth;
     const shouldExtendHorizontalLine = Boolean(parent) && !isExpandable;
-    const rowSelection = table.getState().rowSelection;
 
     const { ref } = useCellResize(TREE_CELL_ID, cell);
 
-    const { getSelectionState, toggleSelection, checkGroupSelection } = useHierarchicalSelection({
-      includeParentsInValue: true,
-    });
-
-    const isToggleHidden = !isRowsSelectionEnabled && rowSelectionAppearance === RowAppearance.HideToggler;
-
-    const hierarchicalSelectionContext = useMemo(() => getRowHierarchicalSelectionContext(row), [row]);
-
-    const selectedIds = useMemo(() => rowSelectionStateToSelectedIds(rowSelection), [rowSelection]);
-
-    const { checked: isCheckboxChecked, indeterminate: isCheckboxIndeterminate } = useMemo(
-      () =>
-        getSelectionState({
-          nodeId: row.id,
-          childIds: hierarchicalSelectionContext.descendantIds,
-          selectedIds,
-        }),
-      [getSelectionState, hierarchicalSelectionContext.descendantIds, row.id, selectedIds],
-    );
+    const isToggleHidden = disabled && rowSelectionAppearance === RowAppearance.HideToggler;
 
     const linesVisibilityByIndex = useMemo(() => {
       const parents: (typeof row | undefined)[] = [];
@@ -230,54 +206,13 @@ export function getTreeColumnDef<TData>({
       [depth, linesVisibilityByIndex, isLastChildRow],
     );
 
-    useEffect(() => {
-      if (!isMultiSelect || !isExpandable || !isRowsSelectionEnabled) {
-        return;
-      }
-
-      const { allSelected } = checkGroupSelection(hierarchicalSelectionContext.descendantIds, selectedIds);
-      const parentInValue = selectedIds.includes(row.id);
-
-      if (allSelected && !parentInValue) {
-        table.setRowSelection(selectedIdsToRowSelectionState([...selectedIds, row.id]));
-        return;
-      }
-
-      if (parentInValue && !allSelected) {
-        table.setRowSelection(selectedIdsToRowSelectionState(selectedIds.filter(id => id !== row.id)));
-      }
-    }, [
-      checkGroupSelection,
-      hierarchicalSelectionContext.descendantIds,
-      isExpandable,
-      isMultiSelect,
-      isRowsSelectionEnabled,
-      row.id,
-      selectedIds,
-      table,
-    ]);
-
     const toggleClickHandler = useCallback(
       (event: MouseEvent<HTMLDivElement>) => {
         event.stopPropagation();
 
-        if (!enableSelection) {
-          return;
-        }
-
-        if (isMultiSelect) {
-          const nextSelectedIds = toggleSelection({
-            ...hierarchicalSelectionContext,
-            selectedIds,
-          });
-
-          table.setRowSelection(selectedIdsToRowSelectionState(nextSelectedIds));
-          return;
-        }
-
-        row.toggleSelected(!isRowSelected, { selectChildren: false });
+        if (enableSelection) toggleSelected();
       },
-      [hierarchicalSelectionContext, isMultiSelect, isRowSelected, row, selectedIds, table, toggleSelection],
+      [toggleSelected],
     );
 
     const chevronClickHandler = useCallback(
@@ -316,25 +251,20 @@ export function getTreeColumnDef<TData>({
               {isMultiSelect ? (
                 <Checkbox
                   size='xs'
-                  disabled={!isRowsSelectionEnabled}
-                  checked={isCheckboxChecked}
+                  disabled={disabled}
+                  checked={checked}
                   data-test-id={TEST_IDS.tree.checkbox}
-                  indeterminate={isCheckboxIndeterminate}
+                  indeterminate={indeterminate}
                 />
               ) : (
-                <Radio
-                  size='xs'
-                  disabled={!isRowsSelectionEnabled}
-                  data-test-id={TEST_IDS.tree.radio}
-                  checked={isRowSelected}
-                />
+                <Radio size='xs' disabled={disabled} data-test-id={TEST_IDS.tree.radio} checked={checked} />
               )}
             </div>
           )}
           <div
             className={styles.treeNodeContent}
-            data-disabled={!isRowsSelectionEnabled || undefined}
-            data-selected={(isMultiSelect ? isCheckboxChecked : isRowSelected) || undefined}
+            data-disabled={disabled || undefined}
+            data-selected={checked || undefined}
             data-multiselect={isMultiSelect || undefined}
           >
             <div

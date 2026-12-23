@@ -23,6 +23,7 @@ import { TEST_IDS as COMPONENT_TEST_IDS } from '../src/constants';
 export const TEST_IDS = {
   table: {
     root: 'table',
+    bulkAction: 'table-selection-bulk-action',
   },
   serverTable: {
     root: 'server-table',

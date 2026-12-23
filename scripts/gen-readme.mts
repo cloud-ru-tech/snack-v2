@@ -16,6 +16,8 @@ import { existsSync,readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname,resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { EXTERNAL_LINKS } from '../apps/docs/src/config/external-links.ts'
+
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
 
@@ -296,6 +298,7 @@ function stripDocsOnlyContent(body: string): string {
   md = md.replace(/Подробнее:.+\n?/g, '')
   // [text](/components/...) → bold text (no portal link in README).
   md = md.replace(/\[([^\]]+)\]\(\/components\/[^)]+\)/g, '**$1**')
+  md = md.replace(/\]\(\/storybook\/(?=\?path=\/story\/)/g, `](${EXTERNAL_LINKS.storybook}`)
   // Index overview tables ("| Компонент | ... |") — redundant for a published README.
   md = md.replace(/\|[^|\n]*Компонент[^|\n]*\|[\s\S]*?(?=\n\n|\n#|$)/g, '').trim()
   return md

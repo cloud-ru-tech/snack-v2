@@ -200,21 +200,20 @@ flowchart TB
 
 #### Выбор строк (`rowSelection`)
 
-- `multiRow` — множественный выбор чекбоксами; без него — одиночный выбор radio.
-- `enable` — предикат доступности выбора для конкретной строки.
-- `appearance` — вид недоступной для выбора строки (ось `RowAppearance`):
-  - `disabled` — заблокированный чекбокс;
-  - `hide-toggler` — чекбокс скрыт.
-- `initialState` / `state` + `onChange` — uncontrolled- и controlled-режимы.
+Передайте `getRowId` со стабильным ID записи и включите `rowSelection.enable`. Для одиночного выбора таблица показывает радиокнопки. Чтобы выбрать несколько строк, задайте `multiRow: true`. В таблице общий чекбокс находится в заголовке, в карточках — на панели массовых действий.
 
-Bulk-бар в тулбаре (чекбокс «выбрать все» и счётчик выбранных) появляется только при `rowSelection.multiRow`:
+`toolbarCheckBoxMode` определяет, какие строки учитывают счётчик, общий чекбокс и массовые действия.
 
-- `bulkActions` — массовые действия; `onClick` получает `selectionState` и `resetRowSelection`.
-- `toolbarCheckBoxMode` — охват мастер-чекбокса выбора (ось `ToolbarCheckBoxMode`, только клиентская `Table`):
-  - `pageRows` — строки текущей страницы;
-  - `allRows` — все строки набора `data` (включая другие страницы пагинации).
+- `pageRows` по умолчанию учитывает текущую страницу. Если выбрать две строки на первой странице и перейти на вторую с пятью строками, счётчик покажет «0 из 5». При возврате на первую страницу обе отметки сохранятся.
+- `allRows` учитывает все результаты поиска и фильтрации в `data`, включая другие страницы. При `manualPagination={true}` таблице доступен только переданный массив. Для выбора на нескольких серверных страницах храните отметки в сервисе и передавайте их в **ServerTable**.
 
-  В `view='table'` мастер-чекбокс в заголовке колонки выбора; в `view='cards'` — в bulk-баре тулбара.
+Вместо `true` в `enable` можно передать функцию проверки строки. Закреплённые строки доступны при `enableSelectPinned={true}`. Недоступные строки исключаются из счётчика, выбора с Shift и массовых действий. `appearance` определяет, как их показать. Значение `disabled` блокирует строку, `hide-toggler` скрывает переключатель.
+
+Общий чекбокс выбирает все доступные строки в текущей области, даже если часть уже отмечена. Повторное нажатие снимает выбор. Когда доступных строк нет, чекбокс заблокирован. Счётчик остаётся видимым при нулевом выборе, кнопки действий появляются после выбора.
+
+Задайте `initialState` для начального выбора или управляйте им через `state` и `onChange`. Обработчик `rowSelection.onChange` получает полную карту отметок. Сортировка, смена страницы и её размера сохраняют выбор. Локальный поиск и фильтры временно исключают скрытые записи из счётчика и действий без вызова `onChange`.
+
+Обработчик `bulkActions[].onClick(selectionState, resetRowSelection)` получает только выбранные ID из области счётчика. Вызов `resetRowSelection()` снимает отметки в этой области. Если действие раньше использовало выбор со всех страниц, проверьте его обработчик при обновлении. Для полного сброса служит обновление таблицы через `onRefresh`.
 
 #### Поиск и фильтры
 
@@ -542,7 +541,6 @@ export function Selection() {
           icon: TrashSVG,
           onClick: (selectionState, resetRowSelection) => {
             setUsers(prev => prev.filter(user => !selectionState[user.id]));
-            setSelection({});
             resetRowSelection();
           },
         },
@@ -941,7 +939,7 @@ export function FullWidth() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `autoResetPageIndex` | `boolean` | `false` | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
-| `bulkActions` | `BulkAction` | — | Список действий для массовых операций |
+| `bulkActions` | `BulkAction` | — | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `cardColumns` | `number` | — | Желаемое число колонок карточного вида (`view='cards'`). <br/> На широком контейнере рисуется ровно столько колонок; при сужении сетка <br/> схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число <br/> колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
 | `cardMinWidth` | `number` | `320` | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого <br/> колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
 | `className` | `string` | — | CSS-класс |
@@ -965,7 +963,7 @@ export function FullWidth() {
 | `exportSettings` | `ExportSettings` | — | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | Растягивать таблицу на всю ширину контейнера. <br/> При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). <br/> Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `TableRowColor` | — | Функция определения цвета фона строки по её данным. <br/> Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. <br/> @param data данные строки <br/> @returns цвет фона строки или `undefined` |
-| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | Функция получения уникального идентификатора строки |
+| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | Стабильный уникальный ID строки. |
 | `hasMore` | `boolean` | — | Есть ли ещё данные для загрузки. Управляет видимостью кнопки / активностью observer-а. |
 | `headerRowBackgroundColor` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Accent-тон фона строки заголовков колонок (`tableHeadLine`). <br/> Работает только в `view='table'`. |
 | `headlineId` | `string` | — | Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`. <br/> Имеет смысл только при `view='cards'`. |
@@ -974,15 +972,15 @@ export function FullWidth() {
 | `layoutPresets` | `LayoutPresets` \| `TableLayoutDefaults` | — | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). <br/> `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `loadMoreTrigger` | `"button"` \| `"scroll"` | `scroll` | Механизм подгрузки следующей порции данных. <br/> - `'scroll'` (по умолчанию) — IntersectionObserver на scroll-stub в конце списка. <br/> - `'button'` — кнопка «Показать ещё» под таблицей. |
 | `loading` | `boolean` | `false` | Состояние загрузки |
-| `manualFiltering` | `boolean` | `false` |  |
-| `manualPagination` | `boolean` | `false` |  |
-| `manualSorting` | `boolean` | `false` |  |
+| `manualFiltering` | `boolean` | `false, в ServerTable и EntitiesTable — true` |  |
+| `manualPagination` | `boolean` | `false, в ServerTable и EntitiesTable — true` |  |
+| `manualSorting` | `boolean` | `false, в ServerTable и EntitiesTable — true` |  |
 | `moreActions` | `Action` | — | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | Экран при отсутствии результатов поиска или фильтров |
 | `onExport` | `((rows: TData[]) => void)` | — | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `(() => void)` | — | Колбэк дозагрузки следующей порции данных. <br/> В режиме `loadMoreTrigger='scroll'` вызывается автоматически при достижении конца списка; <br/> в режиме `loadMoreTrigger='button'` — по нажатию кнопки «Показать ещё». |
-| `onRefresh` | `(() => void)` | — | Колбэк обновления данных |
+| `onRefresh` | `(() => void)` | — | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
 | `onRowClick` | `RowClickHandler` | — | Колбэк клика по строке |
 | `onViewChange` | `((view: View) => void)` | — | Колбэк на смену режима отображения |
 | `outline` | `boolean` | `false` | Внешний бордер для тулбара и таблицы |
@@ -992,8 +990,8 @@ export function FullWidth() {
 | `renderCard` | `((context: RenderCardContext<TData>) => ReactNode)` | — | Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack <br/> `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — <br/> можно обернуть). Возврат заменяет дефолтную карточку. |
 | `rowAutoHeight` | `boolean` | — |  |
 | `rowCount` | `number` | — | Общее количество строк при внешнем управлении пагинацией. |
-| `rowPinning` | `Pick<RowPinningState, "top">` | `{     top: [],   }` | Определение, какие строки должны быть закреплены в таблице |
-| `rowSelection` | `RowAppearance` | — | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection` | — | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
 | `rowVirtualizerInstanceRef` | `RowVirtualizer` | — | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
 | `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). <br/> Переопределяют дефолты (overscan=10, estimateSize=40). |
 | `savedState` | `ToolbarPersistConfig` | — | Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах. <br/> По умолчанию URL и localStorage; storages: [] отключает сохранение этого состояния. <br/> Для сохранения необходимы id и filterQueryKey. Изменение storages после монтирования не поддерживается. <br/> `id` должен быть уникальным для разных таблиц в рамках приложения. <br/> Значение `filterQueryKey` записывается в URL с однократным кодированием. |
@@ -1009,7 +1007,7 @@ export function FullWidth() {
 | `suppressSearch` | `boolean` | `false` | Отключение поиска |
 | `suppressToolbar` | `boolean` | `false` | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | Дополнительный слот в `Toolbar` после строки поиска |
-| `toolbarCheckBoxMode` | `"allRows"` \| `"pageRows"` | — | Охват мастер-чекбокса выбора: текущая страница или все строки `data` (только клиентская таблица) |
+| `toolbarCheckBoxMode` | `"allRows"` \| `"pageRows"` | `pageRows` | Область выбора и массовых действий. `pageRows` — текущая страница, `allRows` — весь отфильтрованный набор. |
 | `view` | `"cards"` \| `"table"` | `'table' (на mobile — `cards`)` | Режим отображения таблицы (controlled). <br/> `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). <br/> Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
 
 ##### Related types
@@ -1041,14 +1039,6 @@ export function FullWidth() {
 
 - `Except` = `{ [KeyType in keyof ObjectType as Filter<KeyType, KeysType>]: ObjectType[KeyType]; }`
 
-**ExportMenuItem**
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `disabled` | `boolean \| undefined` | — | Отключить команду |
-| `label` | `string` | — | Название команды |
-| `onClick` | `(options: ExportActionData<TData>) => void \| string \| Promise<void \| string>` | — | Выполнить экспорт |
-
 **ExportSettings**
 
 | Prop | Type | Default | Description |
@@ -1064,6 +1054,17 @@ export function FullWidth() {
 - `RowAppearance` = `"disabled"` \| `"hide-toggler"`
 
 - `RowClickHandler` = `(e: MouseEvent<HTMLDivElement>, row: RowInfo<TData>) => void`
+
+**RowSelection**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `appearance` | `"disabled"` \| `"hide-toggler"` | — |  |
+| `enable` | `boolean \| ((row: Row<TData>) => boolean) \| undefined` | — |  |
+| `initialState` | `RowSelectionState \| undefined` | — |  |
+| `multiRow` | `boolean \| undefined` | — |  |
+| `onChange` | `((state: RowSelectionState) => void) \| undefined` | — |  |
+| `state` | `RowSelectionState \| undefined` | — |  |
 
 - `RowVirtualizer` = `Virtualizer<HTMLElement, Element> | null`
 
@@ -1243,10 +1244,11 @@ localStorage и sessionStorage используют ключ `${id}_filter` и J
 
 #### Поиск (controlled)
 
-- `search.state` и `search.onChange` обязательны — значение поиска хранится снаружи, в отличие от `Table`.
-- `search.loading` — индикатор загрузки в строке поиска.
-- `search.initialValue` — начальное значение.
-- Ввод дебаунсится внутри компонента (500 мс, отдельный таймер на каждый инстанс) — `onChange` получает значение после паузы ввода. При смене запроса обычно сбрасывают `offset` в `0`.
+Передайте `search.state` и `search.onChange`. Поле сразу показывает введённый текст со всеми пробелами. Через 500 мс после последнего ввода таблица вызывает `search.onChange` со строкой без пробелов по краям. При очистке поля обработчик получает пустую строку.
+
+В течение этих 500 мс таблица игнорирует изменения `search.state`, включая внешний сброс. Они не сдвигают время отправки запроса. Например, если пользователь ввёл `lo`, а из URL пришло `l`, в поле останется `lo`. Следующая буква `w` даст `low`. Если пользователь очистил поле, запоздалое значение из URL не вернёт прежний текст.
+
+После вызова `search.onChange` таблица сохраняет ввод и снова принимает новые значения `search.state`. Например, при переходе по истории браузера поле обновится без повторного вызова `search.onChange`. Если ответы сервера приходят в другом порядке, отбрасывайте устаревшие ответы в сервисе. Для индикатора загрузки используйте `search.loading`.
 
 #### Серверная сортировка
 
@@ -1254,22 +1256,186 @@ localStorage и sessionStorage используют ключ `${id}_filter` и J
 - Передайте управляемый `sorting.state` + `sorting.onChange`; при смене сортировки запросите новую страницу и сбросьте `offset` в `0`.
 - Колонки с `enableSorting: true` отображают индикатор сортировки; фактическое упорядочивание выполняет бэкенд.
 
+#### Выбор строк
+
+По умолчанию `toolbarCheckBoxMode="pageRows"` работает по **правилам Table**. Счётчик, общий чекбокс и массовые действия учитывают доступные строки текущей страницы. Чтобы сохранить отметки при переходе между страницами, передайте стабильный `getRowId`.
+
+##### Выбор на нескольких страницах
+
+При `toolbarCheckBoxMode="allRows"` выбором управляет сервис. Передайте стабильный `getRowId`. В `rowSelection` укажите `enable`, `multiRow: true`, карту отметок `state`, обработчик `onChange` и оба счётчика, включая нулевые значения. Таблица не накапливает ID загруженных страниц. Поиск, фильтры, сортировка, смена страницы и обновление данных через `onRefresh` сами по себе не меняют выбор.
+
+В примере [All Rows — Across Searches](https://cloud-ru-tech.github.io/snack-v2/storybook/?path=/story/components-table-servertable-examples-selection--all-rows) в Storybook пользователь собирает один список за несколько поисков. «Выбрать всё» добавляет к прежним отметкам все результаты текущего поиска.
+
+Сервис задаёт кнопку «Подтвердить выбор» через `bulkActions`. При нажатии обработчик `onApply` получает все отметки, включая скрытые поиском. После подтверждения строки остаются выбранными.
+
+В примере доступны все строки (`enable: true`). Помимо текущей страницы, сервис передаёт в `UsersTable` два значения.
+
+- `matchingIds` — ID пользователей со всех страниц текущего поиска с учётом фильтров.
+- `totalSelectableCount` — число пользователей до применения поиска и фильтров.
+
+```tsx
+import { CheckSVG } from '@ds/icons/interface/system';
+import { ServerTable, type RowSelectionState, type ServerTableProps } from '@ds/table';
+import { useState } from 'react';
+
+type User = { id: string; name: string; status: string };
+type UsersTableProps = Omit<
+  Extract<ServerTableProps<User>, { toolbarCheckBoxMode: 'allRows' }>,
+  'getRowId' | 'toolbarCheckBoxMode' | 'rowSelection' | 'bulkActions'
+> & {
+  matchingIds: string[];
+  totalSelectableCount: number;
+  onApply(state: RowSelectionState): void;
+};
+
+export function UsersTable(props: UsersTableProps) {
+  const { total, matchingIds, totalSelectableCount, onApply, ...pageProps } = props;
+  const [selected, setSelected] = useState<RowSelectionState>({});
+
+  return (
+    <ServerTable
+      {...pageProps}
+      total={total}
+      getRowId={row => row.id}
+      toolbarCheckBoxMode="allRows"
+      rowSelection={{
+        enable: true,
+        multiRow: true,
+        state: selected,
+        selectedCount: Object.values(selected).filter(Boolean).length,
+        totalCount: totalSelectableCount,
+        onChange(state, action) {
+          switch (action) {
+            case 'toggle':
+              setSelected(state);
+              break;
+            case 'selectAll':
+              setSelected(previous => ({
+                ...previous,
+                ...Object.fromEntries(matchingIds.map(id => [id, true])),
+              }));
+              break;
+            case 'clearAll':
+              setSelected({});
+              break;
+          }
+        },
+      }}
+      bulkActions={[
+        {
+          'data-test-id': 'table-selection-bulk-action',
+          label: 'Подтвердить выбор',
+          icon: CheckSVG,
+          onClick(state) {
+            onApply(state);
+          },
+        },
+      ]}
+    />
+  );
+}
+```
+
+`onChange(state, action)` получает обновлённую карту отметок известных строк и действие пользователя. Второй аргумент `action` принимает одно из трёх значений.
+
+- `toggle` — пользователь изменил отдельные отметки. Обработчик сохраняет полученную карту.
+- `selectAll` — пользователь нажал «Выбрать всё». Таблица добавляет в карту доступные ID из `items`. В примере обработчик использует `matchingIds`, чтобы учесть и незагруженные страницы.
+- `clearAll` — запрос на снятие выбора. Таблица передаёт пустую карту. В примере обработчик снимает все отметки, включая скрытые поиском.
+
+Чтобы запретить выбор заблокированных пользователей, замените `enable: true` на `enable: row => row.original.status !== 'blocked'`. Исключите таких пользователей из `matchingIds`, `totalSelectableCount` и карты отметок.
+
+##### Выбор в дереве
+
+В примере [All Rows — Tree](https://cloud-ru-tech.github.io/snack-v2/storybook/?path=/story/components-table-servertable-examples-selection--all-rows-tree) сервис хранит только ID сотрудника. В команде один сотрудник, поэтому при его выборе отмечены и команда, и департамент. Чекбокс группы учитывает все доступные конечные строки на любой глубине. При раскрытии и сворачивании веток таблица не вызывает `rowSelection.onChange`.
+
+##### Пагинация и счётчики выбора
+
+Таблица рассчитывает количество страниц по `total` и `limit`. Счётчики в `rowSelection` определяют состояние общего чекбокса и показывают, сколько строк выбрано для массового действия.
+
+В таблице 15 пользователей. Отметьте Бориса и Веру, затем введите «анн» в поле поиска. Таблица покажет Анну и Жанну. Нажмите «Выбрать всё», чтобы добавить их к выбору.
+
+| Пропс | Что считает | После поиска | После «Выбрать всё» |
+| --- | --- | --- | --- |
+| `total` | Все строки по текущему запросу на всех страницах, включая недоступные для выбора | 2 | 2 |
+| `rowSelection.totalCount` | Все доступные для выбора строки в области массового действия. В примере это весь список | 15 | 15 |
+| `rowSelection.selectedCount` | Выбранные строки в той же области, включая скрытые поиском | 2 | 4 |
+
+После очистки поиска останутся выбранными 4 строки из 15. Если массовое действие должно затрагивать только результаты текущего запроса, рассчитывайте оба счётчика в `rowSelection` по доступным строкам этих результатов.
+
+**Оба счётчика должны относиться к одному набору записей на всех страницах.** Например, поиск нашёл A и B, по одной записи на странице. Выбраны A и скрытая поиском X. Во всём списке три записи.
+
+- Для действия над всем списком передайте `selectedCount: 2` и `totalCount: 3`.
+- Для действия над результатами поиска передайте `selectedCount: 1` и `totalCount: 2`.
+
+В обоих случаях общий чекбокс запросит `selectAll` на любой странице. Если передать число выбранных во всём списке и размер результатов поиска, получится «2 из 2». На странице A таблица не сможет определить, выбрана ли B, и может запросить `clearAll`. По данным одной страницы восстановить состав остальных результатов нельзя.
+
+##### Массовые действия
+
+При `selectedCount > 0` панель показывает переданные действия независимо от состояния общего чекбокса. Чтобы скрыть действия и сохранить выбор, передайте `bulkActions={[]}`. Если после поиска `selectedCount` превышает `totalCount`, панель показывает только число выбранных записей.
+
+Если следующий поиск не найдёт ни одной строки, кнопка «Подтвердить выбор» останется доступной. При нажатии таблица вызовет `onClick(state, resetRowSelection)`.
+
+1. `state` содержит отметки из `rowSelection.state`. В примере `onClick` передаёт в `onApply` карту всех четырёх отметок.
+2. `resetRowSelection` позволяет снять отметки. В примере обработчик сохраняет выбор, поэтому использует только `state`. Если нужно очистить выбор, вызовите `resetRowSelection()` после успешного выполнения действия. Таблица вызовет `rowSelection.onChange({}, 'clearAll')`.
+
+Если сервис передаёт в `rowSelection.state` только отметки текущей страницы, `onClick` получит только их. В этом случае для действия над всеми выбранными записями используйте полный набор ID из состояния сервиса. Восстановить эти ID по `selectedCount` невозможно.
+
+Пока активны `loading` или `dataError`, таблица блокирует выбор и массовые действия.
+
+##### Кто обрабатывает строки
+
+По умолчанию в `ServerTable` все три параметра равны `true`. Для каждой операции можно отдельно выбрать, где её выполнять.
+
+| Параметр | `true` — выполняет сервис | `false` — выполняет таблица |
+| --- | --- | --- |
+| `manualPagination` | Передаёт в `items` запрошенную страницу | Разбивает массив `items` на страницы. Передайте весь список |
+| `manualSorting` | Передаёт строки в нужном порядке | Сортирует только строки из `items` |
+| `manualFiltering` | Передаёт результаты поиска | Ищет только среди строк из `items` |
+
+Например, при `manualPagination={true}` и `manualFiltering={false}` сервис передал 10 строк из 246. Таблица ищет только среди этих 10 строк. Чтобы искать по всем 246, оставьте `manualFiltering={true}` и выполняйте поиск на сервере.
+
+В режиме `allRows` при любой комбинации этих параметров сервис передаёт `rowSelection.state`, `selectedCount` и `totalCount`. Если локальный поиск оставил на экране две строки, таблица сама не изменит общий выбор и его счётчики.
+
+#### Миграция обёрток ServerTable и EntitiesTable
+
+Типы `ServerTableProps`, `EntitiesTableProps` и `ToEntitiesTablePropsInput` теперь объединяют два варианта пропсов для `pageRows` и `allRows`. Если обёртка расширяла один из этих типов через `interface extends`, TypeScript выдаст ошибку `TS2312`. Используйте пересечение типов. Чтобы исключить поля и сохранить связь между `toolbarCheckBoxMode` и `rowSelection`, примените `Omit` к каждому варианту отдельно.
+
+```ts
+import type { EntitiesTableProps, ServerTableProps, ToEntitiesTablePropsInput } from '@ds/table';
+
+type User = { id: string; name: string };
+type UsersTableProps = ServerTableProps<User> & { teamId: string };
+type UsersEntitiesProps = EntitiesTableProps<User> & { teamId: string };
+type UsersTableInput = ToEntitiesTablePropsInput<User> & { teamId: string };
+
+type DistributiveOmit<T, K extends keyof T> = T extends object ? Omit<T, K> : never;
+type UsersTableWithoutItems = DistributiveOmit<ServerTableProps<User>, 'items'>;
+```
+
+Если обёртка поддерживает только `pageRows`, сначала выделите этот вариант через `Extract`. В нём `toolbarCheckBoxMode` можно не передавать.
+
+```ts
+type PageProps = Extract<ServerTableProps<User>, { toolbarCheckBoxMode?: 'pageRows' }>;
+type PageWithoutItems = Omit<PageProps, 'items'>;
+```
+
 #### Интеграция с бэкендом
 
 Типичный контракт на стороне приложения:
 
 1. Хранить `items`, `total`, `loading`, `offset`, `limit`, `search`, `sorting` в state.
 2. В `useEffect` (или data-fetch хуке) запрашивать страницу при изменении `offset` / `limit` / `search` / `sorting`.
-3. В `onChangePage` обновлять `offset` и `limit`; в `search.onChange` и `sorting.onChange` — сбрасывать `offset` в `0`.
+3. В `onChangePage` обновлять `offset` и `limit`. При изменении поиска или сортировки сбрасывать `offset` в `0`.
 4. При параллельных запросах отбрасывать устаревшие ответы (счётчик `requestId` / `AbortController`) — иначе медленный ответ может перезаписать актуальные данные.
 5. Пробрасывать `loading` в `ServerTable` и в `search.loading` на время запроса.
 
 #### Отличия от Table
 
 - Данные передаются через `items` (вместо `data`) — только текущая страница.
-- Вырезаны `pageSize`, `pageCount`, `pagination.state`, `toolbarCheckBoxMode` — пагинацией управляет бэкенд через `limit` / `offset` / `total`.
+- Размер страницы и её положение задают `limit`, `offset` и `total`.
 - Серверная сортировка — `manualSorting` + управляемый `sorting.state` / `onChange`.
-- Остальное API — колонки, служебные колонки, выбор строк, дерево, режим карточек, тулбар — наследуется от `Table`.
+- В режиме `allRows` сервис управляет выбором строк и счётчиками.
+- Колонки, служебные колонки, дерево, режим карточек и панель инструментов наследуются от `Table`.
 
 ### Примеры использования
 
@@ -1416,8 +1582,8 @@ export function ServerDriven() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `autoResetPageIndex` | `boolean` | — | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
-| `bulkActions` | `BulkAction` | — | Список действий для массовых операций |
+| `autoResetPageIndex` | `boolean` | `false` | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
+| `bulkActions` | `BulkAction` | — | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `cardColumns` | `number` | — | Желаемое число колонок карточного вида (`view='cards'`). <br/> На широком контейнере рисуется ровно столько колонок; при сужении сетка <br/> схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число <br/> колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
 | `cardMinWidth` | `number` | `320` | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого <br/> колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
 | `className` | `string` | — | CSS-класс |
@@ -1434,13 +1600,13 @@ export function ServerDriven() {
 | `enableColumnVirtualization` | `boolean` | `false` | Включает виртуализацию колонок (windowing по горизонтали). <br/> Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. <br/> Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |
 | `enableFuzzySearch` | `boolean` | — | Включить нечеткий поиск |
 | `enableRowVirtualization` | `boolean` | `false` | Включает виртуализацию строк (windowing по вертикали). <br/> Рекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется. <br/> 🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в <br/> расчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с <br/> остальными вместо растягивания по содержимому. |
-| `enableSelectPinned` | `boolean` | — | Параметр отвечает за чекбокс выбора закрепленных строк |
+| `enableSelectPinned` | `boolean` | `false` | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | Экран при ошибке запроса |
 | `expanding` | `TreeColumnDefinitionProps` | — | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, <br/> `initialState`, `state`, `onChange`. |
 | `exportSettings` | `ExportSettings` | — | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | Растягивать таблицу на всю ширину контейнера. <br/> При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). <br/> Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `TableRowColor` | — | Функция определения цвета фона строки по её данным. <br/> Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. <br/> @param data данные строки <br/> @returns цвет фона строки или `undefined` |
-| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | Функция получения уникального идентификатора строки |
+| `getRowId` | `((originalRow: TData, index: number, parent?: Row<TData>) => string)` | — | Стабильный уникальный ID строки. <br/> Обязателен в режиме `allRows`. |
 | `hasMore` | `undefined` | — |  |
 | `headerRowBackgroundColor` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Accent-тон фона строки заголовков колонок (`tableHeadLine`). <br/> Работает только в `view='table'`. |
 | `headlineId` | `string` | — | Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`. <br/> Имеет смысл только при `view='cards'`. |
@@ -1450,7 +1616,7 @@ export function ServerDriven() {
 | `layoutPresets` | `LayoutPresets` \| `TableLayoutDefaults` | — | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). <br/> `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `limit` | `number` | `10` | Кол-во строк на страницу |
 | `loadMoreTrigger` | `undefined` | — |  |
-| `loading` | `boolean` | — | Состояние загрузки |
+| `loading` | `boolean` | `false` | Состояние загрузки |
 | `manualFiltering` | `boolean` | `true` |  |
 | `manualPagination` | `boolean` | `true` |  |
 | `manualSorting` | `boolean` | `true` |  |
@@ -1461,15 +1627,15 @@ export function ServerDriven() {
 | `onChangePage` | `(offset: number, limit: number) => void` | — |  |
 | `onExport` | `((rows: TData[]) => void)` | — | Обработчик экспорта строк текущей страницы в порядке отображения, включая закреплённые. |
 | `onLoadMore` | `undefined` | — |  |
-| `onRefresh` | `(() => void)` | — | Колбэк обновления данных |
+| `onRefresh` | `(() => void)` | — | Обновляет данные и очищает встроенный выбор на всех страницах. При внешнем управлении выбором сброс выполняет сервис. |
 | `onRowClick` | `RowClickHandler` | — | Колбэк клика по строке |
 | `onViewChange` | `((view: View) => void)` | — | Колбэк на смену режима отображения |
 | `outline` | `boolean` | — | Внешний бордер для тулбара и таблицы |
 | `pagination` | `{ options?: number[]; optionsLabel?: string; } \| undefined` | — | Параметры пагинации: `options`, `optionsLabel` |
 | `renderCard` | `((context: RenderCardContext<TData>) => ReactNode)` | — | Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack <br/> `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — <br/> можно обернуть). Возврат заменяет дефолтную карточку. |
 | `rowAutoHeight` | `boolean` | — |  |
-| `rowPinning` | `Pick<RowPinningState, "top">` | — | Определение, какие строки должны быть закреплены в таблице |
-| `rowSelection` | `RowAppearance` | — | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection` \| `ServerRowSelection` | — | В `pageRows` доступны одиночный и множественный выбор. <br/> В `allRows` сервис передаёт `state`, `onChange`, `selectedCount` и `totalCount`. |
 | `rowVirtualizerInstanceRef` | `RowVirtualizer` | — | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
 | `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). <br/> Переопределяют дефолты (overscan=10, estimateSize=40). |
 | `savedState` | `ToolbarPersistConfig` | — | Конфиг сохранения фильтров, поиска, пагинации и сортировки в выбранных хранилищах. <br/> По умолчанию URL и localStorage; storages: [] отключает сохранение этого состояния. <br/> Для сохранения необходимы id и filterQueryKey. Изменение storages после монтирования не поддерживается. <br/> `id` должен быть уникальным для разных таблиц в рамках приложения. <br/> Значение `filterQueryKey` записывается в URL с однократным кодированием. |
@@ -1480,11 +1646,12 @@ export function ServerDriven() {
 | `sorting` | `{ initialState?: SortingState; state?: SortingState; onChange?(state: SortingState): void; } \| undefined` | — | Параметры отвечают за возможность сортировки: <br/> `initialState` — начальное состояние; `state` — управляемое снаружи; `onChange` — колбэк на изменение. |
 | `stickyControls` | `StickyControls` | — | Sticky-хром при скролле страницы: при `enabled: true` тулбар и пагинация липнут к верху/низу <br/> viewport, в table-view заголовок колонок — под тулбаром; тело растёт по контенту. <br/> При `enabled: false` все блоки идут сплошным потоком без sticky. <br/> Дефолты: desktop — `enabled: false` (offsets не применяются); <br/> mobile — `{ enabled: true, offsetTop: 0, offsetBottom: 0 }` (`TABLE_LAYOUT_PRESETS`); <br/> `backgroundPredefined` — `neutralBackground1Level` на всех раскладках. <br/> Явный проп = desktop-значение; mobile-override — `layoutPresets.mobile`. <br/> @example `stickyControls={{ enabled: true, offsetTop: 64 }}` — sticky на desktop, app header 64px. |
 | `suppressHeader` | `boolean` | — | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
-| `suppressPagination` | `boolean` | — | Отключение пагинации |
+| `suppressPagination` | `boolean` | `false` | Отключение пагинации |
 | `suppressRowHover` | `boolean` | — | Отключает подсветку строк при наведении в табличном виде. |
-| `suppressSearch` | `boolean` | — | Отключение поиска |
-| `suppressToolbar` | `boolean` | — | Отключение тулбара |
+| `suppressSearch` | `boolean` | `false` | Отключение поиска |
+| `suppressToolbar` | `boolean` | `false` | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | Дополнительный слот в `Toolbar` после строки поиска |
+| `toolbarCheckBoxMode` | `"allRows"` \| `"pageRows"` | `pageRows` | `pageRows` учитывает доступные строки текущей страницы. <br/> В `allRows` выбором на нескольких страницах управляет сервис. |
 | `total` | `number` | `10` | Общее кол-во строк |
 | `view` | `"cards"` \| `"table"` | `'table' (на mobile — `cards`)` | Режим отображения таблицы (controlled). <br/> `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). <br/> Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
 
@@ -1527,11 +1694,32 @@ export function ServerDriven() {
 | `filterData` | `boolean \| undefined` | — | Экспортировать строки текущей страницы с учётом фильтров. По умолчанию true. |
 | `items` | `ExportMenuItem` | — | Дополнительные команды меню экспорта после CSV и XLSX |
 
-- `RowAppearance` = `"disabled"` \| `"hide-toggler"`
-
 - `RowClickHandler` = `(e: MouseEvent<HTMLDivElement>, row: RowInfo<TData>) => void`
 
+**RowSelection**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `appearance` | `"disabled"` \| `"hide-toggler"` | — |  |
+| `enable` | `boolean \| ((row: Row<TData>) => boolean) \| undefined` | — |  |
+| `initialState` | `RowSelectionState \| undefined` | — |  |
+| `multiRow` | `boolean \| undefined` | — |  |
+| `onChange` | `((state: RowSelectionState) => void) \| undefined` | — |  |
+| `state` | `RowSelectionState \| undefined` | — |  |
+
 - `RowVirtualizer` = `Virtualizer<HTMLElement, Element> | null`
+
+**ServerRowSelection**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `appearance` | `"disabled"` \| `"hide-toggler"` | — | Отображение недоступных для выбора строк. |
+| `enable` | `boolean \| ((row: Row<TData>) => boolean)` | — | Доступность выбора для всех строк или для конкретной строки. |
+| `multiRow` | `true` | — | Включает выбор нескольких строк. |
+| `onChange` | `(state: RowSelectionState, action: RowSelectionAction) => void` | — | Новая карта известных ID и действие пользователя. Сервис возвращает обновлённые отметки и счётчики. |
+| `selectedCount` | `number` | — | Число выбранных записей в области массового действия. |
+| `state` | `{ [x: string]: boolean; }` | — | Отметки известных сервису строк по стабильным ID. |
+| `totalCount` | `number` | — | Число доступных для выбора записей в той же области. |
 
 **StickyControls**
 
@@ -2252,10 +2440,12 @@ export function EntitiesTableWithFilters() {
 
 ### Props
 
+При обновлении проверьте обёртки, которые расширяют `EntitiesTableProps` или `ToEntitiesTablePropsInput`. Оба типа теперь объединяют варианты `pageRows` и `allRows`. Замените `interface extends` на пересечение типов, как в **примере миграции ServerTable**.
+
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `autoResetPageIndex` | `boolean` | — | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
-| `bulkActions` | `BulkAction[]` | — | Список действий для массовых операций |
+| `autoResetPageIndex` | `boolean` | `false` | Автоматический сброс пагинации к первой странице при изменении данных/фильтров/сортировки |
+| `bulkActions` | `BulkAction[]` | — | Массовые действия. Во встроенных режимах обработчик получает выбранные строки в области счётчика и функцию снятия выбора в этой области. |
 | `cardColumns` | `number` | — | Желаемое число колонок карточного вида (`view='cards'`). <br/> На широком контейнере рисуется ровно столько колонок; при сужении сетка <br/> схлопывается до меньшего числа (порог — `cardMinWidth`). Без пропа число <br/> колонок определяется только шириной контейнера и `cardMinWidth` (auto-fill). |
 | `cardMinWidth` | `number` | `320` | Минимальная ширина карточки в `view='cards'`, px. Порог, ниже которого <br/> колонки схлопываются. Карточка ужимается до ширины контейнера, если он уже. |
 | `className` | `string` | — | CSS-класс |
@@ -2274,13 +2464,13 @@ export function EntitiesTableWithFilters() {
 | `enableColumnVirtualization` | `boolean` | `false` | Включает виртуализацию колонок (windowing по горизонтали). <br/> Рекомендуется при > 30 видимых колонок. Несовместимо с `view='cards'`. <br/> Pinned-колонки (left/right) всегда отрисовываются вне зависимости от настройки. |
 | `enableFuzzySearch` | `boolean` | — | Включить нечеткий поиск |
 | `enableRowVirtualization` | `boolean` | `false` | Включает виртуализацию строк (windowing по вертикали). <br/> Рекомендуется при > 200 строк. Несовместимо с `view='cards'` — при картах игнорируется. <br/> 🔴 Требует `size` у колонок: виртуализованные строки позиционируются абсолютно и не участвуют в <br/> расчёте внутренней ширины, поэтому колонка без `size` делит ширину контейнера поровну с <br/> остальными вместо растягивания по содержимому. |
-| `enableSelectPinned` | `boolean` | — | Параметр отвечает за чекбокс выбора закрепленных строк |
+| `enableSelectPinned` | `boolean` | `false` | Параметр отвечает за чекбокс выбора закрепленных строк |
 | `errorDataState` | `EmptyStateProps` | — | Экран при ошибке запроса |
 | `expanding` | `{ getSubRows: (element: T) => T[]; expandingColumnDefinition: TreeColumnDefinitionProps<T>; initialState?: ExpandedState; state?: ExpandedState \| undefined; onChange?(state: ExpandedState): void; } \| undefined` | — | Общие настройки раскрывающихся (tree) строк: `getSubRows`, `expandingColumnDefinition`, <br/> `initialState`, `state`, `onChange`. |
 | `exportSettings` | `ExportSettings<T>` | — | Форматы экспорта в тулбаре. Обработчик onExport имеет приоритет. |
 | `fullWidth` | `boolean` | `true` | Растягивать таблицу на всю ширину контейнера. <br/> При `false` ширина определяется суммой колонок (лучше всего, когда у всех колонок задан `size` / `width`). <br/> Явный проп = desktop-значение; на mobile всегда `true` (`TABLE_LAYOUT_PRESETS`). |
 | `getRowBackgroundColor` | `((data: T) => TableRowColor)` | — | Функция определения цвета фона строки по её данным. <br/> Работает только в `view='table'` — карточки (`view='cards'`) не тонируются. <br/> @param data данные строки <br/> @returns цвет фона строки или `undefined` |
-| `getRowId` | `((originalRow: T, index: number, parent?: Row<T>) => string)` | — | Функция получения уникального идентификатора строки |
+| `getRowId` | `((originalRow: T, index: number, parent?: Row<T>) => string)` | — | Стабильный уникальный ID строки. <br/> Обязателен в режиме `allRows`. |
 | `hasMore` | `undefined` | — |  |
 | `headerRowBackgroundColor` | `"blue"` \| `"green"` \| `"neutral"` \| `"orange"` \| `"pink"` \| `"red"` \| `"violet"` \| `"yellow"` | — | Accent-тон фона строки заголовков колонок (`tableHeadLine`). <br/> Работает только в `view='table'`. |
 | `headlineId` | `string` | — | Id колонки, чей рендер используется как заголовок карточки в режиме `view='cards'`. <br/> Имеет смысл только при `view='cards'`. |
@@ -2289,9 +2479,9 @@ export function EntitiesTableWithFilters() {
 | `keepPinnedRows` | `boolean` | `false` | Параметр отвечает за отображение закрепленных строк на всех страницах таблицы |
 | `layoutPresets` | `Partial<Record<LayoutType, Partial<TableLayoutDefaults>>>` | — | Override дефолтов адаптива для этого инстанса (`mergePresets` поверх `TABLE_LAYOUT_PRESETS`). <br/> `stickyControls` в пресете tier'а заменяет DS-объект целиком — указывайте все нужные поля. <br/> Escape-hatch: обычно не нужен — DS-пресет применяется автоматически по `AdaptiveProvider`. |
 | `loadMoreTrigger` | `undefined` | — |  |
-| `manualFiltering` | `boolean` | — |  |
-| `manualPagination` | `boolean` | — |  |
-| `manualSorting` | `boolean` | — |  |
+| `manualFiltering` | `boolean` | `false, в ServerTable и EntitiesTable — true` |  |
+| `manualPagination` | `boolean` | `false, в ServerTable и EntitiesTable — true` |  |
+| `manualSorting` | `boolean` | `false, в ServerTable и EntitiesTable — true` |  |
 | `moreActions` | `Action[]` | — | Элементы выпадающего списка кнопки с действиями |
 | `noDataState` | `EmptyStateProps` | — | Экран при отсутствии данных |
 | `noResultsState` | `EmptyStateProps` | — | Экран при отсутствии результатов поиска или фильтров |
@@ -2306,8 +2496,8 @@ export function EntitiesTableWithFilters() {
 | `ref` | `Ref<EntitiesTableHandle<T>>` | — |  |
 | `renderCard` | `((context: RenderCardContext<T>) => ReactNode)` | — | Кастомный рендер карточки в `view='cards'`. Получает контекст с tanstack <br/> `row` / `table` и `defaultRender` (готовый элемент дефолтной карточки — <br/> можно обернуть). Возврат заменяет дефолтную карточку. |
 | `rowAutoHeight` | `boolean` | — |  |
-| `rowPinning` | `Pick<RowPinningState, "top">` | — | Определение, какие строки должны быть закреплены в таблице |
-| `rowSelection` | `{ initialState?: RowSelectionState; state?: RowSelectionState; enable?: boolean \| ((row: Row<T>) => boolean) \| undefined; multiRow?: boolean \| undefined; onChange?(state: RowSelectionState): void; appearance?: RowAppearance \| undefined; } \| undefined` | — | Параметры выбора строк: `initialState`, `state`, `enable`, `appearance`, `multiRow`, `onChange`. |
+| `rowPinning` | `Pick<RowPinningState, "top">` | `{ top: [] }` | Определение, какие строки должны быть закреплены в таблице |
+| `rowSelection` | `RowSelection<T> \| ServerRowSelection<T>` | — | В `pageRows` доступны одиночный и множественный выбор. <br/> В `allRows` сервис передаёт `state`, `onChange`, `selectedCount` и `totalCount`. |
 | `rowVirtualizerInstanceRef` | `MutableRefObject<RowVirtualizer>` | — | Ref на инстанс row-virtualizer'а для управления прокруткой снаружи |
 | `rowVirtualizerOptions` | `Partial<VirtualizerOptions<HTMLElement, Element>>` | — | Дополнительные параметры row-virtualizer'а (`@tanstack/react-virtual`). <br/> Переопределяют дефолты (overscan=10, estimateSize=40). |
 | `scrollContainerRef` | `RefObject<HTMLElement>` | — | Ссылка на контейнер, который скроллится |
@@ -2316,11 +2506,12 @@ export function EntitiesTableWithFilters() {
 | `showDataView` | `boolean` | `false` | Показывать переключатель вида (таблица/карточки) в тулбаре. <br/> Управляет только видимостью тоггла; сам вид задаётся `view` / `defaultView`. <br/> По умолчанию тоггла нет — таблица показывает один вид (`defaultView` либо <br/> адаптивный дефолт). Включите `showDataView`, чтобы дать пользователю <br/> переключать table/cards. |
 | `stickyControls` | `StickyControls` | — | Sticky-хром при скролле страницы: при `enabled: true` тулбар и пагинация липнут к верху/низу <br/> viewport, в table-view заголовок колонок — под тулбаром; тело растёт по контенту. <br/> При `enabled: false` все блоки идут сплошным потоком без sticky. <br/> Дефолты: desktop — `enabled: false` (offsets не применяются); <br/> mobile — `{ enabled: true, offsetTop: 0, offsetBottom: 0 }` (`TABLE_LAYOUT_PRESETS`); <br/> `backgroundPredefined` — `neutralBackground1Level` на всех раскладках. <br/> Явный проп = desktop-значение; mobile-override — `layoutPresets.mobile`. <br/> @example `stickyControls={{ enabled: true, offsetTop: 64 }}` — sticky на desktop, app header 64px. |
 | `suppressHeader` | `boolean` | — | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
-| `suppressPagination` | `boolean` | — | Отключение пагинации |
+| `suppressPagination` | `boolean` | `false` | Отключение пагинации |
 | `suppressRowHover` | `boolean` | — | Отключает подсветку строк при наведении в табличном виде. |
-| `suppressSearch` | `boolean` | — | Отключение поиска |
-| `suppressToolbar` | `boolean` | — | Отключение тулбара |
+| `suppressSearch` | `boolean` | `false` | Отключение поиска |
+| `suppressToolbar` | `boolean` | `false` | Отключение тулбара |
 | `toolbarAfter` | `ReactNode` | — | Дополнительный слот в `Toolbar` после строки поиска |
+| `toolbarCheckBoxMode` | `"allRows"` \| `"pageRows"` | `pageRows` | `pageRows` учитывает доступные строки текущей страницы. <br/> В `allRows` выбором на нескольких страницах управляет сервис. |
 | `view` | `"cards"` \| `"table"` | `'table' (на mobile — `cards`)` | Режим отображения таблицы (controlled). <br/> `table` — классическая сетка; `cards` — карточки (заголовок берётся из колонки `headlineId`). <br/> Переключатель вида в тулбаре включается отдельным пропом `showDataView`. |
 
 ### Смотри также

@@ -48,6 +48,8 @@ import doc from './props.json'
 
 ## Props
 
+При обновлении проверьте обёртки, которые расширяют `EntitiesTableProps` или `ToEntitiesTablePropsInput`. Оба типа теперь объединяют варианты `pageRows` и `allRows`. Замените `interface extends` на пересечение типов, как в [примере миграции ServerTable](/components/table/server-table).
+
 <PropsTable data={doc.EntitiesTable} />
 
 ## Смотри также

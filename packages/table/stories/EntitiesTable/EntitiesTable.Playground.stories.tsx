@@ -13,7 +13,7 @@ import {
 } from '../entitiesTableFixtures';
 import { TEST_IDS } from '../testIds';
 
-type StoryArgs = Omit<StoryProps, 'queryFn'> & {
+type StoryArgs = Omit<Extract<StoryProps, { toolbarCheckBoxMode?: 'pageRows' }>, 'queryFn'> & {
   showColumnFilters: boolean;
 };
 

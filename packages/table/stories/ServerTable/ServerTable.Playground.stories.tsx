@@ -1,16 +1,20 @@
-import { ServerTable, ServerTableProps, VIEW } from '@ds/table';
+import { ServerTable, ServerTableProps, ToolbarCheckBoxMode, VIEW } from '@ds/table';
 import { Meta, StoryObj } from '@storybook/react';
 import { ComponentType, useCallback, useEffect, useRef, useState } from 'react';
 import { expect, within } from 'storybook/test';
 
 import { withTableStorySurface } from '../decorators';
 import { buildUserColumns, SAMPLE_USERS, User } from '../fixtures';
+import { useSelectionAcrossSearches } from '../selection';
 import { TEST_IDS } from '../testIds';
 
 // `ServerTableProps` — дженерик от TData. `Meta<typeof ServerTable>` резолвит
 // TData в `object` и ломает типизацию `columnDefinitions`/`args`. Берём
 // конкретную инстанциацию под `User` и кастуем компонент.
-type StoryArgs = ServerTableProps<User>;
+type StoryArgs = Omit<ServerTableProps<User>, 'toolbarCheckBoxMode'> & {
+  toolbarCheckBoxMode?: ToolbarCheckBoxMode;
+  showSelection?: boolean;
+};
 
 const LOAD_DELAY_MS = 400;
 
@@ -21,6 +25,8 @@ const meta: Meta<StoryArgs> = {
   decorators: [withTableStorySurface],
   args: {
     defaultView: VIEW.Table,
+    showSelection: false,
+    toolbarCheckBoxMode: ToolbarCheckBoxMode.PageRows,
     headlineId: 'name',
     outline: true,
     pagination: { options: [5, 10, 20] },
@@ -40,6 +46,12 @@ const meta: Meta<StoryArgs> = {
     search: { table: { disable: true } },
     sorting: { table: { disable: true } },
     rowSelection: { table: { disable: true } },
+    showSelection: { control: 'boolean' },
+    toolbarCheckBoxMode: {
+      if: { arg: 'showSelection' },
+      control: 'radio',
+      options: Object.values(ToolbarCheckBoxMode),
+    },
     expanding: { table: { disable: true } },
     columnFilters: { table: { disable: true } },
     loading: { table: { disable: true } },
@@ -58,7 +70,7 @@ const columns = buildUserColumns({ withStatusColumn: true });
 
 type ServerResponse = {
   items: User[];
-  total: number;
+  matches: User[];
 };
 
 // Имитация бэкенда: фильтрация по имени + срез по offset/limit с задержкой.
@@ -68,16 +80,17 @@ function fetchUsers(offset: number, limit: number, query: string): Promise<Serve
       const filtered = query
         ? SAMPLE_USERS.filter(user => user.name.toLowerCase().includes(query.toLowerCase()))
         : SAMPLE_USERS;
-      resolve({ items: filtered.slice(offset, offset + limit), total: filtered.length });
+      resolve({ items: filtered.slice(offset, offset + limit), matches: filtered });
     }, LOAD_DELAY_MS);
   });
 }
 
 // Кастомный render обязателен: `onChangePage` — required-проп, а `search.state`
 // по типу ServerTable controlled-only — без локального state Playground не работает.
-function ServerTablePlayground(args: Partial<StoryArgs>) {
+function ServerTablePlayground({ showSelection, ...args }: Partial<StoryArgs>) {
   const [items, setItems] = useState<User[]>([]);
-  const [total, setTotal] = useState(0);
+  const [matches, setMatches] = useState<User[]>([]);
+  const selection = useSelectionAcrossSearches(matches);
   const [loading, setLoading] = useState(false);
   const [offset, setOffset] = useState(0);
   const [limit, setLimit] = useState(10);
@@ -93,7 +106,7 @@ function ServerTablePlayground(args: Partial<StoryArgs>) {
         return;
       }
       setItems(response.items);
-      setTotal(response.total);
+      setMatches(response.matches);
       setLoading(false);
     });
   }, []);
@@ -102,11 +115,21 @@ function ServerTablePlayground(args: Partial<StoryArgs>) {
     load(offset, limit, search);
   }, [load, offset, limit, search]);
 
+  const selectionProps =
+    showSelection && args.toolbarCheckBoxMode === ToolbarCheckBoxMode.AllRows
+      ? ({ toolbarCheckBoxMode: ToolbarCheckBoxMode.AllRows, rowSelection: selection } as const)
+      : ({
+          toolbarCheckBoxMode: ToolbarCheckBoxMode.PageRows,
+          rowSelection: showSelection ? { enable: true, multiRow: true } : undefined,
+        } as const);
+
   return (
     <ServerTable
       {...args}
+      {...selectionProps}
       items={items}
-      total={total}
+      getRowId={user => user.id}
+      total={matches.length}
       limit={limit}
       offset={offset}
       loading={loading}

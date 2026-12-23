@@ -3,9 +3,8 @@ import { GroupSelectItemProps } from '@ds/list';
 import { isBrowser } from '@ds/utils';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { MasterSelectionOptions } from '../../../../helpers';
 import { tableLocale } from '../../../../locale';
-import { ColumnDefinition } from '../../../../types';
+import { ColumnDefinition, MasterSelectionOptions } from '../../../../types';
 import { TableProps } from '../../../types';
 import { getColumnIdentifier, getTableColumnsDefinitions, PinnedGroupsState } from '../../utils';
 import {

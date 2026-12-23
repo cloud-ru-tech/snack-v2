@@ -6,6 +6,7 @@ import { KeyboardEvent, MouseEvent, useCallback, useState } from 'react';
 import { RowAppearance } from '../../components/types';
 import { DefaultColumns, TEST_IDS } from '../../constants';
 import { RowContext } from '../../contexts';
+import { getRowSelectionState } from '../../helpers/rowSelectionState';
 import { TREE_CELL_ID } from '../Cells/TreeCell/constants';
 import { RowClickHandler } from '../Rows';
 import styles from './styles.module.scss';
@@ -52,18 +53,15 @@ export function TableCard<TData extends object>({
 
   const [dropListOpened, setDropListOpen] = useState(false);
 
-  const isSelected = row.getIsSelected();
-  const canSelect = row.getCanSelect();
-  const isDisabled = !canSelect;
-
   const isSelectable = selection !== 'none';
   const isMultiSelect = selection === 'multiple';
+  const rowSelection = getRowSelectionState(table, row, isMultiSelect);
+  const { checked: isSelected, disabled: isDisabled, toggleSelected } = rowSelection;
 
   const handleSelection = useCallback(() => {
-    if (isDisabled) return;
-    if (selection === 'single') row.toggleSelected(true);
-    if (selection === 'multiple') row.toggleSelected(!isSelected);
-  }, [isDisabled, isSelected, row, selection]);
+    if (selection === 'single') toggleSelected(true);
+    if (selection === 'multiple') toggleSelected();
+  }, [selection, toggleSelected]);
 
   // Зеркало BodyRow.handleRowClick: selection-тоггл + публичный onRowClick одним кликом.
   const handleCardClick = useCallback(
@@ -77,11 +75,11 @@ export function TableCard<TData extends object>({
       onRowClick?.(e, {
         id: row.id,
         data: row.original,
-        selected: row.getIsSelected(),
-        toggleSelected: row.toggleSelected,
+        selected: isSelected,
+        toggleSelected,
       });
     },
-    [handleSelection, isDisabled, onRowClick, row, selectionAppearance],
+    [handleSelection, isDisabled, isSelected, onRowClick, row, selectionAppearance, toggleSelected],
   );
 
   // Клавиатурный путь выбора: Enter/Space на сфокусированном корне карточки
@@ -101,7 +99,9 @@ export function TableCard<TData extends object>({
   const isClickable = isSelectable || Boolean(onRowClick);
 
   return (
-    <RowContext.Provider value={{ dropListOpened, setDropListOpen, disabledRowAppearance: selectionAppearance }}>
+    <RowContext.Provider
+      value={{ dropListOpened, setDropListOpen, disabledRowAppearance: selectionAppearance, selection: rowSelection }}
+    >
       <Card
         className={styles.card}
         radius={RADIUS.S}

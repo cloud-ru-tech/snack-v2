@@ -40,7 +40,6 @@ export function Selection() {
           icon: TrashSVG,
           onClick: (selectionState, resetRowSelection) => {
             setUsers(prev => prev.filter(user => !selectionState[user.id]));
-            setSelection({});
             resetRowSelection();
           },
         },

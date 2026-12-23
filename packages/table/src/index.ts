@@ -34,6 +34,5 @@ export type { ReorderableColumnsSettings } from './components/Table/hooks/useCol
 export type { ColumnsSettingsListModel } from './components/Table/hooks/useColumnSettings/useColumnSettings';
 
 export { getPinnedGroups, getTableColumnsDefinitions } from './components/Table/utils';
-export type { MasterSelectionOptions } from './helpers/masterSelection';
 
 export * from './locale';

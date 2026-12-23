@@ -1,9 +1,11 @@
 import { Checkbox } from '@ds/toggles';
 import type { Table } from '@tanstack/react-table';
-import { MouseEvent, ReactNode } from 'react';
+import { MouseEvent, ReactNode, useContext } from 'react';
 
 import { TEST_IDS } from '../constants';
-import { getMasterSelectionState, MasterSelectionOptions, toggleMasterSelection } from './masterSelection';
+import { SelectAllCheckboxContext, useTableContext } from '../contexts';
+import { MasterSelectionOptions } from '../types';
+import { getLocalSelection, getSelectionScope } from './masterSelection';
 
 type RenderMasterSelectionToggleParams<TData> = {
   table: Table<TData>;
@@ -11,23 +13,25 @@ type RenderMasterSelectionToggleParams<TData> = {
   className?: string;
 };
 
-export function renderMasterSelectionToggle<TData>({
+// getSelectionCellColumnDef можно использовать и с отдельным экземпляром TanStack Table.
+function getStandaloneSelection<TData>(table: Table<TData>, options: MasterSelectionOptions) {
+  const { master, setSelected } = getLocalSelection(table, getSelectionScope(table, options));
+  return { ...master, toggle: () => setSelected(!master.checked) };
+}
+
+function MasterSelectionToggle<TData>({
   table,
   masterSelection,
   className,
 }: RenderMasterSelectionToggleParams<TData>): ReactNode {
-  const { enableMultiRowSelection } = table.options;
-  const isMulti = typeof enableMultiRowSelection === 'boolean' ? enableMultiRowSelection : true;
-
-  if (!isMulti) {
-    return null;
-  }
-
-  const { checked, indeterminate } = getMasterSelectionState(table, masterSelection);
+  const context = useTableContext();
+  const selectAll = useContext(SelectAllCheckboxContext);
+  const selection = context.table === table && selectAll ? selectAll : getStandaloneSelection(table, masterSelection);
+  const { checked, indeterminate, disabled } = selection;
 
   const handleMasterToggle = (event: MouseEvent) => {
     event.stopPropagation();
-    toggleMasterSelection(table, masterSelection);
+    if (!disabled) selection.toggle();
   };
 
   return (
@@ -36,9 +40,16 @@ export function renderMasterSelectionToggle<TData>({
         data-test-id={TEST_IDS.renderMasterSelectionToggleCheckbox}
         size='xs'
         checked={checked}
+        disabled={disabled}
+        aria-checked={indeterminate ? 'mixed' : checked}
         indeterminate={indeterminate}
         tabIndex={-1}
       />
     </div>
   );
+}
+
+export function renderMasterSelectionToggle<TData>(props: RenderMasterSelectionToggleParams<TData>): ReactNode {
+  if (props.table.options.enableMultiRowSelection === false) return null;
+  return <MasterSelectionToggle {...props} />;
 }
