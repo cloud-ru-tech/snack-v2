@@ -1,6 +1,6 @@
 {
   "name": "@ds/uikit-product-price-summary",
-  "version": "2.0.9",
+  "version": "3.0.0",
   "description": "Блоки итоговой цены для checkout и конфигураторов — полный PriceSummary и компактный PriceSummarySmall.",
   "repository": {
     "type": "git",
@@ -40,8 +40,8 @@
   ],
   "dependencies": {
     "@cloud-ru/ft-formatters": "^1.0.1",
-    "@ds/adaptive": "workspace:^",
     "@ds/accordion": "workspace:^",
+    "@ds/adaptive": "workspace:^",
     "@ds/button": "workspace:^",
     "@ds/divider": "workspace:^",
     "@ds/icons": "workspace:^",

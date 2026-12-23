@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.2.4 (2026-12-23)
+
+### Bug Fixes
+
+- **FF-9671:** align PageSidebar rows and header with Figma ([fbfd3a4](https://github.com/cloud-ru-tech/snack-v2/commit/fbfd3a4d9ae3ef7489197670df142aeb908fbdb8))
+- **FF-9671:** style the PageSidebar pinned header without token overrides ([f8d9b2c](https://github.com/cloud-ru-tech/snack-v2/commit/f8d9b2c6d8befd28affbb9d7fcd8af518bcb5e0a))
+- **FF-9671:** use default List size L styles in PageSidebar ([fe2117a](https://github.com/cloud-ru-tech/snack-v2/commit/fe2117ae2565672560511ea37571d67837207bde))
+
 ## 3.2.3 (2026-12-23)
 
 **Note:** Version bump only for package @ds/uikit-product-page-layout

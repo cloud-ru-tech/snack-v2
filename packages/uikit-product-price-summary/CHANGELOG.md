@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 3.0.0 (2026-12-23)
+
+### BREAKING CHANGES
+
+- **PDS-4721:** price summary redesign ([d1e75c9](https://github.com/cloud-ru-tech/snack-v2/commit/d1e75c94006de2bb9515c336e9cc32f5cf706c97))
+
 ## 2.0.9 (2026-12-23)
 
 **Note:** Version bump only for package @ds/uikit-product-price-summary
