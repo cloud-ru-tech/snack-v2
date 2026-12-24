@@ -64,7 +64,6 @@ $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
   align-items: center;
 
   width: max-content;
-  max-width: 100%;
   margin: 0;
   border: none;
 
@@ -91,6 +90,11 @@ $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
     inset: calc(#{$stroke} * -1) 0 0 calc(#{$stroke} * -1);
 
     border: $stroke solid base.$sn-theme-color-neutral-accent;
+  }
+
+  // Обычные подписи остаются в одну строку и прокручиваются вместе с рядом.
+  &:has(br, wbr) {
+    max-width: 100%;
   }
 
   // Выбранная вкладка залита, обводка — цвета заливки (Figma: value=true).

@@ -42,16 +42,28 @@ test.describe('TabsSegmented — rendering', () => {
     await expect(getByTestId(itemTestId('infrastructure'))).toHaveAttribute('aria-selected', 'false');
   });
 
-  test('wraps a long label within the horizontal tab list', async ({ gotoStory, getByTestId, setStoryArgs }) => {
+  test('keeps long horizontal labels on one line unless a break is provided', async ({
+    gotoStory,
+    getByTestId,
+    setStoryArgs,
+  }) => {
     await gotoStory(buildStoryOptions());
 
-    const label = 'Разработка и обучение классических моделей машинного обучения в Jupyter';
-    const id = itemTestId('training');
-    await setStoryArgs({ items: [{ value: 'training', label, 'data-test-id': id }] });
+    const label = 'Разработка и обучение классических моделей машинного обучения';
+    const plainId = itemTestId('plain');
+    const multilineId = itemTestId('multiline');
+    await setStoryArgs({
+      items: [
+        { value: 'plain', label, 'data-test-id': plainId },
+        { value: 'multiline', label: `${label}<br>в Jupyter`, 'data-test-id': multilineId },
+      ],
+    });
 
-    const tab = getByTestId(id);
-    await expect(tab).toHaveAccessibleName(label);
+    const plain = getByTestId(plainId);
+    const multiline = getByTestId(multilineId);
+    await expect(multiline).toHaveAccessibleName(`${label} в Jupyter`);
     const listWidth = await getByTestId(TEST_IDS.root).evaluate(list => list.clientWidth);
-    expect(await tab.evaluate(button => button.scrollWidth)).toBeLessThanOrEqual(listWidth);
+    expect(await plain.evaluate(button => button.clientWidth)).toBeGreaterThan(listWidth);
+    expect(await multiline.evaluate(button => button.scrollWidth)).toBeLessThanOrEqual(listWidth);
   });
 });
