@@ -5,6 +5,7 @@ import { ReactElement, useState } from 'react';
 
 import { StoryTable } from '#storybook/components';
 
+import { COLLAPSED_CONTENT_MAX_HEIGHT_PX } from '../../src/constants';
 import { CONTENT_TEXT, LONG_CONTENT, QUESTION_PAGER_ACTIONS } from './fixtures';
 import styles from './stories.module.scss';
 import { TEST_IDS } from './testIds';
@@ -144,8 +145,13 @@ export const VisualMatrix: Story = {
         columnHeaders={['Collapsed']}
         rows={[
           {
-            variantLabel: '120',
-            cells: [renderCell({ ...baseProps, content: LONG_CONTENT }, `${TEST_IDS.root}-max-height-120`)],
+            variantLabel: String(COLLAPSED_CONTENT_MAX_HEIGHT_PX),
+            cells: [
+              renderCell(
+                { ...baseProps, content: LONG_CONTENT },
+                `${TEST_IDS.root}-max-height-${COLLAPSED_CONTENT_MAX_HEIGHT_PX}`,
+              ),
+            ],
           },
           {
             variantLabel: '44',

@@ -6,6 +6,7 @@ import { expect, fn, within } from 'storybook/test';
 
 import { DemoActions, DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
+import { COLLAPSED_CONTENT_MAX_HEIGHT_PX } from '../../src/constants';
 import { LONG_CONTENT, QUESTION_PAGER_ACTIONS } from './fixtures';
 import styles from './stories.module.scss';
 import { TEST_IDS } from './testIds';
@@ -29,7 +30,7 @@ const meta: Meta<PlaygroundArgs> = {
     content: LONG_CONTENT,
     hint: 'Подсказка под панелью',
     appearance: APPEARANCE.Primary,
-    maxHeight: 120,
+    maxHeight: COLLAPSED_CONTENT_MAX_HEIGHT_PX,
     open: false,
     showMore: true,
     showIcon: false,
@@ -54,7 +55,7 @@ const meta: Meta<PlaygroundArgs> = {
       options: Object.values(APPEARANCE),
     },
     maxHeight: {
-      control: { type: 'number', min: 20, step: 20 },
+      control: { type: 'number', min: 16, step: 16 },
     },
     showMore: { control: 'boolean' },
     open: { control: 'boolean' },

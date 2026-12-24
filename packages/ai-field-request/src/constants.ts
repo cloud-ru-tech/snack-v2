@@ -3,7 +3,7 @@ export const APPEARANCE = {
   Destructive: 'destructive',
 } as const;
 
-export const COLLAPSED_CONTENT_MAX_HEIGHT_PX = 120;
+export const COLLAPSED_CONTENT_MAX_HEIGHT_PX = 96;
 
 export const COLLAPSED_CONTENT_DEFAULT_MAX_LINES = 6;
 
