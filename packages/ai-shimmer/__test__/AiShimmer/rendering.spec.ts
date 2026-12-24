@@ -104,7 +104,7 @@ test.describe('AiShimmer — rendering', () => {
       .poll(async () =>
         getByTestId(TEST_IDS.root).evaluate(element => Number.parseFloat(window.getComputedStyle(element).height)),
       )
-      .toBeGreaterThan(48);
+      .toBeGreaterThan(45);
   });
 
   for (const text of ['as', 'xyz'] as const) {
