@@ -12,7 +12,7 @@
 }
 
 .title {
-  @include base.composite-var(base.$sn-thin, 'display', 's');
+  @include base.composite-var(base.$sn-thin, 'headline', 'l');
 
   &[data-layout-type='tablet'] {
     @include base.composite-var(base.$sn-thin, 'headline', 'l');
@@ -113,10 +113,10 @@
 .description {
   color: base.$sn-theme-color-available-version-textSecondary;
 
-  @include base.composite-var(base.$sn-thin, 'title', 'l');
+  @include base.composite-var(base.$sn-thin, 'body', 'l');
 
   &[data-layout-type='tablet'] {
-    @include base.composite-var(base.$sn-thin, 'title', 'm');
+    @include base.composite-var(base.$sn-thin, 'body', 'l');
   }
 
   &[data-layout-type='mobile'] {
