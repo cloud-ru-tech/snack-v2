@@ -54,6 +54,7 @@ export function CardFeatureDemo() {
 | `tags` | `CardFeatureTag` | — | Теги карточки. Отображаются первые два с непустой подписью. При наличии tag список размещается под описанием. |
 | `target` | `string` | — | Где открыть ссылку. Например, _blank — в новой вкладке. |
 | `title` | `string` | — | Заголовок карточки. |
+| `titleTag` | `"h3"` \| `"span"` | `span` | HTML-тег заголовка карточки. По умолчанию span. |
 
 #### Related types
 

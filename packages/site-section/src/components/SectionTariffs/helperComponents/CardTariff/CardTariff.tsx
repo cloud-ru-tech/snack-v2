@@ -38,8 +38,10 @@ export type CardTariffProps = WithSupportProps<{
   footer?: ReactNode;
   /** Содержимое после параметров, например пояснение или дополнительные поля. */
   children?: ReactNode;
-  /** Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. */
+  /** Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны. */
   loading?: boolean;
+  /** Оставляет значения параметров видимыми, пока загружается цена. */
+  keepParametersVisible?: boolean;
   /** CSS-класс карточки. Ширина определяется родительским контейнером. */
   className?: string;
 }>;
@@ -59,6 +61,7 @@ export function CardTariff({
   footer,
   children,
   loading = false,
+  keepParametersVisible = false,
   className,
   'data-test-id': dataTestId = TEST_IDS.root,
   ...rest
@@ -96,7 +99,12 @@ export function CardTariff({
         {parameters.length > 0 && (
           <dl className={styles.parameters}>
             {parameters.map(({ label, value }, index) => (
-              <TariffParameter key={`${label}-${index}`} label={label} value={value} loading={loading} />
+              <TariffParameter
+                key={`${label}-${index}`}
+                label={label}
+                value={value}
+                loading={loading && !keepParametersVisible}
+              />
             ))}
           </dl>
         )}

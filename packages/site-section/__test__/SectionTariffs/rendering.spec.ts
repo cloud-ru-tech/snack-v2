@@ -71,6 +71,14 @@ test.describe('SectionTariffs — rendering', () => {
     await expect(card.locator('input[type="checkbox"]')).toBeDisabled();
     await expect(getByTestId(TEST_IDS.action)).toBeDisabled();
 
+    await setStoryArgs({ cards: [{ ...plan, loading: true, keepParametersVisible: true }] });
+
+    await expect(getByTestId(TEST_IDS.priceSkeleton)).toBeVisible();
+    await expect(getByTestId(TEST_IDS.parameterSkeleton)).toHaveCount(0);
+    await expect(card).toContainText('2 vCPU');
+    await expect(card).toContainText('4 ГБ');
+    await expect(getByTestId(TEST_IDS.action)).toBeDisabled();
+
     await setStoryArgs({ cards: [{ ...plan, loading: false, price: '777 ₽' }] });
 
     await expect(card).not.toHaveAttribute('aria-busy');

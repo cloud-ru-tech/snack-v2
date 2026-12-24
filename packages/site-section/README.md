@@ -1829,7 +1829,8 @@ export function ContentTabsControlled() {
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Описание продукта или нагрузки. |
 | `id` | `string` | — | Уникальный идентификатор карточки. Сохраняйте его при обновлении цены и опций. |
-| `loading` | `boolean \| undefined` | — | Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны. |
+| `keepParametersVisible` | `boolean \| undefined` | — | Оставляет значения параметров видимыми, пока загружается цена. |
+| `loading` | `boolean \| undefined` | — | Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны. |
 | `oldPrice` | `string \| undefined` | — | Цена до скидки с валютой. Отображается зачёркнутой справа от текущей цены. |
 | `option` | `CardTariffOption` | — | Дополнительная опция тарифа. Состояние хранится у потребителя. |
 | `parameters` | `CardTariffParameter` | — | Массив характеристик тарифа в порядке отображения. |

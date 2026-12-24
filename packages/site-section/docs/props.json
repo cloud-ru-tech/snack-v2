@@ -1,4 +1,19 @@
 {
+  "AccordionItem": {
+    "displayName": "AccordionItem",
+    "propsTypeName": null,
+    "props": {
+      "index": {
+        "type": "number",
+        "required": true
+      },
+      "item": {
+        "type": "SectionAccordionItem",
+        "required": true
+      }
+    },
+    "relatedTypes": {}
+  },
   "BackgroundLayer": {
     "displayName": "BackgroundLayer",
     "propsTypeName": null,
@@ -188,11 +203,16 @@
         "required": false,
         "description": "Описание продукта или нагрузки."
       },
+      "keepParametersVisible": {
+        "type": "boolean",
+        "required": false,
+        "description": "Оставляет значения параметров видимыми, пока загружается цена."
+      },
       "loading": {
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+        "description": "Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны."
       },
       "oldPrice": {
         "type": "string",
@@ -290,11 +310,17 @@
         "required": false,
         "description": "Кнопки и ссылки внизу карточки."
       },
+      "keepParametersVisible": {
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Оставляет значения параметров видимыми, пока загружается цена."
+      },
       "loading": {
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+        "description": "Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны."
       },
       "oldPrice": {
         "type": "string",
@@ -9073,10 +9099,15 @@
             "required": true,
             "description": "Уникальный идентификатор карточки. Сохраняйте его при обновлении цены и опций."
           },
+          "keepParametersVisible": {
+            "type": "boolean | undefined",
+            "required": false,
+            "description": "Оставляет значения параметров видимыми, пока загружается цена."
+          },
           "loading": {
             "type": "boolean | undefined",
             "required": false,
-            "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+            "description": "Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны."
           },
           "oldPrice": {
             "type": "string | undefined",
@@ -9419,7 +9450,7 @@
       "loading": {
         "type": "boolean",
         "required": false,
-        "description": "Заменяет цену и значения всех параметров скелетонами. Подписи, описание и метка остаются видимыми, элементы управления недоступны."
+        "description": "Показывает индикаторы загрузки вместо цены и значений параметров. Элементы управления недоступны."
       },
       "oldPrice": {
         "type": "string",

@@ -14,7 +14,7 @@ const meta: Meta<InteractionArgs> = {
   parameters: { layout: 'fullscreen' },
   args: {
     title: TITLE,
-    items: ITEMS.slice(0, 2),
+    items: [{ ...ITEMS[0], onClick: fn() }, ITEMS[1]],
     selectionMode: SELECTION_MODE.Multiple,
     onExpandedChange: fn(),
     'data-test-id': TEST_IDS.root,
@@ -35,6 +35,23 @@ export const InteractionTest: Story = {
       await userEvent.click(first);
       await waitFor(() => expect(first).toHaveAttribute('data-expanded', 'true'));
       await waitFor(() => expect(args.onExpandedChange).toHaveBeenCalled());
+      await expect(args.items[0].onClick).toHaveBeenCalledTimes(1);
+    });
+
+    await step('Enter and Space toggle the question without moving focus', async () => {
+      const trigger = within(first).getByRole('button', { name: ITEMS[0].title });
+
+      trigger.focus();
+      await userEvent.keyboard('{Enter}');
+
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+      await expect(trigger).toHaveFocus();
+
+      await userEvent.keyboard(' ');
+
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await expect(trigger).toHaveFocus();
+      await expect(args.items[0].onClick).toHaveBeenCalledTimes(3);
     });
 
     await step('opening the second item keeps the first open', async () => {

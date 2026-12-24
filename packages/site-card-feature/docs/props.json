@@ -108,6 +108,16 @@
         "type": "string",
         "required": true,
         "description": "Заголовок карточки."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h3",
+          "span"
+        ],
+        "defaultValue": "span",
+        "description": "HTML-тег заголовка карточки. По умолчанию span."
       }
     },
     "relatedTypes": {

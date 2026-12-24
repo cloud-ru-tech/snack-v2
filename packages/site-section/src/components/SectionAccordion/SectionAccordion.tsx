@@ -1,11 +1,10 @@
 import { Accordion, AccordionProps, SELECTION_MODE } from '@ds/accordion';
-import { RichText } from '@ds/site-rich-text';
-import { Typography } from '@ds/typography';
 import { WithSupportProps } from '@ds/utils';
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode } from 'react';
 
-import { CONTAINER, TEST_IDS } from '../../constants';
+import { CONTAINER } from '../../constants';
 import { SectionBasic, SectionBasicProps } from '../SectionBasic';
+import { AccordionItem } from './helperComponents/AccordionItem';
 import styles from './styles.module.scss';
 
 export type SectionAccordionItem = {
@@ -44,51 +43,6 @@ export type SectionAccordionProps = WithSupportProps<
         }
     )
 >;
-
-function ItemDescription({ description }: { description: SectionAccordionItem['description'] }) {
-  if (typeof description === 'string') {
-    return <RichText data-test-id={TEST_IDS.sectionAccordionRichText} content={description} />;
-  }
-
-  return description;
-}
-
-function AccordionItem({ item, index }: { item: SectionAccordionItem; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { onClick } = item;
-
-  // TODO: Убрать, когда CollapseItem будем принимать onClick
-  useEffect(() => {
-    const node = ref.current;
-
-    if (!node || !onClick) return;
-
-    node.addEventListener('click', onClick);
-
-    return () => node.removeEventListener('click', onClick);
-  }, [onClick]);
-
-  return (
-    <div ref={ref}>
-      <Accordion.CollapseBlockPrimary
-        id={`accordion-item-${item.title}-${index}`}
-        afterTitle={
-          <Typography
-            data-test-id={TEST_IDS.sectionAccordionItemTitleTypography}
-            variant='title'
-            size='l'
-            className={styles.itemTitle}
-          >
-            {item.title}
-          </Typography>
-        }
-        data-test-id={`${TEST_IDS.item}-${index}`}
-      >
-        <ItemDescription description={item.description} />
-      </Accordion.CollapseBlockPrimary>
-    </div>
-  );
-}
 
 export function SectionAccordion({
   id,

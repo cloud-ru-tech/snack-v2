@@ -17,6 +17,8 @@ import styles from './styles.module.scss';
 type CardFeatureBaseProps = WithSupportProps<{
   /** Заголовок карточки. */
   title: string;
+  /** HTML-тег заголовка карточки. По умолчанию span. */
+  titleTag?: 'span' | 'h3';
   /** Описание под заголовком. Поддерживает обычный текст и HTML со ссылками и списками. */
   description?: string;
   /** Метка в правом верхнем углу карточки: подпись и оформление PromoTag размера s. Без tag метки нет. */
@@ -71,6 +73,7 @@ export type CardFeatureProps = CardFeatureContentProps & {
 
 export function CardFeature({
   title,
+  titleTag: TitleTag = 'span',
   description,
   icon,
   tag,
@@ -163,9 +166,9 @@ export function CardFeature({
           )}
           <div className={styles.body}>
             <div className={styles.text} data-layout-type={layoutType}>
-              <span className={styles.title} data-layout-type={layoutType} data-test-id={TEST_IDS.title}>
+              <TitleTag className={styles.title} data-layout-type={layoutType} data-test-id={TEST_IDS.title}>
                 {title}
-              </span>
+              </TitleTag>
               {description && (
                 <RichText
                   data-test-id={TEST_IDS.description}
