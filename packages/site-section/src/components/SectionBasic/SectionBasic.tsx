@@ -45,6 +45,8 @@ export type SectionBasicProps = WithSupportProps<
     pagination?: PaginationProps;
     /** Кнопка «Показать еще» в футере. */
     moreButton?: SectionMoreButton;
+    /** Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. */
+    buttons?: SectionMoreButton[];
     /** CSS-класс корня. */
     className?: string;
   }
@@ -69,12 +71,13 @@ export function SectionBasic({
   filterItems,
   pagination,
   moreButton,
+  buttons,
   className,
   ...rest
 }: SectionBasicProps) {
   const { layoutType } = useAdaptiveLayout();
   const hasTitle = Boolean(title || description);
-  const hasFooter = Boolean(pagination || moreButton);
+  const hasFooter = Boolean(pagination || moreButton || buttons?.length);
   // Figma (container=new): на desktop вкладки size=l, на tablet и mobile — size=m. Для old так же.
   const tabsSize = getSectionTabsSize(layoutType);
 
@@ -109,7 +112,7 @@ export function SectionBasic({
       )}
       {filterItems && filterItems.length > 0 && <SectionFilter items={filterItems} />}
       {children}
-      {hasFooter && <SectionFooter pagination={pagination} moreButton={moreButton} />}
+      {hasFooter && <SectionFooter pagination={pagination} moreButton={moreButton} buttons={buttons} />}
     </SectionWrapper>
   );
 }

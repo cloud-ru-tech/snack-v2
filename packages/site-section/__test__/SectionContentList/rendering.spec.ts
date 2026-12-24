@@ -6,10 +6,12 @@ test.describe('SectionContentList — rendering', () => {
   test('renders slots and propagates props', async ({ gotoStory, getByTestId, setStoryArgs }) => {
     await gotoStory(buildStoryOptions());
 
-    await test.step('renders the section without a SectionBasic heading', async () => {
+    await test.step('renders the optional section heading above the list', async () => {
       await expect(getByTestId(ROOT_TEST_ID)).toBeVisible();
-      await setStoryArgs({ title: 'Legacy title', description: 'Legacy description' });
       await expect(getByTestId(TEST_IDS.sectionTitle)).toHaveCount(0);
+      await setStoryArgs({ title: 'Облачные сервисы', description: 'Возможности платформы' });
+      await expect(getByTestId(TEST_IDS.sectionTitle)).toContainText('Облачные сервисы');
+      await expect(getByTestId(TEST_IDS.sectionTitle)).toContainText('Возможности платформы');
     });
 
     await expect(getByTestId(TEST_IDS.media)).toBeVisible();

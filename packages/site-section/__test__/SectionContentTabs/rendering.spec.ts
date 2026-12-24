@@ -56,10 +56,13 @@ test.describe('SectionContentTabs — rendering', () => {
     await gotoStory(buildStoryOptions());
     const panel = getByTestId(TEST_IDS.contentTabPanel);
 
-    await test.step('renders the section without a SectionBasic heading', async () => {
+    await test.step('renders a heading when the section has a title', async () => {
       await expect(getByTestId(ROOT_TEST_ID)).toBeVisible();
-      await setStoryArgs({ title: 'Legacy title', description: 'Legacy description' });
       await expect(getByTestId(TEST_IDS.sectionTitle)).toHaveCount(0);
+
+      await setStoryArgs({ title: 'Сервисы' });
+
+      await expect(getByTestId(TEST_IDS.sectionTitle)).toHaveText('Сервисы');
     });
 
     await test.step('named tablist, first tab selected', async () => {

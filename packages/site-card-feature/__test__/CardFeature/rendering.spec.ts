@@ -9,6 +9,14 @@ test.describe('CardFeature — rendering', () => {
     await expect(getByTestId(TEST_IDS.title)).toHaveText('Заголовок');
   });
 
+  test('preserves line breaks in a multiline title', async ({ gotoStory, getByTestId, setStoryArgs }) => {
+    await gotoStory(buildStoryOptions());
+    await setStoryArgs({ title: 'Сборка\nи доставка' });
+
+    await expect(getByTestId(TEST_IDS.title)).toHaveCSS('white-space', 'pre-line');
+    await expect(getByTestId(TEST_IDS.title)).toHaveText('Сборка и доставка');
+  });
+
   test('props propagate to variants and disabled state', async ({ gotoStory, getByTestId, setStoryArgs }) => {
     await gotoStory(buildStoryOptions());
     const root = getByTestId(TEST_IDS.root);

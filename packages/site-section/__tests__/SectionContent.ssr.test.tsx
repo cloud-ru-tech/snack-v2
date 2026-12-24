@@ -26,6 +26,7 @@ test('renders FAQ questions and collapsed answers before hydration', () => {
 test('only renders a heading for a benefit that requests one', () => {
   const html = renderToStaticMarkup(
     <SectionBenefits
+      container='old'
       title='Преимущества'
       items={[
         { id: 'cloud', title: 'Облачные сервисы', titleTag: 'h3' },
@@ -48,7 +49,7 @@ test('renders static parameters while waiting for the tariff price', () => {
     parameters: [{ label: 'Объём RAM', value: '4 ГБ' }],
   };
 
-  const html = renderToStaticMarkup(<SectionTariffs cards={[plan]} />);
+  const html = renderToStaticMarkup(<SectionTariffs container='old' cards={[plan]} />);
 
   expect(html).toContain('Объём RAM');
   expect(html).toContain('4 ГБ');

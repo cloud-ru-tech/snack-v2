@@ -943,6 +943,19 @@
         "required": false,
         "description": "CSS-класс корня."
       },
+      "container": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "new",
+          "old"
+        ],
+        "defaultValue": "new",
+        "description": "Ширина и отступы секции. По умолчанию `new`.",
+        "typeRefs": [
+          "SectionContainer"
+        ]
+      },
       "data-test-id": {
         "type": "string",
         "required": true,
@@ -1022,6 +1035,14 @@
         },
         "own": true
       },
+      "SectionContainer": {
+        "kind": "union",
+        "values": [
+          "new",
+          "old"
+        ],
+        "own": true
+      },
       "SectionTitleType": {
         "kind": "union",
         "values": [
@@ -1044,6 +1065,14 @@
         "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
         "typeRefs": [
           "SectionBackground"
+        ]
+      },
+      "buttons": {
+        "type": "SectionMoreButton[]",
+        "required": false,
+        "description": "Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах.",
+        "typeRefs": [
+          "SectionMoreButton"
         ]
       },
       "children": {
@@ -1619,6 +1648,11 @@
             "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
             "required": false,
             "description": "Колбэк клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Применяется при заданном `href`."
           }
         },
         "own": true
@@ -1803,6 +1837,14 @@
           "SectionBackground"
         ]
       },
+      "buttons": {
+        "type": "SectionMoreButton[]",
+        "required": false,
+        "description": "Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах.",
+        "typeRefs": [
+          "SectionMoreButton"
+        ]
+      },
       "className": {
         "type": "string",
         "required": false,
@@ -1861,6 +1903,11 @@
         "type": "ReactNode",
         "required": false,
         "description": "Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке."
+      },
+      "footnote": {
+        "type": "string",
+        "required": false,
+        "description": "Сноска под карточками перед кнопками. Поддерживает HTML."
       },
       "id": {
         "type": "string",
@@ -1926,6 +1973,20 @@
         "description": "Тег заголовка.",
         "typeRefs": [
           "SectionTitleTag"
+        ]
+      },
+      "titleType": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
+        ],
+        "description": "Раскладка заголовка.",
+        "typeRefs": [
+          "SectionTitleType"
         ]
       }
     },
@@ -2096,6 +2157,11 @@
             "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
             "required": false,
             "description": "Колбэк клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Применяется при заданном `href`."
           }
         },
         "own": true
@@ -2107,6 +2173,16 @@
           "h2",
           "h3",
           "h4"
+        ],
+        "own": false
+      },
+      "SectionTitleType": {
+        "kind": "union",
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
         ],
         "own": false
       },
@@ -2281,6 +2357,14 @@
         "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
         "typeRefs": [
           "SectionBackground"
+        ]
+      },
+      "buttons": {
+        "type": "SectionMoreButton[]",
+        "required": false,
+        "description": "Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах.",
+        "typeRefs": [
+          "SectionMoreButton"
         ]
       },
       "className": {
@@ -2907,6 +2991,11 @@
             "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
             "required": false,
             "description": "Колбэк клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Применяется при заданном `href`."
           }
         },
         "own": true
@@ -4090,7 +4179,7 @@
       },
       "SectionMediaContent": {
         "kind": "alias",
-        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
+        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
         "own": true
       },
       "SectionTitleTag": {
@@ -4259,7 +4348,7 @@
   "SectionContentList": {
     "displayName": "SectionContentList",
     "propsTypeName": "SectionContentListProps",
-    "description": "Список пунктов рядом с изображением или видео.",
+    "description": "Список пунктов с необязательной иллюстрацией или видео.",
     "props": {
       "background": {
         "type": "SectionBackground",
@@ -4299,6 +4388,11 @@
         "required": true,
         "description": "Идентификатор для поиска элемента в автотестах."
       },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Описание. Строка может содержать HTML-разметку."
+      },
       "id": {
         "type": "string",
         "required": false,
@@ -4322,14 +4416,14 @@
       "items": {
         "type": "SectionContentListItem[]",
         "required": true,
-        "description": "Пункты списка рядом с медиа.",
+        "description": "Пункты списка.",
         "typeRefs": [
           "SectionContentListItem"
         ]
       },
       "media": {
         "type": "SectionMediaContent",
-        "required": true,
+        "required": false,
         "description": "Изображение или видео 16:9 рядом с текстом.",
         "typeRefs": [
           "SectionMediaContent",
@@ -4358,9 +4452,53 @@
         "type": "(() => void)",
         "required": false,
         "description": "Вызывается один раз при начале воспроизведения. При смене src может вызваться снова."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
+      },
+      "titleTag": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "description": "Тег заголовка.",
+        "typeRefs": [
+          "SectionTitleTag"
+        ]
+      },
+      "titleType": {
+        "type": "enum",
+        "required": false,
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
+        ],
+        "description": "Раскладка заголовка.",
+        "typeRefs": [
+          "SectionTitleType"
+        ]
       }
     },
     "relatedTypes": {
+      "DataTestIdProps": {
+        "kind": "interface",
+        "props": {
+          "data-test-id": {
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор для поиска элемента в автотестах."
+          }
+        },
+        "own": false
+      },
       "MediaPosition": {
         "kind": "union",
         "values": [
@@ -4453,13 +4591,21 @@
             "type": "string",
             "required": true,
             "description": "Заголовок пункта: простой текст, HTML не разбирается. Тег — `itemTitleTag` секции."
+          },
+          "titleLink": {
+            "type": "({ 'data-test-id': string; } & { href: string; target?: string; rel?: string; onClick?(event: MouseEvent<HTMLAnchorElement>): void; }) | undefined",
+            "required": false,
+            "description": "Делает заголовок пункта ссылкой.",
+            "typeRefs": [
+              "DataTestIdProps"
+            ]
           }
         },
         "own": true
       },
       "SectionMediaContent": {
         "kind": "alias",
-        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
+        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
         "own": true
       },
       "SectionTitleTag": {
@@ -4469,6 +4615,16 @@
           "h2",
           "h3",
           "h4"
+        ],
+        "own": false
+      },
+      "SectionTitleType": {
+        "kind": "union",
+        "values": [
+          "centered",
+          "descriptionRight",
+          "descriptionUnderTitle",
+          "small"
         ],
         "own": false
       },
@@ -4586,7 +4742,7 @@
   "SectionContentTabs": {
     "displayName": "SectionContentTabs",
     "propsTypeName": "SectionContentTabsProps",
-    "description": "Вкладки с медиа выбранной вкладки.",
+    "description": "Вкладки с общей панелью для текста и медиа.",
     "props": {
       "background": {
         "type": "SectionBackground",
@@ -4647,7 +4803,7 @@
       "items": {
         "type": "SectionContentTab[]",
         "required": true,
-        "description": "Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную.\nПустой список — секция без вкладок, медиа и кнопки.",
+        "description": "Если выбранной вкладки нет или она недоступна, открывается первая доступная.\nПри пустом списке вкладки, панель и кнопка не отображаются.",
         "typeRefs": [
           "SectionContentTab"
         ]
@@ -4679,6 +4835,11 @@
         "type": "(() => void)",
         "required": false,
         "description": "Вызывается один раз при начале воспроизведения. При смене src может вызваться снова."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`)."
       },
       "value": {
         "type": "string",
@@ -4791,6 +4952,14 @@
       "SectionContentTab": {
         "kind": "interface",
         "props": {
+          "caption": {
+            "type": "SectionContentTabCaption | undefined",
+            "required": false,
+            "description": "Подпись под медиа или самостоятельное содержимое вкладки, например текст и ссылка.",
+            "typeRefs": [
+              "SectionContentTabCaption"
+            ]
+          },
           "data-test-id": {
             "type": "string",
             "required": true,
@@ -4807,9 +4976,9 @@
             "description": "Текст вкладки."
           },
           "media": {
-            "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: \"image\"; }) | (VideoPlayerProps & { type: \"video\"; })",
-            "required": true,
-            "description": "Изображение или видео вкладки: показывается рядом с вкладками, пока она выбрана.",
+            "type": "SectionMediaContent | undefined",
+            "required": false,
+            "description": "Изображение или видео выбранной вкладки.",
             "typeRefs": [
               "SectionMediaContent",
               "VideoPlayerProps"
@@ -4820,6 +4989,11 @@
             "required": false,
             "description": "Колбэк клика по вкладке."
           },
+          "onPlay": {
+            "type": "(() => void) | undefined",
+            "required": false,
+            "description": "Обработчик запуска видео этой вкладки. По умолчанию используется обработчик секции."
+          },
           "value": {
             "type": "string",
             "required": true,
@@ -4828,9 +5002,30 @@
         },
         "own": true
       },
+      "SectionContentTabCaption": {
+        "kind": "interface",
+        "props": {
+          "descriptions": {
+            "type": "string[] | undefined",
+            "required": false,
+            "description": "Описания в порядке отображения. Каждая HTML-строка обрабатывается отдельно через `RichText`."
+          },
+          "link": {
+            "type": "{ label: string; href: string; } | undefined",
+            "required": false,
+            "description": "Ссылка после описаний."
+          },
+          "title": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Заголовок подписи под медиа."
+          }
+        },
+        "own": true
+      },
       "SectionMediaContent": {
         "kind": "alias",
-        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
+        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
         "own": true
       },
       "ThemeAppearance": {
@@ -5192,6 +5387,12 @@
     "propsTypeName": null,
     "description": "Футер секции (Figma `sectionFooter`): пагинация и кнопка «Показать еще» по центру.",
     "props": {
+      "buttons": {
+        "type": "SectionMoreButton[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Действия внизу секции."
+      },
       "moreButton": {
         "type": "SectionMoreButton",
         "required": false,
@@ -5398,6 +5599,11 @@
             "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
             "required": false,
             "description": "Колбэк клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Применяется при заданном `href`."
           }
         },
         "own": true
@@ -5456,6 +5662,14 @@
         "description": "Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка.",
         "typeRefs": [
           "SectionBackground"
+        ]
+      },
+      "buttons": {
+        "type": "SectionMoreButton[]",
+        "required": false,
+        "description": "Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах.",
+        "typeRefs": [
+          "SectionMoreButton"
         ]
       },
       "className": {
@@ -6001,7 +6215,7 @@
       },
       "SectionMediaContent": {
         "kind": "alias",
-        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
+        "type": "(Pick<SiteImageProps, \"loading\" | \"src\" | \"alt\"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })",
         "own": true
       },
       "SectionMoreButton": {
@@ -6031,6 +6245,11 @@
             "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
             "required": false,
             "description": "Колбэк клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Применяется при заданном `href`."
           }
         },
         "own": true
@@ -7887,6 +8106,14 @@
           "SectionBackground"
         ]
       },
+      "buttons": {
+        "type": "SectionMoreButton[]",
+        "required": false,
+        "description": "Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах.",
+        "typeRefs": [
+          "SectionMoreButton"
+        ]
+      },
       "caption": {
         "type": "string",
         "required": false,
@@ -7900,7 +8127,7 @@
       "columnDefinitions": {
         "type": "ColumnDefinition<TData>[]",
         "required": true,
-        "description": "Колонки `Table`: шапка и ячейки строк.",
+        "description": "Колонки таблицы с заголовками и ячейками.",
         "typeRefs": [
           "ColumnDefinition",
           "Except"
@@ -7929,7 +8156,7 @@
       "data": {
         "type": "TData[]",
         "required": true,
-        "description": "Строки таблицы."
+        "description": "Секция отображает все переданные строки."
       },
       "data-test-id": {
         "type": "string",
@@ -8012,6 +8239,15 @@
         "typeRefs": [
           "PaginationProps"
         ]
+      },
+      "rowAutoHeight": {
+        "type": "boolean",
+        "required": false
+      },
+      "suppressHeader": {
+        "type": "boolean",
+        "required": false,
+        "description": "Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки"
       },
       "tabBarItems": {
         "type": "TabsSegmentedItem[]",
@@ -8490,6 +8726,11 @@
             "type": "((event: MouseEvent<HTMLElement>) => void) | undefined",
             "required": false,
             "description": "Колбэк клика."
+          },
+          "target": {
+            "type": "HTMLAttributeAnchorTarget | undefined",
+            "required": false,
+            "description": "Где открыть ссылку. Применяется при заданном `href`."
           }
         },
         "own": true
@@ -9412,6 +9653,38 @@
         "type": "string",
         "required": true,
         "description": "Заголовок пункта — отображаемое число."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "TabCaption": {
+    "displayName": "TabCaption",
+    "propsTypeName": null,
+    "props": {
+      "data-test-id": {
+        "type": "string",
+        "required": true,
+        "description": "Идентификатор для поиска элемента в автотестах."
+      },
+      "descriptions": {
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Описания в порядке отображения. Каждая HTML-строка обрабатывается отдельно через `RichText`."
+      },
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "link": {
+        "type": "{ label: string; href: string; }",
+        "required": false,
+        "description": "Ссылка после описаний."
+      },
+      "title": {
+        "type": "string",
+        "required": false,
+        "description": "Заголовок подписи под медиа."
       }
     },
     "relatedTypes": {}

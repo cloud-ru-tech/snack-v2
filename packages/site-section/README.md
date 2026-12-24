@@ -29,7 +29,7 @@
   - с `tabBarValue` + `onTabBarChange` управляется снаружи, например из параметра URL `?tab=ai`.
 - Фильтры — `filterItems`, поля `FieldSelect` размера `l`. Делят ширину поровну и переносятся на новую строку.
 - Контент — `children`.
-- Футер — `pagination` и `moreButton`. Текст кнопки по умолчанию — «Показать еще» из локали пакета.
+- В футере можно разместить пагинацию `pagination`, действия `buttons` и кнопку `moreButton`. Текст `moreButton` по умолчанию — «Показать еще» из локали пакета.
 
 ### Container (обязательный)
 
@@ -285,6 +285,7 @@ export function OldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton` | — | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `children` | `ReactNode` | — | Содержимое секции между фильтрами и футером. |
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
@@ -327,6 +328,7 @@ export function OldContainer() {
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+| `target` | `HTMLAttributeAnchorTarget \| undefined` | — | Где открыть ссылку. Применяется при заданном `href`. |
 
 ## Смотри также
 
@@ -358,7 +360,7 @@ export function OldContainer() {
 
 Секция сайта с аккордеоном. Пункт — заголовок и описание, по умолчанию можно открыть несколько.
 
-Секция с вопросами и ответами. Ширина и фон как у `SectionBasic` с `container="new"`. Пункт — `title` и `description`: строка описания это HTML из CMS, компонент рисует её через `RichText`. По умолчанию открыто может быть несколько пунктов. Изначально открытые задаются `expandedDefault` — тем же значением, что `id` пункта: `accordion-item-${title}-${index}`.
+Секция с вопросами и ответами. Ширину и отступы задаёт `container`, как в `SectionBasic`. По умолчанию используется `new`. Пункт — `title` и `description`: строка описания это HTML из CMS, компонент рисует её через `RichText`. По умолчанию открыто может быть несколько пунктов. Изначально открытые задаются `expandedDefault` — тем же значением, что `id` пункта: `accordion-item-${title}-${index}`.
 
 По умолчанию описание секции расположено справа от заголовка на широком экране. При `titleType="descriptionUnderTitle"` оно отображается под заголовком на всех экранах.
 
@@ -369,6 +371,7 @@ export function OldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | CSS-класс корня. |
+| `container` | `"new"` \| `"old"` | `new` | Ширина и отступы секции. По умолчанию `new`. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string` | — | Описание секции. |
 | `expandedDefault` | `string \| string[]` | — |  |
@@ -388,6 +391,8 @@ export function OldContainer() {
 | `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — |  |
 | `onClick` | `(() => void) \| undefined` | — |  |
 | `title` | `string` | — |  |
+
+- `SectionContainer` = `"new"` \| `"old"`
 
 ## SectionExperts
 
@@ -475,6 +480,7 @@ export function OldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton` | — | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
@@ -508,7 +514,7 @@ export function OldContainer() {
 
 - `SectionContainerBackground` = `SectionContainerFill & { theme?: Partial<ThemeAppearance>; }`
 
-- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
+- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
 
 **SectionMoreButton**
 
@@ -519,10 +525,11 @@ export function OldContainer() {
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+| `target` | `HTMLAttributeAnchorTarget \| undefined` | — | Где открыть ссылку. Применяется при заданном `href`. |
 
 ### Адаптивность
 
-Три раскладки наследуются от `AdaptiveProvider`. Отступы и типографику предоставляет `SectionBasic`; медиа остаётся 16:9. Форс раскладки задаётся контекстом с согласованной платформой темы. На tablet сохранена типографика `SectionTitle` из репозитория (32/40 px): итоговая секция на 4 px выше макета.
+Три раскладки наследуются от `AdaptiveProvider`. Отступы и типографику задаёт `SectionBasic`. По умолчанию изображение заполняет область 16:9. Для схем и иллюстраций задайте `media.preserveAspectRatio`, чтобы сохранить исходные пропорции. Форс раскладки задаётся контекстом с согласованной платформой темы. На tablet сохранена типографика `SectionTitle` из репозитория (32/40 px): итоговая секция на 4 px выше макета.
 
 ## SectionTable
 
@@ -548,7 +555,9 @@ export function OldContainer() {
 
 - `columnDefinitions` — колонки `Table`: шапка и ячейки строк.
 - `headerRowBackgroundColor` — фон шапки. По умолчанию `neutral`.
-- `data` — строки.
+- `suppressHeader` скрывает шапку таблицы. Первая строка данных остаётся видимой.
+- `rowAutoHeight` подбирает высоту строк и шапки по содержимому ячеек.
+- `data` — все строки для отображения. При пагинации секции передаются строки текущей страницы.
 - `caption` — подпись под таблицей. Без пропа не рендерится.
 - `getRowId` — стабильный идентификатор строки.
 
@@ -663,12 +672,13 @@ export function TableOldContainer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton` | — | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `caption` | `string` | — | Подпись под таблицей. |
 | `className` | `string` | — | CSS-класс корня. |
-| `columnDefinitions` | `ColumnDefinition` \| `Except` | — | Колонки `Table`: шапка и ячейки строк. |
+| `columnDefinitions` | `ColumnDefinition` \| `Except` | — | Колонки таблицы с заголовками и ячейками. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
-| `data` | `TData[]` | — | Строки таблицы. |
+| `data` | `TData[]` | — | Секция отображает все переданные строки. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultTabBarValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
@@ -679,6 +689,8 @@ export function TableOldContainer() {
 | `moreButton` | `SectionMoreButton` | — | Кнопка «Показать еще» в футере. |
 | `onTabBarChange` | `((value: string) => void)` | — | Колбэк выбора вкладки: значение `value` выбранного элемента `tabBarItems`. |
 | `pagination` | `PaginationProps` | — | Пагинация в футере. |
+| `rowAutoHeight` | `boolean` | — |  |
+| `suppressHeader` | `boolean` | — | Отключение хедера таблицы; в режиме `view='cards'` скрывает подписи-заголовки полей карточки |
 | `tabBarItems` | `TabsSegmentedItem` | — | Вкладки под заголовком. Без `tabBarValue` / `defaultTabBarValue` изначально выбрана первая доступная. |
 | `tabBarValue` | `string` | — | Выбранная вкладка (controlled), например из параметра URL `?tab=ai`. |
 | `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
@@ -707,6 +719,7 @@ export function TableOldContainer() {
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+| `target` | `HTMLAttributeAnchorTarget \| undefined` | — | Где открыть ссылку. Применяется при заданном `href`. |
 
 ### Смотри также
 
@@ -1042,7 +1055,7 @@ export function ContentVideoRight() {
 | `label` | `string` | — | Текст кнопки. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
 
-- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
+- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
 
 ### Смотри также
 
@@ -1138,13 +1151,13 @@ export function ContentVideoRight() {
 
 ## SectionContentList
 
-Секция сайта «список + медиа» — список пунктов рядом с изображением или видео.
+Список с необязательным заголовком, изображением или видео.
 
-Список пунктов рядом с изображением или видео. Медиа, `mediaPosition` и раскладка — как у **SectionContent**. Кнопки под списком нет: в макете её нет.
+Секция показывает список пунктов с описаниями. Если передать `media`, рядом со списком появится изображение или видео. Без медиа список занимает всю ширину секции.
 
 ### Когда использовать
 
-- Перечень возможностей или сервисов с короткими пояснениями и общей иллюстрацией.
+- Перечень возможностей или сервисов с короткими пояснениями и ссылками.
 
 Когда **не** нужен:
 
@@ -1155,10 +1168,10 @@ export function ContentVideoRight() {
 
 ### Анатомия
 
-- Список — `items`. Пункт:
-  - `title` — заголовок пункта, простой текст, тег — `itemTitleTag`;
-  - `description` — описание. Строка — HTML из CMS, рендерится через `RichText` из `@ds/site-rich-text` с очисткой от XSS. `ReactNode` рендерится как есть.
-- Медиа — `media`, изображение или видео 16:9.
+- `title` и `description` задают общий заголовок и описание секции над списком.
+- `items` содержит пункты списка. В каждом пункте `title` задаёт текст заголовка, а `titleLink` делает его ссылкой. Например, `{ title: 'Каталог', titleLink: { href: '/products' } }`.
+- В `description` пункта можно передать строку HTML или `ReactNode`. Компонент `RichText` очищает HTML перед выводом. React-элементы выводятся как есть.
+- `media` задаёт изображение или видео.
 
 #### Media.type
 
@@ -1227,13 +1240,17 @@ export function ContentListRichText() {
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
+| `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `itemTitleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | `h3` | Тег заголовков пунктов списка. По умолчанию `h3`. |
-| `items` | `SectionContentListItem` | — | Пункты списка рядом с медиа. |
+| `items` | `SectionContentListItem` | — | Пункты списка. |
 | `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео 16:9 рядом с текстом. |
 | `mediaPosition` | `"left"` \| `"right"` | `left` | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
 | `onError` | `(() => void)` | — | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
+| `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+| `titleType` | `"centered"` \| `"descriptionRight"` \| `"descriptionUnderTitle"` \| `"small"` | — | Раскладка заголовка. |
 
 ##### Related types
 
@@ -1259,8 +1276,9 @@ export function ContentListRichText() {
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `description` | `string \| number \| boolean \| ReactElement<any, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| null \| undefined` | — | Описание пункта. Строка — HTML из CMS: рендерится через `RichText` из `@ds/site-rich-text`, который очищает <br/> разметку от XSS. `ReactNode` рендерится как есть. |
 | `title` | `string` | — | Заголовок пункта: простой текст, HTML не разбирается. Тег — `itemTitleTag` секции. |
+| `titleLink` | `DataTestIdProps` | — | Делает заголовок пункта ссылкой. |
 
-- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
+- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
 
 ### Смотри также
 
@@ -1276,7 +1294,7 @@ export function ContentListRichText() {
 | `tablet`                  | headline s       | body m          | 24 px              |
 | `mobile`                  | title l          | body m          | 24 px              |
 
-Между заголовком и описанием пункта — 12 px, описание не шире 480 px. Абзацы описания разделены отступом стиля текста: 8 px на desktop, 7 px на tablet и mobile.
+Между заголовком и описанием пункта — 12 px. Если есть медиа, ширина описания ограничена 480 px. Отступ между абзацами составляет 8 px на desktop и 7 px на tablet и mobile.
 
 ## SectionProducts
 
@@ -1531,13 +1549,13 @@ export function Tariff() {
 
 ## SectionContentTabs
 
-Секция сайта со вкладками. У каждой вкладки своё изображение или видео.
+Секция сайта со вкладками. Вкладка может содержать текст, изображение или видео.
 
-Вкладки `TabsSegmented` из `@ds/site-tabs-segmented` и кнопка. Рядом — медиа выбранной вкладки: у каждой вкладки своё изображение или видео. Кнопка, `mediaPosition` и раскладка — как у **SectionContent**.
+Вкладки `TabsSegmented` из `@ds/site-tabs-segmented` и кнопка. В общей панели отображаются текст и медиа выбранной вкладки. Кнопка, `mediaPosition` и раскладка — как у **SectionContent**.
 
 ### Когда использовать
 
-- Несколько сценариев одного продукта, каждый со своей иллюстрацией или видео.
+- Несколько сценариев одного продукта, каждый со своим описанием, иллюстрацией или видео.
 
 Когда **не** нужен:
 
@@ -1548,11 +1566,15 @@ export function Tariff() {
 
 ### Анатомия
 
-- Вкладки — `items`, `TabsSegmented`. Пункт:
-  - `value`, `label`, `disabled`, `onClick`, `data-test-id` — как у вкладки `TabsSegmented`;
-  - `media` — изображение или видео вкладки.
+- Необязательный заголовок `title` отображается над вкладками.
+- Каждый элемент `items` задаёт вкладку и её содержимое.
+  - `value`, `label`, `disabled`, `onClick`, `data-test-id` — как у вкладки `TabsSegmented`.
+  - `media` — необязательное изображение или видео.
+  - `caption` — подпись под медиа или самостоятельный текст вкладки. Заголовок задаётся в `caption.title`. Каждая HTML-строка из `caption.descriptions` обрабатывается отдельно через `RichText` в порядке следования.
+  - `caption.link` — ссылка под описаниями. В `label` передаётся текст ссылки, в `href` — адрес.
+  - `onPlay` вызывается при запуске видео. Если он не задан, используется обработчик секции.
 - Кнопка — `button`, под вкладками.
-- Медиа выбранной вкладки — в панели `role="tabpanel"`, подписанной названием вкладки. Вкладки ссылаются на панель через `aria-controls`. При смене вкладки плеер создаётся заново: воспроизведение одной вкладки не переходит на другую.
+- Панель `role="tabpanel"` подписана названием выбранной вкладки. Вкладки ссылаются на панель через `aria-controls`, а активная вкладка дополнительно ссылается на `caption` через `aria-describedby`. При смене вкладки плеер создаётся заново.
 
 Чтобы подписать группу вкладок, передайте секции `aria-label` или `aria-labelledby`.
 
@@ -1561,7 +1583,7 @@ export function Tariff() {
 - Без `value` выбор хранится внутри секции. Изначально — `defaultValue` или первая доступная вкладка.
 - С `value` и `onChange` выбор управляется снаружи, например из параметра URL `?tab=data`.
 
-Если выбранного значения нет среди `items` (вкладки пришли позже, сменились или в URL неизвестное значение), выбрана первая доступная вкладка. При перестановке пунктов секция сохраняет выбор по `value`. При пустом `items` остаётся только контейнер секции.
+Если выбранная вкладка отсутствует или недоступна, открывается первая доступная. При перестановке пунктов секция сохраняет выбор по `value`. При пустом `items` отображается контейнер секции с заданным заголовком.
 
 #### MediaPosition (default `left`)
 
@@ -1570,7 +1592,7 @@ export function Tariff() {
 
 На tablet и mobile медиа всегда под вкладками.
 
-#### Media.type (у каждой вкладки)
+#### Media.type
 
 - `image` — изображение с обязательным `alt`.
 - `video` — видео с обложкой `poster`, события `onPlay` и `onError`.
@@ -1672,11 +1694,12 @@ export function ContentTabsControlled() {
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `defaultValue` | `string` | — | Изначально выбранная вкладка (uncontrolled). По умолчанию — первая доступная. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
-| `items` | `SectionContentTab` | — | Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную. <br/> Пустой список — секция без вкладок, медиа и кнопки. |
+| `items` | `SectionContentTab` | — | Если выбранной вкладки нет или она недоступна, открывается первая доступная. <br/> При пустом списке вкладки, панель и кнопка не отображаются. |
 | `mediaPosition` | `"left"` \| `"right"` | `left` | Сторона медиа на desktop. На tablet и mobile медиа всегда под текстом. |
 | `onChange` | `((value: string) => void)` | — | Колбэк выбора вкладки: значение `value` выбранного элемента `items`. |
 | `onError` | `(() => void)` | — | Вызывается при ошибке загрузки или воспроизведения видео. |
 | `onPlay` | `(() => void)` | — | Вызывается один раз при начале воспроизведения. При смене src может вызваться снова. |
+| `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
 | `value` | `string` | — | Выбранная вкладка (controlled). |
 
 ##### Related types
@@ -1709,14 +1732,24 @@ export function ContentTabsControlled() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `caption` | `SectionContentTabCaption` | — | Подпись под медиа или самостоятельное содержимое вкладки, например текст и ссылка. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Вкладка недоступна для выбора. |
 | `label` | `string` | — | Текст вкладки. |
-| `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео вкладки: показывается рядом с вкладками, пока она выбрана. |
+| `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео выбранной вкладки. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement>) => void) \| undefined` | — | Колбэк клика по вкладке. |
+| `onPlay` | `(() => void) \| undefined` | — | Обработчик запуска видео этой вкладки. По умолчанию используется обработчик секции. |
 | `value` | `string` | — | Значение вкладки. |
 
-- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
+**SectionContentTabCaption**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `descriptions` | `string[] \| undefined` | — | Описания в порядке отображения. Каждая HTML-строка обрабатывается отдельно через `RichText`. |
+| `link` | `{ label: string; href: string; } \| undefined` | — | Ссылка после описаний. |
+| `title` | `string \| undefined` | — | Заголовок подписи под медиа. |
+
+- `SectionMediaContent` = `(Pick<SiteImageProps, "loading" | "src" | "alt"> & { type: typeof MEDIA_TYPE.Image; preserveAspectRatio?: boolean; }) | (VideoPlayerProps & { type: typeof MEDIA_TYPE.Video; })`
 
 ### Смотри также
 
@@ -1967,6 +2000,7 @@ export function Benefits() {
 |------|------|---------|-------------|
 | `appearance` | `"filled"` \| `"plain"` | `filled` | Оформление всех карточек. По умолчанию filled с тёмной подложкой. Карточки plain используют тему контейнера. |
 | `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton` | — | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `className` | `string` | — | CSS-класс корня. |
 | `columns` | `"1"` \| `"2"` \| `"3"` \| `"4"` | — | Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции: `new` — целевой вид, `old` — совместимость со страницами до редизайна. <br/> Временная настройка на период редизайна, задаётся явно. |
@@ -1975,6 +2009,7 @@ export function Benefits() {
 | `defaultTabBarValue` | `string` | — | Вкладка, выбранная при первом показе без tabBarValue. По умолчанию — первая доступная вкладка. |
 | `description` | `string` | — | Описание. Строка может содержать HTML-разметку. |
 | `emptyState` | `ReactNode` | — | Содержимое вместо пустой сетки. По умолчанию — «Ничего не найдено» на выбранном языке. |
+| `footnote` | `string` | — | Сноска под карточками перед кнопками. Поддерживает HTML. |
 | `id` | `string` | — | HTML-атрибут `id` секции — якорь для навигации по странице. |
 | `items` | `SectionBenefitsItem` | — | Массив `SectionBenefitsItem[]` в порядке отображения. Каждый элемент содержит id и содержимое CardFeature. |
 | `layoutPresets` | `SectionBenefitsLayoutPresets` | — | Количество колонок для отдельных раскладок. На tablet и mobile доступны 1 и 2, по умолчанию 2 и 1 соответственно. |
@@ -1984,6 +2019,7 @@ export function Benefits() {
 | `tabBarValue` | `string` | — | Выбранная вкладка. Используется вместе с onTabBarChange, если выбором управляет родительский компонент. |
 | `title` | `string` | — | Заголовок. Строка может содержать строчную HTML-разметку (`a`, `strong`, `em`, `br`). |
 | `titleTag` | `"h1"` \| `"h2"` \| `"h3"` \| `"h4"` | — | Тег заголовка. |
+| `titleType` | `"centered"` \| `"descriptionRight"` \| `"descriptionUnderTitle"` \| `"small"` | — | Раскладка заголовка. |
 
 ##### Related types
 
@@ -2022,6 +2058,7 @@ export function Benefits() {
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+| `target` | `HTMLAttributeAnchorTarget \| undefined` | — | Где открыть ссылку. Применяется при заданном `href`. |
 
 ### Данные и вкладки
 
@@ -2039,6 +2076,8 @@ export function Benefits() {
 Передайте в `items[].description` обычный текст или HTML-строку из CMS. Карточка очищает HTML через `RichText` и сохраняет ссылки и списки. Для карточки со ссылками внутри описания опустите `href` и `onClick` самой карточки.
 
 Вкладки необязательны. `tabBarItems` задаёт их подписи и значения, `defaultTabBarValue` — начальный выбор. Для внешнего управления используются `tabBarValue` и `onTabBarChange`. Компонент сообщает о выборе, а потребитель передаёт нужный массив `items`. Запросов, фильтрации данных и маршрутизации внутри секции нет. При удалении или отключении выбранной вкладки в неуправляемом режиме секция выбирает первую доступную и вызывает `onTabBarChange` с её значением.
+
+Под карточками можно вывести сноску `footnote` с HTML-разметкой и список действий `buttons`. Для каждой ссылки задайте `label`, `href` и при необходимости `target`. Секция выводит сноску перед действиями. Кнопки сохраняют порядок и переносятся на узком экране.
 
 При пустом `items` выводится `emptyState` или текст «Ничего не найдено» из локали пакета. Для загрузки или ошибки в `emptyState` можно передать соответствующий элемент. `moreButton` добавляет кнопку внизу секции; решение о загрузке или раскрытии следующих карточек принимает потребитель.
 
@@ -2238,6 +2277,7 @@ export function SectionCardsBenefitsPromoDemo() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `background` | `SectionBackground` | — | Внешний слой фона во всю ширину экрана (Figma `sectionBackground`): тема и заливка. |
+| `buttons` | `SectionMoreButton` | — | Действия внизу секции. Кнопки идут в порядке массива и переносятся на узких экранах. |
 | `className` | `string` | — | CSS-класс корня. |
 | `container` | `"new"` \| `"old"` | — | Ширина и отступы секции. По умолчанию new. |
 | `containerBackground` | `SectionContainerBackground` | — | Блок по ширине `container` (Figma `contentWrapper` + `bgLocal`): тема блока и всего содержимого и заливка — <br/> подложка, картинка или акцентный цвет. Тема не задана — тема внешнего слоя. |
@@ -2293,6 +2333,7 @@ export function SectionCardsBenefitsPromoDemo() {
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+| `target` | `HTMLAttributeAnchorTarget \| undefined` | — | Где открыть ссылку. Применяется при заданном `href`. |
 
 ### Замена прежнего компонента
 
@@ -2428,6 +2469,7 @@ export function SectionLeadingDemo() {
 | `href` | `string \| undefined` | — | Ссылка. Если задана, кнопка рендерится как `<a>`. |
 | `label` | `string \| undefined` | — | Текст кнопки. По умолчанию — «Показать еще» из локали пакета. |
 | `onClick` | `((event: MouseEvent<HTMLElement>) => void) \| undefined` | — | Колбэк клика. |
+| `target` | `HTMLAttributeAnchorTarget \| undefined` | — | Где открыть ссылку. Применяется при заданном `href`. |
 
 ### Замена прежнего компонента
 

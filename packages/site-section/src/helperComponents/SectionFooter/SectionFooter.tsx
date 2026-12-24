@@ -11,27 +11,35 @@ export type SectionFooterProps = {
   pagination?: PaginationProps;
   /** Кнопка «Показать еще». */
   moreButton?: SectionMoreButton;
+  /** Действия внизу секции. */
+  buttons?: SectionMoreButton[];
 };
 
 /** Футер секции (Figma `sectionFooter`): пагинация и кнопка «Показать еще» по центру. */
-export function SectionFooter({ pagination, moreButton }: SectionFooterProps) {
+export function SectionFooter({ pagination, moreButton, buttons = [] }: SectionFooterProps) {
   const { t } = siteSectionLocale.useTranslations();
+  const actions = moreButton ? [...buttons, moreButton] : buttons;
 
   return (
-    <div className={styles.sectionFooter} data-test-id={TEST_IDS.footer}>
+    <div
+      className={styles.sectionFooter}
+      data-multiple={actions.length > 1 || undefined}
+      data-test-id={TEST_IDS.footer}
+    >
       {pagination && <Pagination {...pagination} data-test-id={pagination['data-test-id'] ?? TEST_IDS.pagination} />}
-      {moreButton && (
+      {actions.map((button, index) => (
         <Button
-          {...(moreButton.href ? { as: 'a', href: moreButton.href } : { type: 'button' })}
-          label={moreButton.label ?? t('showMore')}
-          onClick={moreButton.onClick}
+          key={`${button.href ?? button.label}-${index}`}
+          {...(button.href ? { as: 'a', href: button.href, target: button.target } : { type: 'button' })}
+          label={button.label ?? t('showMore')}
+          onClick={button.onClick}
           view='outline'
           appearance='neutral'
           size='l'
-          className={moreButton.className}
-          data-test-id={moreButton['data-test-id'] ?? TEST_IDS.moreButton}
+          className={button.className}
+          data-test-id={button['data-test-id'] ?? TEST_IDS.moreButton}
         />
-      )}
+      ))}
     </div>
   );
 }

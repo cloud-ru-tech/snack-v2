@@ -14,6 +14,8 @@ export type SectionAccordionItem = {
 };
 
 type SectionAccordionBase = {
+  /** Ширина и отступы секции. По умолчанию `new`. */
+  container?: SectionBasicProps['container'];
   /** HTML-атрибут `id` секции — якорь для навигации по странице. */
   id?: string;
   /** Заголовок секции. */
@@ -45,6 +47,7 @@ export type SectionAccordionProps = WithSupportProps<
 >;
 
 export function SectionAccordion({
+  container = CONTAINER.New,
   id,
   title,
   titleType,
@@ -69,7 +72,7 @@ export function SectionAccordion({
       titleType={titleType}
       description={description}
       className={className}
-      container={CONTAINER.New}
+      container={container}
       {...rest}
     >
       <div className={styles.list}>

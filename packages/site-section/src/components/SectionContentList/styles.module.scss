@@ -72,10 +72,18 @@ $description-max-width: 480px;
   }
 }
 
+.titleLink {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .itemDescription {
-  max-width: $description-max-width;
   margin: 0;
   color: base.$sn-theme-color-available-version-textSecondary;
+
+  .list[data-with-media] & {
+    max-width: $description-max-width;
+  }
 
   @each $layout, $config in $layouts {
     .list[data-layout-type='#{$layout}'] & {

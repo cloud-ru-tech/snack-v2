@@ -1,7 +1,7 @@
 import { SiteImageProps, VideoPlayerProps } from '@ds/site-media';
 import { ThemeAppearance } from '@ds/theme';
 import { DataTestIdProps, ValueOf } from '@ds/utils';
-import { MouseEvent, ReactNode } from 'react';
+import { HTMLAttributeAnchorTarget, MouseEvent, ReactNode } from 'react';
 
 import {
   CONTAINER,
@@ -26,6 +26,8 @@ export type SectionMediaContent =
   | (Pick<SiteImageProps, 'src' | 'alt' | 'loading'> & {
       /** Режим изображения. */
       type: typeof MEDIA_TYPE.Image;
+      /** Сохранить исходные пропорции изображения. По умолчанию оно заполняет область 16:9. */
+      preserveAspectRatio?: boolean;
     })
   | (VideoPlayerProps & {
       /** Режим видео. */
@@ -72,6 +74,8 @@ export type SectionMoreButton = DataTestIdProps & {
   label?: string;
   /** Ссылка. Если задана, кнопка рендерится как `<a>`. */
   href?: string;
+  /** Где открыть ссылку. Применяется при заданном `href`. */
+  target?: HTMLAttributeAnchorTarget;
   /** Колбэк клика. */
   onClick?(event: MouseEvent<HTMLElement>): void;
 };
@@ -93,6 +97,17 @@ export type SectionContentButton = DataTestIdProps & {
 export type SectionContentListItem = DataTestIdProps & {
   /** Заголовок пункта: простой текст, HTML не разбирается. Тег — `itemTitleTag` секции. */
   title: string;
+  /** Делает заголовок пункта ссылкой. */
+  titleLink?: DataTestIdProps & {
+    /** Адрес перехода. */
+    href: string;
+    /** Где открыть ссылку. */
+    target?: string;
+    /** Значение атрибута rel ссылки. */
+    rel?: string;
+    /** Вызывается при нажатии на ссылку. */
+    onClick?(event: MouseEvent<HTMLAnchorElement>): void;
+  };
   /**
    * Описание пункта. Строка — HTML из CMS: рендерится через `RichText` из `@ds/site-rich-text`, который очищает
    * разметку от XSS. `ReactNode` рендерится как есть.

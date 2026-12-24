@@ -16,6 +16,7 @@ export function MediaContent({ media, onPlay, onError }: MediaContentProps) {
       <SiteImage
         key={media.src}
         className={styles.image}
+        data-preserve-aspect-ratio={media.preserveAspectRatio || undefined}
         src={media.src}
         alt={media.alt}
         onError={onError}

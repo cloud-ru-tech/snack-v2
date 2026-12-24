@@ -1,5 +1,6 @@
 import { mergePresets, resolveByLayout, useAdaptiveLayout } from '@ds/adaptive';
 import { APPEARANCE, Appearance } from '@ds/site-card-feature';
+import { RichText } from '@ds/site-rich-text';
 import { SIZE, TabsSegmented } from '@ds/site-tabs-segmented';
 import { useValueControl, WithSupportProps } from '@ds/utils';
 import { ReactNode, useEffect, useId } from 'react';
@@ -24,9 +25,13 @@ export type SectionBenefitsProps = WithSupportProps<
     | 'id'
     | 'className'
     | 'moreButton'
+    | 'buttons'
+    | 'titleType'
   > & {
     /** Массив `SectionBenefitsItem[]` в порядке отображения. Каждый элемент содержит id и содержимое CardFeature. */
     items: SectionBenefitsItem[];
+    /** Сноска под карточками перед кнопками. Поддерживает HTML. */
+    footnote?: string;
     /** Оформление всех карточек. По умолчанию filled с тёмной подложкой. Карточки plain используют тему контейнера. */
     appearance?: Appearance;
     /** Количество колонок на desktop и desktopSmall, по умолчанию 3. Допускаются значения от 1 до 4. */
@@ -48,6 +53,7 @@ export type SectionBenefitsProps = WithSupportProps<
 
 export function SectionBenefits({
   items,
+  footnote,
   appearance = APPEARANCE.Filled,
   columns,
   layoutPresets,
@@ -106,6 +112,7 @@ export function SectionBenefits({
         panelId={panelId}
         tabLabel={hasTabs ? selectedTab?.label || t('benefitsCategories') : undefined}
       />
+      {footnote && <RichText content={footnote} data-test-id={BENEFITS_TEST_IDS.footnote} />}
     </SectionBasic>
   );
 }

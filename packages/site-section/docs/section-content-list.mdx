@@ -1,7 +1,7 @@
 ---
 title: SectionContentList
 package: '@ds/site-section'
-description: Секция сайта «список + медиа» — список пунктов рядом с изображением или видео.
+description: Список с необязательным заголовком, изображением или видео.
 order: 3
 ---
 
@@ -17,7 +17,7 @@ import siteSectionDoc from './props.json';
 
 # SectionContentList
 
-Список пунктов рядом с изображением или видео. Медиа, `mediaPosition` и раскладка — как у [SectionContent](/components/site-section/section-content/). Кнопки под списком нет: в макете её нет.
+Секция показывает список пунктов с описаниями. Если передать `media`, рядом со списком появится изображение или видео. Без медиа список занимает всю ширину секции.
 
 ## Демо
 
@@ -25,7 +25,7 @@ import siteSectionDoc from './props.json';
 
 ## Когда использовать
 
-- Перечень возможностей или сервисов с короткими пояснениями и общей иллюстрацией.
+- Перечень возможностей или сервисов с короткими пояснениями и ссылками.
 
 Когда **не** нужен:
 
@@ -36,10 +36,10 @@ import siteSectionDoc from './props.json';
 
 ## Анатомия
 
-- Список — `items`. Пункт:
-  - `title` — заголовок пункта, простой текст, тег — `itemTitleTag`;
-  - `description` — описание. Строка — HTML из CMS, рендерится через `RichText` из `@ds/site-rich-text` с очисткой от XSS. `ReactNode` рендерится как есть.
-- Медиа — `media`, изображение или видео 16:9.
+- `title` и `description` задают общий заголовок и описание секции над списком.
+- `items` содержит пункты списка. В каждом пункте `title` задаёт текст заголовка, а `titleLink` делает его ссылкой. Например, `{ title: 'Каталог', titleLink: { href: '/products' } }`.
+- В `description` пункта можно передать строку HTML или `ReactNode`. Компонент `RichText` очищает HTML перед выводом. React-элементы выводятся как есть.
+- `media` задаёт изображение или видео.
 
 ### Media.type
 
@@ -81,7 +81,7 @@ import siteSectionDoc from './props.json';
 | `tablet`                  | headline s       | body m          | 24 px              |
 | `mobile`                  | title l          | body m          | 24 px              |
 
-Между заголовком и описанием пункта — 12 px, описание не шире 480 px. Абзацы описания разделены отступом стиля текста: 8 px на desktop, 7 px на tablet и mobile.
+Между заголовком и описанием пункта — 12 px. Если есть медиа, ширина описания ограничена 480 px. Отступ между абзацами составляет 8 px на desktop и 7 px на tablet и mobile.
 
 <StorybookEmbed storyId='site-section-sectioncontentlist--visual-matrix' height={600} />
 

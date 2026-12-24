@@ -1,7 +1,7 @@
 import { useAdaptiveLayout } from '@ds/adaptive';
 import { RichText } from '@ds/site-rich-text';
 import { SECTION_TITLE_TYPE } from '@ds/site-section-title';
-import { ColumnDefinition, Table, TABLE_ROW_COLOR, TableRowColor, VIEW } from '@ds/table';
+import { ColumnDefinition, Table, TABLE_ROW_COLOR, TableProps, TableRowColor, VIEW } from '@ds/table';
 import { WithSupportProps } from '@ds/utils';
 
 import { TEST_IDS } from '../../constants';
@@ -9,18 +9,19 @@ import { SectionBasic, SectionBasicProps } from '../SectionBasic';
 import styles from './styles.module.scss';
 
 export type SectionTableProps<TData extends object> = WithSupportProps<
-  Omit<SectionBasicProps, 'children'> & {
-    /** Строки таблицы. */
-    data: TData[];
-    /** Колонки `Table`: шапка и ячейки строк. */
-    columnDefinitions: ColumnDefinition<TData>[];
-    /** Стабильный идентификатор строки. */
-    getRowId?: (row: TData) => string;
-    /** Подпись под таблицей. */
-    caption?: string;
-    /** Фон шапки. */
-    headerRowBackgroundColor?: TableRowColor;
-  }
+  Omit<SectionBasicProps, 'children'> &
+    Pick<TableProps<TData>, 'suppressHeader' | 'rowAutoHeight'> & {
+      /** Секция отображает все переданные строки. */
+      data: TData[];
+      /** Колонки таблицы с заголовками и ячейками. */
+      columnDefinitions: ColumnDefinition<TData>[];
+      /** Стабильный идентификатор строки. */
+      getRowId?(row: TData): string;
+      /** Подпись под таблицей. */
+      caption?: string;
+      /** Фон шапки. */
+      headerRowBackgroundColor?: TableRowColor;
+    }
 >;
 
 export function SectionTable<TData extends object>({
@@ -28,6 +29,8 @@ export function SectionTable<TData extends object>({
   columnDefinitions,
   getRowId,
   caption,
+  suppressHeader,
+  rowAutoHeight,
   headerRowBackgroundColor = TABLE_ROW_COLOR.Neutral,
   className,
   titleType = SECTION_TITLE_TYPE.DescriptionUnderTitle,
@@ -44,7 +47,11 @@ export function SectionTable<TData extends object>({
           getRowId={getRowId}
           headerRowBackgroundColor={headerRowBackgroundColor}
           view={VIEW.Table}
+          layoutPresets={{ mobile: { stickyControls: { enabled: false } } }}
+          suppressHeader={suppressHeader}
+          rowAutoHeight={rowAutoHeight}
           suppressToolbar
+          manualPagination
           suppressPagination
           outline
           data-test-id={TEST_IDS.table}

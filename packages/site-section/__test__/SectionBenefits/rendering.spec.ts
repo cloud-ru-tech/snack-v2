@@ -19,6 +19,28 @@ test.describe('SectionBenefits — rendering', () => {
     await expect(getByTestId(TEST_IDS.content).getByRole('listitem').first()).toContainText('Бесплатно');
   });
 
+  test('renders the footnote and the action links inside the section', async ({
+    gotoStory,
+    getByTestId,
+    setStoryArgs,
+  }) => {
+    await gotoStory(buildStoryOptions());
+    await setStoryArgs({
+      footnote: 'Условия тарифа',
+      buttons: [
+        { label: 'Документация', href: '/docs', target: '_blank' },
+        { label: 'Подключить', href: '/start' },
+      ],
+    });
+
+    const section = getByTestId(TEST_IDS.root);
+    const docs = section.getByRole('link', { name: 'Документация' });
+
+    await expect(getByTestId(TEST_IDS.footnote)).toHaveText('Условия тарифа');
+    await expect(docs).toHaveAttribute('target', '_blank');
+    await expect(section.getByRole('link', { name: 'Подключить' })).toHaveAttribute('href', '/start');
+  });
+
   test('empty and optional content', async ({ gotoStory, getByTestId }) => {
     await gotoStory(buildStoryOptions(undefined, 'empty'));
 

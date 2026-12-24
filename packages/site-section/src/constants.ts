@@ -91,8 +91,12 @@ export const TEST_IDS = {
   listItemTitle: 'section-content__list-item-title',
   /** Вкладки `SectionContentTabs`. */
   contentTabs: 'section-content__tabs',
-  /** Панель медиа выбранной вкладки `SectionContentTabs`. */
+  /** Панель выбранной вкладки `SectionContentTabs`. */
   contentTabPanel: 'section-content__tab-panel',
+  contentTabSubtitle: (parentId: DataTestIdProps['data-test-id']) => `${parentId ?? 'section-content__tab'}-subtitle`,
+  contentTabDescription: (parentId: DataTestIdProps['data-test-id']) =>
+    `${parentId ?? 'section-content__tab'}-description`,
+  contentTabLink: (parentId: DataTestIdProps['data-test-id']) => `${parentId ?? 'section-content__tab'}-link`,
   statItem: 'section-stats__item',
   statFootnote: 'section-stats__footnote',
 } as const;
@@ -137,4 +141,5 @@ export const BENEFITS_TEST_IDS = {
   tabs: 'section-benefits__tabs',
   content: 'section-benefits__content',
   card: 'section-benefits__card',
+  footnote: 'section-benefits__footnote',
 } as const;

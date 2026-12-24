@@ -5,4 +5,10 @@
   flex-direction: column;
   gap: base.$sn-density-spacing-interval-xl;
   align-items: center;
+
+  &[data-multiple] {
+    flex-flow: row wrap;
+    gap: base.$sn-primitive-dimension-16;
+    justify-content: center;
+  }
 }

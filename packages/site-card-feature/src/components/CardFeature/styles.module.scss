@@ -122,6 +122,8 @@
 }
 
 .title {
+  white-space: pre-line;
+
   @include base.composite-var(base.$sn-thin, 'headline', 's');
 
   &[data-layout-type='tablet'],

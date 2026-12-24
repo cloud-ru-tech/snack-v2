@@ -8,21 +8,28 @@ import { CONTENT_TYPE, MediaContent, SectionContentLayout } from '../../helperCo
 import { siteSectionLocale } from '../../locale';
 import { SectionMediaContent } from '../../types';
 import { getSectionTabsSize, isDesktopLayout } from '../../utils';
-import { SectionBasic } from '../SectionBasic';
+import { SectionBasic, SectionBasicProps } from '../SectionBasic';
 import { SectionContentBaseProps, SectionContentButtonProps } from '../shared';
+import { TabCaption } from './helperComponents';
+import { SectionContentTabCaption } from './types';
 import { resolveSelectedTab } from './utils';
 
 /** Вкладка `SectionContentTabs`. */
 export type SectionContentTab = Pick<TabsSegmentedItem, 'value' | 'label' | 'disabled' | 'onClick' | 'data-test-id'> & {
-  /** Изображение или видео вкладки: показывается рядом с вкладками, пока она выбрана. */
-  media: SectionMediaContent;
+  /** Изображение или видео выбранной вкладки. */
+  media?: SectionMediaContent;
+  /** Подпись под медиа или самостоятельное содержимое вкладки, например текст и ссылка. */
+  caption?: SectionContentTabCaption;
+  /** Обработчик запуска видео этой вкладки. По умолчанию используется обработчик секции. */
+  onPlay?: SectionContentBaseProps['onPlay'];
 };
 
 export type SectionContentTabsProps = SectionContentBaseProps &
+  Pick<SectionBasicProps, 'title'> &
   SectionContentButtonProps & {
     /**
-     * Вкладки рядом с медиа. Медиа показывает выбранную вкладку; если `value` нет среди вкладок — первую доступную.
-     * Пустой список — секция без вкладок, медиа и кнопки.
+     * Если выбранной вкладки нет или она недоступна, открывается первая доступная.
+     * При пустом списке вкладки, панель и кнопка не отображаются.
      */
     items: SectionContentTab[];
     /** Выбранная вкладка (controlled). */
@@ -34,7 +41,7 @@ export type SectionContentTabsProps = SectionContentBaseProps &
   };
 
 /**
- * Вкладки с медиа выбранной вкладки.
+ * Вкладки с общей панелью для текста и медиа.
  */
 export function SectionContentTabs({
   container,
@@ -42,6 +49,7 @@ export function SectionContentTabs({
   containerBackground,
   id,
   className,
+  title,
   items,
   value: valueProp,
   defaultValue,
@@ -72,11 +80,25 @@ export function SectionContentTabs({
     [setValue, onChange],
   );
   const panelId = useId();
-  const tabs = useMemo(() => items.map(item => ({ ...item, 'aria-controls': panelId })), [items, panelId]);
+  const captionId = useId();
+  const tabs = useMemo(
+    () =>
+      items.map(({ value, label, disabled, onClick, 'data-test-id': testId, caption }) => ({
+        value,
+        label,
+        disabled,
+        onClick,
+        'data-test-id': testId,
+        'aria-controls': panelId,
+        'aria-describedby': value === selectedValue && caption ? captionId : undefined,
+      })),
+    [items, panelId, captionId, selectedValue],
+  );
 
   return (
     <SectionBasic
       id={id}
+      title={title}
       container={container}
       background={background}
       containerBackground={containerBackground}
@@ -90,9 +112,17 @@ export function SectionContentTabs({
           mediaPosition={mediaPosition}
           media={
             <div id={panelId} role='tabpanel' aria-label={selectedItem?.label} data-test-id={TEST_IDS.contentTabPanel}>
-              {selectedItem && (
+              {selectedItem?.media && (
                 // key: при смене вкладки плеер монтируется заново и не переносит состояние воспроизведения.
-                <MediaContent key={selectedItem.value} media={selectedItem.media} onPlay={onPlay} onError={onError} />
+                <MediaContent
+                  key={selectedItem.value}
+                  media={selectedItem.media}
+                  onPlay={selectedItem.onPlay ?? onPlay}
+                  onError={onError}
+                />
+              )}
+              {selectedItem?.caption && (
+                <TabCaption id={captionId} {...selectedItem.caption} data-test-id={selectedItem['data-test-id']} />
               )}
             </div>
           }

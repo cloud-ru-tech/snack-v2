@@ -8,4 +8,9 @@
   border-radius: base.$sn-density-radius-2xs;
 
   object-fit: cover;
+
+  &[data-preserve-aspect-ratio] {
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
 }
