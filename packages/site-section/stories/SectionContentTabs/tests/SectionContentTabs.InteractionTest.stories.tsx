@@ -52,7 +52,7 @@ export const InteractionTest: Story = {
 
     await step('initial: defaultValue selects the tab and labels the panel', async () => {
       await expect(dataTab).toHaveAttribute('aria-selected', 'true');
-      await expect(panel).toHaveAttribute('aria-label', 'Данные');
+      await expect(panel).toHaveAccessibleName('Данные');
       await expect(within(panel).getByTestId(MEDIA_TEST_IDS.root)).toBeVisible();
     });
 
@@ -61,7 +61,7 @@ export const InteractionTest: Story = {
       await expect(infrastructureTab).toHaveAttribute('aria-selected', 'true');
       await expect(args.onChange).toHaveBeenCalledWith('infrastructure');
       await expect(onTabClick).toHaveBeenCalledTimes(1);
-      await expect(panel).toHaveAttribute('aria-label', 'Создание инфраструктуры');
+      await expect(panel).toHaveAccessibleName('Создание инфраструктуры');
       await expect(within(panel).getByTestId(TEST_IDS.image)).toBeVisible();
       await expect(within(panel).queryByTestId(MEDIA_TEST_IDS.root)).toBeNull();
     });
@@ -72,7 +72,7 @@ export const InteractionTest: Story = {
       await expect(dataTab).toHaveFocus();
       await userEvent.keyboard('{Enter}');
       await expect(args.onChange).toHaveBeenLastCalledWith('data');
-      await expect(panel).toHaveAttribute('aria-label', 'Данные');
+      await expect(panel).toHaveAccessibleName('Данные');
     });
 
     const button = canvas.getByTestId(TEST_IDS.actionButton);

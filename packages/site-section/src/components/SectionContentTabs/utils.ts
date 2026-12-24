@@ -5,6 +5,8 @@ import { SectionContentTab } from './SectionContentTabs';
  * Запасной вариант нужен, когда `items` пришли после монтирования, сменились или `value` не совпадает ни с одной
  * вкладкой: без него панель осталась бы пустой и ни одна вкладка не была бы выбрана.
  */
-export function resolveSelectedTab(items: SectionContentTab[], value: string | undefined) {
-  return items.find(item => item.value === value && !item.disabled) ?? items.find(item => !item.disabled);
+export function resolveSelectedTabIndex(items: SectionContentTab[], value: string | undefined) {
+  const index = items.findIndex(item => item.value === value && !item.disabled);
+
+  return index === -1 ? items.findIndex(item => !item.disabled) : index;
 }

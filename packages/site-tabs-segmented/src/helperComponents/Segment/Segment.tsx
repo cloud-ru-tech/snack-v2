@@ -5,6 +5,7 @@ import { MouseEvent, useCallback } from 'react';
 
 import { Appearance, Size, TabsSegmentedItem } from '../../types';
 import { SEGMENT_ICON_SIZE, STATE_LAYER } from '../constants';
+import { SegmentLabel } from '../SegmentLabel';
 import styles from './styles.module.scss';
 
 export type SegmentProps = TabsSegmentedItem & {
@@ -24,6 +25,7 @@ export type SegmentProps = TabsSegmentedItem & {
 
 /** Вкладка ряда `TabsSegmented` (Figma `tabSegmentV2`). */
 export function Segment({
+  id,
   value,
   label,
   icon,
@@ -50,6 +52,7 @@ export function Segment({
 
   return (
     <button
+      id={id}
       type='button'
       role='tab'
       aria-selected={selected}
@@ -74,7 +77,7 @@ export function Segment({
           {renderIcon(icon, SEGMENT_ICON_SIZE)}
         </span>
       )}
-      <span className={styles.label}>{label}</span>
+      <SegmentLabel className={styles.label} label={label} />
     </button>
   );
 }

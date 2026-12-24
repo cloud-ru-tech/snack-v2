@@ -2860,6 +2860,9 @@ importers:
       classnames:
         specifier: 'catalog:'
         version: 2.5.1
+      isomorphic-dompurify:
+        specifier: 'catalog:'
+        version: 2.36.0
 
   packages/site-utils: {}
 

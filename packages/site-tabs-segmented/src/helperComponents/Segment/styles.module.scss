@@ -50,7 +50,7 @@ $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
 
 .label {
   position: relative;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .segment {
@@ -63,6 +63,8 @@ $stroke: base.$sn-primitive-strokeWeight-strokeRegular;
   gap: base.$sn-primitive-dimension-8;
   align-items: center;
 
+  width: max-content;
+  max-width: 100%;
   margin: 0;
   border: none;
 

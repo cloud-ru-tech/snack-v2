@@ -41,4 +41,17 @@ test.describe('TabsSegmented — rendering', () => {
     await expect(getByTestId(itemTestId('ai'))).toHaveAttribute('aria-selected', 'true');
     await expect(getByTestId(itemTestId('infrastructure'))).toHaveAttribute('aria-selected', 'false');
   });
+
+  test('wraps a long label within the horizontal tab list', async ({ gotoStory, getByTestId, setStoryArgs }) => {
+    await gotoStory(buildStoryOptions());
+
+    const label = 'Разработка и обучение классических моделей машинного обучения в Jupyter';
+    const id = itemTestId('training');
+    await setStoryArgs({ items: [{ value: 'training', label, 'data-test-id': id }] });
+
+    const tab = getByTestId(id);
+    await expect(tab).toHaveAccessibleName(label);
+    const listWidth = await getByTestId(TEST_IDS.root).evaluate(list => list.clientWidth);
+    expect(await tab.evaluate(button => button.scrollWidth)).toBeLessThanOrEqual(listWidth);
+  });
 });

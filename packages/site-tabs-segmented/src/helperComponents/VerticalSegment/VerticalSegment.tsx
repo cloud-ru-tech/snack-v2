@@ -10,6 +10,7 @@ import { SIZE, TEST_IDS } from '../../constants';
 import { siteTabsSegmentedLocale } from '../../locale';
 import { Appearance, Size, VerticalTabsSegmentedItem } from '../../types';
 import { SEGMENT_ICON_SIZE, SMALL_ICON_SIZE, STATE_LAYER } from '../constants';
+import { SegmentLabel } from '../SegmentLabel';
 import styles from './styles.module.scss';
 
 export type VerticalSegmentProps = VerticalTabsSegmentedItem & {
@@ -30,6 +31,7 @@ const SAME_THEME: Partial<ThemeAppearance> = {};
  * описание и ссылка «Подробнее». Кликабельна вся ячейка — псевдоэлемент вкладки растянут на неё, ссылка поверх.
  */
 export function VerticalSegment({
+  id,
   value,
   label,
   icon,
@@ -93,6 +95,7 @@ export function VerticalSegment({
         <div className={styles.textWrapper}>
           <div className={styles.texts}>
             <button
+              id={id}
               type='button'
               role='tab'
               aria-selected={selected}
@@ -104,7 +107,7 @@ export function VerticalSegment({
               onFocus={handleFocus}
               {...extractSupportProps(rest)}
             >
-              {label}
+              <SegmentLabel label={label} />
             </button>
             {showDescription && (
               <p id={descriptionId} className={styles.description} data-test-id={TEST_IDS.itemDescription}>

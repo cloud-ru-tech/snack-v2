@@ -46,7 +46,8 @@
     "@ds/site-utils": "workspace:^",
     "@ds/theme": "workspace:^",
     "@ds/utils": "workspace:^",
-    "classnames": "catalog:"
+    "classnames": "catalog:",
+    "isomorphic-dompurify": "catalog:"
   },
   "publishConfig": {
     "access": "public"

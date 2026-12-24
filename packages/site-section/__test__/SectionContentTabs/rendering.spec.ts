@@ -9,7 +9,7 @@ test.describe('SectionContentTabs — rendering', () => {
     ['tablet', 768, 'm', 'horizontal'],
     ['mobile', 360, 'm', 'horizontal'],
   ] as const) {
-    test(`${orientation} tabs on ${layoutType}`, async ({ page, gotoStory, getByTestId }) => {
+    test(`${orientation} tabs on ${layoutType}`, async ({ page, gotoStory, getByTestId, setStoryArgs }) => {
       await page.setViewportSize({ width, height: 800 });
       await gotoStory({ ...buildStoryOptions(), globals: { layoutType } });
 
@@ -24,6 +24,18 @@ test.describe('SectionContentTabs — rendering', () => {
         await expect(lastTab).toBeFocused();
         await expect(lastTab).toBeInViewport();
       }
+
+      const media = { type: 'image', src: await getByTestId(TEST_IDS.image).getAttribute('src'), alt: '' };
+      const label = 'Разработка и <strong title="Демо">обучение</strong><br \\>в <a href="#demo">Jupyter</a>';
+      await setStoryArgs({ items: [{ value: 'demo', label, media, 'data-test-id': tabTestId('demo') }] });
+
+      const tab = getByTestId(tabTestId('demo'));
+      const name = 'Разработка и обучение в Jupyter';
+      await expect(tab.locator('strong')).toHaveText('обучение');
+      await expect(tab.locator('a, [title]')).toHaveCount(0);
+      await expect(tab.locator('br')).toHaveCount(1);
+      await expect(tab).toHaveAccessibleName(name);
+      await expect(getByTestId(TEST_IDS.contentTabPanel)).toHaveAccessibleName(name);
     });
   }
 
@@ -76,7 +88,7 @@ test.describe('SectionContentTabs — rendering', () => {
 
     await test.step('tab panel: role, label, linked to tabs', async () => {
       await expect(panel).toHaveAttribute('role', 'tabpanel');
-      await expect(panel).toHaveAttribute('aria-label', 'Создание инфраструктуры');
+      await expect(panel).toHaveAccessibleName('Создание инфраструктуры');
 
       const panelId = await panel.getAttribute('id');
       expect(panelId).toBeTruthy();
@@ -92,13 +104,13 @@ test.describe('SectionContentTabs — rendering', () => {
     await test.step('value selects the tab and labels the panel', async () => {
       await setStoryArgs({ value: 'ai' });
       await expect(getByTestId(tabTestId('ai'))).toHaveAttribute('aria-selected', 'true');
-      await expect(panel).toHaveAttribute('aria-label', 'Искусственный интеллект');
+      await expect(panel).toHaveAccessibleName('Искусственный интеллект');
     });
 
     await test.step('unknown value falls back to the first available tab', async () => {
       await setStoryArgs({ value: 'unknown' });
       await expect(getByTestId(tabTestId('infrastructure'))).toHaveAttribute('aria-selected', 'true');
-      await expect(panel).toHaveAttribute('aria-label', 'Создание инфраструктуры');
+      await expect(panel).toHaveAccessibleName('Создание инфраструктуры');
     });
 
     for (const mediaPosition of ['left', 'right']) {
@@ -107,6 +119,27 @@ test.describe('SectionContentTabs — rendering', () => {
         await expect(getByTestId(TEST_IDS.contentLayout)).toHaveAttribute('data-media-position', mediaPosition);
       });
     }
+
+    await test.step('a disabled value falls back to a caption-only tab with a formatted label', async () => {
+      await setStoryArgs({
+        value: 'disabled',
+        items: [
+          { value: 'disabled', label: 'Закрыто', disabled: true },
+          {
+            value: 'guide',
+            label: 'Начало<br>работы',
+            caption: { descriptions: ['Описание сервиса'] },
+            'data-test-id': tabTestId('guide'),
+          },
+        ],
+      });
+
+      const tab = getByTestId(tabTestId('guide'));
+      await expect(tab).toHaveAttribute('aria-selected', 'true');
+      await expect(tab).toHaveAccessibleDescription('Описание сервиса');
+      await expect(panel).toHaveAccessibleName('Начало работы');
+      await expect(panel).toHaveText('Описание сервиса');
+    });
 
     await test.step('empty items: no tabs, panel and button', async () => {
       await setStoryArgs({ items: [] });

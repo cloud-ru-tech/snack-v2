@@ -1,5 +1,5 @@
 import { IconSource } from '@ds/site-utils';
-import { DataTestIdProps,ValueOf, WithSupportProps } from '@ds/utils';
+import { DataTestIdProps, ValueOf, WithSupportProps } from '@ds/utils';
 import { MouseEvent } from 'react';
 
 import { APPEARANCE, ORIENTATION, SIZE } from './constants';
@@ -24,9 +24,11 @@ export type TabsSegmentedItemLink = DataTestIdProps & {
 };
 
 export type TabsSegmentedItem = WithSupportProps<{
+  /** Идентификатор кнопки для связи с панелью через `aria-labelledby`. */
+  id?: string;
   /** Значение вкладки. */
   value: string;
-  /** Текст вкладки. */
+  /** Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`. */
   label: string;
   /** Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt. */
   icon?: IconSource;

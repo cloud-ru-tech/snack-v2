@@ -1735,7 +1735,7 @@ export function ContentTabsControlled() {
 | `caption` | `SectionContentTabCaption` | — | Подпись под медиа или самостоятельное содержимое вкладки, например текст и ссылка. |
 | `data-test-id` | `string` | — | Идентификатор для поиска элемента в автотестах. |
 | `disabled` | `boolean \| undefined` | — | Вкладка недоступна для выбора. |
-| `label` | `string` | — | Текст вкладки. |
+| `label` | `string` | — | Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`. |
 | `media` | `SectionMediaContent` \| `VideoPlayerProps` | — | Изображение или видео выбранной вкладки. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement>) => void) \| undefined` | — | Колбэк клика по вкладке. |
 | `onPlay` | `(() => void) \| undefined` | — | Обработчик запуска видео этой вкладки. По умолчанию используется обработчик секции. |

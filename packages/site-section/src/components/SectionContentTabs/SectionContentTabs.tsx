@@ -12,7 +12,7 @@ import { SectionBasic, SectionBasicProps } from '../SectionBasic';
 import { SectionContentBaseProps, SectionContentButtonProps } from '../shared';
 import { TabCaption } from './helperComponents';
 import { SectionContentTabCaption } from './types';
-import { resolveSelectedTab } from './utils';
+import { resolveSelectedTabIndex } from './utils';
 
 /** Вкладка `SectionContentTabs`. */
 export type SectionContentTab = Pick<TabsSegmentedItem, 'value' | 'label' | 'disabled' | 'onClick' | 'data-test-id'> & {
@@ -63,7 +63,11 @@ export function SectionContentTabs({
   const { layoutType } = useAdaptiveLayout();
   const { t } = siteSectionLocale.useTranslations();
   const [value, setValue] = useUncontrolledProp(valueProp, defaultValue);
-  const selectedItem = resolveSelectedTab(items, value);
+  const panelId = useId();
+  const captionId = useId();
+
+  const selectedIndex = resolveSelectedTabIndex(items, value);
+  const selectedItem = items[selectedIndex];
   const selectedValue = selectedItem?.value;
 
   useEffect(() => {
@@ -79,20 +83,20 @@ export function SectionContentTabs({
     },
     [setValue, onChange],
   );
-  const panelId = useId();
-  const captionId = useId();
+
   const tabs = useMemo(
     () =>
-      items.map(({ value, label, disabled, onClick, 'data-test-id': testId, caption }) => ({
+      items.map(({ value, label, disabled, onClick, 'data-test-id': testId, caption }, index) => ({
+        id: `${panelId}-tab-${index}`,
         value,
         label,
         disabled,
         onClick,
         'data-test-id': testId,
         'aria-controls': panelId,
-        'aria-describedby': value === selectedValue && caption ? captionId : undefined,
+        'aria-describedby': index === selectedIndex && caption ? captionId : undefined,
       })),
-    [items, panelId, captionId, selectedValue],
+    [items, panelId, captionId, selectedIndex],
   );
 
   return (
@@ -111,7 +115,12 @@ export function SectionContentTabs({
           type={CONTENT_TYPE.Tabs}
           mediaPosition={mediaPosition}
           media={
-            <div id={panelId} role='tabpanel' aria-label={selectedItem?.label} data-test-id={TEST_IDS.contentTabPanel}>
+            <div
+              id={panelId}
+              role='tabpanel'
+              aria-labelledby={tabs[selectedIndex]?.id}
+              data-test-id={TEST_IDS.contentTabPanel}
+            >
               {selectedItem?.media && (
                 // key: при смене вкладки плеер монтируется заново и не переносит состояние воспроизведения.
                 <MediaContent

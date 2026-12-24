@@ -33,10 +33,15 @@
         "required": false,
         "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt."
       },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+      },
       "label": {
         "type": "string",
         "required": true,
-        "description": "Текст вкладки."
+        "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
       },
       "onClick": {
         "type": "((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)",
@@ -77,6 +82,23 @@
         "type": "string",
         "required": true,
         "description": "Значение вкладки."
+      }
+    },
+    "relatedTypes": {}
+  },
+  "SegmentLabel": {
+    "displayName": "SegmentLabel",
+    "propsTypeName": null,
+    "props": {
+      "className": {
+        "type": "string",
+        "required": false,
+        "description": "CSS-класс вкладки."
+      },
+      "label": {
+        "type": "string",
+        "required": true,
+        "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
       }
     },
     "relatedTypes": {}
@@ -229,10 +251,15 @@
               "IconSource"
             ]
           },
+          "id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+          },
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "onClick": {
             "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
@@ -287,10 +314,15 @@
         "required": false,
         "description": "Иконка перед подписью. Принимает JSX, компонент иконки, URL или объект с src и alt."
       },
+      "id": {
+        "type": "string",
+        "required": false,
+        "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+      },
       "label": {
         "type": "string",
         "required": true,
-        "description": "Текст вкладки."
+        "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
       },
       "link": {
         "type": "TabsSegmentedItemLink",

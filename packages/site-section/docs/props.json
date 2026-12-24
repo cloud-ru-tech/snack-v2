@@ -1719,10 +1719,15 @@
               "IconSource"
             ]
           },
+          "id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+          },
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "onClick": {
             "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
@@ -2213,10 +2218,15 @@
               "IconSource"
             ]
           },
+          "id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+          },
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "onClick": {
             "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
@@ -3062,10 +3072,15 @@
               "IconSource"
             ]
           },
+          "id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+          },
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "onClick": {
             "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
@@ -4973,7 +4988,7 @@
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "media": {
             "type": "SectionMediaContent | undefined",
@@ -6316,10 +6331,15 @@
               "IconSource"
             ]
           },
+          "id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+          },
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "onClick": {
             "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
@@ -8797,10 +8817,15 @@
               "IconSource"
             ]
           },
+          "id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+          },
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "onClick": {
             "type": "((event: MouseEvent<HTMLButtonElement>) => void) | undefined",
@@ -9549,10 +9574,15 @@
               "IconSource"
             ]
           },
+          "id": {
+            "type": "string | undefined",
+            "required": false,
+            "description": "Идентификатор кнопки для связи с панелью через `aria-labelledby`."
+          },
           "label": {
             "type": "string",
             "required": true,
-            "description": "Текст вкладки."
+            "description": "Подпись вкладки. Поддерживает строчное форматирование HTML и переносы `<br>`."
           },
           "link": {
             "type": "TabsSegmentedItemLink | undefined",
