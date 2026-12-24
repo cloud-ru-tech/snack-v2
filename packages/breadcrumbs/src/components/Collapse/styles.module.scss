@@ -20,9 +20,14 @@ $sizes: 'xs', 's';
 }
 
 .collapse {
+  display: inline-flex;
+  align-items: center;
+
   padding: 0;
   border: none;
+
   color: base.$sn-theme-color-available-version-textTertiary;
+
   background: none;
 
   &:focus-visible,

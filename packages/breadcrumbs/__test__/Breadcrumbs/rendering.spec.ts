@@ -39,7 +39,7 @@ test.describe('Breadcrumbs — rendering', () => {
     });
 
     test('shortens items in narrower container', async ({ gotoStory, page }) => {
-      await gotoStory(buildStoryOptions({ storyContainerWidth: '680px' }));
+      await gotoStory(buildStoryOptions({ storyContainerWidth: '660px' }));
 
       // shortLabel применяется только после debounce-пересчёта ширины — ретраим до стабилизации.
       await expect
