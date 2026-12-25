@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 5.0.0 (2026-12-25)
+
+### BREAKING CHANGES
+
+- **PDS-4867:** scope Table selection, require controlled allRows and sync ServerTable search ([4b8c5b5](https://github.com/cloud-ru-tech/snack-v2/commit/4b8c5b5e0b02d10410256a96806385093f5eabb3))
+
 ## 4.1.8 (2026-12-23)
 
 **Note:** Version bump only for package @ds/table

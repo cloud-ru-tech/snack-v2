@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 4.0.0 (2026-12-25)
+
+### BREAKING CHANGES
+
+- **PDS-4867:** use selectedCount to control Toolbar bulk action visibility ([796e378](https://github.com/cloud-ru-tech/snack-v2/commit/796e378fa039eba542a87178d297bdc75bdf6014))
+
 ## 3.0.11 (2026-12-23)
 
 **Note:** Version bump only for package @ds/toolbar
