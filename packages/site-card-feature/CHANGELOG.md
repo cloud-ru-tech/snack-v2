@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.2.0 (2026-12-25)
+
+### Bug Fixes
+
+- **SITE-12630:** restore FAQ and benefit headings and render tariff details on the server ([523ca40](https://github.com/cloud-ru-tech/snack-v2/commit/523ca40355c82a471105aa5dfbdd63cbf2075398))
+
+### Features
+
+- **SITE-12630:** extend site sections to support CMS content ([769e5b7](https://github.com/cloud-ru-tech/snack-v2/commit/769e5b78ae15688abca3989a6404d452c0f9be5b))
+
 ## 2.1.8 (2026-12-23)
 
 **Note:** Version bump only for package @ds/site-card-feature
