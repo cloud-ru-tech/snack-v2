@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.1.8 (2026-12-25)
+
+### Bug Fixes
+
+- **FF-9660:** ignore non-file drags and empty drops in dropzone ([7e49fc1](https://github.com/cloud-ru-tech/snack-v2/commit/7e49fc1a6b9633872b3b9125ad8e79604fcbdd94))
+
 ## 2.1.7 (2026-12-23)
 
 **Note:** Version bump only for package @ds/ai-field-input
