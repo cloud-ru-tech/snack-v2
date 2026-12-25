@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.12.1 (2026-12-25)
+
+### Bug Fixes
+
+- **SITE-12685:** render safe inline HTML in segmented tab labels ([6d9f02f](https://github.com/cloud-ru-tech/snack-v2/commit/6d9f02fe0dc08ee0c0c2fc05ded4c87616463057))
+
 # 2.12.0 (2026-12-25)
 
 ### Bug Fixes
