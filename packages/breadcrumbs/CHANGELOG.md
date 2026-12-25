@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2.0.10 (2026-12-25)
+
+### Bug Fixes
+
+- **FF-9648:** separator vertical align ([85160da](https://github.com/cloud-ru-tech/snack-v2/commit/85160daf876d08127f9dbcb86102dbcdd6f8cbf3))
+
 ## 2.0.9 (2026-12-23)
 
 **Note:** Version bump only for package @ds/breadcrumbs

@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.1.7 (2026-12-25)
+
+### Bug Fixes
+
+- **FF-9648:** interval ([fb15789](https://github.com/cloud-ru-tech/snack-v2/commit/fb15789f9efffece0726eb46fc9672c5f83f1482))
+- **FF-9648:** typographi, padding and interval ([726ca5d](https://github.com/cloud-ru-tech/snack-v2/commit/726ca5d3a2fd283da70bbdf78da5573ad07305b3))
+
 ## 3.1.6 (2026-12-18)
 
 ### Bug Fixes
