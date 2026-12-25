@@ -1,11 +1,26 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildAcceptAttribute, FILE_REJECTION_REASON, normalizeAccept, partitionFiles } from '../src/utils';
+import { buildAcceptAttribute, FILE_REJECTION_REASON, isFileDrag, normalizeAccept, partitionFiles } from '../src/utils';
 
 function makeFile(name: string, opts: { type?: string; size?: number } = {}): File {
   const blob = new Blob(['x'.repeat(opts.size ?? 1)], { type: opts.type ?? '' });
   return new File([blob], name, { type: opts.type ?? '' });
 }
+
+describe('isFileDrag', () => {
+  it('detects files regardless of the order of drag types', () => {
+    expect(isFileDrag({ types: ['Files'] })).toBe(true);
+    expect(isFileDrag({ types: ['text/uri-list', 'Files'] })).toBe(true);
+    expect(isFileDrag({ types: ['Files', 'text/plain'] })).toBe(true);
+  });
+
+  it('ignores text, HTML and missing drag data', () => {
+    expect(isFileDrag({ types: ['text/plain', 'text/html'] })).toBe(false);
+    expect(isFileDrag({ types: [] })).toBe(false);
+    expect(isFileDrag(null)).toBe(false);
+    expect(isFileDrag(undefined)).toBe(false);
+  });
+});
 
 describe('normalizeAccept', () => {
   it('returns empty array for undefined / empty', () => {

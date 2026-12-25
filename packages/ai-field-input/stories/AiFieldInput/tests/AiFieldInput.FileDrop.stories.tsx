@@ -6,6 +6,7 @@ import { expect, fireEvent, fn, spyOn, userEvent, waitFor, within } from 'storyb
 
 import { DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
+import { filesTransfer, textTransfer } from '../../fixtures';
 import { TEST_IDS } from '../../testIds';
 
 const NO_FILES_ROOT_TEST_ID = 'ai-field-input-no-files';
@@ -52,27 +53,6 @@ function FileDropHarness() {
       <AiFieldInput data-test-id={NO_FILES_ROOT_TEST_ID} />
     </>
   );
-}
-
-// В браузере `fireEvent` подменяет `dataTransfer` и `clipboardData` новым `DataTransfer` и переносит в него только
-// собственные свойства переданного. У настоящего `DataTransfer` `types` и `files` — геттеры прототипа,
-// поэтому без копии в собственные свойства поле получает пустой `types`.
-function exposeTransferFields(dataTransfer: DataTransfer): DataTransfer {
-  Object.defineProperty(dataTransfer, 'types', { value: dataTransfer.types });
-  Object.defineProperty(dataTransfer, 'files', { value: dataTransfer.files });
-  return dataTransfer;
-}
-
-function filesTransfer(files: File[]): DataTransfer {
-  const dataTransfer = new DataTransfer();
-  files.forEach(file => dataTransfer.items.add(file));
-  return exposeTransferFields(dataTransfer);
-}
-
-function textTransfer(text: string): DataTransfer {
-  const dataTransfer = new DataTransfer();
-  dataTransfer.setData('text/plain', text);
-  return exposeTransferFields(dataTransfer);
 }
 
 export const FileDrop: Story = {

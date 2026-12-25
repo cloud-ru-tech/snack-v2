@@ -15,7 +15,7 @@ import { expect, fireEvent, waitFor, within } from 'storybook/test';
 
 import { DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
-import { FooterRightActions, useStoryTexts } from '../../fixtures';
+import { filesTransfer, FooterRightActions, useStoryTexts } from '../../fixtures';
 import { TEST_IDS } from '../../testIds';
 
 const ACCEPT = ['application/pdf', 'text/plain', 'image/*'];
@@ -88,12 +88,6 @@ function ChatFilesDemo(args: AiFieldInputProps) {
       footerRightActions={<FooterRightActions />}
     />
   );
-}
-
-function filesTransfer(files: File[]): DataTransfer {
-  const dataTransfer = new DataTransfer();
-  files.forEach(file => dataTransfer.items.add(file));
-  return dataTransfer;
 }
 
 export const ChatFiles: Story = {

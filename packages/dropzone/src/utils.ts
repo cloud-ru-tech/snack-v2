@@ -12,6 +12,11 @@ export type FileRejection = {
 
 export type AcceptInput = string | string[] | undefined;
 
+/** Проверяет, есть ли файлы среди перетаскиваемых данных, пока список `files` ещё недоступен. */
+export function isFileDrag(dataTransfer: Pick<DataTransfer, 'types'> | null | undefined): boolean {
+  return dataTransfer?.types.includes('Files') ?? false;
+}
+
 /**
  * Нормализует значение `accept` в массив отдельных токенов
  * (MIME-типы вида `image/png`, MIME-шаблоны `image/*`, расширения `.pdf`).

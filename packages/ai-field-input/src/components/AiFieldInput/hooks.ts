@@ -1,3 +1,4 @@
+import { isFileDrag } from '@ds/dropzone';
 import {
   ChangeEvent,
   DragEvent,
@@ -14,7 +15,7 @@ import {
 
 import { FIELD_FOCUS_IGNORE_SELECTOR } from '../../constants';
 import { AiFieldInputFiles } from '../../types';
-import { isFileDrag, pickFiles } from '../../utils';
+import { pickFiles } from '../../utils';
 
 type FileDragHandlers = {
   onDragEnter?: DragEventHandler<HTMLElement>;

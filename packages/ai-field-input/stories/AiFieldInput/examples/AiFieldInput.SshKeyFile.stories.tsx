@@ -13,7 +13,7 @@ import { expect, fireEvent, fn, spyOn, userEvent, waitFor, within } from 'storyb
 
 import { DemoHint, DemoPage, DemoPanel, DemoTitle } from '#storybook/components';
 
-import { useStoryTexts } from '../../fixtures';
+import { filesTransfer, useStoryTexts } from '../../fixtures';
 import { TEST_IDS } from '../../testIds';
 
 const KEY_MAX_SIZE = 16 * 1024;
@@ -63,12 +63,6 @@ function SshKeyFileDemo(args: AiFieldInputProps) {
       footerLeftActions={<AiFieldInputPlusButton tooltip={{ content: texts.files.attachFile }} />}
     />
   );
-}
-
-function filesTransfer(files: File[]): DataTransfer {
-  const dataTransfer = new DataTransfer();
-  files.forEach(file => dataTransfer.items.add(file));
-  return dataTransfer;
 }
 
 export const SshKeyFile: Story = {

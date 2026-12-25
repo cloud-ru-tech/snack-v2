@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isFileDrag, pickFiles } from '../src/utils/files';
+import { pickFiles } from '../src/utils/files';
 
 function makeFile(name: string, { type = 'text/plain', size = 1 }: { type?: string; size?: number } = {}): File {
   return new File(['x'.repeat(size)], name, { type });
@@ -41,20 +41,5 @@ describe('pickFiles', () => {
 
   it('returns empty lists for no files', () => {
     expect(pickFiles([], { mode: 'single' })).toEqual({ accepted: [], rejected: [] });
-  });
-});
-
-describe('isFileDrag', () => {
-  const withTypes = (types: string[]) => ({ types }) as unknown as DataTransfer;
-
-  it('detects files among the drag types', () => {
-    expect(isFileDrag(withTypes(['Files']))).toBe(true);
-    expect(isFileDrag(withTypes(['text/uri-list', 'Files']))).toBe(true);
-  });
-
-  it('ignores text, html and missing dataTransfer', () => {
-    expect(isFileDrag(withTypes(['text/plain', 'text/html']))).toBe(false);
-    expect(isFileDrag(null)).toBe(false);
-    expect(isFileDrag(undefined)).toBe(false);
   });
 });

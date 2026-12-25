@@ -1,6 +1,8 @@
 import { debounce } from '@ds/utils';
 import { DragEventHandler, useCallback, useEffect, useMemo, useState } from 'react';
 
+import { isFileDrag } from '../utils';
+
 type UseDragResult = {
   events: Record<'onDragLeave' | 'onDragOver' | 'onDrop', DragEventHandler<HTMLElement>>;
   isOver: boolean;
@@ -25,7 +27,7 @@ export function useDrag(disabled: boolean): UseDragResult {
     e => {
       if (!disabled) {
         e.preventDefault();
-        debouncedSetIsOver(true);
+        debouncedSetIsOver(isFileDrag(e.dataTransfer));
       }
     },
     [debouncedSetIsOver, disabled],

@@ -74,8 +74,9 @@ export function PrivateDropZone({
 
     const filesArray = Array.from(e.dataTransfer.files);
     onDrop?.(e);
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    emitFiles(mode === UPLOAD_MODE.Single ? [filesArray[0]!] : filesArray);
+    if (!filesArray.length) return;
+
+    emitFiles(mode === UPLOAD_MODE.Single ? filesArray.slice(0, 1) : filesArray);
   };
 
   return (

@@ -26,6 +26,25 @@ import { ReactNode, useEffect, useState } from 'react';
 
 import { aiFieldInputStoriesLocale } from './locale';
 
+// `fireEvent` копирует только собственные свойства. У `DataTransfer` поля `types` и `files` объявлены в прототипе.
+function exposeTransferFields(dataTransfer: DataTransfer): DataTransfer {
+  Object.defineProperty(dataTransfer, 'types', { value: dataTransfer.types });
+  Object.defineProperty(dataTransfer, 'files', { value: dataTransfer.files });
+  return dataTransfer;
+}
+
+export function filesTransfer(files: File[]): DataTransfer {
+  const dataTransfer = new DataTransfer();
+  files.forEach(file => dataTransfer.items.add(file));
+  return exposeTransferFields(dataTransfer);
+}
+
+export function textTransfer(text: string): DataTransfer {
+  const dataTransfer = new DataTransfer();
+  dataTransfer.setData('text/plain', text);
+  return exposeTransferFields(dataTransfer);
+}
+
 type StoryModel = AiFieldInputFooterMenuItem & { logo?: ReactNode };
 
 export function getSelectedModelLogo(model?: StoryModel) {

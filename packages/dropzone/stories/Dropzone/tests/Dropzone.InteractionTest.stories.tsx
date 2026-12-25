@@ -40,6 +40,7 @@ const DISABLED_TEST_ID = `${TEST_IDS.dropzone.root}-disabled`;
 
 const onFilesUploadMultiple = fn();
 const onFilesUploadSingle = fn();
+const onFilesReject = fn();
 const onFilesUploadDisabled = fn();
 
 export const InteractionTest: Story = {
@@ -59,7 +60,13 @@ export const InteractionTest: Story = {
           >
             <SlotContent />
           </Dropzone>
-          <Dropzone data-test-id={SINGLE_TEST_ID} mode={UPLOAD_MODE.Single} onFilesUpload={onFilesUploadSingle}>
+          <Dropzone
+            data-test-id={SINGLE_TEST_ID}
+            mode={UPLOAD_MODE.Single}
+            accept='.txt'
+            onFilesReject={onFilesReject}
+            onFilesUpload={onFilesUploadSingle}
+          >
             <SlotContent />
           </Dropzone>
           <Dropzone data-test-id={DISABLED_TEST_ID} disabled onFilesUpload={onFilesUploadDisabled}>
@@ -73,11 +80,38 @@ export const InteractionTest: Story = {
     onFilesUploadMultiple.mockClear();
     onFilesUploadSingle.mockClear();
     onFilesUploadDisabled.mockClear();
+    onFilesReject.mockClear();
 
     const canvas = within(canvasElement);
     const dzMultiple = canvas.getByTestId(TEST_IDS.dropzone.root);
     const dzSingle = canvas.getByTestId(SINGLE_TEST_ID);
     const dzDisabled = canvas.getByTestId(DISABLED_TEST_ID);
+
+    await step('text drops do not upload or reject files', async () => {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.setData('text/plain', 'image.raw');
+      const options = { bubbles: true, cancelable: true, dataTransfer };
+
+      dzSingle.dispatchEvent(new DragEvent('dragover', options));
+      await new Promise(resolve => setTimeout(resolve, 50));
+      expect(dzSingle).not.toHaveAttribute('data-over');
+
+      dzSingle.dispatchEvent(new DragEvent('drop', options));
+      dzMultiple.dispatchEvent(new DragEvent('drop', options));
+      expect(onFilesUploadSingle).not.toHaveBeenCalled();
+      expect(onFilesUploadMultiple).not.toHaveBeenCalled();
+      expect(onFilesReject).not.toHaveBeenCalled();
+    });
+
+    await step('empty drop clears the active highlight without uploading or rejecting files', async () => {
+      fireDragEvent(dzSingle, 'dragover', [makeFile('a.txt')]);
+      await waitFor(() => expect(dzSingle).toHaveAttribute('data-over', 'true'));
+
+      fireDragEvent(dzSingle, 'drop', []);
+      await waitFor(() => expect(dzSingle).not.toHaveAttribute('data-over'));
+      expect(onFilesUploadSingle).not.toHaveBeenCalled();
+      expect(onFilesReject).not.toHaveBeenCalled();
+    });
 
     await step('multiple: drag over sets data-over=true', async () => {
       fireDragEvent(dzMultiple, 'dragover', [makeFile('a.txt')]);
