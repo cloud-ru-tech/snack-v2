@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 2.1.0 (2026-12-29)
+
+### Features
+
+- **AGENT-2572:** add contentClassName prop to Card component ([0d50ec6](https://github.com/cloud-ru-tech/snack-v2/commit/0d50ec64c66669582652eb393ae64ddf5777b87e))
+
 ## 2.0.5 (2026-12-23)
 
 **Note:** Version bump only for package @ds/card

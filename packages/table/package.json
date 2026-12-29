@@ -1,6 +1,6 @@
 {
   "name": "@ds/table",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Таблица данных: клиентская Table, серверная ServerTable и preset-обёртки с упрощённым API.",
   "repository": {
     "type": "git",
