@@ -35,6 +35,8 @@ export type BaseCardProps = {
   interactive?: boolean;
   children?: ReactNode;
   className?: string;
+  /** Класс внутреннего контейнера с `children`. */
+  contentClassName?: string;
 };
 
 /**

@@ -43,6 +43,11 @@
         "type": "string",
         "required": false
       },
+      "contentClassName": {
+        "type": "string",
+        "required": false,
+        "description": "Класс внутреннего контейнера с `children`."
+      },
       "data-test-id": {
         "type": "string",
         "required": true,

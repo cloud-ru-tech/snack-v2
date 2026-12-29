@@ -20,6 +20,7 @@ export function Card<T extends ElementType = 'div'>({
   interactive = true,
   children,
   className,
+  contentClassName,
   as,
   innerRef,
   ...rest
@@ -61,7 +62,7 @@ export function Card<T extends ElementType = 'div'>({
         {interactive && checked && (
           <span className={styles.stateLayer} data-state='activatedOnBackground' aria-hidden />
         )}
-        <div className={styles.content}>{children}</div>
+        <div className={cn(styles.content, contentClassName)}>{children}</div>
         {/* Border-слой (Figma: `stateLayer/borderOnBackground`) — overlay inset:0 поверх content'а;
             цвет переключается по data-view/data-checked родителя (см. styles.module.scss). */}
         {(view === VIEW.Outline || checked) && <span className={styles.outlineBorder} aria-hidden />}
