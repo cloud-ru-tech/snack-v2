@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# 1.6.0 (2026-12-30)
+
+### Features
+
+- **SITE-12673:** upd heromain ([a832bcd](https://github.com/cloud-ru-tech/snack-v2/commit/a832bcd4f3c335bf29b8db3d5dc044c282e9c8b1))
+
 ## 1.5.2 (2026-12-29)
 
 **Note:** Version bump only for package @ds/site-hero
